@@ -477,6 +477,15 @@ can be regenerated.
   "Q4" there, read as 20xx; else the old fallback. `check` runs EXP-0060's check and redoes the
   year test into `checked_v5.jsonl`; `calls` runs EXP-0045's build on it. The daily run keeps
   EXP-0060's check (its report may list these two); experiments read this check.
+- **EXP-0062** — S2-a hand-checked years (fix forward of EXP-0061, 2026-11-29). Rule tweaks
+  keep meeting new phrasings: Visteon opens with "the second quarter of 26", Hamilton Insurance
+  names the quarter and year only at character 1,409. A full transcript that passes the name and
+  quarter tests and fails only the year test is read by hand; if its text names the company's
+  quarter and year, it goes into `s2/exp0062/year_hand_checked.json` with the sentence quoted,
+  and counts as usable. First two entries: Visteon and Hamilton 2026Q2. Also added to EXP-0060's
+  aliases the same day: CART ("Instacart"; the filer is Maplebear Inc.). `check` runs EXP-0061's
+  check, applies the list into `checked_v6.jsonl`; `calls` runs EXP-0045's build on it.
+  Experiments read this check from here on.
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

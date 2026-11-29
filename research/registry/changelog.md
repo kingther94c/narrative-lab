@@ -2,6 +2,17 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-11-29 — S2: clean-stage collection nearly done; hand-checked years (EXP-0062)
+
+- **What:** scheduled runs of 2026-11-27 to 29 sent 75 requests (63 full, 12 empty), all
+  unattended. Three more right transcripts failed a test: Instacart (filer Maplebear; alias added),
+  Visteon ("the second quarter of 26") and Hamilton Insurance (quarter and year named only at
+  character 1,409). EXP-0062 lists such year checks by hand with the sentence quoted.
+- **Result:** 171 of 197 clean episodes have a full call (Alpha Vantage 155, IR files 16), 1 a
+  CFO commentary only. 258 requests left: 15 clean (IR companies, source change only), 184 next,
+  59 old. EXP-0047 runs after the 2026-11-30 batch.
+- **Assets affected:** experiment registry (EXP-0060 aliases, EXP-0062); call documents.
+
 ## 2026-11-27 — S1: R1.7 kept in-family; full GSM8K training split for general data; main experiment drafted
 
 - **What:**
