@@ -2,6 +2,26 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-01 — S1: F3 keeps its place (EXP-0073); a fix for reading period headings drafted
+
+- **What:**
+  1. EXP-0073 ran (pre-registered and pushed in `a46c6a4`): on the development items F2-8k's pass@8
+     on the open templates is 96.6 against 70.0 greedy, a room of 26.6 points [20.6, 32.6]; by
+     EXP-0051's rule F3 stays. A majority of 8 samples lifts the development R score from 76.1 to
+     84.2 (not registered; development only).
+  2. `research/design/s1_heading_reading_fix.md` drafted, not run: in the training pool the
+     current year comes first in 98% of heading lines that carry both years, so column position
+     predicts the period; two diagnostics (D1 counts only, D2 development) and four fix options,
+     with 291 prior-year-first test base items (35 companies) as a natural check.
+  3. Owner (2026-12-01, second choice A): both, in order. Diagnostics D1 and D2 first; then two
+     pre-registrations for approval together, the heading fix (H2 with H1) and F3 with a test arm
+     that takes the majority of 8 samples; the fix runs first, and F3 starts from whichever
+     student scores higher on development.
+- **Why:** EXP-0051's consequences require F2's room check before F3; the owner chose this order
+  (choice A, 2026-12-01).
+- **Evidence:** `s1/exp0073/scores.json`; counts in the design draft (§2).
+- **Assets affected:** experiment registry (EXP-0073 verdict); the design draft; roadmap (S1 row).
+
 ## 2026-11-30 — S1: main experiment run (EXP-0059): HF1 and HF3 supported, HF2 not
 
 - **What:**

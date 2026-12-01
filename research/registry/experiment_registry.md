@@ -688,6 +688,43 @@ can be regenerated.
 - **Estimated compute:** 446 batches of 8, 5 to 12 seconds each: about 1 to 1.5 hours, one MLX
   job.
 
+### VERDICT
+- **Pre-registration commit:** `a46c6a4` (pushed before any item was sampled). Run 2026-12-01
+  12:13 to 12:39 by `queue`, complete (446 items, 3,568 samples); 3.35 seconds a batch, 25
+  minutes against 1 to 1.5 hours estimated. Output: `s1/exp0073/scores.json`.
+- **Result** (R score as EXP-0050, development items; greedy / mean@8 / maj@8 / pass@8):
+
+  | Template | Greedy | Mean@8 | Maj@8 | Pass@8 (chance) |
+  |---|---|---|---|---|
+  | R1.1 | 82.1 | 73.5 | 81.6 | 100 (96.1) |
+  | R1.2 | 59.5 | 61.9 | 90.1 | 100 (90.0) |
+  | R1.3 | 86.0 | 83.0 | 94.0 | 100 (99.6) |
+  | R1.4 | 80.0 | 68.0 | 80.0 | 100 (99.6) |
+  | R1.5 | 80.0 | 72.5 | 86.0 | 100 (99.6) |
+  | R1.6 | 87.6 | 82.8 | 87.6 | 100 (96.1) |
+  | R1.7 | 36.0 | 41.8 | 60.0 | 94.0 |
+  | R1.8 | 76.1 | 65.5 | 78.3 | 95.7 |
+  | R1.9 | 98.0 | 95.2 | 100 | 100 |
+  | Open templates | 70.0 | | 79.4 | 96.6 [93.4, 99.3] |
+  | All nine | 76.1 | 71.6 | 84.2 | |
+
+- **Decision rule: F3 stays.** Room on the open templates = 96.6 − 70.0 = 26.6 points [20.6,
+  32.6], at least 10 (EXP-0051 found 20.0 for the released 0.8B). Most of it is R1.7 (36 → 94)
+  and R1.8 (76.1 → 95.7); R1.9 has almost none (98 → 100).
+- **Also reported:**
+  1. **Majority vote over 8 samples beats greedy by 8.1 points** (84.2 against 76.1 over the
+     nine templates), most on R1.2 (59.5 → 90.1) and R1.7 (36 → 60). Single samples at 0.7 are
+     worse than greedy (mean@8 71.6), so the gain is from agreement, not from sampling. At 3.35
+     seconds a batch of 8, a majority answer takes about as long as one greedy answer from the
+     released 0.8B (EXP-0059: 4.1 seconds an item).
+  2. Pass@8 on label templates is at or near chance pass@8 and says nothing there, as in
+     EXP-0051. Forced answers 0.1%; 118 generated tokens a sample.
+- **Not established:** development items only (446, 200 companies); maj@8 was not registered
+  and has not been run on test.
+- **Contamination label:** clean.
+- **Consequences:** F3 stays in S1's window, starting from the student chosen on development.
+  A majority-of-8 arm is a candidate for the next pre-registration.
+
 ## EXP-0059 — S1 main experiment: distilling financial analysis into the 0.8B (2026-11-27)
 
 ### PRE-REGISTRATION
