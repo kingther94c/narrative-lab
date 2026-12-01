@@ -650,8 +650,43 @@ can be regenerated.
   (156), derived 7 of 11 (1), table 0 of 2; kept sequences 479 tokens median (90th percentile
   546). Math: 143 of the 300 GSM8K problems right with the 0.8B's greedy answer (64 before), 9 at
   the cap (212 before); 10,404 problems an hour.
+- **EXP-0072** — S1 post-hoc reading of EXP-0059's saved responses. `exp0072_s1f_main_readout.py`.
+  Descriptive, with no decision rule; written and run on 2026-11-30 after EXP-0059's scores were
+  in. No model runs; the program reads the test items and responses and writes aggregates only
+  to `s1/exp0072/readout.json`: twins by template for P0 and F2-8k, valid boxes by template and
+  HF1's comparison where F1's box is valid, and how often each arm gives each label on templates
+  with at most six gold values. Results under EXP-0059's verdict ("Also reported").
 
 ## Entries
+
+## EXP-0073 — S1 room for on-policy distillation in the F2-8k student (2026-12-01)
+
+### PRE-REGISTRATION
+- **Status:** asked for by the owner on 2026-12-01 (choice A after EXP-0059: check F3's room on
+  F2-8k first, and draft a fix for reading the period headings without running it; "这一步可以
+  递交并且推送"). Before the commit: `exp0073_s1f_room_f2.py` is written and `check` passes: all
+  446 greedy rows are present (146 open items); one batch of 8 samples on the first item takes
+  12.2 seconds at 3.69 GiB, 8 distinct responses, and the same seed reproduces it. No other item
+  has been sampled.
+- **Claim under test:** none; EXP-0051's rule 2 applied to the student, as EXP-0051's
+  consequences require before F3 starts ("F2's checkpoint gets the same check").
+- **Items:** EXP-0059's development items, the v1 counterparts of EXP-0050's 450 development R
+  base items (446; 146 on the open templates R1.7, R1.8 and R1.9). Development only; Claude may
+  read them and the responses.
+- **Arm and sampling:** EXP-0059's F2-8k checkpoint. EXP-0051's sampling exactly: EXP-0050's
+  standard instruction, no tool, 512 tokens and the forced answer at the cap, temperature 0.7,
+  top-p 0.95, 8 samples an item in one batch, seed 20261126 + item index. Greedy is F2-8k's
+  development run in EXP-0059.
+- **Decision rule:** room = pass@8 − greedy on the open templates (R score as EXP-0050). F3
+  stays if room ≥ 10 points; otherwise F3 is dropped from S1's window.
+- **Descriptive:** greedy, mean@8, maj@8 and pass@8 by template and overall (chance pass@8 shown
+  on label templates); the room's 95% interval by company bootstrap; forced share, tokens and
+  seconds a batch.
+- **Contamination label:** clean (development companies, releases after 2026-06-30; F2-8k
+  trained only on pre-cutoff releases of training companies).
+- **Not in scope:** F3 itself (its own pre-registration), other arms, test items, twins.
+- **Estimated compute:** 446 batches of 8, 5 to 12 seconds each: about 1 to 1.5 hours, one MLX
+  job.
 
 ## EXP-0059 — S1 main experiment: distilling financial analysis into the 0.8B (2026-11-27)
 
@@ -777,6 +812,104 @@ can be regenerated.
   samples an hour, about 9; B 1,500 items; math 2,400 problems, about 15 minutes); training
   about 30; development about 4; test about 28 (R base items 1,503 for six arms about 13, twins
   about 7, B and section A about 6, scoring and bootstrap under 1). One MLX job at a time.
+
+### VERDICT
+- **Pre-registration commit:** `69dc8d2` (pushed before any chain was written). Run 2026-11-27
+  23:13 to 2026-11-30 20:45 by `queue`, every step complete. 69.5 hours against 72 estimated:
+  generation 10.5 (chains 9.7 at 4,528 samples an hour; math 14 minutes; B 30 minutes), training
+  35.7 (F2-8k 17.3, F1 14.0, F2-2k 4.3; peak 8.72 GiB), development 3.2, test 20.2. Output:
+  `s1/exp0059/scores.json`.
+- **Training data as built:** chains on 11,000 items, 44,000 samples; 8,675 items (79%) with a
+  kept chain (pilot 84%), kept sequences 496 tokens median (90th percentile 561). Derived items
+  441 of 689 with a kept chain; whole-release table 1 of 315, so F1 and F2 hold one table item.
+  F1 and F2-8k hold the same 8,000 factory items (ids hash `9b1684ea…`), 1,000 math and 1,000 B
+  examples; F2-2k 2,000, 250 and 250. Sequences: F2-8k 491 tokens median, F1 413. Math: the
+  0.8B's greedy answer right on 1,227 of 2,400 GSM8K problems (96 at the cap). B: 1,062 of 1,500
+  kept (372 at the cap).
+- **Development** (446 R v1 items, 600 B items): R / B: F1 32.4 / 79.3; F2-2k 59.0 / 76.2; F2-8k
+  76.1 / 80.2; +avg 67.9 / 85.7; P0 50.0 / 57.2. HF3's student is F2-8k. No trained arm is more
+  than 10 points under P0 on B.
+- **Result, test** (1,503 R v1 base items, 167 a template, 905 companies; R is the mean over the
+  nine templates; 95% intervals by company bootstrap):
+
+  | Arm | R | In-family | Held-out | Valid box | Forced | Tokens a response |
+  |---|---|---|---|---|---|---|
+  | P0: 0.8B as released | 51.8 [49.5, 54.2] | 49.6 | 59.6 | 97.3% | 13.8% | 367 |
+  | P2B: 2B as released | 63.4 [61.4, 65.4] | 62.1 | 68.0 | 99.8% | 13.2% | 358 |
+  | T: 4B, the teacher | 82.6 [81.2, 84.0] | 81.5 | 86.5 | 99.9% | 10.3% | 363 |
+  | F1: answers only | 30.3 [28.4, 32.2] | 29.6 | 32.9 | 69.5% | 1.9% | 253 |
+  | F2-2k: chains, 2,000 | 59.8 [57.9, 61.7] | 57.3 | 68.3 | 99.2% | 0.1% | 107 |
+  | F2-8k: chains, 8,000 | 72.5 [70.6, 74.4] | 71.9 | 74.5 | 99.5% | 0.0% | 104 |
+
+  By template (P0 / P2B / T / F1 / F2-2k / F2-8k): R1.1 66.9 / 65.0 / 90.3 / 20.8 / 50.3 / 73.1;
+  R1.2 47.9 / 80.9 / 98.2 / 19.6 / 37.6 / 48.5; R1.3 65.9 / 58.0 / 84.4 / 20.3 / 81.4 / 87.5;
+  R1.4 (held out) 66.4 / 67.1 / 83.8 / 29.9 / 67.1 / 70.0; R1.5 (held out) 52.7 / 68.9 / 89.2 /
+  36.0 / 69.5 / 79.1; R1.6 57.6 / 86.5 / 96.4 / 33.1 / 70.4 / 91.5; R1.7 0.6 / 1.8 / 13.2 / 1.8 /
+  14.4 / 22.8; R1.8 55.1 / 55.1 / 89.2 / 25.7 / 61.7 / 82.0; R1.9 53.3 / 87.4 / 98.8 / 85.6 /
+  85.6 / 97.6.
+- **Decision rules:**
+  1. **HF1 supported.** F2-8k − F1 on the in-family score: +42.3 [39.6, 45.0]; without R1.7
+     +45.8 [42.9, 48.9]. About half of it is F1 falling under P0 (in-family 29.6 against 49.6):
+     answer-only training hurts the 0.8B as it did C and K2 in EXP-0050, though less (R 30.3
+     against under 1). F2-8k's own in-family gain over P0 is +22.3 [19.1, 25.5].
+  2. **HF2 not supported, on condition (c).** (a) F2-8k − P0 on the held-out score: +15.0 [8.4,
+     21.7], met. (b) 15.0 is at least half the in-family gain (11.2), met. (c) Flip rate 37.6
+     against P0's 49.3, 11.7 points worse, not met; hold stability 92.3 against 67.9, met. Of
+     the held-out gain, R1.5 (tax line) gives +26.4 and R1.4 (EPS against net income) +3.6.
+  3. **HF3 supported.** F2-8k − P2B on R: +9.1 [6.5, 11.6], lower bound above −3. The 0.8B
+     student is ahead of the released 2B.
+- **Descriptive (registered):**
+  1. **Data size.** F2-8k − F2-2k: +12.7 [10.2, 15.2].
+  2. **Teacher.** T − F2-8k: +10.2 [7.7, 12.5]. F2-8k closes two thirds of the gap from P0 to the
+     teacher (20.7 of 30.8 points). On R1.7 the student is above its teacher (22.8 against
+     13.2): the derived-period method was in the teacher's instruction for derived items, and
+     the student learned to use it from the chains without seeing it.
+  3. **Twins** (F2-8k against P0; 818 flip, 1,503 hold, 501 mirror twins): flip rate 37.6 /
+     49.3, hold stability 92.3 / 67.9, mirror contradiction 19.6% / 35.9%. On hold and mirror
+     twins F2-8k is near the 4B's development figures in EXP-0050 (91.6, 17.3%); on flip twins
+     it is far from them (78.8).
+  4. **Retention.** B test (3,000 items; B training items are in every trained arm's data): P0
+     60.3, F1 79.2, F2-2k 75.0, F2-8k 82.4. Section A (100 items a source; a difference under
+     about 13 points is within noise): FinQA P0 38, F1 4, F2-2k 27, F2-8k 29; CFA-Easy 36, 21,
+     39, 21; FinanceIQ 27, 28, 33, 30. F1 answers section A in a few words and loses FinQA.
+  5. **Operations.** The F2 arms write about 105 tokens a response against P0's 367 and are never
+     forced at the cap; F2-8k ran the 1,503 R items in 31 minutes against P0's 103. F1's box
+     holds a valid answer on 69.5% of items (38.9% on R1.3).
+  6. **+avg on development:** R 67.9 against F2-8k's 76.1, B 85.7 against 80.2: averaging with
+     the released weights trades about 8 R points for 5.5 B points.
+- **Also reported, exploratory** (EXP-0072, a count-only reading written after the scores):
+  1. **The student keeps its answer when only the headings change.** A flip twin swaps the two
+     years in the column headings. On flip twins whose base it answered right, F2-8k (P0) is
+     right on R1.1 56.5 (58.7), R1.2 4.0 (42.5), R1.3 35.5 (33.7), R1.4 31.3 (61.7), R1.5 27.1
+     (51.2), R1.8 66.4 (52.6), and gives the base's answer again on 82.7% of R1.2 twins, 68.7%
+     of R1.4's and 72.9% of R1.5's. So F2-8k reads which column is the current period from its
+     position or from the release's words, not from the headings. Releases put the current
+     period first, so base items reward that; the twins expose it. Hold twins: F2-8k gives the
+     base's answer on 79.0% (R1.7) to 100% (R1.9) by template, P0 on 51.5% to 82.6%.
+  2. **HF1 is not a box-format effect only.** On the 849 of 1,169 in-family items where F1's box
+     holds a valid answer, accuracy is F1 41.3, P0 46.8, F2-8k 72.7 (R score 40.1 against
+     72.4). The subset is selected by F1's behaviour, so this is indicative.
+  3. **Label use.** On R1.2 F2-8k answers "both rose" on 76 of 167 items (gold 42) and
+     "revenue fell and operating income rose" on 11 (gold 42); T gives each label 40 to 43
+     times. On R1.1 it answers "flat" on 83 (gold 55). R1.3 to R1.6: every arm's labels are near
+     the gold shares.
+- **Not established:** one training seed. F1 and F2 differ in the chain and, with it, in
+  sequence length and in the target's layout (F1's targets keep the factory item formats, while
+  R asks for \boxed{}), so HF1 compares chains with gold in the item's format, as registered.
+  Twins were run for P0 and F2-8k only, so the teacher's flip rate on test is not known (EXP-0050
+  measured it on development v0 items). The flip twin changes the headings only.
+- **Leakage sign-off:** the program read the test items; Claude saw counts and aggregates
+  (`scores.json`, `test_draw.json`, EXP-0072's readout). One slip: the readout's first run
+  printed the free answers four arms gave on R1.9 test items where they did not answer "cannot
+  be determined" (about 100 numbers, most of them P0's), without item text; R1.9's gold is the
+  same for every item. The readout now counts such answers without showing them. No model
+  labelled an item; no test item was used in training or development.
+- **Contamination label:** clean.
+- **Consequences:** chains, not answers, carry the 4B's analysis into the 0.8B (HF1), and the
+  student beats a model 2.5 times its size on releases after the cutoff (HF3). The "framework"
+  claim (HF2) fails on reading the period headings: the student learned the usual column order
+  rather than the headings, which the factory's real excerpts never contradict. The next step
+  (F3 on-policy, a factory that varies column order, or both) is the owner's choice.
 
 ## EXP-0051 — S1 re-plan diagnostics: weight averaging and the 0.8B's sampling ceiling (2026-11-26)
 

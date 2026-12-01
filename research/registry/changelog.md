@@ -2,6 +2,33 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-11-30 — S1: main experiment run (EXP-0059): HF1 and HF3 supported, HF2 not
+
+- **What:**
+  1. EXP-0059 ran as registered, 2026-11-27 23:13 to 2026-11-30 20:45 (69.5 hours), every step
+     complete. On R v1's test items the student trained on 8,000 of the 4B's verified chains
+     (F2-8k) scores 72.5 against 51.8 for the released 0.8B, 63.4 for the released 2B and 82.6
+     for the 4B.
+  2. HF1 supported (chains against answers only, in-family +42.3 [39.6, 45.0]); HF3 supported
+     (F2-8k against the 2B, +9.1 [6.5, 11.6]). HF2 not supported: the held-out gain is real
+     (+15.0 [8.4, 21.7]), but the flip rate on twins whose year headings are swapped falls
+     from 49.3 to 37.6, past the 5-point limit.
+  3. EXP-0072, a count-only reading written after the scores, shows that F2-8k keeps its answer
+     when only the headings change (R1.2, R1.4, R1.5 most), and that HF1's gap holds on the items
+     where F1's box is valid.
+  4. A leakage slip in EXP-0072's first run (free answers to R1.9 test items printed, no item
+     text) is recorded in EXP-0059's sign-off.
+  5. Owner, 2026-12-01 ("下一步做 A ... 这一步可以递交并且推送"): F3's room is checked on F2-8k
+     first (EXP-0073, EXP-0051's rule 2, pre-registered and pushed before it runs), and a fix
+     for reading the period headings is drafted, not run; this result is committed and pushed.
+- **Why it matters:** the claim of a "framework, not a template" fails on one specific reading
+  habit the factory's excerpts never challenge (the current period always first). Whether F3,
+  the heading fix or both follow is decided after EXP-0073 and the draft; the MLX machine is
+  S1's until 2026-12-15.
+- **Evidence:** `s1/exp0059/scores.json`; `s1/exp0072/readout.json`; `s1/exp0059/queue_stdout.log`.
+- **Assets affected:** experiment registry (EXP-0059 verdict, EXP-0072, EXP-0073);
+  `exp0072_s1f_main_readout.py`, `exp0073_s1f_room_f2.py`; experiments README; roadmap (S1 row).
+
 ## 2026-11-29 — S2: clean-stage collection nearly done; hand-checked years (EXP-0062)
 
 - **What:** scheduled runs of 2026-11-27 to 29 sent 75 requests (63 full, 12 empty), all
