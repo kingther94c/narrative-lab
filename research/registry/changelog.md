@@ -2,6 +2,67 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-01 — S2 wave 3, phase 0 begun: noise engine (EXP-0064), local round trip (EXP-0063)
+
+- **Owner's decisions:** order as in the wave-3 table ("好的，我同意，就按表上来吧"); a local model
+  as one translator for M3, tried first on a small sample; M1's perturbations random, not a
+  symmetric grid; every number noised by its type, precision changed where needed; then (after
+  the results below) whole numbers below 100 noised too, arithmetic relations kept (ratios from
+  noised numerator and denominator, sums in prose), a stronger base blinding added to phase 0,
+  and a commit ("也可以提交了，然后……下面就可以开始做了").
+- **EXP-0064 (noise engine):** 60 releases, 34,539 numbers; no sign flip in the output; largest
+  change beyond printed precision 0.15% of a level, 0.05 points of a percentage; per-share
+  amounts print with up to four decimals so that 5 bp shows (0.70 to 0.6997).
+- **EXP-0063 (local round trip, Qwen3.5-9B, three excerpts):** placeholders 97 to 100% intact,
+  about 5 minutes per 6,000 characters; most of EXP-0030's clue phrases gone (12 of 35, 4 of 23,
+  2 of 26 left), yet all three companies named with the exact quarter, because the code-blinded
+  base still held "United", aircraft models, "fiscal year 2021" and a chief executive's first name.
+  The translator added no name but made errors (a mill's town turned into another town; one
+  sentence's comparison garbled).
+- **Assets affected:** wave-3 design (§5.1 to 5.3); experiment registry (EXP-0063, 0064; 0065 and
+  0066 to come).
+
+## 2026-12-01 — Owner: four blinding designs of his own; wave-3 design drafted
+
+- **What:** the owner proposed a default numeric noise of a few basis points in every arm, with
+  numbers whose smallest changes matter handled apart; a scenario line-up with the true quarter
+  hidden among perturbed versions, checked for calls that improve as a scenario nears the truth
+  (versions with text and numbers per scenario and with one shared text; scenarios in one prompt
+  and one per call; full release; names first); de-styling; and round-trip translation through two
+  other languages. He asked that the earlier proposals be tested too. All twelve designs, their
+  shared measures (recognition, leak, signal) and an order are in
+  `research/design/s2_blinding_wave3.md` (draft); an Accenture example from EXP-0030 shows that
+  the clues that survive are style and structure, not the forecast's arithmetic.
+- **Assets affected:** S2 design (blinding stays open; wave 3 drafted, nothing pre-registered).
+
+## 2026-12-01 — Owner: keep blinding open and redesign it; finish the old-episode calls
+
+- **What:** after EXP-0047 and the S2 review draft (`research/design/s2_review_2026-12.md`), the
+  owner kept blinding open and asked for new ways to blind ("我不想关闭盲画路线，我们再想一想还有没
+  有其他方法可以……使用盲画。我们重新设计一下"), and for the 59 old-episode calls to be collected day
+  by day ("旧样本那个之后，我们慢慢每天采集一下，然后把它采集完").
+- **How it is applied:** the review's recommendation to close blinding is withdrawn; new blinding
+  designs are drawn up for the owner before any pre-registration. The daily collection is
+  unchanged (the old stage follows the next stage).
+- **Assets affected:** S2 review draft; S2 plan (strategies A and B stay open).
+
+## 2026-12-01 — EXP-0047: the earnings call helps the revenue call; earnings labels do not survive correction
+
+- **What:** EXP-0047 run on 171 clean episodes with a full call (516 Opus calls, every canary
+  present). Adding the call to EXP-0036's A1 prompt raises the revenue-acceleration readout by
+  +0.037 [+0.025, +0.050] (accuracy 0.75 to 0.78, Brier 0.171 to 0.152; code baseline 0.58). The
+  call makes the PM more decided without shifting its mean. Gross margin +0.004, operating margin
+  +0.012, net income +0.014: none passes Benjamini-Hochberg at q = 0.10. Reader and
+  Loughran-McDonald features are exploratory; gloomier calls than releases precede fewer net-income
+  increases, the direction of `druz-2020`, on thirds of about 53 episodes.
+- **Limits:** one clean quarter; A1C is also the longer prompt (no placebo document); revenue
+  probabilities lean low in both arms (mean 0.41, base rate 0.50).
+- **Why it matters:** the first input after the release that adds measurably to the revenue call;
+  EXP-0036's code facts did not (+0.006). It feeds EXP-0048's A1C and the review of S2's question
+  and design that the owner asked for after the pilot ("试点之后可以重新审视我们的课题和设计").
+- **Assets affected:** experiment registry (EXP-0047 results); S2 analyst skill, Part D (the call
+  earns a place on clean and prospective episodes).
+
 ## 2026-12-01 — S1: F3 keeps its place (EXP-0073); a fix for reading period headings drafted
 
 - **What:**

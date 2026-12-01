@@ -486,6 +486,61 @@ can be regenerated.
   aliases the same day: CART ("Instacart"; the filer is Maplebear Inc.). `check` runs EXP-0061's
   check, applies the list into `checked_v6.jsonl`; `calls` runs EXP-0045's build on it.
   Experiments read this check from here on.
+- **EXP-0063** — S2 blinding wave 3, M3 with a local translator: a small feasibility test (owner,
+  2026-12-01: "可以考虑交给本地模型作为一个版本……先测试一下……用一个小小 sample 测试一下"; design
+  `research/design/s2_blinding_wave3.md` §3.4 and §5). Three of EXP-0026's 60 old episodes drawn
+  by seed 20261201; the first paragraphs, up to about 6,000 characters, of each release's fully
+  blinded view as EXP-0028's attacker saw it (names, dates, scaling and noise of EXP-0026), so
+  that the test measures what translation adds to code blinding. Every
+  number (with its currency sign or unit) is replaced by a placeholder before translation and
+  restored by code after. Qwen3.5-9B (MLX, 4-bit, already on the drive; nothing downloaded),
+  thinking off, greedy, paragraphs in chunks of at most 1,500 characters: English to Chinese,
+  Chinese to German, German to English. Measured: placeholders surviving each hop; length;
+  time; how many of the clue phrases EXP-0030's attacker listed for the episode (rounds 1 to 3)
+  that occur in the original excerpt still occur verbatim after the round trip; then six calls
+  to `s2-recall-claude-opus-5-5` with EXP-0028's question, on the original and the round-trip
+  excerpt of each episode. Outputs shown to the owner before any larger M3 run. An engineering
+  test with no hypothesis. Output `s2/exp0063/`.
+  **Run 2026-12-01:** Microsoft (quarter to 2020-09), United Airlines (2024-03), Packaging Corp
+  of America (2019-06). Placeholders kept through the three hops: 65 of 67, 77 of 78, 70 of 71.
+  About 4.5 to 5.5 minutes per 5,000 to 6,000 characters on this machine (a full release of about
+  60,000 characters would take near 50 minutes). Clue phrases of EXP-0030 present in the original
+  that survive verbatim: 12 of 35 (Microsoft: product and segment names, Azure, LinkedIn,
+  Surface), 4 of 23, 2 of 26. The attacker names the company in all six texts, original and round
+  trip, with the exact quarter (confidence 85 to 97). Read against the texts: the translator added
+  no name; the blinded views themselves still carry what identifies these three ("United" six
+  times, a common word EXP-0022 keeps; the 737 MAX 9 grounding, A321neo, Denver; Microsoft's
+  "fiscal year 2021" and "fiscal year 2020" left by the period switch, COVID-19, its segment
+  names; PCA's CEO's first name and initial, its Wallula mill in the original, its segments). The
+  round trip removes style, not proper names, explicit years or events: M3 needs M4 and better
+  name removal under it, as the design's combinations M3+M4 assume.
+- **EXP-0064** — S2 blinding wave 3, phase 0: the default noise engine (M0; design §5.1, owner
+  2026-12-01: every number noised, by type, precision changed where it hides the noise). Built on
+  EXP-0022's parser and link finder (rows, totals, growth rates, margins re-derived): every level,
+  share count and per-share amount multiplied by 1 + e, e uniform within ±5 basis points (EXP-0022's
+  last-digit redraw replaced by this); percentages that link to nothing shifted by at most 0.05
+  points (EXP-0022's bound at this sigma; a fifth of the margin labels' dead band, and these are
+  not the labels' inputs, which come from company facts) with their sign kept; derived growth
+  rates and margins re-derived. Precision: where the noise would not show at the printed
+  precision, decimals are added until it shows (at most three more, four in all; 0.70 may become
+  0.7004); otherwise, for numbers in prose only, with chance 0.2 one decimal fewer if the sign is
+  kept. A guard after EXP-0022's links: a sign flip is reverted; a level changed by more than
+  3 x 5 bp beyond its printed precision (a link that amplified the noise, such as a difference of
+  two large numbers) gets its own 5 bp instead; whole numbers below 100 without decimals (units,
+  stores, aircraft) are left unchanged, since 5 bp cannot show on them (for the owner to confirm). `check` by seed 20261202, 2026-12-01: in 60 releases, 34,539 numbers: 21,589 levels, 5,178
+  percentages, 1,071 per-share amounts, 474 share counts, 4,124 years (left), 6,227 other. Changed:
+  levels 18,681, percentages all, per-share 1,055, counts 348; 2,935 small whole numbers kept;
+  258 amplified links capped, 37 percentages capped, 3 sign flips reverted (all before output).
+  Largest change beyond the printed precision: 0.15% of a level (three times 5 bp, on totals with
+  a difference inside), 0.0496 points of a percentage; no sign flip in the output. Decimals added
+  so the noise shows: one 8,602, two 5,986, three 1,294 numbers; one fewer 74. Known: free
+  percentages that add up in prose (organic plus currency equals reported growth) are noised
+  apart and may miss by a few hundredths. Development runs first showed sign flips and changes up
+  to 7%, from EXP-0022's value-matched differences on small integers and large parts; the guard
+  above was added before this record run. Years and dates untouched (M4, M6). `check` on 30 old and 30 clean
+  episodes (seed 20261202): numbers by type, changed, left unchanged and why; largest relative
+  change of a level; largest change of a percentage; sign flips (none allowed); identities found
+  by EXP-0022 that no longer hold within rounding. No model; an engineering step.
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
@@ -1335,11 +1390,14 @@ can be regenerated.
 ## EXP-0047 — S2-b: does the earnings call add to the release? Clean-quarter pilot (2026-11-23)
 
 ### PRE-REGISTRATION
-- **Status:** approved by the owner 2026-11-24 ("呃，批准"); not yet run, no call made. Runs
-  once the clean stage of the Alpha Vantage collection is done (about 2026-11-30). Script
+- **Status:** approved by the owner 2026-11-24 ("呃，批准"); run 2026-12-01 (results below). Script
   `exp0047_s2b_call_pilot.py` written 2026-11-24; `prepare --dry` on the 58 documents then
   available: A is EXP-0036's A1 prompt verbatim in 58 of 58; prompts about 14,700 tokens (A),
-  27,900 (A1C) and 27,300 (reader), medians.
+  27,900 (A1C) and 27,300 (reader), medians. **Run started 2026-12-01** after the clean stage
+  ended (2026-11-30) and EXP-0062's check: 172 episodes (171 with a full call, 74 of them among
+  the 250 largest; 1 partial), sources Alpha Vantage 167 and IR files 5; 516 calls; A is
+  EXP-0036's A1 verbatim in 172 of 172; prompt medians 14,700 (A), 25,700 (A1C), 25,200 tokens
+  (reader).
 - **Claim under test:** (1) adding the call (prepared remarks and Q&A, EXP-0045's document) to
   EXP-0036's A1 prompt raises the PM's readout on clean episodes; (2) exploratory: skill v1 Part D
   features read from the call relate to next-quarter outcomes.
@@ -1385,6 +1443,45 @@ can be regenerated.
   available now, about 0.06.
 - **Not in scope:** old (replayed) episodes: skill v1 Part D gives no raw call text there, since
   style re-identifies the company (their code-scored tone may be added later as a feature).
+
+### RESULTS
+- **Run:** 2026-12-01, Opus through EXP-0027's headless transport, three workers; 516 calls (A 172,
+  A1C 172, reader 172), every canary present, none unanswered or duplicated; every A and A1C
+  probability readable where the label is defined; every reader form parsed, no quote dropped.
+  Skill block hash 638f5e7f2a783553. Revenue base rate on the 171 full episodes 0.50. Output
+  `s2/exp0047/score.json`, `features.json`.
+- **Criterion 1 (primary, L1 revenue acceleration, A1C minus A1, paired, n 171):** +0.037
+  [+0.025, +0.050]: **helps**. Accuracy 0.75 to 0.78, Brier 0.171 to 0.152 (code baseline 0.58 /
+  0.241, n 163). The mean probability does not move (0.412 and 0.411); the call makes the PM more
+  decided (mean |p - 0.5| 0.21 to 0.24) and moves it toward the outcome (15 side changes).
+- **Criterion 2 (L2 to L4, Benjamini-Hochberg q = 0.10):** gross margin +0.004 [-0.011, +0.018]
+  (n 101, p 0.67); operating margin +0.012 [+0.000, +0.024] (n 133, p 0.10); net income +0.014
+  [+0.003, +0.025] (n 158, p 0.04). **None passes the correction** (smallest p 0.043 against a
+  threshold of 0.033); two point the same way as the primary.
+- **Criterion 3 (accuracy / Brier, full episodes):** A1 against A1C: gross margin 0.85 / 0.140
+  and 0.83 / 0.146; operating margin 0.82 / 0.134 and 0.82 / 0.129; net income 0.81 / 0.145 and
+  0.82 / 0.140. Code baselines 0.74 / 0.191, 0.76 / 0.179, 0.72 / 0.182.
+- **Criterion 4 (run-to-run noise, A here against EXP-0036's A1, same prompts):** same side 94 to
+  95% per label, mean absolute probability difference 0.030 to 0.037: one sample per prompt varies
+  about as much as the call's mean effect, but the noise is symmetric and the paired interval
+  holds it.
+- **Criterion 5 (slices, L1):** Alpha Vantage documents +0.037 (n 167); IR files +0.075 (n 4,
+  wide); 250 largest +0.035 [+0.015, +0.055] (n 74); ranks 250 to 499 +0.039 [+0.024, +0.056].
+  The one partial document (CFO commentary): +0.02.
+- **Criterion 6 (exploratory, reader):** the reader never called management more downbeat than the
+  numbers (in line 95, more upbeat 76); revenue accelerated in 55% after "more upbeat" and 46%
+  after "in line"; net income rose in 60% and 78%. Extreme negative quotes: no relation to
+  revenue; net income rose in 62% of the third with most against 85% with fewest. Refusals against
+  the spread of A1C's revenue probability: r = 0.02.
+- **Criterion 7 (exploratory, Loughran-McDonald):** call tone minus release tone, highest third
+  against lowest: revenue -0.05, net income +0.17 (gloomier calls, fewer increases, the direction
+  of `druz-2020`); uncertainty in management's answers: revenue +0.09, net income +0.14 (not the
+  expected sign); correlation of the tone gap with A1C minus A1 on revenue 0.05. Thirds of about
+  53 episodes; nothing here is a finding.
+- **Limits:** one clean quarter; one sample per prompt; A1C is also the longer prompt, so the run
+  does not separate the call's content from added length or a second document (a placebo document
+  would); the PM's revenue probabilities lean low (mean 0.41 against a base rate of 0.50) in both
+  arms.
 
 ## EXP-0036 — S2-b: code-stated facts, the analyst skill, and a blinded brief, on clean episodes (2026-11-22)
 
