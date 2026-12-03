@@ -288,6 +288,23 @@ per scenario and episode, from a seed recorded with the view.
   built from EXP-0030's catalogue of about 4,400 clue terms by kind, as the owner asked on
   2026-11-21. Base blinding v2 (EXP-0066).
 
+### 5.4 Translator for M3, 2026-12-03
+
+The owner set aside general local models ("先不要用本地模型了吧") and asked for a small dedicated
+translation model if it is fast, else Claude for every model step. EXP-0067: MarianMT (about 77
+million parameters a hop) is fast (seconds a release) but keeps 8 to 28% of the number placeholders
+and loses the text's meaning. **M2 and M3 run on Claude**, through the isolated headless transport,
+with numbers as placeholders and an instruction to add and drop nothing. EXP-0063's local 9B result
+stays on record.
+
+### 5.5 Owner's decisions, 2026-12-03
+
+- Rewrites and translations (M2, M3) use Claude Sonnet 5.5 (`roster-claude-sonnet-5-5`, no tools,
+  headless); the PM and the attacker stay on Opus 5.5 ("就用 Sonnet 五点五").
+- Tables are kept as they are in M2 and M3: only prose is rewritten or translated. Tables are
+  checked for identifying content of their own, since they are not rewritten ("对表格要保持原样吧，但
+  是要注意表格上有没有什么特殊信息啊").
+
 ## 6. Decisions still open
 
 None at present. M3's language chain stays English, Chinese, German, English (no objection

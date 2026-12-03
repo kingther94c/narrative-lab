@@ -2,6 +2,22 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-03 — S2 wave 3: small translation models fail; rewrites and translations run on Claude
+
+- **What:** the owner set aside general local models for translation and asked for a small model
+  made for translation if it is fast, else Claude for every model step ("如果可以的话，我们就用这种小
+  的专门做翻译的模型，不然的话……就一切都走 Cloud"). Three MarianMT models (Helsinki-NLP en-zh,
+  zh-de, de-en, Apache-2.0, 0.93 GB) were downloaded to the drive at his word and tested (EXP-0067):
+  seconds per excerpt, but 8 to 28% of number placeholders kept and the meaning lost. M2 and M3
+  therefore run on Claude.
+- **Also since 2026-12-01:** noise engine v2 (EXP-0065: every number except identifiers, ratios and
+  sums kept; all 298 relations found hold) and base blinding v2 (EXP-0066: clue terms left in the
+  views fall from 4,262 to 2,057; the rest is mostly style and events).
+- **Assets affected:** wave-3 design §5.4; experiment registry (EXP-0065 to 0067).
+- **Owner, same day:** Sonnet 5.5 for rewrites and translations; tables kept as they are, but
+  checked for identifying content of their own ("对表格要保持原样吧，但是要注意表格上有没有什么特殊信
+  息啊"); commit ("其他的可以交替", read as 提交).
+
 ## 2026-12-01 — S2 wave 3, phase 0 begun: noise engine (EXP-0064), local round trip (EXP-0063)
 
 - **Owner's decisions:** order as in the wave-3 table ("好的，我同意，就按表上来吧"); a local model

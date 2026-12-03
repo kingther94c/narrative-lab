@@ -527,7 +527,11 @@ can be regenerated.
   kept. A guard after EXP-0022's links: a sign flip is reverted; a level changed by more than
   3 x 5 bp beyond its printed precision (a link that amplified the noise, such as a difference of
   two large numbers) gets its own 5 bp instead; whole numbers below 100 without decimals (units,
-  stores, aircraft) are left unchanged, since 5 bp cannot show on them (for the owner to confirm). `check` by seed 20261202, 2026-12-01: in 60 releases, 34,539 numbers: 21,589 levels, 5,178
+  stores, aircraft) are left unchanged, since 5 bp cannot show on them (for the owner to confirm).
+  Years and dates untouched (M4, M6). `check` on 30 old and 30 clean episodes (seed 20261202):
+  numbers by type, changed, left unchanged and why; largest relative change of a level; largest
+  change of a percentage; sign flips (none allowed). No model; an engineering step.
+  **Check, 2026-12-01:** in 60 releases, 34,539 numbers: 21,589 levels, 5,178
   percentages, 1,071 per-share amounts, 474 share counts, 4,124 years (left), 6,227 other. Changed:
   levels 18,681, percentages all, per-share 1,055, counts 348; 2,935 small whole numbers kept;
   258 amplified links capped, 37 percentages capped, 3 sign flips reverted (all before output).
@@ -537,10 +541,98 @@ can be regenerated.
   percentages that add up in prose (organic plus currency equals reported growth) are noised
   apart and may miss by a few hundredths. Development runs first showed sign flips and changes up
   to 7%, from EXP-0022's value-matched differences on small integers and large parts; the guard
-  above was added before this record run. Years and dates untouched (M4, M6). `check` on 30 old and 30 clean
-  episodes (seed 20261202): numbers by type, changed, left unchanged and why; largest relative
-  change of a level; largest change of a percentage; sign flips (none allowed); identities found
-  by EXP-0022 that no longer hold within rounding. No model; an engineering step.
+  above was added before this record run. The owner then asked for whole numbers below 100 to be
+  noised too and for arithmetic relations to be kept: EXP-0065.
+- **EXP-0065** — S2 wave 3, noise engine v2 (fix forward of EXP-0064; owner, 2026-12-01: "小一百的
+  整数也加噪声……要尽量的保证他们能够在符合算术关系……一个 ratio 里面的分子和分母都变了，我们分母也要进
+  行统一"). Changes: (1) whole numbers below 100 are noised like other numbers (relative 5 bp,
+  decimals added until it shows); (2) a percentage in prose equal at its printed precision to
+  one table percentage that EXP-0022 re-derived (a growth rate or a margin) takes that cell's new
+  value; (3) else, a percentage in prose equal to the ratio or the growth of two amounts in the
+  same paragraph (one pair only) is recomputed from their noised values; (4) within one sentence,
+  three numbers of one kind with a + b = c at printed precision keep the sum: c is recomputed
+  from the noised a and b. EXP-0064's guard (sign flips reverted, amplified links capped) runs
+  first, then (2) to (4), then precision. `check` on EXP-0064's 60 releases: links found by
+  kind, and every found relation re-tested on the output at its new printed precision.
+  Additions made in development, before the record check (each from a case read in the output):
+  numbers that name rather than measure are never noised (table, note, item, exhibit and series
+  numbers; dates, times, phone numbers and access codes; footnote marks; page numbers; product and
+  model names such as Boeing 787, 737 MAX, VYONDYS 53); EXP-0022's "other" numbers are noised by
+  default (flattened tables, "500,000 students", "145,000 pounds"); a sum must hold exactly at
+  the printed precision (off-by-one coincidences in whole millions had matched), and none is
+  sought in a "sentence" over 500 characters or dense with numbers (a flattened table, where
+  17.2% + 5.8% = 23% was a coincidence); a link whose result moves beyond the noise bound is
+  dropped and the number keeps its own noise; members of a kept relation lose no decimal.
+  **Check, 2026-12-01 (60 releases):** 3,164 identifiers left; 3,286 numbers noised that
+  EXP-0022 had left (small whole numbers and "other"); 312 amplified links capped, 37 percentages
+  capped, 6 sign flips reverted before output; relations kept and re-tested on the output: prose
+  percentage equal to a table growth rate or margin 181, to the ratio of two amounts in its
+  paragraph 19, to their growth 43, sums 55; all 298 hold at the new printed precision. Largest
+  change beyond printed precision 0.15% of an amount and 0.05 points of a free percentage; no
+  sign flip. This engine replaces EXP-0064 as the default noise (M0) of wave 3.
+- **EXP-0066** — S2 wave 3, phase 0: base blinding v2 (owner, 2026-12-01: "我同意加到……第零阶段";
+  design §5.3). The base every text design starts from: EXP-0065's noise, EXP-0022's scaling, then
+  periods and names, with EXP-0022's gaps closed. (1) Years followed by a comma or full stop
+  ("fiscal year 2021.") are replaced; EXP-0022's pattern skipped them. (2) The first word of the
+  company's name standing alone ("United") is replaced, except before a generic continuation
+  (States, Kingdom, Nations, Arab). (3) People with middle initials ("Mark W. Kowlzan") and a first
+  name left before a replaced surname are replaced whole. (4) A state or province after [City]
+  becomes [State]. (5) Rare proper names by data: from the releases of training and development
+  companies on the drive (test companies are not opened), the number of companies whose releases
+  use each capitalised word or phrase of one to three words mid-sentence; any such word or phrase
+  used by three companies or fewer, or whose releases come 70% or more from one company, or
+  that is specific to the episode's company (in at least half of its own releases and at most 2%
+  of other companies'; added in development after Azure, LinkedIn and Surface tested as used by
+  dozens of partners), becomes [Name N] in the view, dictionary
+  word or not (Intelligent Cloud, Wallula, Slack), while terms many companies use (Adjusted
+  EBITDA) stay. `df` builds
+  the table; `check` builds the view for EXP-0026's 90 episodes and counts, against EXP-0028's
+  views, how many of EXP-0030's clue terms (all rounds) remain, residual company names, tickers
+  and four-digit years, and replacements by kind. No model; the attacker gate on these views is
+  phase 1, pre-registered separately.
+  Development additions before the record check: rare and company-specific phrases are looked up
+  wherever they stand (Azure at a line's start had escaped); a person anywhere is a first name from
+  the system's list of proper names, an optional initial, a capitalised surname and an optional
+  suffix ("Alfred F. Kelly, Jr."); an all-capitals place opening a line before a comma or dash is
+  [City]; a four-digit year after "(" is a year (EXP-0022 had noised "(2024 — ..." into 2024.1);
+  a whole number in prose right after a capitalised word that is not a month or a generic word is
+  a product number and is not noised ("Office 365" had printed as "Office 364.9").
+  **Check, 2026-12-01:** the phrase table from 5,812 releases of training and development companies:
+  115,411 phrases, 106,734 used by three companies or fewer, 20 more by the 70% rule, and per company
+  a specific list (Microsoft 51: Azure, Intelligent Cloud, More Personal Computing, its executives,
+  OpenAI, among others). On EXP-0026's 90 episodes the clue terms of EXP-0030 present in the
+  view fall from 4,262 (EXP-0028's views) to 2,057 (2,038 before product numbers were kept;
+  the difference is names such as Office 365 now printed whole); left by kind, before that last
+  rule: descriptions 1,676, events 170, brands 66 (LinkedIn, Surface, Dynamics 365, aircraft
+  models), places 65, numbers 32, people 29. Known limit: a brand that many companies' releases
+  also print (LinkedIn, in "follow us on LinkedIn") stays; style designs (M2, M3) are its remedy.
+  Replacements: 8,138 rare or specific names, 471 first names joined to a replaced surname, 399
+  people found anywhere, 110 all-capitals datelines, 91 states, 25 first words of the company's
+  name. One episode keeps a residual name form ("STATE", State Street); 21 four-digit years left,
+  mostly noised amounts that print like years (3.2027 billion). What remains is mostly style and
+  events: the targets of M2, M3 and M4. Views in `s2/exp0066/views/`.
+- **EXP-0067** — S2 wave 3, M3 with small dedicated translation models (owner, 2026-12-03: not a
+  general local model; a small model made for translation if it is fast, else Claude for all: "如果
+  可以的话，我们就用这种小的专门做翻译的模型，不然的话……就一切都走 Cloud"). Models, downloaded at
+  the owner's word to the drive's Hugging Face cache (PyTorch weights, configs and tokenisers only,
+  about 0.95 GB): Helsinki-NLP opus-mt-en-zh, opus-mt-zh-de, opus-mt-de-en (MarianMT, about 77
+  million parameters each, Apache-2.0). Test: EXP-0063's three excerpts, the same placeholders for
+  numbers, sentence by sentence; then one full base-v2 view (EXP-0066) for the time a release takes.
+  Measured as EXP-0063: placeholders kept per hop, clue phrases left, seconds, and the attacker on
+  the three round-trip excerpts (three calls). Decision rule fixed here: the small models are used
+  for M3 if a full release takes at most 3 minutes and at least 95% of placeholders survive;
+  otherwise every model step of wave 3 (rewrites, translations) runs on Claude. An engineering test
+  with no hypothesis. Output `s2/exp0067/`.
+  **Run 2026-12-03:** probe first on one sentence through the three models with six number forms:
+  only plain placeholders (N1, N2) came back whole; bracketed, angled, lettered and hashed ones
+  were lost or looped, and the sentence's meaning was gone in every form ("Revenue was $5.0
+  billion and increased 2%, driven by ... new bookings of $6.3 billion" came back as a sentence
+  about new bookings of $6.6 billion). The three excerpts with plain placeholders: 3.4, 10.4 and
+  9.4 seconds; placeholders kept after the last hop 14 of 67, 22 of 78, 6 of 71 (8 to 28%); the
+  text loses its meaning and degenerates into repeated letters. The decision rule fails (fast, but
+  far below 95%); by the owner's rule every model step of wave 3 (rewrites, translations) runs on
+  Claude. The weak hop is Chinese to German, a pair with little parallel text. No attacker call
+  was made, since the rule failed before it.
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
