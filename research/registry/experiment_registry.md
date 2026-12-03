@@ -843,7 +843,16 @@ can be regenerated.
   2026-12-01, no code written at approval. Runs after EXP-0076. The on-policy loop is new code: its
   `check` (below) must pass, and the script be pushed, before its first training step. The re-plan's rule
   stands: F3 is last and dropped first if the calendar slips (`s1_finance_distillation_replan.md`
-  §4.5).
+  §4.5). Script `exp0077_s1f_f3_onpolicy.py` written 2026-12-03; its `check` without models
+  passes: the KL loss equals a numpy reference (5.08996 both), the 4B's and the 0.8B's tokenizers
+  have the same vocabulary (248,077 tokens) and the same ids on a probe, and the learning rate
+  peaks at 5e-6 at step 20 and falls to 0. The step with both models loaded (memory, seconds a
+  step) runs as the first step of its queue, because EXP-0076 holds the MLX slot until then; if it
+  passes 12 GiB the queue stops for the owner. Choices the entry leaves open, fixed in the script
+  before any run: the sampling seed is EXP-0070's SEED0 + 1,000 x round + batch start; the KL runs
+  over the smaller of the two models' output widths; the end token is appended when the student
+  stopped; HF4b's interval is a company bootstrap of B test items (10,000 resamples, EXP-0050's
+  seed); for maj@8, ties between S and F3 go to S, and F2-8k's development samples are EXP-0073's.
 - **Claim under test:** the re-plan's HF4. After SFT on the teacher's chains, training the student
   on its own samples against the teacher's token distribution (on-policy distillation) adds
   reasoning and limits forgetting. EXP-0073 found the room: on the open templates F2-8k's pass@8
@@ -900,7 +909,13 @@ can be regenerated.
   2026-12-01, nothing run before the push. The owner chose on
   2026-12-01 (second choice A): diagnostics D1 and D2 first (EXP-0074, run), then this and F3's
   pre-registration (EXP-0077) for approval together; this runs first. Before approval only
-  EXP-0075's `check` and its three pilots have run (numbers below).
+  EXP-0075's `check` and its three pilots have run (numbers below). Script
+  `exp0076_s1f_heading_fix.py` pushed 2026-12-03 (cd5e902); its `check` gives the counts below
+  (11,185 items asked, 351 prior-first pool items of which 166 among the 11,000, 291 prior-first
+  test items from 35 companies, 233 development flip twins). The queue started 2026-12-03 at 19:51.
+  Fixed in the script before the run: HH1's interval is the paired difference of flip rates within
+  each of EXP-0059's company resamples; "writes a year beside a figure" is a line with a year
+  followed within 12 characters by a figure.
 - **Claim under test:** EXP-0059's student keeps its answer when the year headings are swapped
   because its training chains never had to read them. Teaching chains that write every figure with
   the year from its column heading makes the student read the headings, so that it follows a flip
