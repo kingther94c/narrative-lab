@@ -803,8 +803,175 @@ can be regenerated.
   to `s1/exp0072/readout.json`: twins by template for P0 and F2-8k, valid boxes by template and
   HF1's comparison where F1's box is valid, and how often each arm gives each label on templates
   with at most six gold values. Results under EXP-0059's verdict ("Also reported").
+- **EXP-0074** — S1 diagnostics D1 and D2 for the heading fix (`research/design/s1_heading_reading_fix.md`
+  §3; owner, 2026-12-01). `exp0074_s1f_heading_diag.py`. Descriptive, no decision rule. D1 (counts
+  only; the program reads test items and saved responses): of EXP-0059's 818 test flip twins, 9
+  have text outside the table stating a needed line's change in words and 39 a second table whose
+  years stay unswapped below the needed rows; without either, F2-8k gives the base's answer on
+  56.2% of the twins whose base it answered right (P0 29.0%). The first `d1` run used the release's
+  line numbers (`need_lines`) as excerpt lines, which emptied the "below" split; needed rows are
+  now found by their labels, and only the corrected run is used. D2 (development, run 2026-12-01
+  20:24 to 20:58): on the 233 flip twins of EXP-0059's development draw the 4B answers 81.5% right, F2-8k 39.1%; F2-8k
+  gives the base's answer on 53.0% of the twins whose base it answered right, and the 4B is right
+  on 77.1% of those, so the twins are answerable (R1.2: 4B 97.8%, F2-8k 11.1%).
+  Claude read 30 of F2-8k's development answers that kept the base's answer: 21 take the second
+  column as the prior period without naming a year, 5 break down on the order, 3 name the years
+  but compute the wrong way or mix columns, 1 invents figures; none relies on words. Results in
+  `s1/exp0074/d1.json` and `d2.json` and the design draft §7.
+- **EXP-0075** — S1 data factory v2.2 for the heading fix: EXP-0071 plus a teacher note before
+  BRIEF (one line per table row used: its name and each figure with the year printed in its column
+  heading, "Revenue: 2025: 78,388; 2024: 59,202"; derived items keep EXP-0071's text), check 5 (every quoted needed
+  figure has its own column's year as the last year before it on its line, and never the other
+  column's), and prior-first pool items on request. `exp0075_s1f_factory_v22.py`; `check`
+  passes. Check 5 on EXP-0059's kept chains: co-movement 95 of 1,494 pass, faster or slower 57
+  of 1,357, growth 260 of 1,279, margin change 1,490 of 1,661, margin direction 1,592 of 1,799.
+  Three pilots on 2026-12-01, each on the first 200 pool items in balanced order and 40 further
+  prior-first items, 4 samples (training items; Claude read failures): pilot 1, the note after
+  BRIEF without the row's name, lowered the teacher's accuracy on the 200 from EXP-0059's 60.9% to
+  53.5% and left 121 items with a kept chain (EXP-0059 150); pilot 2, with the row's name, 52.1%
+  and 125, mostly answers in plain text where JSON was asked; pilot 3, the note before BRIEF, 59.2%
+  and 140 (check 5 removes 10), 33 of 40 prior-first items, kept sequences 518 tokens median (90th
+  percentile 603), 3,470 samples an hour. The script holds pilot 3's text; pilots 1 and 2's notes
+  are kept in it as NOTE_V1 and NOTE_V2. Outputs in `s1/exp0075/chains/pilot*`.
 
 ## Entries
+
+## EXP-0077 — S1 F3: on-policy distillation from the 4B, and a majority of 8 samples at test (2026-12-01)
+
+### PRE-REGISTRATION
+- **Status:** approved by the owner 2026-12-03 ("Approve and push"), with EXP-0076; drafted
+  2026-12-01, no code written at approval. Runs after EXP-0076. The on-policy loop is new code: its
+  `check` (below) must pass, and the script be pushed, before its first training step. The re-plan's rule
+  stands: F3 is last and dropped first if the calendar slips (`s1_finance_distillation_replan.md`
+  §4.5).
+- **Claim under test:** the re-plan's HF4. After SFT on the teacher's chains, training the student
+  on its own samples against the teacher's token distribution (on-policy distillation) adds
+  reasoning and limits forgetting. EXP-0073 found the room: on the open templates F2-8k's pass@8
+  is 26.6 points [20.6, 32.6] above its greedy score. Separately, a majority of 8 samples lifted
+  F2-8k's development R from 76.1 to 84.2 (EXP-0073, not registered); this tests it on test items.
+- **Why the answer is not obvious:** at 0.6B most of on-policy distillation's gain is learning to
+  finish an answer, and it does not exceed what the student's own samples reach (Li et al. 2026,
+  stream 14b §4); F2-8k already finishes (0.1% of EXP-0073's samples forced). The 4B is a weak
+  teacher where it scores low itself: on R1.7 the student is above it (test 22.8 against 13.2,
+  EXP-0059).
+- **Start (S):** the higher development R score of F2-8k and EXP-0076's H (ties to F2-8k).
+- **On-policy distillation:** two rounds. Each round: 2,000 factory prompts from the pool items
+  that neither F2-8k's nor H's set used, in balanced order (round 2 takes the next 2,000), plus
+  500 general prompts (250 GSM8K problems and 250 B training items not used by either set). The
+  current student samples one response per prompt (temperature 1.0, top-p 1.0, the factory's room
+  cap). Loss: the per-token reverse KL from the student's distribution to the 4B's, over the full
+  vocabulary, at every response position of the student's own sample, given the same prompt;
+  averaged over response tokens. Teacher: the 4B (mlx-community 4-bit, `32f3e8ec…`), the same as
+  the SFT teacher; no BRIEF (it scores the student's prompt as the student sees it). AdamW,
+  learning rate 5e-6, 20 warm-up steps, cosine to the round's last step, batch 1, embeddings
+  frozen, one pass per round, seed 1.
+- **Development step:** S, F3 after round 1 and F3 after round 2 on the 446 development R items
+  and 600 B development items. If round 1 lowers development R by more than 3 points below S,
+  round 2 is not run and F3 is the round-1 student (reported). The arm taken to test is the
+  round-2 student otherwise. maj@8's student M is the higher development maj@8 score of S and F3
+  (EXP-0073's sampling: 8 samples, temperature 0.7, top-p 0.95, seed 20261126 + item index,
+  EXP-0051's vote).
+- **Test items:** EXP-0059's R v1 test draw and its twins, B test draw and section A, for F3;
+  the R test draw for maj@8 with M. Saved runs for P0, T, F2-8k and H.
+- **Hypotheses and decision rules** (EXP-0059's statistics):
+  - **HF4a, on-policy adds reasoning:** F3 minus S on the R score (nine templates); supported if
+    the lower bound is above 0.
+  - **HF4b, on-policy limits forgetting:** F3 minus S on B test accuracy; supported if the lower
+    bound is above −2 points; section A descriptive.
+  - **HM, sampling at test:** maj@8 with M minus M greedy on the R score; supported if the lower
+    bound is above 0. Descriptive: maj@8 against T (82.6), and its cost (8 samples).
+  - **Descriptive:** flip rate and hold stability; scores by template; the KL per round;
+    development.
+- **Check before approval as final** (no test item): the KL loss against a numpy reference on a
+  short sequence; the 4B and the 0.8B share the tokenizer (same token ids for the same text); one
+  training step at 640 tokens with both models loaded stays within the 12 GiB budget; seconds a
+  step.
+- **Contamination label of the result:** clean (as EXP-0059).
+- **Not in scope:** RL, a third round, the 9B teacher, LoRA, a second seed.
+- **Estimated compute:** sampling 5,000 prompts about 0.5 hours; two rounds of training about 12
+  to 15 (a 4B forward pass added to each SFT step: about 10 seconds a sequence); development
+  about 1.5; test about 4 (F3 R, twins, B, section A 3.5; maj@8 on 1,503 items about 1.5). About
+  20 hours after EXP-0076, one MLX job at a time.
+
+## EXP-0076 — S1 heading fix: a student trained on chains that name each figure's period (2026-12-01)
+
+### PRE-REGISTRATION
+- **Status:** approved by the owner 2026-12-03 ("Approve and push"), with EXP-0077; drafted
+  2026-12-01, nothing run before the push. The owner chose on
+  2026-12-01 (second choice A): diagnostics D1 and D2 first (EXP-0074, run), then this and F3's
+  pre-registration (EXP-0077) for approval together; this runs first. Before approval only
+  EXP-0075's `check` and its three pilots have run (numbers below).
+- **Claim under test:** EXP-0059's student keeps its answer when the year headings are swapped
+  because its training chains never had to read them. Teaching chains that write every figure with
+  the year from its column heading makes the student read the headings, so that it follows a flip
+  twin, at no cost to its R score.
+- **Why the answer is not obvious:** the evidence for the cause is correlational. Across
+  templates, F2-8k follows flip twins where its training chains named the years (margin items: 90%
+  of kept chains pass EXP-0075's check 5; R1.1 56.5% and R1.8 66.4% of flip twins right) and not
+  where they did not (co-movement 6%, faster or slower 4%; R1.2 4.0%, R1.3 35.5%) (EXP-0072,
+  EXP-0074). D2's reading found no reliance on words (EXP-0074). A student can learn to write a
+  year next to a figure by position and still be wrong on a swapped table; 0.8B students copy
+  surface forms (EXP-0050: C and K2 boxed numbers where labels were asked).
+- **Arms** (every student starts from the released Qwen3.5-0.8B, revision `2fc06364…`; one
+  training seed, 1):
+
+  | Arm | What |
+  |---|---|
+  | P0 | The released 0.8B (EXP-0059's saved runs) |
+  | F2-8k | EXP-0059's student (saved runs; new runs only on the prior-first items) |
+  | H | F2-8k's recipe with EXP-0075's chains and the prior-first items (H2 with H1) |
+  | T | The 4B, the teacher (saved runs; new runs only on the prior-first items) |
+
+- **Training data:**
+  1. **Chains.** The 4B with EXP-0075's teacher instruction (NOTE, then EXP-0071's: begin with one
+     line per table row used, its name and each figure with the year printed in its column heading;
+     derived items keep EXP-0071's text) on EXP-0059's first 11,000
+     pool items in balanced order plus every pool item whose heading line puts the prior year first
+     (H1: 351 items, 166 of them among the 11,000, so 11,185 items), 4 samples per item, kept by EXP-0071's four checks, EXP-0075's check 5 (periods) and the
+     640-token fit. If fewer than 8,000 items get a kept chain, the next pool items in balanced
+     order are generated in blocks of 1,000 until 8,000 do. One chain per item (the first kept
+     sample). Every prior-first item with a kept chain enters the set; the rest of the 8,000 are
+     the other items with a kept chain in balanced order. Pilot 3 (EXP-0075): 140 of the first 200 items have a kept chain (EXP-0059's chains 150), so the
+     11,185 items should give about 7,800 and one further block is likely.
+  2. **General.** The same 1,000 math and 1,000 B examples as F2-8k (EXP-0059's kept answers, in
+     its order), so H and F2-8k differ only in the factory chains and items.
+- **Training:** EXP-0059's setup for F2-8k unchanged (EXP-0014's: all 24 blocks, embeddings
+  frozen, AdamW 1e-5, 50 warm-up steps, cosine, batch 1, loss on the response, one epoch, seed 1,
+  640-token sequences, 12 GiB budget, one checkpoint at the end).
+- **Development step** (before any test item is run): H on EXP-0059's 446 development R base
+  items, its 600 B development items and EXP-0074's 233 development flip twins. Reported beside
+  F2-8k's (R 76.1, B 80.2; flip twins EXP-0074). Nothing is selected on it; H goes to test
+  whatever it scores.
+- **Test items** (test companies' releases accepted after 2026-06-30; the program reads them,
+  Claude sees counts only):
+  1. EXP-0059's R v1 test draw (1,503 base items) and its flip and hold twins, for H.
+  2. **Prior-first items:** every R v1 test base item whose heading line puts the prior year
+     first (EXP-0074's `order`; 291 items from 35 companies), for P0, F2-8k, H and T. The 21 of
+     them in EXP-0059's draw are run again with the rest, so all four arms answer the same 291.
+  3. Retention: EXP-0059's B test draw (3,000) and section A (300), for H.
+- **Inference:** EXP-0059's (EXP-0050's standard instruction, thinking off, greedy, 512 tokens,
+  forced answer at the cap, no calculator).
+- **Grading and statistics:** EXP-0059's (`grade_r`, R score, company bootstrap with 10,000
+  resamples, seed 20261124, the same weights for every arm). Flip rate: flip twins answered right
+  among those whose base item the arm answered right; hold stability: hold twins answered as the
+  base item; each computed within every resample, so differences are paired by company.
+- **Hypotheses and decision rules:**
+  - **HH1, the student reads the headings:** H's flip rate minus F2-8k's on the test twins;
+    supported if the interval's lower bound is above 0.
+  - **HH2, HF2's twin condition met:** H's flip rate and hold stability each no more than 5
+    points below P0's (point estimates, as EXP-0059's HF2 (c): P0 49.3 and 67.9).
+  - **HH3, no cost:** H minus F2-8k on the R score (all nine templates); supported if the lower
+    bound is above −3 points.
+  - **Descriptive:** R on the 291 prior-first items for the four arms (35 companies: no rule);
+    flip rates and R by template; HF2 (a) and (b) for H; H's B and section A against F2-8k; the
+    share of H's responses that write a year beside a figure; generated tokens; development.
+- **Contamination label of the result:** clean (as EXP-0059).
+- **Not in scope:** heading-swap augmentation (H3) and synthetic tables (H4), which would practise
+  the twins or another source; a second seed; F3 (EXP-0077).
+- **Estimated compute:** chains about 11 to 14 hours (about 12,200 items at 4 samples; 3,470 to
+  4,500 samples an hour, pilot 3 and EXP-0059); training about 17.5 (F2-8k's took 17.3);
+  development about 1; test about 5 (R 0.5, twins 1, prior-first items for four arms 1.5, B and
+  section A 1.7, scoring under 0.5). About 35 to 38 hours, one MLX job at a time.
 
 ## EXP-0073 — S1 room for on-policy distillation in the F2-8k student (2026-12-01)
 

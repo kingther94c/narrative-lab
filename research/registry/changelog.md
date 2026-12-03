@@ -79,6 +79,39 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** experiment registry (EXP-0047 results); S2 analyst skill, Part D (the call
   earns a place on clean and prospective episodes).
 
+## 2026-12-01 — S1: the student reads the period from column position (EXP-0074); heading fix and F3 drafted (EXP-0075 to 0077); programme review drafted
+
+- **What:**
+  1. EXP-0074, D1 (counts only): of EXP-0059's 818 test flip twins, 9 state the change in words
+     and 39 keep a second table's years unswapped; without either, F2-8k still gives the base's
+     answer on 56.2% of the twins whose base it answered right (P0 29.0%). D2 (development): the
+     4B answers 81.5% of the 233 flip twins right and F2-8k 39.1%; where F2-8k kept the base's
+     answer the 4B is right 77.1% of the time. Claude read 30 of those answers: 21 take the second
+     column as the prior period without naming a year; none relies on words.
+  2. The training chains name each figure's year on margin items (about 90% pass EXP-0075's
+     check 5) and almost never on co-movement (6%) and faster-or-slower items (4%); F2-8k follows
+     flip twins on the first (R1.1 56.5%, R1.8 66.4%) and not on the second (R1.2 4.0%).
+  3. EXP-0075, factory v2.2: the teacher writes each figure as "YEAR: value" from its column
+     heading; check 5 keeps a chain only if every quoted needed figure carries its own column's
+     year. Three pilots on 240 training items: with the note placed before BRIEF (pilot 3) the
+     teacher is right on 59.2% of samples (EXP-0059's chains 60.9% on the same items) and 140 of
+     200 items keep a chain (150); the first two placements cost the final answer format.
+  4. Drafts for the owner, not approved: EXP-0076 (the heading fix, H2 with H1, against F2-8k on
+     test twins, R and the 291 prior-first test items; about 35 to 38 hours) and EXP-0077 (F3, two
+     rounds of on-policy distillation from the 4B, and a majority of 8 samples at test; about 20
+     hours after EXP-0076; its loop is new code with a check before it is final).
+  5. `research/design/programme_review_2026-12.md`: a review of the whole programme for the owner
+     (asked for the same day), with the gaps ranked and the steps that close them; nothing in it
+     is decided.
+  6. Owner, 2026-12-03 ("Approve and push"): EXP-0076 and EXP-0077 approved as written; this work
+     committed and pushed. The review's own decisions (the spine, EXP-0001, labelling time) are
+     still open.
+- **Why:** owner, 2026-12-01 (second choice A): diagnostics first, then both pre-registrations;
+  and the owner's request for a review of the programme.
+- **Evidence:** `s1/exp0074/d1.json`, `d2.json`; `s1/exp0075/chains/pilot/`; design draft §7.
+- **Assets affected:** experiment registry (EXP-0074, 0075 entries; EXP-0076, 0077 drafts); the
+  heading-fix design draft §7; README rows; the programme review draft.
+
 ## 2026-12-01 — S1: F3 keeps its place (EXP-0073); a fix for reading period headings drafted
 
 - **What:**

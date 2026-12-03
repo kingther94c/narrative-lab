@@ -74,3 +74,27 @@ H3 only if H2 fails, with the prior-first items as its held-out check. Rough tim
 about 10 hours, training about 17, development and test about 4, so about 1.5 days of the MLX
 machine. Together with F3 (if EXP-0073 leaves room) it fits before 2026-12-15 only if run in
 sequence without delays.
+
+## 7. Diagnostics run (EXP-0074, 2026-12-01)
+
+- **D1 (counts only).** Of EXP-0059's 818 test flip twins, 9 have a base excerpt whose text states
+  a needed line's change in words, and 39 keep a second table's years unswapped below the needed
+  rows. Without either, F2-8k still gives the base's answer on 56.2% of the twins whose base it
+  answered right (P0 29.0%). The words explanation of §2 does not account for the failure.
+- **D2 (development).** On EXP-0059's 233 development flip twins the 4B answers 81.5% right and F2-8k
+  39.1%; F2-8k gives the base's answer on 53.0% of the twins whose base it answered right, and on
+  those the 4B is right 77.1% of the time, so the twins are answerable from the table. R1.2 shows
+  the gap most: 4B 97.8%, F2-8k 11.1%.
+- **Reading 30 kept answers** (development twins where F2-8k answered the base right and the
+  twin as the base): 21 name no year and take the second column as the prior period ("Revenue rose
+  from [second column] to [first column]"); 5 break down on the unusual order (one figure used for
+  both periods, a growth of 0, then a default label); 3 name the years correctly but subtract the
+  wrong way or mix in the nine-month columns; 1 invents figures. None cites words in the text.
+- **The training chains.** Under EXP-0075's check 5 (every quoted needed figure carries its own
+  column's year), EXP-0059's kept chains pass on 6% of co-movement items, 4% of faster-or-slower,
+  21% of growth and about 90% of margin items. Across templates F2-8k follows flip twins where its
+  chains named the years (R1.1 56.5% right, R1.8 66.4%) and not where they did not (R1.2 4.0%,
+  R1.3 35.5%) (EXP-0072). This is a correlation across six templates, not a test.
+- **Consequence.** H2 (chains that name each figure's year, with check 5) with H1 goes to
+  pre-registration as EXP-0076, its factory as EXP-0075. Its third pilot keeps the teacher's
+  accuracy (59.2% against 60.9% on the same 200 items) with 140 of 200 items keeping a chain.
