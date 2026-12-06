@@ -670,6 +670,21 @@ can be regenerated.
   ("787" printed as "766.8" in one label); class names by keyword can still misname a line
   ("Advance ticket sales" was "Other revenue" before the neutral rule). Views in
   `s2/exp0068/views/`; this is the base for phase 1.
+- **EXP-0069** — S2 wave 3, phase 0: the scenario engine for M1 (design §3.2, §5.2; owner, 2026-12-01:
+  random, not a symmetric grid). For one episode, four scenarios from the raw release with M0's noise
+  (names given, the first pass): S0 the true numbers; S1 to S3 each draw a distance band without
+  replacement (small 0.5 to 2, medium 2 to 4, large 4 to 8 points of revenue growth), a uniform
+  distance in it, a direction with equal chance, and which quantities move: this quarter's revenue
+  (always; its current-period table leaves scaled so that year-on-year growth moves by the
+  distance, totals, operating income, margins and growth rates re-derived) and, where the release
+  states revenue guidance, the guidance amounts (by the same points, with chance one half). Version
+  T: the full release per scenario; version N: the S0 text with every number replaced by "[n]" and
+  one table of key figures per scenario (revenue, its growth, operating income and margin, net
+  income, diluted EPS, guidance where found). Seeds from the episode, recorded. `check` on 12
+  clean and 12 old episodes (seed 20261206): realised against drawn growth shift, identities and
+  sign rules as EXP-0065, direction balance, guidance found, and one scenario set printed. No model.
+- **EXP-0120 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
+  used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
