@@ -633,6 +633,43 @@ can be regenerated.
   far below 95%); by the owner's rule every model step of wave 3 (rewrites, translations) runs on
   Claude. The weak hop is Chinese to German, a pair with little parallel text. No attacker call
   was made, since the rule failed before it.
+- **EXP-0068** — S2 wave 3, phase 0: base blinding v2.1, one code-level map for the whole document,
+  prose and tables alike (owner, 2026-12-03 and 12-06: tables kept as they are but checked for
+  identifying content; segment names to codes, "换成代号……没有什么意见"). Applied after EXP-0066 and
+  before any rewrite or translation, so that a code in prose and the same code in a table name
+  the same thing. (1) Products and models: tokens that mix capitals and digits (777X, MH-139, T-7A,
+  X570, A321neo) and a capitalised word followed by a kept product number (Office 365) become
+  "Product N"; filing names (10-K, 8-K), placeholders and events are excluded. (2) Segments: a
+  capitalised phrase before "segment", "division", "industry group" or "business unit" in prose,
+  and the row labels of a table headed by such a word, become "Segment A", "Segment B" and so on;
+  places (North America, EMEA, International and the like) and totals, eliminations and "Other"
+  stay. (3) Line items: the row labels of tables in the releases of training and development
+  companies, normalised, counted by company; a label in the view that three companies or fewer
+  use is renamed by keyword to a generic one of its class (receivable, payable, revenue or fee,
+  expense or cost, liability or reserve, gain or loss, deposit, tax) or else kept. `labels` builds
+  the table; `check` on EXP-0026's 90 episodes: replacements by kind, EXP-0030's clue terms left
+  in all and in table lines against EXP-0066, and the map of five episodes printed for a hand
+  check. No model.
+  Development changes before the record check (each from the printed maps): placeholders, filing
+  and section numbers, structural words (The, Form, Section, Total and the like) and footnote marks
+  glued to words (1Adjusted, Total1) are never products; Greater China and other regions are
+  places; line items are judged by word pairs, not whole labels (whole labels made 71,237 of
+  75,393 rare, since wording differs between companies, and renamed nearly every row), and a label
+  is renamed only if one of its word pairs appears in the labels of one or two companies; labels
+  are normalised with punctuation as spaces ("earnings/(loss)" had become one rare word); core
+  lines (totals, revenue, operating income, net income, gross profit, per-share amounts, EBITDA,
+  cash, capital expenditures) are never renamed; an expense or impairment keyword is read first;
+  a label with two classes or with advance, deferred, unearned, allowance, prepaid or accrued gets
+  the neutral "Other item"; repeated names in a table are numbered.
+  **Check, 2026-12-06 (90 episodes):** 223 segments, 256 products and models, 469 line items
+  renamed (694 rare ones kept for want of a class), 2,325 replacements. EXP-0030's clue terms left:
+  1,901 (EXP-0066: 2,057), in table lines 318 (448). Maps read for five companies: Microsoft's
+  Office 365 and Dynamics 365, Boeing's 777X, A-18, F-15, MH-139, P-8, T-7A, United's A321neo and
+  Apple's Services segment and "vendor non-trade receivables" are coded. Known limits: model
+  numbers without letters (737, 787) are read as amounts by EXP-0022's parser, noised and scaled
+  ("787" printed as "766.8" in one label); class names by keyword can still misname a line
+  ("Advance ticket sales" was "Other revenue" before the neutral rule). Views in
+  `s2/exp0068/views/`; this is the base for phase 1.
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

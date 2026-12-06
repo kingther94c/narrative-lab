@@ -2,6 +2,18 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-06 — S2 wave 3: base blinding v2.1 codes products, segments and rare line items (EXP-0068)
+
+- **What:** the owner chose codes for segment names and agreed to the rest of the table plan
+  ("换成代号，然后可以开始做了，没有什么意见"). EXP-0068 applies one code map to prose and tables
+  after EXP-0066: products and models (Office 365, 777X, MH-139, A321neo) to Product N, segments to
+  Segment A, line items with a word pair that one or two companies' labels use to a generic name
+  of their class or to "Other item"; core lines are never renamed. Clue terms left in the views:
+  1,901 (from 2,057), in tables 318 (from 448).
+- **Known limits:** numeric model names (737, 787) are still read as amounts by EXP-0022's parser;
+  keyword class names can misname a minor line.
+- **Assets affected:** experiment registry (EXP-0068); the base views for wave 3's phase 1.
+
 ## 2026-12-03 — S2 wave 3: small translation models fail; rewrites and translations run on Claude
 
 - **What:** the owner set aside general local models for translation and asked for a small model
