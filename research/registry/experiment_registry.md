@@ -846,9 +846,12 @@ can be regenerated.
   §4.5). Script `exp0077_s1f_f3_onpolicy.py` written 2026-12-03; its `check` without models
   passes: the KL loss equals a numpy reference (5.08996 both), the 4B's and the 0.8B's tokenizers
   have the same vocabulary (248,077 tokens) and the same ids on a probe, and the learning rate
-  peaks at 5e-6 at step 20 and falls to 0. The step with both models loaded (memory, seconds a
-  step) runs as the first step of its queue, because EXP-0076 holds the MLX slot until then; if it
-  passes 12 GiB the queue stops for the owner. Choices the entry leaves open, fixed in the script
+  peaks at 5e-6 at step 20 and falls to 0. The step with both models loaded ran first in its
+  queue on 2026-12-06 and failed before any update: the 0.8B's gated-delta layers use a Metal
+  kernel with no gradient unless the model is in training mode, which mlx_lm's trainer (EXP-0014)
+  sets and this script did not. Fixed (`model.train()` on the student; the 4B stays in inference
+  mode) and run again before any training: four 639-token steps, 9.64 GiB peak (budget 12), 8.97
+  seconds a step, both models 248,320 outputs wide (the KL uses all of them). Choices the entry leaves open, fixed in the script
   before any run: the sampling seed is EXP-0070's SEED0 + 1,000 x round + batch start; the KL runs
   over the smaller of the two models' output widths; the end token is appended when the student
   stopped; HF4b's interval is a company bootstrap of B test items (10,000 resamples, EXP-0050's

@@ -252,6 +252,7 @@ def setup_training(student: str):
     for layer in model.layers:  # every block; embeddings frozen (EXP-0014)
         layer.unfreeze()
     grad_checkpoint(model.layers[0])
+    model.train()  # as mlx_lm's trainer: the gated-delta layers use differentiable ops, not the Metal kernel
     teacher, ttok = E.load_model(E.TEACHER)
     teacher.freeze()
     return model, tok, teacher, ttok
