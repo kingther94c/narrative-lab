@@ -2,6 +2,16 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-07 — S2 wave 3: noise engine v3 keeps the arithmetic (EXP-0120)
+
+- **What:** noise as a few factors per release instead of a draw per number; the true scenario passes
+  through the same scenario engine as the false ones, with a shift of at most 5 basis points. On 203
+  releases not used in writing it, 98.9% of the arithmetic relations hold in the true scenario and
+  98.4% in the false ones (EXP-0065: 80.8% and 77.6%), so the true one can hardly be found by its
+  consistency. Prose against tables: 98.1% and 96.5%, a gap above the 1-point target.
+- **Use:** M1 and the PM screens. Phase 1's attacker gate keeps EXP-0068's views.
+- **Assets affected:** experiment registry (EXP-0120).
+
 ## 2026-12-07 — S2: the prospective arm is sealed (EXP-0048, 316 forecasts); the scenario engine works (EXP-0069)
 
 - **EXP-0048:** 151 forecasts with the earnings call (A1C) made; final manifest of 172 A1 and 144 A1C

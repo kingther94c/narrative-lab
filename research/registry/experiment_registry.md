@@ -2031,6 +2031,23 @@ can be regenerated.
   survive. `check` on the same 233 episodes: EXP-0069's two consistency shares for S0 and S1 to S3
   (target: at least 98% and a gap under 1 point), share of amounts of four digits and more that
   change, largest relative change. No model.
+  **Amended 2026-12-07, before any code:** one factor for all money amounts is no noise at all in a
+  view that is scaled anyway (the blinded base), since every ratio survives. So the current quarter
+  also gets its own shift, through EXP-0069's engine: S0 is no longer the untouched text with noise
+  but the engine's output for a shift drawn within 5 basis points of the quarter's level, so that
+  growth rates move by up to about 0.05 points and all four scenarios pass through the same code.
+  Then the factors per release as above, the same for a figure wherever it is printed. Phase 1's
+  attacker gate keeps EXP-0068's views (EXP-0065 noise); v3 is for M1 and the PM screens.
+  **Checked 2026-12-07** (`exp0120_s2_noise_engine_v3.py`; written on EXP-0069's 24 episodes, figures
+  from the other 233, 203 with an anchor): sums, differences and growth rates that hold 98.9% in S0 and
+  98.4% in S1 to S3 (EXP-0065's noise: 80.8% and 77.6%): target met, gap 0.4 points. Prose that
+  matches its table 98.1% and 96.5% (59.0% and 55.8% before): the gap of 1.6 points misses the target;
+  it comes from the 2.7% of prose amounts the scenario engine does not follow. Tolerance is the true
+  release's own rounding. 192,668 of 192,711 amounts of four digits and more change, and 93% of the
+  smaller ones (shown with more decimals, as the owner asked); footnote marks are left (a first run of
+  the check printed "(1)" as "(1.000)"; corrected and rerun, shares unchanged). 538 of 609 scenario
+  texts pass EXP-0069's acceptance, as before. Price: ratios of two amounts of the same period
+  (margins, mix) survive exactly.
 - **EXP-0121 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
   used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
