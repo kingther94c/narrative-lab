@@ -2,6 +2,20 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-07 — S2: the prospective arm is sealed (EXP-0048, 316 forecasts); the scenario engine works (EXP-0069)
+
+- **EXP-0048:** 151 forecasts with the earnings call (A1C) made; final manifest of 172 A1 and 144 A1C
+  forecasts on 172 companies' releases, made before any December-quarter result exists. The A1
+  hashes equal the interim seal of 2026-11-24, whose manifest is kept beside it. Scoring about
+  March 2027.
+- **EXP-0069 (M1, scenarios around the true quarter):** method amended before any code (the whole
+  current quarter scaled by one factor). On 233 episodes not used in writing it, 538 of 609
+  scenario texts pass; 164 of 203 episodes have all three.
+- **Correction to EXP-0065:** its noise keeps the arithmetic relations it finds, not all of them: 19%
+  of a wider set break, by the size of the noise. EXP-0120 (registered) replaces it before M1 and
+  the PM screens; the attacker gate does not depend on it.
+- **Assets affected:** experiment registry (EXP-0048, 0069, 0120); `research/registry/seals/`.
+
 ## 2026-12-07 — S1: on-policy distillation damages the student (EXP-0077); a majority of 8 samples helps it
 
 - **What:** one round of on-policy distillation from the 4B took H from 78.1 to 42.7 on test R

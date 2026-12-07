@@ -1993,7 +1993,45 @@ can be regenerated.
   income, diluted EPS, guidance where found). Seeds from the episode, recorded. `check` on 12
   clean and 12 old episodes (seed 20261206): realised against drawn growth shift, identities and
   sign rules as EXP-0065, direction balance, guidance found, and one scenario set printed. No model.
-- **EXP-0120 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
+  **Amended 2026-12-07, before any code was run:** a scenario scales every flow of the current
+  quarter (revenue, its parts, costs, income, per-share amounts) by one factor 1 + d, with
+  d = shift / (1 + g), instead of moving revenue alone and re-deriving the rest. Sums, differences
+  and margins then hold in every column without finding any link by value (the links failed in
+  EXP-0064 and 0065 on coincidences), and every year-on-year growth rate g of the quarter becomes
+  (1 + g)(1 + d) - 1. Year-to-date columns are scaled by 1 + d times the quarter's share of the year
+  to date; prior periods and balance sheets stay. The price: a scenario moves growth, not margins,
+  so M1 speaks to L1 (revenue acceleration) and to net income's growth, not to L2 and L3. EXP-0036's
+  code facts are regenerated from the scaled quarter with its own function, and stated guidance
+  growth shifts where the draw moves guidance. In prose a growth rate that changes sign takes its
+  verb with it (increased, decreased). Acceptance per scenario text (version T): the true
+  quarter's revenue is no longer printed, the scenario's is, and no sentence on revenue keeps the
+  true growth rate; a text that fails is not used, and the share that fails is reported.
+  **Checked 2026-12-07** (`exp0069_s2_scenario_engine.py`). The engine and the acceptance test were
+  written on the registered 24 episodes (19 with an anchor, in the end 57 of 57 texts accepted), so
+  the figures for the record are from EXP-0036's other 233 episodes, not looked at before: 30 have no
+  anchor (the quarter's revenue as filed stands in no table with three digits or more) and are not
+  used; of 609 scenario texts 538 (88%) pass (old 119 of 129, clean 419 of 480), 48 still print the
+  true revenue, 17 keep a true growth rate, 6 lack the scenario's revenue; all three scenarios pass in
+  164 of 203 episodes. The drawn shift is met exactly (the scale is exact; rounding aside); 317 up, 292
+  down; guidance moved in 103. Settled while writing: acceptance is judged at the printed precision
+  ("$7.2 billion" that rounds to the same figure is no failure), and dividends, balances and counts stay.
+  **Can the true scenario be told by its consistency?** Before noise, 99.4% of the true release's
+  sums, differences and growth rates still hold in S1 to S3 and 97.3% of prose amounts still match
+  their table. After M0's noise 77.6% against 80.8% in S0, and 55.8% against 59.0%: a gap of about
+  3 points is left, to be closed (EXP-0120) before M1 runs.
+  **This also corrects EXP-0065:** its "all relations hold" covers the links it finds itself; on
+  this wider set its noise breaks 19% of the relations and 41% of the prose-to-table matches, by
+  amounts of the size of the noise (at most 5 basis points each side).
+- **EXP-0120** — S2 wave 3, noise engine v3 (2026-12-07, before any code): the owner asked that noise
+  keep the arithmetic relations (2026-12-01), and EXP-0069 shows that EXP-0065 does so only for the
+  links it finds. v3 draws one noise factor per release for money amounts (within 5 basis points) and
+  one for share counts, per-share amounts taking their ratio, so that sums, differences, growth rates,
+  margins and prose that repeats a table hold without links; free percentages as EXP-0065 where no
+  amount on the page implies them; identifiers as EXP-0065. Its price, to be stated: exact ratios
+  survive. `check` on the same 233 episodes: EXP-0069's two consistency shares for S0 and S1 to S3
+  (target: at least 98% and a gap under 1 point), share of amounts of four digits and more that
+  change, largest relative change. No model.
+- **EXP-0121 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
   used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
@@ -3077,8 +3115,8 @@ can be regenerated.
 ## EXP-0048 — S2 prospective arm: sealed calls on the October and November 2026 releases (2026-11-23)
 
 ### PRE-REGISTRATION
-- **Status:** approved by the owner 2026-11-24 ("呃，批准"); not yet run, no call made. The
-  forecasts are made once the next-stage collection is done (about 2026-12-08) and sealed before
+- **Status:** approved by the owner 2026-11-24 ("呃，批准"); **forecasts made and sealed 2026-12-07,
+  scoring about March 2027.** As registered: the forecasts are made once the next-stage collection is done (about 2026-12-08) and sealed before
   2027-01-10. **Progress 2026-11-24:** reader on the 180 releases done (180 replies, every canary
   present, none unparsed); code facts built from the November series (current-quarter growth
   missing in 16 of 180, as 23 of 257 in EXP-0036, by the same "number shown in the release"
@@ -3090,6 +3128,15 @@ can be regenerated.
   results; dropped because the rule counts any later Item 2.02); 172 A1 forecasts sealed;
   manifest `research/registry/seals/exp0048_manifest.json` (forecasts file SHA-256 311201b0...).
   The final seal, with A1C, follows the call collection.
+  **Final seal, 2026-12-07 14:03 UTC.** The next-stage calls are in (hand checks of 2026-12-07 on the
+  drive: company aliases ECG and INIO; opening lines that name no quarter or another one read by hand for
+  PRU, FG, ALNY, KNF and VC; LSTR left out, since Alpha Vantage returned its call of the quarter
+  before). 151 of the 180 episodes have a full call; 151 A1C forecasts, each prompt exactly the A1
+  prompt plus the call (median 27,500 tokens); every canary present, every probability readable
+  (gross margin NA in 34, operating margin NA in 5). EDGAR was queried again: the same 8 companies
+  are dropped and no other has filed an earnings 8-K. Sealed: 316 forecasts on 172 episodes, 172 A1
+  (each hash equal to the interim seal's) and 144 A1C; forecasts file SHA-256 ebdfc54f...; the
+  interim manifest is kept as `exp0048_manifest_interim_2026-11-24.json`. Nothing has been scored.
 - **Claim under test:** on a quarter whose outcome does not yet exist anywhere, (1) the PM with
   the release and code facts (EXP-0036's A1) beats the code baseline, as it did on the July and
   August releases; (2) the call adds to it, as EXP-0047 asks on the clean quarter. A second clean
