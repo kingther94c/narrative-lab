@@ -233,3 +233,64 @@ streams keeps a row in each, as before (11 such rows; the CFA Level III paper ha
   section R (14a).
 - Full texts were read through automated extraction; several tables came out scrambled, and no
   number was re-keyed from a typeset PDF (13b, 14a).
+
+## Streams 15a to 15c, added 2026-11-27 for sub-study S3
+
+Built from `streams/15a_probabilistic_reasoning.md`, `15b_forecasting_evaluation.md` and
+`15c_inference_time_learning.md`: 84 rows, 21 with a deep note, merged into `matrix.csv` on
+2026-11-29. A fresh reviewer re-opened eight sources for 24 figures on 2026-11-27; one denominator
+was corrected and four qualifications were taken into the syntheses. The sections above are
+unchanged.
+
+**Gaps and the experiments they suggest**
+
+| Gap | Experiment in S3 |
+|---|---|
+| No evidence weights, with intervals, for a 2025-2026 thinking model; no result on Claude Opus 5.5 on stated evidence (15a) | EXP-0083: on 60 generated Level 1 items the weights on prior and evidence are 1.000 and on redundant mass 0.000; the model is at the ceiling there |
+| No benchmark with an exact posterior in which a dependence between sources must be read from a description or from provenance (15a) | Environment v0 with three forms of dependence (EXP-0080, EXP-0081); probes EXP-0083 (plain words) and EXP-0085 (provenance cue, partial copies) |
+| No Level 2 test of a thinking model through stated probabilities: rates learned from a record and scored against the posterior predictive (15a) | Level 2 worlds (EXP-0084); probe EXP-0085 |
+| No process rendered as mathematics, as structured language and as a report, checked for equivalence and scored against the posterior; no bullish or bearish write-up of fixed facts with a known posterior (15a) | Experiment 02 (renderings R0 to R3; tone declared unrelated); not built yet |
+| The split into noise, miscalibration and lost information never applied to an inference-time method; the belief-movement test never applied to a model's forecasts (15b) | The measures of design §7 (EXP-0082); Experiments 02 and 03 |
+| No calibration and discrimination of a 2026 model on fixed, supplied information without tools; no prospective, pre-registered test of a recalibration map (15b) | The prospective track (design §10): v0 on S2's sealed episodes; v1 on public question sets with a packet built by code |
+| No memory learned from noisy outcomes and scored against a known posterior; no forecasting memory with a filler, a shuffled-outcome or an instruction-equivalent control; no learned skill tested on another generating process (15c) | Experiment 03: ten development pools, filler, an empty scaffold, one-line instructions, yoked outcomes; held-out families |
+| Instructions, examples and experience never compared at matched compute on stated probabilities (15c) | Experiment 03, wave 1, against the ensemble frontier (design §7.7) |
+| No acquisition benchmark with a price, a reliability and a redundancy for each source and a value-of-information optimum (15c) | Phase 4, behind its gate |
+
+**Already answered: do not redo**
+
+- Thinking models compute a stated posterior from a few independent signals: at or near the
+  ceiling in two benchmarks (`rodriguez-2026`, `filbry-2026`), and exactly so for Claude Opus 5.5 on
+  S3's own items, dependent sources included (EXP-0083). That cell is a control.
+- Reading numbers out of text is not the bottleneck (`mu-2025`; Nafar et al., triaged), and a cover
+  story does not move the answer (`mu-2025`; Samanta et al., triaged).
+- A one-parameter recalibration is worth 0.004 to 0.007 Brier on real questions and adds no
+  discrimination (`alur-2025`): H7 is measured, not tested.
+- A model that reads several forecasts and fetches nothing new does worse than their mean
+  (`alur-2025`, `halawi-2024`).
+- Reflection with no outside feedback lowers accuracy, and at equal calls a vote over samples
+  beats debate (`huang-2024`; Wang et al. 2024 and Tran and Kiela, triaged).
+
+**Design defaults against the literature**
+
+- Generated fictional worlds with a solver-checked answer, difficulty indexed by operations:
+  supported (`filbry-2026`, `rodriguez-2026`).
+- The development pool as a random factor, with filler, an empty scaffold and a one-line
+  instruction as arms: required by `jia-2026-experience`.
+- One reflection instruction for every outcome, "no change" allowed, and every item saying what is
+  random: supported (`nakayashiki-2026`).
+- Every method against an ensemble of the same cost: our inference from `satopaa-2021` and
+  `alur-2025`. For Claude Opus 5.5 the repeated samples of a Level 1 item are identical (EXP-0083),
+  so an ensemble over samples has nothing to average there.
+- Order, repetition and a requester's note first among the perturbations: supported (Cekinmez et
+  al. and Schuster et al., triaged; `andrews-2026`).
+- The prospective rules (a question set and bars fixed in advance, no ranking before two forecast
+  dates): `paleka-2025`, `alur-2025`, `karger-2025`.
+
+**Limits of these streams**
+
+- Many rows are 2026 preprints without replication, and several rest on tens of items (15a, 15c).
+- Almost nothing was run on Claude Opus 5.5 or Sonnet 5.5: one study of lessons and one leaderboard
+  entry (15b, 15c). Every size is a prior from other models.
+- "Searched for and not found" reports a targeted search, not a proof of absence.
+- Full texts were read through automated extraction; results printed only in figures are marked so
+  in the syntheses.

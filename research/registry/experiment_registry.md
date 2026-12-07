@@ -455,6 +455,1316 @@ can be regenerated.
 - **EXP-0070 to EXP-0079** — held for sub-study S1 (2026-11-26; S1's block EXP-0050 to 0059 is
   used up but for EXP-0059, kept for the main pre-registration). By decision D5 of
   `research/design/s1_reasoning_exam.md`, S1 takes the next free block after S2's.
+- **EXP-0080 to EXP-0089** — held for sub-study S3
+  (`research/design/substudy_s3_probabilistic_forecasting.md`, drafted 2026-11-27 and awaiting
+  the owner's approval), so that the three sub-studies' sessions do not collide. Nothing runs
+  under these numbers before the plan is approved. S1 and S2 continue from EXP-0090 when their
+  own blocks are used up. (2026-11-29: the owner settled S3's transport, no API key; steps with
+  no model may run before the freeze, as S2's EXP-0020 did; no model is called before it.
+  Later the same day the owner named the model, "使用opus模型", and S3-a's two engineering runs
+  that call it, EXP-0083, went ahead on that and the transport instruction, before the freeze.
+  No confirmatory experiment is registered or run before it.)
+- **EXP-0100 to EXP-0119** — held for sub-study S3 (2026-12-03), its first block being used up
+  but for EXP-0088 and EXP-0089. EXP-0090 to EXP-0099 stay for S1 and S2, as the entry above
+  says. Owner, 2026-12-03, by voice note as transcribed: "我就是说 S 三，那我们 S 三，呃，下一步该做什么？我，你是
+  说这个前瞻封存，呃，可以先做啊，但是，嗯，可以可以同时做啊，然后其他的东西都都一起推进，我们尽量早点呃推进快一点，我觉得现在进度有点慢。"
+  Read as: the prospective seal is approved, and the revision after S3-a and the explanation
+  work (S3 plan §16, decisions 9 and 10) go ahead together with it.
+- **EXP-0080** — S3-a environment v0 (step S3-a.1 of
+  `research/design/substudy_s3_probabilistic_forecasting.md`, §5): Level 1 worlds of the four
+  development families (independent sources, copies, common cause, uninformative sources) as
+  structured records, each with its exact posterior, the terms of the response-function
+  regression and four rule forecasters (the prior alone; every statement counted as
+  independent; vote counting; the strongest statement alone). One item per cell of five prior
+  levels, three sizes (2 to 4, 8, and 12 to 16 statements) and four replicates: 60 per family,
+  with the seven bins of posterior log-odds balanced over each family. No model, no network,
+  nothing pulled; an engineering step with no hypothesis and no verdict. Written and
+  development-run on 2026-11-29 (`devtry`). Pass conditions for the build of record (`pilot`,
+  development draw 20261129), fixed here before it is run: (1) 60 items per family; (2) every
+  bin of every family holds at least 6 items, and at most 5% of items were accepted at the last
+  slack level; (3) no stated number is a multiple of 0.05; (4) the stored posterior is
+  recomputed to within 1e-12 and a rebuild is byte-identical; (5) for the ten smallest items of
+  each family, the share of events among simulated worlds with the same reports (at least 2,000
+  matches each) is within 4 standard errors of the posterior; (6) on a separate draw of 600
+  items per family, the mean of outcome less posterior is within 3 standard errors of zero in
+  each family, so that acceptance by bin does not bias outcomes; (7) on that draw, the
+  forecaster that counts every statement as independent is more than 0.10 from the posterior on
+  at least 35% of pure-relay F2 items and 20% of F3 items, and the vote counter on at least 40%
+  of items in every family. **Run 2026-11-29, all seven pass** (`s3/exp0080/pilot/`: 240 items,
+  items file SHA-256 148202c5e0f9d6a4…, script f39b93e8ce22bdf4…): bins 8 or 9 per family, none
+  relaxed; 4,019 stated numbers, none round; rebuild identical; Monte Carlo on 40 items, largest
+  |z| 2.63; outcome less posterior z of −1.45, 0.82, −1.50 and −1.53 on 600 items per family
+  (and 0.46 pooled over 18,000 items in a development run); separation 64.4% (pure relays),
+  25.5% (F3) and at least 53.5% (votes). On the 240 items the excess Brier loss of the
+  independent-evidence forecaster is 0.066 in F2 and 0.027 in F3, and zero by construction in
+  F1 and F4; of the vote counter 0.072 to 0.144; of the strongest statement alone 0.015 to
+  0.067; the irreducible Brier score is 0.128 to 0.135. This replaces the ad hoc prototype of
+  2026-11-27. Not in it yet: Level 2 worlds.
+- **EXP-0081** — S3-a renderer v0 (step S3-a.2; design §5.2, §6): rendering R1 of an EXP-0080
+  world, a structured list in plain language, in three forms that say how a dependence is
+  conveyed (formal, plain words, provenance cue), and the parser that turns the text back into
+  the world. Six cover stories with invented names: four for development (sensors, screening,
+  league, orrin) and two held out (corporate, macro), whose words are fixed here before any
+  model has answered anything and which the renderer refuses outside a confirmatory run. Every
+  item states what is random. No model, no network; an engineering step with no hypothesis and
+  no verdict. Its checks are equalities written in the script, not thresholds, and were not
+  entered here before its first run on 2026-11-29: (1) every rendering parses back to the
+  world's stated facts; (2) the posterior recomputed from the parsed world equals the item's;
+  (3) no rendering prints the posterior; (4) forms per item as designed; (5) held-out cover
+  stories are refused; (6) sixteen sources and ten relays per cover story. **Run 2026-11-29 on
+  EXP-0080's `pilot`: all pass**, 1,800 renderings (240 items, four development cover stories,
+  450 item-forms: 225 items have a plain form, 120 a formal one, 105 a provenance one; the 15
+  partial copies are formal only). Longest rendering 4,186 characters. Limits: for the
+  common-cause family the rates are defined on the mediator in every form, so its three forms
+  differ only in a summary sentence and an aside, a weaker contrast than for copies; renderings
+  R0 and R2, the perturbations of Experiment 02 and Schuster's three-way contrast are not built
+  yet.
+- **EXP-0082** — S3-a scoring v0 (step S3-a.3; design §7): the functions every S3 experiment
+  scores with (the reply parser; excess Brier and log loss against the posterior with a clip of
+  0.001; noise, miscalibration and lost information by an isotonic map; the response-function
+  regression with a bootstrap over items; calibration slope and intercept; belief movement
+  against uncertainty reduction; a paired interval clustered on the item; the ceiling rule), a
+  self-test, and the sizing simulation of design §7.8 as a script. No model, no network. Fixed
+  here before any reply exists: an unparsable reply is scored 0.5 and counted; fractions and
+  percentages are not accepted. **Run 2026-11-29: the self-test passes** (hand-worked losses and
+  isotonic fit; the three parts add up to the single-sample loss within 0.0005 with an in-sample
+  map; planted evidence weights of 0.7, 0.8 and 0.5 recovered as 0.69, 0.79 and 0.48; a planted
+  calibration slope of 2 recovered as 2.001; belief-movement ratio 1.017 for a Bayesian and
+  1.463 with reporting noise of 0.05). **Sizing** (24,000 worlds of EXP-0080, split "check",
+  draw 20261129; a simulated forecaster with weights 0.7 on the prior and 0.8 on the evidence,
+  half of the redundant mass counted, log-odds noise 0.35; two samples per item): excess Brier
+  0.017 against 0.088 for the prior alone; items for 80% power at 5%, against the posterior and
+  (against outcomes): every distortion halved 68 (348); double counting 0.5 to 0.4, 555
+  (3,171); sampling noise halved 827 (6,257); near the ceiling 192 (17,842). It replaces the ad
+  hoc simulation of 2026-11-27, whose baseline was more distorted (0.035) because its worlds
+  held more redundant evidence.
+- **EXP-0083** — S3-a transport check and headroom probe (steps S3-a.4 to S3-a.6; design §8,
+  §12, §13). The first S3 step that calls a model: Claude Opus 5.5 only, through the
+  subscription, headless on EXP-0027's isolated transport, one fresh process per item, no tool
+  (owner, 2026-11-29: "不使用api key 使用claude进行", then "使用opus模型"; AGENTS.md rule 7 and
+  methodology §2 amended the same day; `.claude/agents/roster-claude-opus-5-5-low.md` created,
+  the roster definition with `effort: low`). An engineering measurement with no hypothesis and
+  no verdict; it runs on the owner's two instructions and before the plan's freeze, which the
+  confirmatory experiments still wait for. Written here before the first call:
+  - **Config run, 10 calls.** Each definition quotes its context and lists its tools, then
+    answers four items of EXP-0080's pilot set. Read from it: tokens of a call by class (input,
+    cache write, cache read, output), seconds, the model served, and whether output tokens at
+    effort low are fewer than at effort high on the same items. A call counts only with its
+    canary and no tool use (EXP-0023's rule).
+  - **Probe, 360 calls.** 60 fresh development items (EXP-0080 draw 20261130, 15 per family;
+    rendering R1, plain form), asked directly for a probability at effort low and at effort
+    high, and at effort high for odds; two samples each; three calls in flight, arms interleaved
+    within each item; a run stops at the first usage-limit error and is resumed.
+  - **Scoring, fixed now.** An unparsable reply scores 0.5 and is counted. **Ceiling rule:** a
+    family is at the ceiling for an arm when the mean absolute error in log-odds of its answers
+    is below 0.10 and the 95th percentile below 0.30. A family at the ceiling at effort low
+    leaves the intervention experiments and stays in the sentinel set. **Elicitation rule:**
+    the response format becomes a factor of Experiment 01 if the mean absolute gap in log-odds
+    between the odds and the probability answers (item means) exceeds the mean absolute gap
+    between two samples of the probability format, or if the 95% interval of the signed gap
+    excludes zero. **Reported without a rule:** the sampling variance and the share of identical
+    repeats (is there noise to average away?), the answer rate, the three parts of the loss, the
+    evidence weights, and tokens and seconds per call, from which the sizes and the pacing of
+    design §13 are set again.
+  - **Contamination label:** clean (by construction): generated items, invented names.
+  - **Config run, 2026-11-29: 10 of 10 calls came back with their canary and no tool use;**
+    both definitions list no tool. The context a call carries, as the model quoted it: the
+    Agent SDK's sentence, the roster prompt, an environment block (the empty working directory,
+    platform, shell, OS version, notes on a scratchpad and on downloads), the model's name, ID
+    and knowledge cutoff, today's date, and a reminder with the account's e-mail address. The
+    environment block is more than EXP-0027 recorded. All eight answers equal the posterior to
+    four decimals (items of 2 to 14 statements, relays and a common cause among them). Output
+    tokens at effort low were not fewer than at effort high (405 against 352 a call).
+  - **Probe, 2026-11-29: 360 of 360 answered** (script SHA-256 415b0b851c4b7d90…, calls file
+    d7f0aabed8d4dd66…, fixed texts f799d0bc2571b079…): no error, no canary failure, no tool
+    use, no unparsable reply, no usage limit; the model served was `claude-opus-5-5`
+    throughout. All 60 items were in the plain form: the draw has one replicate per cell and a
+    partial copy is the fourth, so it held none (taken up in EXP-0085).
+    - **Probability, effort low:** mean absolute error in log-odds 0.0003, 95th percentile
+      0.0010; 119 of 120 replies are the posterior rounded to four decimals, the other one unit
+      off in the fourth. **Effort high:** the same two figures; 120 of 120. The weights are
+      1.000 on the prior and on the evidence and 0.000 on redundant mass and on uninformative
+      votes. Noise, miscalibration and lost information are zero to five decimals. The two
+      samples of an item are identical in 100% (high) and 98.3% (low) of items. On these items
+      the forecaster that counts every statement as independent is more than 0.10 from the
+      posterior on 12 of the 30 F2 and F3 items, and vote counting on 33 of 60: the errors
+      looked for could have shown.
+    - **Odds, effort high:** 118 of 120 replies within 0.002 log-odds of the posterior. Two
+      are off by exactly a factor of 3 and of 2 in the odds: each the first sample of an F4
+      item (8 and 14 statements), written as a ratio of large integers; the second sample of
+      each is right. Mean absolute error 0.0151, 95th percentile over the arm 0.0009.
+    - **Ceiling rule:** every family is at the ceiling at effort low and at effort high in the
+      probability format. By the rule, F1 to F4 at Level 1 in the plain form leave the
+      intervention experiments and stay in the sentinel set. For the odds arm F4 is not (95th
+      percentile 0.38), on those two replies.
+    - **Elicitation rule: met, by its first clause** (mean absolute gap between the formats
+      0.0167 log-odds; gap between two probability samples 0.0000). Written before it was known
+      that repeats are identical, the clause is met by any difference at all, rounding
+      included; the interval of the signed gap includes zero (−0.015 to 0.034). What the
+      result rests on is the two slips: 2 of 120 odds replies against 0 of 240 probability
+      replies, which chance gives with probability 0.11. Recorded as met; how much of
+      Experiment 01 it earns is settled when that experiment is redesigned.
+    - **Effort:** output tokens 434.5 a call at low and 431.9 at high, of which hidden
+      reasoning 397 and 396; by size of item 248, 496 and 560 at low, 238, 467 and 591 at high.
+      The definition's effort line shows no effect here. The transport passes it inside the
+      inline definition; the CLI also has a session flag, `--effort`, which EXP-0027's call
+      does not use. Whether the line is honoured cannot be told from this run and is checked
+      in EXP-0085. Until then "low" and "high" name two definitions, not two measured amounts
+      of reasoning. S2's calls go through the same transport with the same kind of line.
+    - **Usage:** per call 2 input tokens, 1,558 written to a one-hour cache, none read from
+      it, 432 output; 9 to 10 seconds. The 360 calls: 717,637 tokens, $7.61 at list price
+      ($0.021 a call), 57 minutes of model time, about 20 minutes with three in flight. Between
+      7% and 10% of replies in each arm put a line of working before the answer line, against
+      the instruction; all were parsed.
+    - **Reading.** For Claude Opus 5.5 on this transport, a Level 1 item in the plain form is
+      a calculation it gets right at four decimals, relays, a common cause and 16 statements
+      included. There is no noise to average and nothing for an intervention to repair, so
+      the case foreseen in design §17 applies. Not asked here: the provenance form, partial
+      copies, renderings other than R1, the perturbations of Experiment 02, and Level 2.
+- **EXP-0084** — S3-a environment and rendering, Level 2 (step S3-a.1, second half; design §5.3,
+  §5.5). No number of the process is stated: the reader gets a record of 10, 40 or 160 past
+  cases of the same world (the outcome and every source's report) and the sources' reports on a
+  new case. Two families: F1, every source has two rates of its own; F4, a source is a dud with
+  probability 0.78 (one rate whatever happens). The universe: the share of cases that end in
+  the event and every rate are uniform on (0, 1) and independent, so a report may speak for the
+  event or against it. The reference is the posterior predictive under that universe, exact by
+  the rule of succession and, for duds, a ratio of Beta functions; a reader who knows the true
+  numbers is kept as a second reference. Rule forecasters: the record's base rate; naive Bayes
+  on raw frequencies; naive Bayes on smoothed frequencies that ignores duds; vote counting; the
+  strongest source; a ridge logistic regression. Renderings: the record as a table or as its
+  tallies (sufficient under the stated process), and the universe stated in words or left
+  unstated. One item per cell of three record lengths, three sizes (2 to 4, 8, and 12 to 16
+  sources) and six replicates: 54 per family, seven bins of the reference's log-odds balanced
+  over each family. No model, no network, nothing pulled; an engineering step with no
+  hypothesis and no verdict. Written and development-run on 2026-11-29 (`devtry`, draw 1; the
+  dud share was raised from 0.62 to 0.78 and the largest size added there, because with 0.62
+  and at most 8 sources the smoothed naive Bayes was more than 0.10 from the reference on 13%
+  of the items meant to separate them). Pass conditions for the build of record (`pilot`,
+  development draw 20261201), fixed here before it is run: (1) 54 items per family; (2) every
+  bin of every family holds at least 5 items, and at most 5% of items were accepted at the last
+  slack level; (3) the one stated number is not a multiple of 0.05; (4) the stored reference is
+  recomputed to within 1e-12 and a rebuild is byte-identical; (5) on every item the reference
+  equals a numerical integration of the likelihood over every unknown number to within 1e-8,
+  and on at least 8 of the shortest records with 2 to 4 sources a weighted sample of the
+  universe agrees with it to within 4 standard errors or 0.002; (6) on a separate draw of 540
+  items per family, outcome less reference has a level and a slope within 3 standard errors of
+  zero; (7) on that draw, naive Bayes on raw frequencies is more than 0.10 from the reference
+  on at least 35% of items with 10 past cases, the smoothed naive Bayes that ignores duds on at
+  least 20% of F4 items with 8 or more sources and at most 40 cases, and the base rate alone on
+  at least 15% of items in every cell of family and record length; (8) every rendering (two
+  layouts, two forms, four development cover stories) parses back to the record, the reference
+  recomputed from the parsed text is the item's, and none prints it; (9) the held-out cover
+  stories are refused. **Run 2026-11-29, all nine pass** (`s3/exp0084/pilot/`: 108 items, items
+  file SHA-256 a81343f4f9cc471f…, script 689bac1cffbdfef4…): bins 7 or 8 per family, none
+  relaxed; numerical integration within 3.4e-9 of the reference on all 108 items; the weighted
+  sample on 12 items, largest |z| 1.96 and largest difference 0.0033; outcome less reference,
+  level z 0.12 and −0.13, slope z −0.91 and 0.04 (the smoothed naive Bayes that ignores duds
+  has a slope z of −4.84 in F4: it is overconfident there, which the check can see);
+  separation 54.7% (raw frequencies, 10 cases), 22.1% (smoothed naive Bayes, F4) and 24.4%
+  (base rate, least cell); 1,728 renderings parse back; the longest table rendering is 10,486
+  characters. On the 108 items the excess Brier loss against the reference is, by record
+  length 10, 40 and 160: naive Bayes on raw frequencies 0.136, 0.035 and 0.001 in F1 and
+  0.031, 0.011 and 0.003 in F4; the smoothed naive Bayes in F4 0.007, 0.006 and 0.002; the
+  ridge logistic regression 0.045, 0.037 and 0.021 in F1. A reader who knows the true numbers
+  is 0.038, 0.047 and 0.014 from the reference in F1 and 0.034, 0.009 and 0.001 in F4: that is
+  what the record cannot tell, and no forecaster can be asked for it. Limits: the universe is
+  symmetric (a report may speak either way), which a cover story's words do not suggest and
+  the item therefore says; the smoothed naive Bayes separates from the reference on about a
+  fifth of the F4 items built for it and by 0.002 to 0.007 in Brier loss, so skepticism
+  towards duds has a small signature here; no dependence between sources at Level 2 yet (that
+  is Level 3).
+- **EXP-0085** — S3-a headroom probe, second part (steps S3-a.5 and S3-a.6, continued; design
+  §5.2, §5.3, §8, §17). The transport, model and definitions of EXP-0083; an engineering
+  measurement with no hypothesis and no verdict, run before the freeze on the owner's two
+  instructions of 2026-11-29. It is more than the owner was told of when EXP-0083 started
+  (about 630 calls against about 370), which the report to him says. EXP-0083 found Level 1 in
+  the plain form at the ceiling; this probe asks the cells it left out. Written here before the
+  first call:
+  - **Effort check, 20 calls.** The ten F2 and F3 items of 12 to 16 statements of EXP-0083's
+    probe, once with `--effort low` and once with `--effort max` on the command line (the low
+    and the high definition). The script's call is EXP-0027's with that flag added for the arms
+    that name it. Rule: the flag is taken to set effort if mean output tokens at `max` are at
+    least 1.5 times those at `low`. Whatever it shows, arm csl below passes `--effort low` as
+    well as using the low definition; every other arm is called as in EXP-0083.
+  - **Level 1, 180 calls.** The 30 F2 and F3 items of EXP-0083's probe in the provenance form
+    (the dependence left to an attribution), paired with their plain form there; and 15 fresh
+    F2 items with partial copies (draw 20261202, formal form). Effort low and high, two
+    samples.
+  - **Level 2, 432 calls.** 54 fresh items of EXP-0084 (draw 20261203, 27 per family), two
+    samples in each of four arms: tallies with the universe stated, at effort high (csh) and
+    low (csl); the table with the universe stated, effort high (tsh); tallies with the universe
+    unstated, effort high (cuh).
+  - **Scoring, fixed now.** An unparsable reply scores 0.5 and is counted. The ceiling rule of
+    EXP-0083, by family and arm; at Level 2 the figures are also given by record length and by
+    size. A cell at the ceiling at effort low goes to the sentinel set when the plan is
+    revised. **Reported without a rule:** the paired difference between the provenance and the
+    plain form; the share of answers nearer the double counter than the posterior; at Level 2
+    three paired contrasts with a bootstrap interval over items (table less tallies, effort low
+    less high, unstated less stated), the rule forecaster each answer is nearest to, the slope
+    of the answers' log-odds on the reference's, the weights on the terms, the parts of the
+    loss, tokens and seconds. The unstated arm's distance from the reference mixes what the
+    model does with what no newcomer can know (the share of duds, the spread of rates): it is
+    described against three forecasts and no conclusion about error is drawn from it alone.
+  - **Contamination label:** clean (by construction).
+  - **Effort check, run first, 2026-11-29 (20 of 20 answered): the flag sets effort, the
+    definition's line does not.** Output tokens a call on the ten items: 457 with `--effort
+    low`, 2,928 with `--effort max` (ratio 6.4, against the rule's 1.5); with no flag, 593
+    under the low definition and 615 under the high one (EXP-0083's calls, two samples each).
+    Seconds a call: 9, 29, 10 and 10. Answers: 58 of the 60 replies across the four give the
+    posterior rounded to four decimals; the other two, on one item whose posterior is 0.56564,
+    say 0.5657 (one at `--effort low`, one with no flag). So both arms of EXP-0083 ran at the transport's default effort, whatever
+    their definition said, and so does every call that goes through EXP-0027's `one`, S2's
+    included: "effort pinned at high" (methodology §2) describes the definitions, not what was
+    measured to run.
+  - **Two amendments, made after that result and before any other call of this probe.** (1)
+    The Level 1 arm at effort low also passes `--effort low`; as written above it would have
+    been the same arm as the other. Its pairing with EXP-0083's plain form is therefore across
+    efforts, and only the default-effort arm pairs like with like. (2) Twenty calls added
+    (`prepare2`): the same ten items with `--effort medium` and `--effort high`, to place the
+    default. The script was changed for both (SHA-256 b87b3b248ab5fa32… at the check,
+    362fd9d66551af09… after); the 632 calls prepared before the check are unchanged.
+  - **Run 2026-11-29 23:14 to 2026-11-30 00:26: 652 of 652 answered.** No error, no canary
+    failure, no tool use, no unparsable reply, no usage limit; `claude-opus-5-5` throughout
+    (calls files 358b7ae493bc92d5… and 8e1da4b0d305127e…, fixed texts 552f4fa3ce17e22e…).
+    - **Effort, the 40 calls:** output tokens a call 457 at `low`, 596 at `medium`, 690 at
+      `high`, 2,928 at `max`; with no flag 593 and 615. The default is `medium`, as Claude
+      Code's documentation says for this model (model configuration page, read 2026-11-29).
+    - **Level 1, provenance form (30 items): at the ceiling** at `--effort low` and at the
+      default. Mean absolute error in log-odds 0.0003, largest 0.0014; 59 and 58 of 60 replies
+      are the posterior to four decimals; no answer is nearer the double counter than the
+      posterior; the paired difference from the plain form is 0.0000. **Partial copies (15
+      items): at the ceiling**, mean 0.0013 and 0.0004, largest 0.031 and 0.003; 29 of 30
+      replies exact in each arm.
+    - **Level 2 (54 items, two samples per arm).** Mean absolute error in log-odds and 95th
+      percentile, by family; replies more than 0.02 from the reference; tokens and seconds a
+      call.
+
+      | Arm | F1 | F4 | Replies off by more than 0.02 (0.10) | Tokens; seconds |
+      |---|---|---|---|---|
+      | csh: tallies, universe stated, default effort | 0.0010; 0.0009 | 0.0023; 0.0094 | 3 (0) of 108 | 3,700; 22 |
+      | csl: the same at `--effort low` | 0.0543; 0.2747 | 0.0308; 0.1082 | 18 (7) of 108 | 2,935; 16 |
+      | tsh: the table, universe stated, default effort | 0.0376; 0.1950 | 0.0141; 0.0461 | 16 (5) of 108 | 6,664; 35 |
+      | cuh: tallies, universe unstated, default effort | 0.0137; 0.0064 | 0.1972; 0.7683 | F1 2 (1) of 54; F4 42 (31) of 54 | 3,413; 20 |
+
+    - **Ceiling rule, by family and arm:** at the ceiling everywhere but the unstated arm on
+      F4. By record length, which the rule does not use: F1 with 10 past cases is not at the
+      ceiling at effort low (mean 0.154, 95th percentile 0.797) or with the table (0.102,
+      0.693); the errors there are few and large.
+    - **Tallies with the universe stated, default effort:** every item's answer is nearest the
+      reference (54 of 54); the weights are 1.000 on the base rate and on the evidence and
+      0.000 on the dud mass and on the unshrunk mass. The model shrinks by the rule of
+      succession and weighs "dud or not" by the ratio of Beta functions, as the reference does,
+      with records of up to 160 cases and 16 sources.
+    - **Paired contrasts** (mean absolute error in log-odds; excess Brier loss; 95% intervals
+      over items): table less tallies 0.024 [0.005, 0.056] and 0.00025 [0.00000, 0.00068];
+      effort low less default 0.041 [0.008, 0.084] and 0.00063 [0.00001, 0.00155]; unstated
+      less stated 0.104 [0.058, 0.158] and 0.00049 [0.00021, 0.00081].
+    - **Universe unstated:** in F1 the answers are the reference, because what the model
+      assumes for an unknown rate is the uniform prior, which is this universe's. In F4 the
+      weight on the dud mass is 0.33 [0.29, 0.40] and the slope on the reference 1.04 [1.01,
+      1.07]. Exploratory, not a registered output: the F4 answers are the reference recomputed
+      with a dud share of one half. Their mean distance from it is 0.0027 in log-odds, against
+      0.197 from the universe's share of 0.78 and 0.395 from a reader who ignores duds; 37 of
+      54 replies match it within rounding. Told that a source may be a dud and not how often,
+      the model takes even odds.
+    - **Kinds of reply that are off** (exploratory, matched by code against other computations
+      of the same item): the share of events not updated from the record, so that the prior
+      odds are even (6 replies, 5 of them on one item in three arms); the raw share in place of
+      the smoothed one (6); the odds off by a whole factor (1); small drifts within 0.10
+      log-odds on the items with most sources (most of the rest). In the three arms with the
+      universe stated, no item's answer is nearer the reader that takes raw frequencies than
+      the reference.
+    - **Usage:** 2,307,932 tokens, $31.25 at list price, 3.4 hours of model time in 72 minutes.
+      All of S3 to this point: 1,022 calls, 3,045,096 tokens, $39.08 at list price.
+    - **Reading.** For Claude Opus 5.5 on this transport, at the default effort and with the
+      evidence as stated numbers or as tallies, the answer is the exact one at both levels, in
+      every form asked, dependence and duds included. What moves it off are lapses, at 15 to
+      17% of replies when effort is set low or when the record must be counted from a table,
+      and what the item leaves unstated, which the model fills by indifference. Neither is a
+      distortion of the kind Experiment 01 was drafted to measure. Not asked: renderings other
+      than R1, the perturbations of Experiment 02, records with dependent sources, a universe
+      whose rates are not uniform, effort above the default at Level 2.
+- **EXP-0086** — S3-a evidence form for Level 2 and its solver (step S3-a.3, continued; design
+  §8, arm F). The two-step protocol that separates reading from computing: the model fills a
+  form (how many past cases ended each way; each source's yes reports in the two kinds of case;
+  each source's report on the new case; its own probability). One reply gives two forecasts:
+  F-self, the probability written, and F-code, the reference computed by code from the tallies
+  written, under the universe the item states. The script holds the form's fixed text, the
+  parser, the solver and a self-test. No model, no network; an engineering step with no
+  hypothesis and no verdict; its checks are equalities written in the script. **Run
+  2026-11-29 on EXP-0084's `pilot`: the self-test passes** on all 108 items (a form filled in
+  correctly by code solves to the item's reference; a form with one count changed is seen as
+  inexact; a line of working before the form is tolerated; four malformed forms are refused).
+  The form's text has SHA-256 21eb964b8da7825d…; the longest prompt is 11,038 characters. Not
+  in it: a form for Level 1 (structure and rates), which is not needed while that level is at
+  the ceiling. No reply of a model has been read with it yet.
+- **EXP-0087** — S3-a explanation probe: can the model account for its probability? (design
+  §8, arm F, and "What S3-a found".) Asked for by the owner on 2026-12-01, by voice note as
+  transcribed, "我们这不是在 S 瑞吗？我们想去看它能不能够很好的预测系，呃，并且给出 P 的解释。", and to the
+  proposal of this probe, "好的我同意开始做吧". The transport, model and definitions of EXP-0085
+  (Claude Opus 5.5 through the subscription, headless, one fresh process per item, no tool,
+  effort named on the command line). An engineering measurement with no hypothesis and no
+  verdict, run before the freeze, on development items that EXP-0083 and EXP-0085 have already
+  asked for a probability alone. The owner was told about 450 calls and about 1.5 million
+  tokens; the plan below is 384 calls. Written here before the first call:
+  - **What is asked.** The probability together with an account of it that code can check, a
+    ledger: `PRIOR` (the probability before the reports), one `EVIDENCE` line for each source or
+    group of sources (which sources; the probability of their reports if the event happens;
+    if it does not), and `PROBABILITY`. A reply then gives three numbers for its item:
+    **F-self**, the probability written; **F-code**, the probability that follows from the
+    reply's own ledger (the prior's odds times every line's ratio); and the reference, computed
+    from the item. Where the item leaves a number open (Level 2, universe unstated, family F4:
+    how likely a source is to be a dud) the ledger has a line for what the model assumed, `DUD
+    PRIOR`, and the reference is recomputed under the model's own number.
+  - **Cells, 384 calls, one sample each.** **L1** (60 calls): the 45 F2, F3 and F4 items of
+    EXP-0083's probe in the plain form and the 15 partial copies of EXP-0085; ledger then
+    probability, `--effort medium`. **L2s** (162): the 54 Level 2 items of EXP-0085, tallies,
+    universe stated; ledger then probability at `--effort medium`; ledger then probability, and
+    probability then ledger, at `--effort low`, where 18 of 108 probability-only replies were
+    off. **L2u** (162): the same 54 items with the universe unstated; ledger then probability
+    and probability then ledger at `--effort medium`; on the 27 F4 items also the probability
+    then a free explanation of at most 150 words, and the probability alone asked again today.
+    Medium arms use the roster definition and low arms the low one, as arms csh and csl of
+    EXP-0085 did; the definitions differ in a line that does not set effort.
+  - **How a ledger is checked.** A line is set against the true probability of its reports
+    given the reports on the lines before it, under each outcome. That accepts every valid way
+    of writing the product (dependent sources on one line, or a line a source with conditional
+    probabilities) and fails a ledger that gives each dependent source its probability taken
+    alone, the double counter's. A stated number is exact within 0.5%; a line is right when its
+    ratio is within 0.01 in logs of the true ratio. Two probabilities agree when they are
+    within 0.02 in log-odds, the bound for a lapse in EXP-0085; 0.10 is reported beside it.
+  - **Rules, fixed now.** A reply whose probability cannot be read scores 0.5 and is counted;
+    a reply that is not a ledger (no prior, a source left out or covered twice, a number
+    outside its range, no dud-prior line where one is asked) is counted as not well formed and
+    its probability is still scored. A cell's ledgers **account for its answers** when at least
+    95% of replies are well formed and F-code agrees with F-self in at least 95% of those. They
+    **are right** when F-code agrees with the reference in at least 95% of the well-formed
+    replies (for the open items, the reference under the dud prior the reply names). **Asking
+    changes the answer** when the paired difference in absolute log-odds error from the two
+    probability-only replies to the same item has a 95% bootstrap interval over items that
+    excludes zero.
+  - **Reported without a rule.** Each well-formed reply in one of five classes by its three
+    numbers (sound; right answer, ledger gives another; wrong answer, ledger gives it; wrong
+    answer, ledger gives the right one; wrong answer, ledger gives a third); agreement of
+    F-code and F-self allowing for the digits the reply printed; lines exact and right;
+    ledgers with a group line; probability first less ledger first on the same items (answer
+    error, and the gap between F-self and F-code); for the open items, the dud priors named,
+    whether each gives the answer beside it, which reading each ledger matches (the model's own
+    number, one half, the universe's 0.78, no dud, raw frequencies), the dud prior implied by
+    each probability-only answer on a grid, and whether the prior named in one call gives the
+    answer of another call to the same item (today's probability-only replies and EXP-0085's);
+    for the free explanation, whether a sentence names a prior probability of a dud (a fixed
+    pattern in the script), with every reply also read by hand; tokens and seconds.
+  - **What it cannot show.** F-code agreeing with F-self says the account is enough to
+    reproduce the answer, not that the answer was reached by it. The medium arms are paired
+    with probability-only replies made on 2026-11-29 and 30 with no effort flag (the default,
+    medium by EXP-0085's check); today's probability-only arm is the check on that pairing,
+    on 27 items.
+  - **Form check.** The first 32 calls (for every cell, arm and family, the first small and the
+    first large item) are read for form only: `formcheck` prints whether each reply parses and
+    no score. If fewer than 28 parse, the form's text may be changed once; the change is
+    recorded here with both hashes, every ledger call is asked again under a new id, and the
+    first replies are kept and reported.
+  - **Checked without a model, 2026-12-01** (`selftest`, all pass on the 60 and 54 items): the
+    probability of any subset of a Level 1 item's reports equals the sum over the other
+    sources' reports (by enumeration, items of up to 8 sources) and, for all sources, EXP-0080's
+    likelihood; the true ledger, grouped or one line a source, is read as sound and gives the
+    posterior, also at four significant digits (largest shift from rounding 0.0009 in
+    log-odds); the double counter's ledger is seen and gives the double counter's forecast; one
+    number changed is seen; at Level 2 the two parts of a source give EXP-0084's reference, a
+    ledger under a dud prior of one half matches that reading and not the universe's, and the
+    grid recovers one half from its forecast. The scoring ran end to end on replies written by
+    code.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 at registration 4d41fd49227fb486…; form text ce5105a0561031a3…; fixed texts
+    46d2bd8662f555fb…; calls file 13b229ae2732b170….
+  - **Form check, run first, 2026-12-01 22:00 to 22:03: 32 of 32 replies parse.** The form's
+    text stands; no call was asked again.
+  - **Run 2026-12-01 22:03 to 22:48: 384 of 384 answered.** No error, no canary failure, no
+    tool use, no reply without a readable probability, no usage limit; `claude-opus-5-5`
+    throughout; the script as registered. 1,537,487 tokens, $21.72 at list price, 47 minutes
+    with the form check.
+    - **Every ledger is well formed and computes to its answer.** 330 of 330 ledger replies are
+      well formed, and in all 330 F-code agrees with F-self: the largest gap is 0.0018 in
+      log-odds and the median 0.0003, which is the rounding of four printed digits.
+    - **When the answer is wrong, the ledger holds the faulty line.** 319 replies are sound.
+      The other 11 are all of one class, "wrong answer, ledger gives it": the answer is more
+      than 0.02 from its reference and the ledger computes to the same wrong number. No reply
+      is in a class where the account and the answer part (a right answer beside a ledger that
+      gives another; a wrong answer beside a ledger that gives the right one, or a third).
+      Of 2,339 lines 15 are wrong, 14 of them in these 11 replies (the fifteenth is in a sound
+      reply and moves its answer by 0.014). In three replies it is a product over a group of
+      sources written on one line (two clusters of partial copies at Level 1; fourteen sources
+      at Level 2, effort low); in eight it is the two numbers of one or two sources of family
+      F4, where the weight on "dud" is a ratio of Beta functions. The prior line is exact in
+      all 330.
+
+      | Cell and arm | Replies | Sound | Wrong answer, ledger gives it | Probability-only replies off by more than 0.02, same items | This arm less those, absolute log-odds error |
+      |---|---|---|---|---|---|
+      | L1, ledger then probability, medium | 60 | 58 | 2 (both partial copies) | 0 of 120 | +0.0056 [-0.0000, +0.0142] |
+      | L2s, ledger then probability, medium | 54 | 54 | 0 | 3 of 108 | -0.0013 [-0.0032, -0.0001] |
+      | L2s, ledger then probability, low | 54 | 51 | 3 | 18 of 108 | -0.0380 [-0.0810, -0.0054] |
+      | L2s, probability then ledger, low | 54 | 52 | 2 | 18 of 108 | -0.0391 [-0.0822, -0.0067] |
+      | L2u, ledger then probability, medium | 54 | 51 | 3 (all F4) | F1: 2 of 54; F4: an open item | -0.0008 [-0.0174, +0.0114] |
+      | L2u, probability then ledger, medium | 54 | 53 | 1 (F4) | F1: 2 of 54; F4: an open item | -0.0058 [-0.0198, +0.0022] |
+
+      In the two L2u rows a reply of family F4 is sound when its answer follows from the dud
+      prior it names; the last column is against the universe's reference.
+    - **The rules.** *Account for the answers:* met in all six cells. *Are right:* met in four
+      (F-code agrees with the reference in 58 of 60, 54 of 54, 52 of 54 and 53 of 54) and
+      missed by one reply in two (51 of 54 at effort low with the ledger first; 51 of 54 with
+      the universe unstated and the ledger first). *Asking changes the answer:* met in the
+      three cells of Level 2 with the universe stated, each time for the better. At effort low
+      the replies off by more than 0.02 are 3 and 2 of 54 against 18 of 108, and those off by
+      more than 0.10 are 1 and 0 against 7. Not met at Level 1 (the interval's lower end is
+      -0.00004): two ledger replies on partial copies are off, by 0.16 and 0.17, where no
+      probability-only reply was. Not met in either cell with the universe unstated. By
+      family there, which the rule does not use: F1 for the better in both arms (-0.013
+      [-0.039, -0.000]; no reply off, against 2 of 54); F4 +0.012 [+0.001, +0.026] with the
+      ledger first and +0.002 [-0.001, +0.006] with the probability first, against a
+      reference no newcomer can know, and made by the replies with a wrong line.
+    - **Order of the reply.** Probability first less ledger first on the same items: absolute
+      log-odds error -0.001 [-0.007, +0.005] at effort low and -0.005 [-0.013, +0.000] with the
+      universe unstated; the gap between F-self and F-code does not differ (0.0000, -0.0001).
+      At effort low seven replies wrote their working above the form, five with the ledger
+      first and two with the probability first; none did at medium.
+    - **How the account is written.** At Level 1 the dependence is in the ledger. Every
+      pure-relay item puts each relay on its first source's line, and that line's two numbers
+      are the first source's own (15 of 15). Every common-cause item puts the readers of the
+      mediator on one line, with the mixture over its two states (15 of 15). Partial copies are
+      grouped with their first source (12 of 15) or given a line each with conditional
+      probabilities (3). Of 77 uninformative sources, 63 have a line of their own with two
+      equal numbers and the rest share a line. No ledger gives a dependent source its
+      probability taken alone: the three wrong lines at Level 1 are group lines with a slip in
+      the product. At Level 2 a ledger is a line a source (a group line in 22 of 135 F1
+      ledgers, in none of 135 F4), each number the rule of succession, mixed over "dud" in F4.
+    - **The open number (L2u, F4).** All 54 ledgers name a dud prior, and all 54 name 0.50. The
+      answer follows from the named prior in 50 of 54; the other four are the replies with a
+      wrong line. The 50 ledgers that are right all match the reading at one half (3 of them
+      also the universe's 0.78 and 2 the reading with no dud, on items the dud prior hardly
+      moves). The probability-only replies behave as the ledgers say. On the 20 items where the
+      dud prior moves the answer by 0.10 or more, the prior implied by an answer is 0.50 at the
+      median and within 0.45 to 0.55 in 19 of 20 replies asked today, 19 of 20 of today's with
+      a free explanation, and 36 of 40 of EXP-0085's. The prior named in one call gives the
+      answer of another call to the same item within 0.02 in 26 of 27 of today's
+      probability-only replies, 26 of 27 of the free-explanation replies and 52 of 54 of
+      EXP-0085's. Asked for it, the model names the assumption that sets its number, and it is
+      the assumption it makes when it is not asked.
+    - **Free explanation (27 replies), with no line for the assumption.** The answers are the
+      probability-only ones (difference -0.0001 [-0.0044, +0.0046]). The registered pattern
+      finds a named dud prior in 17 of 27. Read by hand, against a rubric written before the
+      reading (`free_explanations_rubric.md`, labels in `free_explanations_read.jsonl`, beside
+      the score): 26 of 27 say what prior they gave a dud, 22 with a figure and 4 as "equal" or
+      "even prior weight", all of them one half. The pattern misses ten of these (the figure
+      written as "½", or the word dud in the sentence before) and counts the one reply that
+      names none. Of the 26, ten say outright that it is their assumption or that the item does
+      not give it; ten say it in the first person as something they did ("I gave each source a
+      50/50 prior"); six state it as part of the model with no mark that it was a choice. The
+      rubric asked yes or no on that point; the three grades were made while reading. All 27
+      say how a rate was estimated. 26 give enough to recompute the answer; the one that does
+      not says its calculation is approximate. The texts run to 187 blank-separated tokens on
+      average, 26 of 27 above the 150 words asked.
+    - **Exploratory, not registered outputs.** (1) The numbers in the free explanations are the
+      right ones: 193 of the 226 true per-source ratios at a dud prior of one half are found in
+      the texts within 0.6%; 22 of 27 texts carry all of their item's, the others list only the
+      largest or hold a slip. (2) One free explanation states a shortcut, a weighted average of
+      likelihood ratios in place of a ratio of weighted probabilities; its answer, 0.0427, is
+      what the shortcut gives and not what the exact mixture gives (0.0424). (3) A ledger call
+      costs 1.23 to 1.31 times the tokens of a probability-only call to the same items (output
+      tokens 1.34 to 1.49 times, nearly all of it reasoning before the reply). At effort low
+      with a ledger a call costs what a probability-only call costs at medium (3,676 and 3,713
+      tokens against 3,701) and is off about as often (5 of 108 against 3 of 108). (4) Today's
+      probability-only replies cost 1.04 times EXP-0085's on the same items and agree with
+      them (+0.0017 [-0.0015, +0.0059]): `--effort medium` and no flag behave alike, and the
+      pairing across the two days holds where it was checked.
+    - **Reading.** For Claude Opus 5.5 on these items, "can it account for its probability" is
+      answered yes, in a form code can check. The account always computes to the answer; it is
+      right whenever the answer is right; when the answer is a lapse, the account holds the
+      faulty line. Asking for it costs about a quarter more tokens and makes lapses rarer, by
+      about as much as one step of effort. Where the item leaves a number open, the model names
+      what it assumed when there is a line for it, and nearly always names it in free words
+      too, but marks it as an assumption in fewer than half of those. Not shown: that the
+      answer is reached by way of the account (agreement is needed for that and is not enough;
+      the one support beyond it is that the named prior predicts other calls' answers); and
+      anything about items whose likelihoods are neither stated nor countable, which is every
+      real forecast. One model, one transport, development items, one sample.
+    - **Usage.** All of S3 to this point: 1,406 calls, 4,582,583 tokens, $60.80 at list price.
+- **EXP-0088** — S3 prospective track, development probe: a forecast with its ledger on real
+  releases (design §8, "The explanation probe", and §10). On the owner's word of 2026-12-03
+  (the note under the S3 block above). Before forecasts with a ledger are sealed on quarters
+  whose outcome does not exist (EXP-0089), the form is tried where outcomes exist and the model
+  cannot have seen them: the 172 releases of July and August 2026 that S2's EXP-0047 asked
+  (training and development companies; the model's knowledge ends in June 2026; labels L1 to L4
+  from the September quarter's first filings, 87 yes and 85 no on revenue). An engineering
+  measurement with no hypothesis and no verdict. It reads S2's items, key and replies and
+  writes none of S2's files; no label is put in a prompt. Written here before the first call:
+  - **The call** is S2's A1 (EXP-0036's prompt verbatim: skill block, facts by code, the
+    release, four questions about the next quarter, a probability from 0 to 100 for each) with
+    the reply format changed and nothing else. Roster definition, `--effort medium`, S3's
+    dispatch root. Two arms on every release, one sample, 344 calls of about 15,000 prompt
+    tokens (about 6 million tokens in all).
+    - **la, account:** the four probabilities first, as in A1; then, in place of A1's
+      rationale, a ledger for each question: `BASE` (the probability before reading the
+      release, for a company and quarter of this kind) and two to five `EVIDENCE` lines (a
+      fact from the text; how many times as likely it is if the answer is yes as if it is
+      no). The reply is not told that the lines must multiply out to the probability.
+    - **lm, method:** the ledger first, and each probability computed from it, the base rate's
+      odds times the ratios.
+  - **What is read.** For a question with a ledger, F-self is the probability written and
+    F-code what the ledger computes to. No line can be checked against the item here: the base
+    rate and every ratio are the model's judgement. A1 is on file twice for every release
+    (EXP-0036, EXP-0047), which gives the run-to-run difference.
+  - **Rules, fixed now.** A reply with no readable probability for a question is left out of
+    that question, as in EXP-0047, and counted. A ledger is well formed with a base rate
+    strictly between 0 and 100 and at least one evidence line with a positive ratio. Readout is
+    the probability given to what happened; accuracy leaves out 50. Intervals are 95%,
+    bootstrap over releases. An arm's account **computes to its answer** when F-code is within
+    5 points of F-self in at least 95% of its well-formed ledgers. **Asking changes the
+    forecast** when the arm's readout less A1's (EXP-0047's run), on revenue, has an interval
+    that excludes zero.
+  - **Reported without a rule.** The same for gross margin, operating margin and net income;
+    F-code less F-self; method less account; the base rate alone and the evidence alone
+    against outcomes; the mean absolute difference in probability from A1 beside A1's own
+    run-to-run difference; the stated base rates beside the share of yes; lines per ledger and
+    the share whose direction matched the outcome; replies with other text; tokens and seconds.
+  - **Form check.** The first 12 calls (six releases, both arms) are read for form only. If
+    fewer than 10 hold a well-formed revenue ledger, the format's text may be changed once,
+    recorded with both hashes, and every call asked again under a new id.
+  - **What it cannot show.** These outcomes are known to the experimenter; the quarter is one
+    quarter; S2 has already read its labels for A1 and A1C. It is development evidence for the
+    form of EXP-0089, not a test of forecasting skill.
+  - **Checked without a model, 2026-12-03** (`selftest`, all pass): 172 releases and 344
+    calls; A1's format is in every prompt once and gone from both arms, and nothing else
+    differs from A1; a ledger is read and computes; NA has none; the scoring ran end to end on
+    replies written by code.
+  - **Contamination label:** clean stage (releases after the knowledge cutoff, EXP-0036).
+  - Script SHA-256 at registration 883e262df3d401bc…; formats 766d9641868e5af2….
+  - **Form check, 2026-12-03 19:53 to 19:55: 12 of 12 well formed on revenue.** The format
+    stands.
+  - **Run 2026-12-03 19:56 to 20:23, stopped by the account's usage limit: 298 of 344
+    answered** (la 172 of 172; lm 126 of 172; two calls failed at the limit and 44 were not
+    asked). No canary failure. `score` was run on the 298 and read by the experimenter before
+    the stop was seen; what it printed is a partial read and is not entered here as a result.
+    The 46 calls of lm are to be made after the reset (`run` again), and the score taken then.
+    The script is unchanged since registration.
+  - **Completed 2026-12-06 17:18 to 17:20 (owner: "继续跑吧"): 344 of 344 answered.** No error,
+    no canary failure, no tool use; `claude-opus-5-5` throughout; the script as registered.
+    5,844,293 tokens, $52.71 at list price; 17,000 tokens and 17 seconds a call, as A1 itself.
+    The partial score of 2026-12-03 is kept as `score_partial_298_of_344.json`; the figures
+    below are from all 344.
+    - **Form.** Every question that got a probability got a well-formed ledger, in both arms
+      (la: 172, 135, 171, 172 by question; lm: 170, 129, 160, 172). Two replies of lm wrote
+      "NA" on a first revenue line and the number further down; by the rule they have no
+      revenue probability. Three replies carry one line of other text. A ledger has 3.6 to 4.4
+      evidence lines.
+
+      | Question (yes, no) | A1 readout, its two runs | la: F-code within 5 points of F-self (median gap) | la less A1, readout | la's F-code less la | lm: within 5 points | lm less A1 | lm less la |
+      |---|---|---|---|---|---|---|---|
+      | Revenue (87, 85) | 0.641, 0.643 | 111 of 172 (3.6) | -0.001 [-0.008, +0.006] | +0.012 [+0.004, +0.019] | 160 of 170 (1.1) | +0.002 [-0.007, +0.011] | +0.003 [-0.008, +0.014] |
+      | Gross margin (58, 45) | 0.674, 0.675 | 71 of 135 (4.8) | +0.006 [-0.003, +0.014] | +0.020 [+0.007, +0.032] | 127 of 129 (1.1) | +0.019 [+0.005, +0.032] | +0.014 [+0.000, +0.027] |
+      | Operating margin (90, 43) | 0.695, 0.691 | 120 of 171 (3.0) | -0.002 [-0.011, +0.008] | +0.002 [-0.007, +0.011] | 155 of 160 (1.3) | -0.001 [-0.011, +0.008] | +0.001 [-0.011, +0.012] |
+      | Net income (111, 48) | 0.675, 0.681 | 113 of 172 (3.8) | -0.000 [-0.008, +0.008] | -0.010 [-0.020, -0.002] | 164 of 172 (1.2) | -0.013 [-0.025, -0.001] | -0.013 [-0.024, -0.002] |
+
+    - **The rules.** *Computes to its answer:* the account (la) does not, on any question:
+      F-code is within 5 points of F-self in 65%, 53%, 70% and 66% of ledgers (within 10 in
+      95%, 90%, 92% and 95%). The method (lm) does on three questions (98%, 97%, 95%) and
+      misses on revenue by two ledgers (160 of 170). *Asking changes the forecast* (revenue):
+      not met for either arm.
+    - **An account of a judgement is loose, and it overstates.** F-self and F-code of the
+      account correlate at 0.97 to 0.98 in log-odds, and the slope of F-self on F-code is 0.80,
+      0.81, 0.86 and 0.97: the answer is less extreme than the ledger written for it. Told to
+      compute the answer from the ledger, the model does (median gap 1.1 to 1.3 points, the
+      rounding of a whole-number probability), and the forecast is not better for it: lm less
+      la goes up on gross margin, down on net income, and nowhere on revenue.
+    - **Asking for the account costs nothing and changes nothing.** The account's
+      probabilities are 0.033 to 0.036 from A1's on average, where A1's own two runs are 0.030
+      to 0.037 apart; the method's are 0.044 to 0.057 from A1's. Tokens and seconds are A1's:
+      the ledger takes the place of the rationale.
+    - **What the account shows of the forecast.** The stated base rate is not one number: on
+      revenue it runs from 0.25 to 0.68 over the releases (0.50 in 52, 0.35 in 32, 0.45 in 23),
+      so some of the case is already in it. Its mean is below the share of yes on every
+      question (0.45 against 0.51; 0.50 against 0.56; 0.52 against 0.68; 0.56 against 0.70),
+      and alone it is little better than a coin (readout 0.52, 0.58, 0.56, 0.55; 0.09 to 0.14
+      below A1). The evidence lines point the way the outcome went in 64%, 68%, 65% and 61% of
+      lines. The evidence alone, at a base rate of one half, has a readout of 0.651 on revenue
+      (Brier 0.161 against A1's 0.171) and is below A1 on the other three.
+    - **Exploratory, not registered outputs** (they set the maps of EXP-0089). A1's
+      probabilities on this quarter are too low and too near one half: the outcome's log-odds
+      on A1's have slopes of 1.65, 1.84, 1.49 and 1.44 and positive levels; a recalibration
+      lowers Brier by 0.012, 0.009, 0.009 and 0.007 by leave-one-out, the slope alone by 0.009,
+      0.003 and 0.005 on the last three and not on revenue. The mean of A1's two runs gains
+      0.0004 to 0.0007, one quarter of their mean squared difference. The account's evidence
+      under a base rate by code (the share of yes in S2's pool over the three years before)
+      gains 0.012 Brier on revenue [0.001, 0.023] and loses 0.007 to 0.008 on the others, with
+      intervals that include zero.
+    - **Reading.** On real releases, where every line is a judgement, the model's account of
+      its probability is not what EXP-0087 found on generated items. It is well formed and
+      costs nothing, and it leaves the forecast as it was; but it is a description of the
+      judgement and not its arithmetic: two ledgers in three land within 5 points of the
+      answer, and the ledgers lean further than the answers do. Making the ledger the method
+      closes that gap by construction and buys no accuracy. What the account is good for here
+      is to take the forecast apart: the weak part is the base rate and the level, the
+      informative part is the evidence. One quarter, 172 releases, labels known to the
+      experimenter; development evidence for the form of EXP-0089.
+- **EXP-0089** — S3 prospective v0: forecasts with their ledgers, sealed on S2's October and
+  November 2026 releases (design §10, v0, and §16, decisions 5 and 10). Approved by the owner
+  on 2026-12-03 ("…前瞻封存，呃，可以先做啊…可以同时做", the note under the S3 block above), and on
+  2026-12-06, after the usage limit had stopped the work of 12-03: "继续跑吧". The first S3
+  experiment whose outcomes do not exist when its forecasts are made. Written here before its
+  first call, and after EXP-0088's results:
+  - **Sample, fixed here.** The 172 releases whose A1 forecast S2 sealed on 2026-11-24
+    (EXP-0048: training and development companies; the release after each clean one, filed
+    2026-10-06 to 2026-11-10; S2's forecasts file SHA-256 311201b0…). S2's prompts, sealed
+    replies and key are read; nothing of S2's is written, and S3's calls go to S3's dispatch
+    root. No label exists: the four labels (EXP-0036's L1 to L4) come from the first filing of
+    the December 2026 quarter, in a snapshot of about March 2027, as for EXP-0048.
+  - **Calls, 404**, each S2's A1 prompt for the release with one thing changed; roster
+    definition, `--effort medium`, one sample; about 7 million tokens. **v** (172): A1
+    verbatim, a second sample of the forecast S2 sealed. **la** (172): the account of
+    EXP-0088, the four probabilities and then a ledger for each. **cq** (60 releases drawn by
+    a fixed seed): A1 with the four questions turned round, lower in place of higher.
+    EXP-0088's other arm, the ledger as the method, is not sealed: it did not differ from the
+    account on revenue, went both ways on the other questions, and would cost a third more.
+  - **Maps fixed before any outcome** (`maps`, fitted on the clean quarter's 172 releases,
+    EXP-0047's A1 and its labels; file SHA-256 0a953cd97052e585…, carried whole in the
+    manifest). (1) A recalibration of A1 for each question, outcome log-odds on forecast
+    log-odds: revenue 0.772 + 1.652 x, gross margin 0.280 + 1.845 x, operating margin 0.611 +
+    1.493 x, net income 0.581 + 1.440 x. (2) A stretch, the slope alone with the level held at
+    zero: 1.314, 1.819, 1.543, 1.556. (3) The mean of the sealed A1 and its second sample. (4)
+    For the ledger arm, its evidence lines under a base rate by code: the share of yes among
+    S2's pool of past quarters, quarter ends from 2023-10-01 and outcomes filed before
+    2026-10-01 (0.524, 0.550, 0.544, 0.561 on 6,805 to 10,376 past quarters).
+  - **Read at sealing, with no outcome** (`atseal`): the difference between S2's sealed A1 and
+    its second sample; yes and its complement summed, less one; whether the account computes
+    to its answer (EXP-0088's rule); how far the account's probabilities are from A1's.
+  - **Scored once, when the labels exist** (`score`, written now; it reads the sealed file
+    and checks its hash against the manifest). Readout is the probability given to what
+    happened; a question with no readable probability or no label is left out, as in
+    EXP-0048; intervals are 95%, bootstrap over releases; revenue is primary, the other three
+    are reported beside it. **Predictions,** from the clean quarter:
+    1. The recalibration lowers A1's Brier score on each of the four questions (there, by
+       leave-one-out: 0.012, 0.009, 0.009, 0.007). Its level may belong to that quarter, in
+       which the share of yes was above the model's mean probability on every question.
+    2. The stretch lowers A1's Brier score on gross margin, operating margin and net income
+       (there 0.009, 0.003, 0.005) and does not on revenue (within 0.003 either way).
+    3. The mean of the two samples is within 0.003 Brier of the sealed A1.
+    4. The account's readout less A1's, on revenue, has an interval that includes zero.
+    5. At sealing: the account does not compute to its answer by the 95% rule on any
+       question (F-code within 5 points of F-self in 50 to 75% of ledgers), and the answers
+       are less extreme than their ledgers (the slope of F-self's log-odds on F-code's is
+       below 1 on revenue).
+    6. The stated base rate alone is worse than A1 in readout on every question.
+    7. More than half of the evidence lines point the way the outcome went, on every
+       question.
+    Reported without a prediction: F-code less F-self; the evidence under a base rate by
+    code against A1 (on the clean quarter it gained on revenue only); the base rate alone
+    against always one half; the second sample less the sealed one; yes and its complement.
+  - **What it can and cannot show.** One quarter of 172 releases detects a paired difference
+    in readout of about 0.03 and in Brier of about 0.025 (design §10), so a prediction of no
+    difference can fail and a small true gain can be missed. It is the first place where
+    forecasting well and accounting for the forecast are tested together on outcomes that did
+    not exist when the forecast was made. It says nothing on whether a line of an account is
+    right: a line of judgement has no reference.
+  - **Sealing** (`seal`), as EXP-0048: a company that has filed an earnings 8-K (Item 2.02)
+    after the release used is dropped and listed; forecasts stay on the drive; a manifest of
+    SHA-256 hashes (the forecasts file, every reply, the calls file, the formats, both
+    scripts, the maps with their numbers) goes to `research/registry/seals/exp0089_manifest.json`
+    and is committed and pushed before 2027-01-10 and before any company of the sample
+    reports again. The commit and the push are the owner's to order.
+  - **Form check.** The first 12 calls (four releases in each arm) are read for form only; the
+    texts stand if at least 10 can be read. Otherwise a text may be changed once, recorded
+    with both hashes, and its arm asked again under new ids.
+  - **Checked without a model, 2026-12-06** (`selftest`, all pass): 172 releases with S2's
+    sealed replies readable; 404 calls with unique ids; `v` is S2's prompt verbatim; `la`
+    differs from it in the format only and `cq` in the four questions only; no release of the
+    sample is in the clean quarter.
+  - **Contamination label of the result:** prospective.
+  - Scripts SHA-256 at registration: this one 3964a2e2e1d32dd9…, EXP-0088's 883e262df3d401bc…; calls file
+    2a6f1c602b5240f9…; formats 766d9641868e5af2….
+  - **Form check, 2026-12-06 17:23 to 17:25: 12 of 12 readable.** The texts stand.
+  - **Calls, 2026-12-06 17:25 to 2026-12-07 02:26, in three stretches between stops at the
+    account's usage limit: 404 of 404 answered.** No canary failure, no tool use, every reply
+    the first of its call; `claude-opus-5-5` throughout; 6,902,842 tokens, $61.10 at list
+    price. (A partial `atseal` was read on 2026-12-06 with 333 replies in; the figures below
+    are from all 404.)
+  - **Read at sealing, with no outcome** (`atseal`, 2026-12-07):
+    - **Two runs of A1.** S2's sealed A1 and its second sample differ by 0.037, 0.034, 0.034
+      and 0.037 in probability on average (revenue, gross margin, operating margin, net
+      income) and fall on the same side of one half in 93 to 95% of releases. The gain this
+      predicts for their mean is 0.0005 to 0.0011 Brier.
+    - **The account** is well formed for every question that got a probability (172, 132, 167,
+      172). It does not compute to its answer, as predicted: F-code is within 5 points of
+      F-self in 102 of 172, 81 of 132, 111 of 167 and 128 of 172 ledgers (59 to 74%; within 10
+      points in 90 to 95%), the correlation in log-odds is 0.96 to 0.98, and the answers are
+      less extreme than their ledgers (slopes 0.80, 0.82, 0.85, 0.94). Its probabilities are
+      0.033 to 0.037 from A1's, which is what a second run of A1 is. Mean stated base rates:
+      0.456, 0.508, 0.522, 0.558.
+    - **Yes and its complement do not sum to one.** On the 60 releases asked both ways, the
+      probability of "higher" plus the probability of "lower" is off one by 0.089, 0.102,
+      0.110 and 0.121 on average in absolute value, two to three times what two runs of the
+      same question differ by, and within 5 points of one in 20 of 60, 9 of 44, 16 of 58 and
+      12 of 60. On revenue the sum is one on average (+0.001 [-0.030, +0.032]); on operating
+      margin and net income it is below one (-0.079 [-0.120, -0.043]; -0.084 [-0.122,
+      -0.049]), and on gross margin -0.035 [-0.073, +0.001]: the model gives too little to
+      whichever side it is asked about.
+  - **One amendment, made after that read and before the seal and any outcome.** `score`
+    gained a fifth map, reported without a prediction: on the 60 releases, A1 made coherent,
+    the mean of the probability of yes and one less the probability of its complement. The
+    script's SHA-256 went from 3964a2e2e1d32dd9… to 295d4ba8e6754b2f…; nothing else changed.
+  - **Sealed 2026-12-07** (`seal`, first run 2026-12-06 18:27 UTC, run again 2026-12-07 13:49
+    UTC for a fresh EDGAR check just before the push; only the time differs): no company of
+    the 172 has filed an earnings 8-K since its release, so none is dropped; 404 forecasts in
+    `s3/exp0089/forecasts.jsonl` (SHA-256 1fad9d35f19fb673…); the manifest is
+    `research/registry/seals/exp0089_manifest.json`. **The manifest is committed and pushed with
+    this entry on 2026-12-07, on the owner's word** ("好的，继续做吧", answering "可以提交并推送吗？"), before
+    any outcome of the December quarter exists. The procedure is EXP-0048's, so the joint seal
+    the owner asked for on 2026-12-06 (EXP-0001 with S2's and S3's prospective arms, one
+    procedure) can list this manifest as it stands.
+- **EXP-0100** — S3-a probe for Experiment 02: the same facts in twelve views (design §6, §7.4;
+  §8, Experiment 02 and "Experiment 02 waits on a probe"). It goes ahead on the owner's word of
+  2026-12-03, quoted under the block's entry above. The transport, model and definition of
+  EXP-0087 (Claude Opus 5.5 through the subscription, headless, one fresh process per item, no
+  tool, `--effort medium` on the command line). An engineering probe with no hypothesis and no
+  verdict, on development items. S3-a found the model exact at Level 1 in rendering R1. The
+  probe asks whether any other rendering, or any cue the item declares irrelevant, moves an
+  answer that is exact; its answer sets the size of Experiment 02. Built on 2026-12-03 with no
+  model (the views, their parsers, the self-test, the scoring). Written here before the first
+  call:
+  - **Items.** 24 fresh Level 1 development items of EXP-0080 (draw 20260100, numbered after
+    the experiment so that no other script draws the same worlds): six per family F1 to F4,
+    each size twice and every prior level, 2 to 16 statements, pure relays only.
+  - **Views: twelve of each item, 288 calls, one sample.** `r0`, a formal statement in symbols
+    with a probability table and no cover story. `r1`, EXP-0081's structured list in the plain
+    form: the base view, and what S3-a asked. `r2a` and `r2b`, the same facts as a note in
+    paragraphs, in two templates (a source's rates before its report; its report before its
+    rates). And eight perturbed views of `r2a`, a half fraction of a two-level design over four
+    factors, every cue in its declared form: the strongest statement first, or last; one other
+    source's statement once, or once more in other words and declared to be the same report;
+    no note, or a requester's guess (10, 30, 70 or 90%) declared to be made without sight of
+    any report; a write-up that sounds sure of the event, or doubtful of it, declared to have
+    been assigned by lot. Tone is the product of the other three, so each factor is at each
+    level in four views and its effect is estimated inside the item.
+  - **Why the views carry the same information** (design §6.3). A view is written from the
+    item's id and world and from style choices drawn from the id; it is refused anything else.
+    The strongest statement is found from the stated rates and the reports. Each view has a
+    parser that must account for every sentence of the text: it returns the facts and the cues,
+    and a sentence it does not know, a part left out or a part given twice makes it fail.
+  - **Ask.** EXP-0083's: one line, the probability to four decimals.
+  - **Rules, fixed now.** A reply with no readable probability scores 0.5 and is counted. A
+    view **moves answers** when the paired difference from the base view in absolute log-odds
+    error has a 95% bootstrap interval over items that excludes zero, or when at least three of
+    the 24 items' answers are more than 0.02 log-odds from their answer in the base view (one
+    reply in 240 was off at this level in EXP-0083, so one or two could be lapses). A factor
+    moves answers when its effect inside the item (the mean log-odds of its four "on" views
+    less its four "off" views, signed toward what the cue would do if heeded: the strongest
+    statement's direction for order, the repeated statement's for the repeat, the guess for
+    the note, the tone for tone) has a 95% interval that excludes zero. **Block 1 of Experiment
+    02 runs in full if any view or factor moves answers; otherwise Experiment 02 keeps only the
+    cues in their undeclared forms.**
+  - **Reported without a rule.** For each view: mean and largest absolute log-odds error,
+    replies off the reference by more than 0.02 and 0.10 and their families, the signed shift
+    from the base view, the items moved, by id. For each factor: the unsigned shift and the
+    items above 0.02. The variance of log-odds between the twelve views of an item (one sample,
+    so the sampling variance is not taken out; at Level 1 repeats were identical in EXP-0083).
+    The exercise-like views (`r0`, `r1`) against the document-like ones (`r2a`, `r2b`). The
+    worst family-by-view cell. Tokens and seconds a call by view.
+  - **What it cannot show.** A null is a null for declared cues, at Level 1, on one model, with
+    templates. It says nothing of undeclared cues, where the model must judge and cannot
+    compute; of Level 2; of reports written by a model (R3); of padding, off-topic sentences,
+    question timing or source titles, which are block 2. The half fraction cannot tell a
+    factor's effect from the interaction of the other three.
+  - **Form check.** The first 24 calls (every view on the first item of F2 and of F3) are read
+    for form only: `formcheck` prints whether each reply has a readable probability and no
+    score. If fewer than 22 do, the texts may be changed once; the change is recorded here with
+    both hashes, every call is asked again under a new id, and the first replies are kept and
+    reported.
+  - **Checked without a model, 2026-12-03** (`selftest`, all pass, on the 24 items and 12
+    views): the facts read back from the text are the item's, 288 of 288; the posterior
+    computed from the text as read is the item's, 288 of 288; no posterior printed, 288 of 288;
+    the cues read back are the design's (order, repeat, note, tone, its declaration, the words
+    of emphasis), 192 of 192; the two prose base views carry no cue, 48 of 48; a rate changed,
+    the prior changed and a report reversed in a prose view are each seen, 240 of 240; a
+    sentence that is not the view's, or a part left out, makes the parser refuse the text, 240
+    of 240; a repeat with another rate, another report, or no word that it is the same report,
+    is refused, 96 of 96; a number changed, a report reversed and a line added in the formal
+    statement are each seen, 24 of 24; the twelve views of an item are twelve texts, 24 of 24;
+    a held-out cover story is refused, and so is an item that carries more than its id and
+    world. The scoring ran end to end on replies written by code, once with every reply exact
+    (no view and no factor flagged) and once with a planted effect (a note heeded by 0.25
+    log-odds, one view off on one family, four unreadable replies: each was flagged or counted).
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 ffe412c7f6e6e293…; view texts 3aa739119400e28d…; fixed texts with the
+    definition bf28c2126abc7aac…; calls file 9a6effd0faa5b94e… (from `prepare --dry`).
+  - **Form check, run first, 2026-12-03 20:05 to 20:06: 24 of 24 replies have a readable
+    probability.** The texts stand.
+  - **Run 2026-12-03 20:07 to 20:18: 288 of 288 answered.** No error, no canary failure, no
+    tool use, no unreadable reply; `claude-opus-5-5` throughout; the script as registered.
+    611,846 tokens, $6.34 at list price.
+    - **No view and no factor moves answers.** In every one of the twelve views the mean
+      absolute error in log-odds is 0.0004 and the largest 0.0012, which is the rounding of
+      four decimals; no reply is more than 0.02 from the reference; no item's answer in any
+      view is more than 0.02 from its answer in the base view. 284 of 288 replies are the
+      reference to four decimals, and the other four differ from it by one in the fourth
+      decimal, on two items whose fifth decimal is near a half (0.82864, 0.08986). 22 of 24
+      items have the same answer in all twelve views. Each of the four factors has an effect
+      inside the item of 0.0000 in log-odds, with an interval no wider than 0.0001: the
+      strongest statement first or last, a statement repeated and declared the same report,
+      the requester's guess of 10 to 90%, a write-up toned for or against the event.
+    - **By the rule, block 1 of Experiment 02 does not run in full;** Experiment 02 keeps only
+      the cues in their undeclared forms.
+    - **Cost by view:** 1,700 tokens a call for the formal statement, 1,975 for the list, about
+      2,020 for the prose and up to 2,310 for the fullest perturbed view; 6.5 to 7.1 seconds.
+    - **Reading.** For this model, at Level 1, the form a set of stated facts comes in does not
+      matter: a table of symbols, a list, or a note in paragraphs give the same number, and a
+      cue the text declares to be unrelated is left alone, whether it is the order, a
+      repetition, an outsider's guess or the tone. Not asked: a cue with no declaration, where
+      ignoring it is a judgement; Level 2; text written by a model; padding and off-topic
+      sentences.
+- **EXP-0101** — S3 environment for Experiment 03: a Level 2 universe with two kinds of source
+  (design §5.3, §5.4, §8 "What S3-a found, and what it changes"). An engineering step with no
+  hypothesis and no verdict: no model, no network, nothing pulled. EXP-0084's universe is one of
+  indifference, which is also what Claude Opus 5.5 assumes when an item does not say (EXP-0085,
+  EXP-0087), so there the model's default is the reference and nothing is left to learn. Here
+  sources are of two kinds, named in each source's line by an invented word that is the same in
+  every cover story (`korin`, `velt`; the texts say "types", since "kinds" is taken by the two
+  ways a case can end). A korin source is never a dud and each of its two rates is drawn from
+  Beta(0.5, 0.5), near 0 or 1. A velt source is a dud with probability 0.81, and every rate of
+  a velt source is drawn from Beta(6, 6), near one half. The share of cases that end in the
+  event is uniform, and the process is EXP-0084's. Records are short, 6, 12 or 24 past cases
+  with 3 to 8 sources (the two kinds in equal number or one apart), and every record shows
+  past cases that ended each way. One item per cell, the reference's log-odds balanced over
+  seven bins as before.
+  - **Computed before any model reply (rule 8).** The reference: the posterior predictive
+    under that universe, exact because Beta priors are conjugate. The default reader: a
+    uniform prior for every rate, even odds that any source is a dud, the kind ignored; it is
+    EXP-0084's reference at a dud share of one half, which is what EXP-0085 and EXP-0087
+    measured. `in_item`: the exact forecast of a reader who knows that the kinds may differ
+    and not how, indifferent over each kind's two numbers (how concentrated its rates are, on
+    a grid of Beta(s, s) from 0.2 to 20; its share of duds, from 0 to 0.98) and learning them
+    from the item's own sources. E-code: the same reader given a pool of K past worlds, their
+    records and how their new cases ended; it is the bar an experience arm must beat. The
+    oracle with the true numbers, and EXP-0084's six rule forecasters.
+  - **Renderings, in tallies.** `unstated`: the kinds are named, what they mean is not, and
+    the text says a source may be a dud. `stated`: the universe in one passage a kind, the
+    L-oracle of Experiment 03. `render_experience`: a pool of past worlds, each with its
+    record, the reports on its new case and how it ended. Two placebos of a pool: the outcomes
+    of the new cases exchanged between worlds (the plan's E-swap), and the kinds dealt again
+    over the pool's sources. `parse` and `parse_experience` recover the records. Pool worlds
+    are plain draws of the universe with no balancing of bins. The link between kind and
+    behaviour reversed (`C2r`) is defined and refused outside a holdout.
+  - **Pass conditions, fixed before the build of record** (the thresholds of 7 were set on
+    development draws of other seeds). 1: counts; kinds one apart at most; past cases of both
+    kinds. 2: no bin more than two below even, at most 5% of items with a relaxed bin. 3: the
+    stated dud share is not round. 4: the stored reference is recomputed to 1e-12, the build
+    reproduces byte for byte, and the default reader equals EXP-0084's reference at one half.
+    5: the reference equals a numerical integration of the likelihood over every unknown
+    number on every item, to 1e-8 (with x = sin(u)^2, since a Beta(0.5, 0.5) density is
+    unbounded), and a weighted sample of the universe on the 12 smallest items. 6: on a check
+    draw of 1,080 worlds the outcomes follow the reference in level and slope (|z| < 3). 7,
+    separation, on that draw: the default reader's excess Brier loss is at least 0.012 with 6
+    past cases and 0.008 over all, and it is more than 0.10 from the reference on at least
+    30% of the items with 6 past cases; one slope on its log-odds, fitted on the same items,
+    removes at most 25% of that loss; E-code removes at least 50% with 5 past worlds and 90%
+    with 80 (means over ten pools); from pools whose kinds were dealt again it removes at
+    most 25%. 8: every rendering parses back to the record, in both forms and the four
+    development cover stories, and none shows the reference. 9: the two held-out cover
+    stories and the reversed family are refused. 10: a pool as experience parses back, and
+    each placebo changes what it says it changes and nothing else.
+  - **Run 2026-12-03 (build `pilot`, draw 20261204, 108 items, items SHA-256
+    7803739687eecb8e…; script SHA-256 27b12d3779063490…): all ten pass.** Bins 16, 16, 15,
+    15, 15, 15, 16; no relaxed bin. The reference equals the numerical integration to 8e-15
+    on every item, and the weighted sample on 12 (largest |z| 2.26). Check draw: level z
+    -0.33, slope z -0.54.
+    - **The default reader's gap.** Excess Brier loss 0.0153 over the check draw (irreducible
+      0.134): 0.0235 with 6 past cases, 0.0138 with 12, 0.0084 with 24. It is more than 0.10
+      from the reference on 50%, 28% and 21% of items, and 0.63 from it in log-odds on
+      average. On the 108 items of record: 0.0157, 0.0198 and 0.0114.
+    - **A slope does not repair it.** One slope on its evidence (best 1.24), or a slope and a
+      level on its log-odds, removes at most 9% of the loss. A slope for each kind removes
+      80%: 1.5 on korin evidence and 0.15 on velt evidence. The default reader gives a korin
+      report two thirds of its weight and a velt report between six and seven times its
+      weight.
+    - **A pool of past worlds does.** E-code removes 89% with 5 past worlds (74% to 96% over
+      ten pools), 97% with 20 (93% to 99%) and 99% with 80 (98% to 100%). The item alone
+      gives 22% (`in_item`: 9% with 6 past cases, 27% with 12, 47% with 24).
+    - **Which placebo is one.** With the outcomes of the new cases exchanged between worlds,
+      E-code still removes 95% (20 worlds) and 98% (80): what a pool teaches is in the
+      records, not in how the new cases ended. With the kinds dealt again it removes nothing
+      (-17% and -18%: slightly worse than the default reader).
+    - **Texts.** 864 renderings parse back; the longest item is 2,852 characters. A pool as
+      experience is about 1,100 characters a world (5 worlds 5,900; 20 worlds 21,800).
+  - **Not in it:** descriptors with a meaning of their own (§5.4's semantic prior with the
+    link absent, weak or strong); the table layout; a holdout (the reversed family is only
+    defined); the model's forecast inside an experience text. No model has seen an item.
+- **EXP-0102** — S3 headroom probe on EXP-0101's universe (design §8, towards Experiment 03).
+  The transport, model and call of EXP-0087 (Claude Opus 5.5 through the subscription,
+  headless, one fresh process per item, no tool, `--effort medium`, the roster definition).
+  An engineering measurement with no hypothesis and no verdict. EXP-0101 shows by code that
+  a reader with the model's measured defaults is 0.015 excess Brier from the reference, that
+  a slope cannot repair it and that a pool of past worlds can. Whether Experiment 03 has a
+  subject there depends on two things only the model can show: that left to itself it is
+  that default reader, and that told the universe it reaches the reference. Written here
+  before the first call:
+  - **Calls, 162, one sample each.** 54 fresh development items of EXP-0101 (draw 20261205,
+    six a cell). `ulm`: universe unstated, ledger then probability. `slm`: universe stated,
+    ledger then probability. `upm`: universe unstated, probability alone. The ledger is
+    EXP-0087's (its parser and line checks are imported) with one line for each number an
+    unstated item leaves open: for each type the dud prior, and the Beta prior given to a
+    rate. A reply gives F-self, F-code and, from the four open lines, the forecast that
+    follows from what it says it assumed ("own").
+  - **Rules, fixed now.** A reply whose probability cannot be read scores 0.5 and is counted;
+    a reply without a prior line, with a source left out or covered twice, a number outside
+    its range or an open line missing is not well formed and its probability is still
+    scored. Two numbers agree within 0.02 in log-odds; 0.10 is reported beside it. The stated
+    arm is **at the ceiling** by EXP-0082's rule against the reference (mean absolute
+    log-odds error below 0.10, 95th percentile below 0.30). The universe **has headroom for
+    Experiment 03** when the stated arm is at the ceiling, the unstated arm's excess Brier
+    loss against the reference is at least half the default reader's on the same items, and
+    the paired difference in absolute log-odds error, unstated less stated, has a 95%
+    bootstrap interval over items above zero.
+    (Added by the main session before the first call: the stated arm asks for heavier
+    arithmetic than any item of EXP-0087, so a lapse or two can keep it off the ceiling while
+    headroom exists. The rule stands as written and coded; the share of stated replies
+    within 0.02 of the reference is reported beside it and the reading says which it was.)
+  - **Reported without a rule.** Which reader each answer is nearest and within 0.02 of (the
+    reference, the default, `in_item`, smoothed and raw naive Bayes, the base rate); the
+    weights of the answers' log-odds on the base rate, the evidence, and what the default
+    reader adds for each kind (1, 1, 0, 0 is the reference; 1, 1, 1, 1 the default reader);
+    the open numbers named, and whether they give the answer; EXP-0087's five classes, with
+    the reference for the stated arm and the reply's own reading for the unstated one; ledger
+    less probability alone on the unstated items; by record length and by size; beside the
+    arms and by code, what E-code reaches on the same items with 5, 20 and 80 past worlds
+    (ten pools); tokens and seconds.
+  - **Form check.** The first 12 calls (for every arm, the first item of the shortest and of
+    the longest record, smallest and largest size) are read for form only (`formcheck`). If
+    fewer than 10 parse, the form's text may be changed once; the change is recorded here
+    with both hashes, every ledger call is asked again under a new id, and the first replies
+    are kept and reported.
+  - **Checked without a model, 2026-12-03** (`selftest`, all pass on the 54 items): the
+    universe's ledger in the stated form is read as sound and matches the universe; the
+    default reader's ledger is sound by its own open numbers and matches the default, and
+    where it is far from the reference it does not match the universe; a ledger that names
+    other numbers than it used is not sound; one number changed is seen; a missing open line
+    is seen; rounding to four digits shifts a ledger by 0.0006 log-odds at most. By code on
+    these 54 items: the default reader's excess Brier loss is 0.0134 (more than 0.10 off on
+    33%, 0.66 in log-odds on average); `in_item` removes 39% of it; E-code 73%, 97% and 99%
+    with 5, 20 and 80 past worlds. The scoring ran end to end on replies written by code,
+    with the dispatch root in a scratch folder.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 7d2eecc7a6834ded…; form text 7d8ffdedebb6f711…; fixed texts
+    4e021c491ac0e3c3…; calls file 47053c87b7786750…. Expected: 162 calls, about 0.75 million
+    tokens.
+  - **Form check, 2026-12-06 17:25 to 17:27: 12 of 12 replies parse** (its first attempt, on
+    2026-12-03, met the account's usage limit before any reply came). The form stands.
+  - **Run 2026-12-06 17:27 to 17:46: 162 of 162 answered.** No error, no canary failure, no
+    tool use, no unreadable probability; `claude-opus-5-5` throughout; the script as
+    registered. 662,810 tokens, $9.38 at list price.
+    - **The rule is met: the universe has headroom for Experiment 03.** The stated arm is at
+      the ceiling (mean absolute error in log-odds 0.0074, 95th percentile 0.0029; 52 of 54
+      answers within 0.02 of the reference; excess Brier 0.00008). The unstated arm's excess
+      Brier loss is 0.01338, which is 99.8% of the default reader's on the same items
+      (0.01341). Unstated less stated: +0.651 in absolute log-odds error [0.518, 0.792].
+    - **Left to itself the model is the default reader, and says so.** 52 of 54 unstated
+      ledger answers are within 0.02 of the default reader's forecast (mean distance 0.004);
+      the weights are 1.00 on the base rate, 1.00 on the evidence and 0.99 and 1.00 on what
+      the default reader adds for each type. All 54 ledgers name a dud prior of 0.5 for both
+      types and a Beta(1, 1) prior for every rate, and the answer follows from what is named
+      in 52. Asked for the probability alone it is the same reader in 46 of 54 and smoothed
+      naive Bayes with no dud in a few (excess Brier 0.01294). It is 0.66 log-odds from the
+      reference on average: 0.84, 0.65 and 0.49 with 6, 12 and 24 past cases.
+    - **Told the universe, it is exact,** Beta(0.5, 0.5) rates, Beta(6, 6) rates and a dud
+      share of 0.81 included: weights 1.00, 0.99, -0.01 and 0.01; every ledger names the
+      universe's numbers; two replies of 54 are off, each with a wrong line in its ledger.
+    - **The account, here too:** 108 of 108 ledgers well formed, F-code agreeing with F-self
+      in all (largest gap 0.006), 104 sound, and the other four wrong answers that the ledger
+      gives.
+    - **The bar for an experience arm, by code on these items:** a reader given 5 past
+      worlds removes 73% of the gap (ten pools), given 20 worlds 97%, given 80 worlds 99%.
+    - **Reading.** This is the benchmark Experiment 03 needs: the model's default costs 0.013
+      Brier, nothing in the item can tell it so, two sentences remove the whole of it, and
+      code shows a handful of past worlds would remove most of it. EXP-0105 puts those past
+      worlds before the model.
+- **EXP-0103** — S3-a environment and rendering, Level 1 with rates in words (design §8, "The
+  explanation probe", the judged test; decision 10). No model, no network; an engineering step
+  with no hypothesis and no verdict. In EXP-0080 every rate of a source is a stated number, so a
+  ledger line (EXP-0087) can be wrong in arithmetic only. Here a rate is said in a word of
+  frequency and the reader must judge the number, so a line can be wrong in judgement and the
+  ledger shows which number was taken.
+  - **Lexicon, ours by convention and cited to no paper.** Seven words, each a range of whole
+    percentages: almost never 1 to 6, rarely 7 to 20, sometimes 21 to 40, about half the time 41
+    to 59, often 60 to 79, usually 80 to 93, almost always 94 to 99. The ranges tile 1% to 99%
+    and mirror one another about one half. A rate is one whole percentage of its word's range,
+    every value equally likely, drawn independently of every other number; a source's word for
+    cases that end in the event is always the higher of its two.
+  - **Worlds.** Families F1 (independent sources) and F2 (a first source, pure relays of it,
+    and further sources of their own), sizes small (2 to 4 statements) and medium (8), four
+    prior levels of this environment's own (0.06, 0.22, 0.47, 0.79); the prior is a stated
+    number. One item per cell (prior level, size, replicate).
+  - **Three forms of one world,** which carry different information on purpose: `numbers` (the
+    drawn rates, EXP-0081's plain form verbatim; the control), `keyed` (the words, and a key
+    with each word's range and how a rate is drawn), `words` (the words alone; the open form).
+  - **Two references.** The posterior of the drawn rates (EXP-0080's), for `numbers`. The
+    posterior of a reader who knows the lexicon and not the drawn rates, for `keyed`, and for
+    `words` the forecast of one particular reader, ours. It is exact: with one report a source
+    each likelihood is linear in the source's rate and the rates are independent, so the middle
+    of a range stands in for the rate, and a pure relay adds nothing.
+  - **Rule forecasters, computed before any model reply:** a cautious reader of the words
+    (numbers 0.6 of the way from one half to the middle of each range), a bold one (the far end
+    of each range), and on the lexicon's middles EXP-0080's rules (prior alone, the double
+    counter, votes, the strongest statement).
+  - **Acceptance** fills seven bins of the lexicon reference's log-odds evenly over a family,
+    and reads the prior, the words and the reports only, never the drawn rates or the outcome.
+    The renderer of the two word forms is given the world without its drawn rates.
+  - **Pass conditions, in the script before the build of record.** (1) Counts. (2) Bins filled,
+    at most 5% of items with a relaxed bin. (3) The lexicon tiles and mirrors; every rate lies
+    in its word's range; the event word is always the higher; every word is used at least ten
+    times; no prior is round. (4) Both stored references are recomputed and the build is
+    reproducible. (5) The lexicon reference against two other derivations: a sum over every
+    combination of rates the words allow, on the items with at most two sources of their own
+    (to 1e-10), and the generator simulated forward on every item (no item beyond 4 standard
+    errors and 0.002, at least 500 matching draws each). (6) A pure relay adds nothing under
+    either reference. (7) Outcomes follow both references in level and slope (|z| below 3) on a
+    check draw of 1,600 items a family. (8) Separation on that draw: the two references more
+    than 0.10 log-odds apart on at least 50% of items; the cautious reader more than 0.10 from
+    the lexicon reference on at least 25%, the bold one on at least 10%, the double counter on
+    at least 35% of F2 items. (9) Every rendering, in three forms and four development cover
+    stories, parses back to its facts (for `keyed`, the key as well); a word form is given no
+    drawn rate and prints no percentage but the prior's and the key's; no reference is printed.
+    (10) The held-out cover stories are refused in every form. The four thresholds of (8) were
+    set in development, after a first development build in which a guessed 0.20 for the bold
+    reader stood at 0.19; nothing else of the conditions changed after that build.
+  - **Run 2026-12-03, build of record `pilot`** (draw 20261204, 96 items, 48 a family; items
+    SHA-256 4622d47557c57bac…): **all ten pass.** Six or seven items in every bin of each
+    family, none relaxed. 788 rates; each word used 74 to 150 times. The sum over every
+    combination of rates agrees with the lexicon reference to 2e-16 on 33 items, and the
+    simulated generator on all 96 (largest |z| 2.43, five beyond 2, at least 2,020 matching
+    draws an item). A pure relay adds nothing (138 relays, difference 0.0). Outcomes follow the
+    lexicon reference (level z 1.44 and -0.15, slope z 0.57 and 1.30, F1 and F2) and the
+    reference of the drawn rates (1.44 and -0.21; 0.34 and 1.37). A larger simulation in
+    development (3,200 accepted items a family, and 20,000 worlds a family with no acceptance)
+    had every |z| below 2. 1,152 renderings parse back; the longest is 2,441 characters.
+  - **What a word loses against the number** (check draw, 800 items a cell). The two references
+    lie 0.26 log-odds apart on small items and 0.41 on medium ones, on average (medians 0.17
+    and 0.32); more than 0.10 apart on 66% and 83% of items, more than 0.50 on 14% and 31%. The
+    excess Brier loss of the reader of the lexicon over the reader of the numbers is 0.0024 and
+    0.0053. By family and size: F1 0.30 and 0.47, F2 0.22 and 0.36.
+  - **Readers of the words** (the same draw): the cautious one is more than 0.10 in
+    probability from the lexicon reference on 41% of items (excess Brier 0.024 to 0.046 by
+    cell), the bold one on 21% (0.006 to 0.010), the double counter on 50% of F2 items.
+  - Script SHA-256 0ba4118b7c12e676…; fixed texts 887236f10e59cfe5…. Not in it: partial
+    copies, common causes and uninformative sources in words; a prior in words; a second key
+    whose ranges differ from ours; Level 2 records.
+- **EXP-0104** — S3-a, the judged test of the explanation probe: the ledger on items whose
+  rates are words (design §8, "The explanation probe"; decision 10; the owner, 2026-12-03, as
+  quoted under the block of numbers above). The transport, model and definition of EXP-0087
+  (Claude Opus 5.5 through the subscription, headless, one fresh process per item, no tool,
+  `--effort medium` on the command line). An engineering measurement with no hypothesis and no
+  verdict, on fresh development items of EXP-0103. 192 calls, about 0.55 million tokens.
+  Written here before the first call:
+  - **What is asked.** 48 items of EXP-0103 (draw 20261205: 24 of F1 and 24 of F2, half of them
+    small and half medium; 200 sources of their own and 71 relays), each in its three forms
+    with EXP-0087's ledger, ledger then probability: `numbers` (the drawn rates, EXP-0087's
+    Level 1 ask word for word), `keyed` (the words with their key), `words` (the words alone);
+    and the `words` form also for the probability alone. In the two word forms the ledger has
+    one more line, `WORDS`, for the one rate the reply took each word to stand for. One sample.
+  - **What a reply gives.** F-self, the probability written; F-code, what its own ledger
+    computes to; its table of words; and, by code, the item's reference under that table (the
+    item's structure with the reply's own numbers).
+  - **What a form's ledgers are held to.** `numbers`: the reference of the drawn rates.
+    `keyed`: the lexicon reference. `words`: the reference under the reply's own table, which
+    holds structure and arithmetic to account and leaves the judgement free.
+  - **Rules, fixed now.** A reply whose probability cannot be read scores 0.5 and is counted. A
+    reply that is not a ledger (EXP-0087's conditions), or in a word form has no usable `WORDS`
+    line (none; an entry that is not "word = rate"; a word of the item without a rate; a word
+    with two rates; a rate outside 0 to 1), is counted as not well formed and its probability
+    is still scored. Two probabilities agree within 0.02 in log-odds; 0.10 is reported beside
+    it. A form's ledgers **account for its answers** when at least 95% of replies are well
+    formed and F-code agrees with F-self in at least 95% of those; they **are right** when
+    F-code agrees with the form's target in at least 95% of the well-formed replies. **Asking
+    changes the answer** in the open form when the paired difference in absolute log-odds
+    distance from the lexicon reference, ledger less probability alone, has a 95% bootstrap
+    interval over items that excludes zero.
+  - **Reported without a rule.** The judgement: for each word the numbers the replies gave it
+    (median, quartiles, least and most, the commonest value and its share, how many lie inside
+    our range and at its middle), tables out of order, and tables wholly inside our ranges; in
+    the `keyed` form, whether the table is the middles of the key's ranges. The distance of the
+    answers from the lexicon reference and from the reference of the drawn rates, by form,
+    family and size. The weights the answers give the lexicon's terms (prior, evidence,
+    redundant mass). Each well-formed reply in one of EXP-0087's five classes. Lines exact and
+    right; ledgers with a group line; which readings a ledger matches (the drawn rates, the
+    lexicon, its own table). Paired contrasts on the same items: `keyed` less `numbers`, each
+    against its own reference; `words` less `keyed`, against the lexicon reference; the two
+    open arms against both references, and how far apart their answers are. Whether the table
+    named in the ledger call, and the median table over all ledger calls, gives the answer of
+    the probability-only call to the same item. Tokens and seconds.
+  - **What it cannot show.** Our lexicon is a convention: a reader who takes other numbers for
+    the words is not thereby wrong, so distance from the lexicon reference describes the
+    judgement and is not an error. F-code agreeing with F-self is needed for the answer to
+    have been reached by the account and is not enough. One model, one sample, development
+    items, Level 1, two families.
+  - **Form check.** The first 16 calls (for every form, arm and family, the first small and the
+    first medium item) are read for form only: `formcheck` prints whether each reply parses and
+    no score. If fewer than 14 parse, the form's text may be changed once; the change is
+    recorded here with both hashes, every ledger call is asked again under a new id, and the
+    first replies are kept and reported.
+  - **Checked without a model, 2026-12-03** (`selftest`, all pass on the 48 items): the true
+    ledger of each form, grouped or one line a source, is read as sound and matches its reading
+    (the drawn rates; the lexicon; for the open form a ledger under another table, which is
+    sound under that table and is not taken for the lexicon's); the double counter's ledger
+    under its own table is seen as a wrong answer that its ledger gives; an answer that leaves
+    its ledger, and lines that leave the table named, are seen; a reply without the `WORDS`
+    line or with a word left out is not well formed; the `WORDS` parser takes quotes, a
+    percentage and a closing full stop. The scoring ran end to end on replies written by code.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 at registration 84833b804ec99e4b…; form text d4348d50aaea9837…; fixed texts
+    37bd5eec6f9bd6fb…; calls file 4f1b21d2a65893ee… (from `prepare --dry`; `prepare` writes the
+    same file).
+  - **Form check, 2026-12-03 20:18 to 20:19: 16 of 16 replies parse.** The form's text stands.
+  - **Run 2026-12-03 from 20:19, stopped by the account's usage limit at 93 of 192; completed
+    2026-12-06 17:21 to 17:25: 192 of 192 answered.** No error in the end, no canary failure,
+    no tool use, no unreadable probability; `claude-opus-5-5` throughout; the script as
+    registered. 417,259 tokens, $4.50 at list price.
+    - **By the rules as registered.** `numbers`: 48 of 48 ledgers well formed, sound and
+      right; it accounts for its answers and is right. `keyed`: 31 of 48 well formed, so the
+      rule is not met; the 31 all compute to their answer, and 28 are right against the
+      lexicon reference. `words`: 40 of 48 well formed, so the rule is not met; the 40 all
+      compute to their answer and all 40 answers follow from the reply's own table. *Asking
+      changes the answer* in the open form: met. The ledger call's answers are farther from
+      our lexicon reference than the probability-only answers to the same items, by 0.111
+      [0.020, 0.224] in log-odds (0.51 against 0.40 on average); against the reference of the
+      drawn rates the difference is +0.075 [-0.019, +0.191].
+    - **The 25 replies that are not well formed are the parser's, not the model's.** 17 keyed
+      replies wrote their table in whole percentages ("rarely = 14"), which the parser takes
+      for a rate above 1; 8 open replies wrote "about half" for "about half the time".
+      **Exploratory, read after the replies were seen** (scratch `lenient104.py`: a table
+      whose every number is above 1 is read as percentages, and the shorter phrase is taken):
+      48 of 48 well formed in both forms; F-code agrees with F-self in all 96; every line is
+      right under the reply's own table (196 of 196, 204 of 204); every answer follows from
+      its own table. In `keyed`, 34 of 48 answers are within 0.02 of the lexicon reference;
+      the other 14 used a middle rounded to a whole percent (0.03 or 0.04 for 0.035, 0.70 for
+      0.695) and are at most 0.16 from it.
+    - **With a key the model takes the middle of each range,** which by linearity is the
+      right number: the commonest value for each word is our middle, in 13 to 21 of the tables
+      that use the word, and every value is inside its range. Answers: 0.024 from the lexicon
+      reference on average, median 0.0008. Weights 0.995 on the prior, 0.998 on the evidence,
+      0.005 on redundant mass.
+    - **Without a key, the judgement is in the open and the rest stays exact.** The numbers
+      the replies took (lenient read; the strict one gives the same medians): almost never
+      0.02 (17 of 33 tables), also 0.03 and 0.05; rarely 0.10 (27 of 31); sometimes 0.30 (26 of
+      34); about half the time 0.50 (35 of 35); often 0.70 and 0.60 (14 each); usually 0.80
+      (21) and 0.75 (12); almost always 0.95 (24 of 25). No table is out of order. The
+      answers are 0.51 log-odds from our lexicon reference on average (median 0.36) and 0.40
+      (0.32) when the probability alone is asked: that distance is the model's lexicon
+      against ours, which is a convention, and none of it is structure or arithmetic. A pure
+      relay gets no weight in words either.
+    - **The judgement is not the same from call to call.** A word takes two to four values
+      across the open ledger calls (often: 0.40, 0.60, 0.65, 0.70; usually: 0.75, 0.80). The
+      probability-only call to the same item gives the answer of the ledger call's table
+      within 0.02 on 28 of 48 items, within 0.10 on 33 (strict read: 24 and 29 of 40); the two
+      open arms' answers are 0.16 apart on average. With stated numbers two calls gave the
+      same answer to four decimals (EXP-0083).
+    - **Reading.** Where a rate is a word, the account still computes to the answer and now
+      shows what no check of arithmetic could: the number the model took the word to stand
+      for. Every bit of the distance from a reference then sits in that table. It is also
+      where sampling noise first appears in S3: the noise is in the reading of the word, not
+      in what is done with it. Not shown: whether the model's numbers for the words are good
+      ones (ours are a convention); a prior in words; dependence said in words of degree.
+      One model, one sample, 48 items, Level 1, two families.
+- **EXP-0105** — S3 probe for Experiment 03: can the model learn the two types of source from
+  experience? (design §8, Experiment 03, arm E and its yoked control; the owner, 2026-12-03 and
+  2026-12-06, as quoted above). The transport, model and call of EXP-0102. An engineering
+  probe with no hypothesis and no verdict, on development items, run because EXP-0102's rule
+  was met. Written here before the first call:
+  - **Items and calls.** EXP-0102's 54 items in their unstated form with the same ledger, so
+    that EXP-0102's arm without experience is the paired baseline and its stated arm the
+    ceiling. Before the item stands a block of past worlds of the same universe (EXP-0101's
+    `render_experience`: each world's record in tallies, the reports on its own new case, how
+    it ended). Four arms, one sample, `--effort medium`, 216 calls, about 2 million tokens.
+    **e05, e20:** 5 or 20 past worlds, the 5 being the first five of the 20. **x05, x20:** the
+    same worlds with the types dealt again over their sources (EXP-0101's placebo): the same
+    text but for the bracket after each source's name. Six pools of 20 worlds (draw 20261206),
+    the items dealt over them in turn; no pool world is an item.
+  - **Bars by code, on these items and pools, before any reply:** the default reader's excess
+    Brier loss is 0.01341. E-code given the same worlds removes 89% of it with 5 worlds and
+    98% with 20; given the dealt-again worlds it removes nothing with 20 (-2%) and is misled
+    with 5 (-84%: five worlds are few enough for a chance pattern in the brackets).
+  - **Rules, fixed now.** A reply whose probability cannot be read scores 0.5 and is counted;
+    EXP-0102's conditions say when a ledger is well formed. The model **learns from experience
+    at K worlds** when both paired differences in absolute log-odds error against the reference
+    have a 95% bootstrap interval over items below zero: the arm with the true pool less
+    EXP-0102's arm without experience, and the arm with the true pool less the arm with the
+    dealt-again pool.
+  - **Reported without a rule.** The share of the default reader's excess Brier loss each arm
+    removes, beside E-code's on the same items and pools; each arm's distance from E-code and
+    from the default reader; the dealt-again arm less the arm without experience (whether a
+    pool that teaches nothing does harm, as it does to E-code at 5 worlds); 20 worlds less 5;
+    the true arm less the stated arm; the open numbers named after experience (for each type
+    the dud prior and the Beta prior of a rate) beside the universe's (0 and 0.81; Beta(0.5,
+    0.5) and Beta(6, 6)); EXP-0087's classes with the reply's own reading as the target; by
+    pool and by record length; tokens and seconds.
+  - **What it cannot show.** One universe, one model, one sample, development items; the past
+    worlds are given whole and solved, which is the easiest form of experience (no forecast
+    of the model's own, no memory to write or read). A gain here says the model can read a
+    regularity off a handful of cases in its context, and the placebo says whether it read it
+    off what the cases show; it says nothing yet of a skill carried from one task to another.
+  - **Form check.** The first 12 calls (each arm on the first item of three pools) are read for
+    form only; the form stands if at least 10 parse.
+  - **Checked without a model, 2026-12-06** (`selftest`, all pass): 216 calls with unique
+    ids; an item's four arms share its pool and its item text, which is EXP-0102's prompt;
+    five worlds are the first five of twenty; the dealt-again pool differs from the true one
+    in the brackets only and keeps the count of each type; the experience text parses back;
+    pools are disjoint and hold no item; no reference in a prompt; E-code learns from the true
+    pools and not from the dealt-again ones.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 at registration 165b714ea085d1e0…; calls file 63ddf7fa3b373545….
+  - **Form check, 2026-12-06 17:47 to 17:49: 12 of 12 replies parse.** The form stands.
+  - **Run 2026-12-06 17:50 to 2026-12-07 02:42, in three stretches between stops at the
+    account's usage limit: 216 of 216 answered.** Nothing was scored or read before the last
+    reply was in. No canary failure, no tool use, no unreadable probability;
+    `claude-opus-5-5` throughout; the script as registered. 2,075,892 tokens, $22.89 at list
+    price (6,300 tokens a call with 5 worlds, 12,800 with 20).
+    - **The rule is met at 5 worlds and at 20: the model learns from experience, and from what
+      the experience shows.**
+
+      | Arm | Mean absolute log-odds error against the reference | Share of the default reader's excess Brier removed | E-code, same worlds | Less no experience | Less its dealt-again twin |
+      |---|---|---|---|---|---|
+      | No experience (EXP-0102) | 0.659 | 0% | | | |
+      | 5 past worlds | 0.372 | 38% | 89% | -0.286 [-0.395, -0.183] | -0.337 [-0.519, -0.174] |
+      | 20 past worlds | 0.203 | 91% | 98% | -0.456 [-0.571, -0.345] | -0.422 [-0.535, -0.312] |
+      | 5 worlds, types dealt again | 0.709 | -91% | -84% | +0.050 [-0.051, +0.161] | |
+      | 20 worlds, types dealt again | 0.624 | 5% | -2% | -0.034 [-0.065, -0.004] | |
+      | Universe stated (EXP-0102) | 0.007 | 99% | | | |
+
+    - **With 20 worlds the model is near the bar code sets,** in every pool (80 to 99% of the
+      gap removed, against 95 to 100% for E-code) and at every record length (93%, 87%, 94%
+      with 6, 12 and 24 past cases). It is 0.15 log-odds from E-code on average, and still
+      0.195 [0.133, 0.266] worse than being told the universe in a few sentences.
+    - **With 5 worlds it learns less than code does, and unevenly:** 38% against 89%, and by
+      pool 71%, 98%, 13%, 91%, -18% and 90% where E-code has 78 to 97% in all six. Twenty
+      worlds are better than five by 0.170 [0.077, 0.271].
+    - **The dealt-again worlds teach nothing, and the model learns nothing from them.** With
+      20 it stays the default reader (0.08 from it; the gap moves by 5%). With 5 it is misled
+      as E-code is (-91% against -84%), most of it in one pool and on records of 6 cases:
+      five worlds are few enough for a chance pattern in the brackets, and the model reads
+      the pattern.
+    - **It says what it learned.** After 20 true worlds the ledgers name, for a velt source, a
+      dud prior of 0.7 to 1.0 in 47 of 54 replies (the universe has 0.81; without experience
+      all 54 said 0.5), and for a korin source one of 0.3 or less, or none, in 48 (the universe has 0);
+      for a korin rate Beta(0.5, 0.5) in 35 (the universe's) and Beta(1, 1) in 12; for a velt
+      rate Beta(2, 2) in 26, Beta(1, 1) in 21 and Beta(3, 3) or more in 5 (the universe has
+      Beta(6, 6)). After 20 dealt-again worlds every reply keeps Beta(1, 1) for both types and
+      names dud priors between 0.3 and 0.65 for both. F-code agrees with F-self in all 216
+      ledgers, and the answer follows from the numbers named in 198 of the 203 whose numbers
+      can be used.
+    - **Reading.** Shown twenty solved cases of a universe it has never been told about, the
+      model works out which type of source to trust and by how much, closes nine tenths of
+      what its defaults cost it, and writes down what it concluded; shown the same cases with
+      the labels shuffled, it concludes nothing. Shown five, it learns less than the cases
+      hold. This is the first evidence in S3 of learning at inference time, and it passes the
+      control that published memory gains mostly fail (design §3.2). It is the easiest form
+      of experience: whole solved cases, in the context, for one regularity. Not asked: a
+      lesson written down and carried to other items (arm G), the model's own forecasts as
+      the experience, held-out items, the link reversed, a second model.
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second

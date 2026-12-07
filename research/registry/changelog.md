@@ -14,6 +14,89 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** experiment registry; roadmap (S1's student is H, F3 dropped; S1's report
   next).
 
+## 2026-12-07 — S3 on all fronts: the model learns from experience (EXP-0105); a forecast with its ledger on real releases; views; words; the prospective forecasts made
+
+- **Owner, 2026-12-03**, by voice note as transcribed: "我就是说 S 三，那我们 S 三，呃，下一步该做什么？我，你是说这个前瞻封存，呃，可以先做啊，但是，嗯，可以可以同时做啊，然后其他的东西都都一起推进，我们尽量早点呃推进快一点，我觉得现在进度有点慢。"
+  Read as: the prospective seal is approved (S3 plan §16, decision 5, its first half), and the
+  revision after S3-a and the explanation work go ahead beside it (decisions 9 and 10). The
+  freeze, what is held out and the pull of ForecastBench's files are not taken as settled by
+  it. The account's usage limit stopped the work four times between 2026-12-03 and 12-07; each
+  time the owner said to go on ("继续跑吧", "继续", "继续吧").
+- **How it was done.** Three builds with no model ran at once as subagents of this session and
+  were checked and registered by it (EXP-0100; EXP-0101 and 0102; EXP-0103 and 0104); this
+  session built and ran the prospective track (EXP-0088, EXP-0089) and the probe of experience
+  (EXP-0105). S3 holds EXP-0100 to 0119 from now.
+- **EXP-0100, twelve views of the same facts (288 calls): nothing moves an exact answer.** A
+  table of symbols, a list, a note in paragraphs under two templates, and eight perturbed
+  notes (the strongest statement first or last, a statement repeated and declared the same
+  report, a requester's uninformed guess, a tone assigned by lot): every view's largest error
+  is 0.0012 log-odds and 22 of 24 items have one answer in all twelve. By the registered rule
+  Experiment 02 keeps only the cues in their undeclared forms.
+- **EXP-0103 and EXP-0104, rates in words (192 calls): the account holds, and shows the
+  judgement.** With a key the model takes the middle of each word's range. Without one it
+  takes round numbers (rarely 0.10, usually 0.80 or 0.75, often 0.70 or 0.60), the ledger
+  computes to the answer in every well-formed reply, and the whole distance from a reference
+  sits in that table of words. The numbers change from call to call: the probability-only
+  answer to an item matches the ledger call's table on 28 of 48. That is the first sampling
+  noise S3 has found, and it is in the reading of a word. (By the rules as registered two
+  forms fail on well-formedness: 25 replies wrote their table in whole percentages or
+  shortened a phrase, which the parser did not take; read leniently, all 96 are well formed.)
+- **EXP-0088, a forecast with its ledger on 172 real releases (344 calls, S2's clean quarter,
+  outcomes known and after the model's cutoff).** Asking for a ledger in place of the
+  rationale costs nothing and changes neither the forecast nor its accuracy (readout less A1's
+  on revenue -0.001 [-0.008, +0.006]). But the account does not compute to the answer as it
+  did on generated items: F-code is within 5 points of F-self in 53 to 70% of ledgers
+  (correlation 0.97), and the ledgers lean further than the answers. Told to compute the
+  answer from the ledger, the model does, and forecasts no better. The account does take the
+  forecast apart: the stated base rates are below what happened on every question and alone
+  are little better than a coin; the evidence lines point the right way in 61 to 68% of lines.
+- **A1's probabilities on that quarter are too low and too near one half** (exploratory; it
+  sets the maps of EXP-0089): slopes of 1.44 to 1.84 for the outcome's log-odds on the
+  forecast's; a recalibration lowers Brier from 0.171 to 0.159 on revenue by leave-one-out; the
+  mean of two runs gains 0.0004.
+- **EXP-0101, a universe with something to learn (no model):** sources of two types named by
+  an invented word, one sharp and never a dud, one weak and mostly duds. The reader with the
+  model's measured defaults is 0.015 excess Brier from the reference; one slope removes at most
+  9% of that; a reader given 5 past worlds removes 89% and given 20, 97%. A finding for the
+  design of Experiment 03: exchanging outcomes between past worlds is not a placebo there (the
+  lesson is in the records; 98% is still removed), and dealing the types again is.
+- **EXP-0102, headroom there (162 calls): the rule is met.** Left to itself the model is that
+  default reader (52 of 54 answers within 0.02 of it; every ledger names a dud prior of 0.5
+  and uniform rates for both types) and is 0.66 log-odds from the reference; told the
+  universe in a few sentences it is exact (52 of 54).
+- **EXP-0105, experience (216 calls): the model learns from it, and from what it shows.**
+  With 20 solved past worlds before the item it removes 91% of what its defaults cost it
+  (code given the same worlds: 98%); with 5 worlds 38% (code: 89%), unevenly by pool. With
+  the types dealt again over the same worlds it learns nothing from 20 and is misled by 5,
+  as code is. Both registered contrasts are below zero at both sizes (20 worlds: -0.456
+  [-0.571, -0.345] against no experience, -0.422 [-0.535, -0.312] against the dealt-again
+  twin). Its ledger names what it learned: a dud prior of 0.7 to 1.0 for the weak type in 47
+  of 54 replies, where the universe has 0.81. This is S3's first evidence of learning at
+  inference time, with the control that takes the lesson out.
+- **EXP-0089, the prospective forecasts, are made and wait to be sealed:** on the 172 October
+  and November releases whose A1 S2 sealed, 404 calls: a second sample of A1, the forecast with
+  its account, and the complement questions on 60. Maps fixed before any outcome (a
+  recalibration, a stretch, the mean of two samples, the ledger's evidence under a base rate
+  by code, and A1 made coherent) and seven predictions with their signs. Read at sealing: two
+  runs of A1 differ by 0.035 on average; the account is as loose as on the clean quarter
+  (within 5 points of its answer in 59 to 74% of ledgers); and yes and its complement do not
+  sum to one, off by 0.09 to 0.12 on average and below one by 0.08 on operating margin and net
+  income: the model gives too little to whichever side it is asked about. No company of the
+  sample has reported again. **Sealed on 2026-12-07** on the owner's word ("好的，继续做吧", answering "可以提交并推送吗？"): the
+  manifest of hashes (`research/registry/seals/exp0089_manifest.json`) is committed and pushed
+  with this entry, after a fresh EDGAR check that dropped no company. The procedure is
+  EXP-0048's, so the joint seal with EXP-0001 and S2's arm that the owner asked for on
+  2026-12-06 can list it as it stands.
+- **Not done:** the counterfactual test proposed on 2026-12-01. On generated items the model is
+  exact, so a changed report moves the answer by the line's ratio by construction; EXP-0088
+  and EXP-0104 are the tests of an account that could fail.
+- **What it affects.** S3 only, and it reads S2's clean-quarter and prospective files without
+  writing any. Registry: EXP-0088, 0089, 0100 to 0104; README rows; the S3 plan (v1.5: header,
+  decisions 5, 8, 9, 10, §15). All of S3 to date: 3,012 calls, 21.1 million tokens, $218 at
+  list price; the 1,606 calls since 2026-12-03 met the account's 5-hour limit four times.
+  Committed and pushed on 2026-12-07: S3's own files and hunks since the sub-study began on
+  2026-11-27, and nothing of S1's or S2's.
+
 ## 2026-12-06 — Owner decides the programme review: section R as the first factorial test bed; EXP-0001 drafted now with Opus; labelling time given
 
 - **What:** the owner chose option (a) on each of the review's open questions ("都是a"):
@@ -72,6 +155,59 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Owner, same day:** Sonnet 5.5 for rewrites and translations; tables kept as they are, but
   checked for identifying content of their own ("对表格要保持原样吧，但是要注意表格上有没有什么特殊信
   息啊"); commit ("其他的可以交替", read as 提交).
+
+## 2026-12-01 — S3: the model can account for its probability (EXP-0087); the owner's aim for S3 in his words
+
+- **Owner, 2026-12-01**, by voice note as transcribed: "我们这不是在 S 瑞吗？我们想去看它能不能够很好的预测系，呃，并且给出 P 的解释。"
+  S3's aim as he puts it has two halves: the model forecasts well, and it explains its
+  probability. The brief (`docs/proposal/s3_v0.1.md`) does not ask for the second; it is taken
+  in as a question of S3. To the proposal of a probe of it, about 450 calls and 1.5 million
+  tokens: "好的我同意开始做吧".
+- **A mis-hearing, for the record.** An earlier dictated question the same day reached this
+  session as about "S 二", and a review of S2 was given in answer; then "我们现在跑 exp 四十七" was
+  taken as S2's EXP-0047. This session ran nothing of S2 and changed none of its files:
+  EXP-0047 had been run by S2's session earlier that day, which a diff of its registry section and
+  the folders on the drive showed before any call was made.
+- **EXP-0087, the explanation probe** (384 calls to Claude Opus 5.5, 1,537,487 tokens, $21.72 at
+  list price, 47 minutes; rules in the registry before the first call; a form check of 32 calls
+  first, all of which parsed). The items that EXP-0083 and EXP-0085 asked for a probability
+  alone are asked for it with a ledger code can check: the prior, and for each source or group
+  of sources the probability of its reports under each outcome. A reply gives F-self (the
+  probability written), F-code (what its own ledger computes to) and the reference.
+  - All 330 ledgers are well formed, and all compute to their answer (largest gap 0.0018
+    log-odds). 319 are sound. The other 11 are wrong answers whose ledger computes to the same
+    wrong number, with the slip in a line that can be pointed to. No reply has an account and
+    an answer that part.
+  - The dependence is in the account: relays on their first source's line with that source's
+    own numbers, the readers of a common cause on one line with the mixture. No ledger counts a
+    dependent source alone.
+  - Asking for the ledger costs about a quarter more tokens and makes lapses rarer: at effort
+    low, 5 of 108 replies off by more than 0.02 against 18 of 108 probability-only (paired
+    difference -0.038 [-0.081, -0.005] and -0.039 [-0.082, -0.007]); at medium none of 54
+    against 3 of 108. Writing the probability before or after the ledger makes no difference.
+    At Level 1 the rule is not met: two of 15 partial-copy ledgers are off where no
+    probability-only reply was.
+  - Where the item leaves a number open (universe unstated, family F4), every one of 54 ledgers
+    names the dud prior it assumed, 0.50, and that number gives the answers of other calls that
+    were not asked for it (52 of 54 of EXP-0085's, 26 of 27 of today's). In a free explanation
+    26 of 27 replies name it too; ten mark it as an assumption, ten say it as something they
+    did, six state it as part of the model. The registered pattern for this found 17 of 27; the
+    hand reading, against a rubric written first, is the better count and both are reported.
+  - Not shown: that the answer is reached by way of the account (agreement is needed for that
+    and is not enough), and anything about items whose likelihoods are neither stated nor
+    countable, which is every real forecast.
+- **Design, v1.4** (`research/design/substudy_s3_probabilistic_forecasting.md`; the Chinese
+  reading copy follows it). The owner's aim in the header; step 8 of S3-a; a subsection of §8
+  on the probe; §13's table (S3-a now 1,406 calls, 4.6 million tokens, $61; a ledger adds about
+  a quarter to a call); two open questions (§18); and **decision 10**, the owner's to take:
+  explanation as a question of S3 beside the brief's five; the ledger as how S3 asks for a
+  forecast wherever an item can carry one; a line for each thing an item leaves open; and three
+  further tests in order of cost (a counterfactual one, a judged one on items whose rates are
+  described and not stated, a prospective one in which every sealed forecast carries its
+  ledger). Decision 9 (the revision after S3-a) and the freeze are still open.
+- **What it affects.** S3 only. `research/experiments/README.md` has the script's row;
+  `01_roadmap.md` has decision 17. Nothing is committed. All of S3 to date: 1,406 calls,
+  4,582,583 tokens, $60.80 at list price, no usage limit met.
 
 ## 2026-12-01 — S2 wave 3, phase 0 begun: noise engine (EXP-0064), local round trip (EXP-0063)
 
@@ -214,6 +350,139 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** experiment registry (EXP-0059 verdict, EXP-0072, EXP-0073);
   `exp0072_s1f_main_readout.py`, `exp0073_s1f_room_f2.py`; experiments README; roadmap (S1 row).
 
+## 2026-11-29 — S3: Opus 5.5 only (owner); first model calls: Level 1 is at the ceiling (EXP-0083); Level 2 built and probed (EXP-0084, EXP-0085)
+
+- **Owner's decision (2026-11-29, verbatim):** "使用opus模型". It settles decision 3 of the S3
+  draft: Claude Opus 5.5 only, no second Claude rung; the Sonnet arms the draft had are dropped.
+  Read together with the transport decision of the same day ("不使用api key 使用claude进行") as
+  leave to start S3-a's engineering measurements on Opus 5.5 before the freeze; that reading
+  was told to the owner when the first run started. The freeze, the held-out sets, the pacing
+  of the allowance, the prospective seal and the second model family are still his to decide.
+  No confirmatory experiment is registered or run.
+- **Rule texts amended on those two instructions:** AGENTS.md rule 7 and methodology §2 each
+  gained a sentence for S3 (Opus 5.5 only, headless, no key, the roster definition and
+  `roster-claude-opus-5-5-low.md`). The new definition is the roster's with `effort: low`.
+- **EXP-0083, transport check and headroom probe (370 calls):** every call came back with its
+  canary and no tool; the model served was `claude-opus-5-5`. A call carries more harness
+  context than EXP-0027 recorded (an environment block as well as the date, the knowledge
+  cutoff and the account's e-mail address). A short item costs about 2,000 tokens, of which
+  about 430 are output and nearly all of those hidden reasoning, and takes 9 to 10 seconds; no
+  token is read from cache. On 60 fresh Level 1 items in the plain form, two samples each:
+  **239 of 240 probability replies are the exact posterior to four decimals**, the two samples
+  of an item are identical, the weights on prior and evidence are 1.000 and on redundant mass
+  and uninformative votes 0.000, and every family is at the ceiling by the rule fixed before
+  the run. In the odds format 118 of 120 replies are right and two are off by exactly a factor
+  of 2 and of 3; the elicitation rule is met by its first clause, which any difference at all
+  would have met once repeats turned out identical, so the result rests on those two replies
+  (chance gives it with probability 0.11).
+- **What it means for the plan (design §17, first case):** for this model a Level 1 item in the
+  plain form is a calculation done right, relays, a common cause and 16 statements included.
+  There is no noise to average and nothing for an intervention to repair there. Experiment 01
+  as drafted has lost its subject in that cell.
+- **EXP-0084, Level 2 worlds, no model:** the rates are not stated; a record of 10, 40 or 160
+  past cases and the new reports. The reference is the posterior predictive under the universe
+  the worlds are drawn from, checked against a numerical integration on every item (3e-9) and
+  against a weighted sample of the universe. 108 development items, all nine registered checks
+  pass. During development the share of duds was raised from 0.62 to 0.78 and a largest size
+  added, because the forecaster that ignores duds was too close to the reference to be told
+  from it; even so it separates on about a fifth of the items built for it.
+- **EXP-0085, second probe (652 calls), its first step: effort is set by the CLI flag, not by
+  the definition.** On ten large Level 1 items a call billed 457 output tokens with `--effort
+  low` and 2,928 with `--effort max`, and 593 and 615 under the low and the high definition
+  with no flag. Claude Code's documentation gives the effort field of a definition as applying
+  when a subagent is active and is silent on a session started with `--agent`; it gives
+  `medium` as the default for Opus 5.5. So both arms of EXP-0083 ran at the default, and so do
+  the headless calls of S2, whose definitions say `high`: **for S2's sessions to note**, since
+  methodology §2's "effort pinned at `high`" describes those definitions and not what ran.
+  AGENTS.md rule 7 and methodology §2 now say that S3 names effort on the command line. The
+  probe's arm at effort low was amended to pass the flag before any of its calls was made.
+  With `--effort medium` and `--effort high` the same items billed 596 and 690: the default is
+  medium.
+- **EXP-0085, the rest (run to 2026-11-30 00:26; 652 of 652 answered): the ceiling holds in
+  every Level 1 form and at Level 2.** Level 1 with the dependence left to an attribution, and
+  with partial copies: exact at `--effort low` and at the default (175 of 180 replies are the
+  posterior to four decimals; none is nearer the double counter). Level 2 with the record as
+  tallies and the universe stated, at the default effort: every item's answer is nearest the
+  reference, 105 of 108 replies within 0.02 log-odds of it, weights 1.000 on base rate and
+  evidence. The model applies the rule of succession and weighs "dud or not" by the ratio of
+  Beta functions, with up to 160 cases and 16 sources.
+- **What moves the answer off is of two kinds, and neither is a distortion.** (1) Lapses:
+  replies more than 0.02 log-odds from the reference are 3 of 108 at the default effort with
+  tallies, 18 of 108 at `--effort low` and 16 of 108 when the record is a table to be counted.
+  By code they are a step left out (the share of events not updated from the record), a raw
+  share in place of a smoothed one, a whole factor lost, or a small drift on the items with
+  most sources. (2) Defaults for what the item does not say: with the universe unstated the
+  model takes a uniform prior for a rate, which is this universe's, and even odds that a
+  source is a dud, where the universe has 0.78; its answers there are the reference recomputed
+  at one half (mean distance 0.003 log-odds, against 0.197 from the reference). That second
+  gap is what no newcomer can know, and the one thing found so far that experience could
+  teach.
+- **What it costs:** 1,022 calls in all on 2026-11-29 and 30, 3.05 million tokens, $39 at list
+  price, no usage limit met. A Level 2 item costs 2,900 to 6,700 tokens and 16 to 35 seconds.
+  The second probe was about 650 calls where the owner had been told of about 370; the report
+  to him says so.
+- **EXP-0086, no model:** the evidence form of arm F for Level 2 (the model writes the
+  tallies, code computes) with its parser and solver; self-test passes on EXP-0084's items.
+- **The S3 draft is v1.3** (2026-11-30, not frozen): S3-a's results are in it, with a proposed
+  revision for the owner. Level 1 becomes the sentinel set; Experiment 01 is redrawn around
+  lapses and what removes them (more effort, a checklist, the form with code, a second
+  sample); Experiment 02 waits on a small probe of whether any rendering moves an exact
+  answer; Experiment 03's benchmark becomes a universe that the default reader gets wrong and
+  a single slope cannot repair. A prototype of such a universe (two classes of source; not for
+  the record) puts the default reader 0.013 to 0.017 Brier from the reference at 10 past
+  cases, none of it removed by one slope and 97% by a weight per class.
+- **Literature:** streams 15a to 15c (84 rows) are merged into `matrix.csv`, and `gaps.md` has
+  their section.
+
+## 2026-11-29 — S3: no API key, Claude through the subscription (owner); S3-a's steps without a model (EXP-0080 to 0082)
+
+- **Owner's decision (2026-11-29, verbatim):** "不使用api key 使用claude进行". It settles decision 2
+  of the S3 draft, against the draft's recommendation of an API key: S3 runs on Claude through
+  the subscription, on S2's isolated headless transport (EXP-0027), one fresh process per item,
+  no tool. The draft is now v1.1 and is not frozen: its scope, what is held out, the models,
+  the rule-7 sentence with two effort-low definitions, the prospective seal and the second
+  model family are still the owner's to decide (roadmap decisions 12 to 15).
+- **What follows from it** (S3 draft §12, §13): results are "Claude Code subagent, no tools"
+  results (methodology §10); the allowance, shared with S1's and S2's sessions, is S3's scarce
+  resource; no batch, no caching control, one vendor; the tool arm is the two-step protocol. The
+  pilot is the core version of Experiment 03: about 16,500 calls and about 77 million tokens at
+  planning figures, nearly seven times S2's largest run. The sentinel is cut to five samples and
+  eight runs, the prospective seal to two further samples. Proposed pacing: at most 1,500 calls
+  a day until S3-a has measured what a call costs against the allowance, and never during an S2
+  dated run or WP5's seal. What the allowance charges for (the harness's own prompt is in every
+  call) is the first thing S3-a measures.
+- **EXP-0080, run the same day, no model and no network:** environment v0, the first step of
+  S3-a. Level 1 worlds of the four development families as structured records with the exact
+  posterior, the terms of the response-function regression and four rule forecasters; 240
+  development items, 60 per family, posterior bins balanced over each family. Its pass
+  conditions were entered in the registry before the build of record, and all seven hold (the
+  closed form against Monte Carlo; outcomes follow posteriors under acceptance by bin; a rebuild
+  is byte-identical; the independent-evidence forecaster is more than 0.10 from the posterior on
+  64% of pure-relay items and 26% of common-cause items). It replaces the ad hoc prototype of
+  2026-11-27. One design change came out of it: bins are balanced over a family, not inside a
+  cell, since a cell of low prior and few statements cannot reach a high posterior.
+- **EXP-0081 and EXP-0082, the same day, no model:** the renderer (rendering R1 in three forms
+  of dependence, four development cover stories and two held-out ones fixed now and refused
+  outside a confirmatory run; 1,800 renderings of the pilot items parse back to their stated
+  facts and the same posterior) and the scoring code (self-test passes; the sizing simulation
+  as a script). The scripted sizing replaces the ad hoc one of 2026-11-27 and changes its
+  numbers: on 24,000 worlds of EXP-0080 the simulated forecaster's excess Brier loss is 0.017,
+  not 0.035, and scoring against the posterior saves a factor of 5 to 90 over scoring against
+  outcomes, not 3 to 15. With two samples per item, 240 to 300 items detect a large repair (68
+  items needed) or a repair near the ceiling (192) and not a small one (555) or a change in
+  noise alone (827); those are read from the evidence weights and from the within-item
+  variance. Experiment 01 has 450 item-forms, not 480: the 15 partial copies have the formal
+  form only. One limit of the renderer is recorded in the registry: for the common-cause family
+  the three forms differ only in a summary sentence.
+- **Why steps ran before the freeze:** they call no model and pull nothing, as S2's EXP-0020
+  did on the day S2 was drafted. No model is called for S3 before the plan is frozen.
+- **Assets affected:** the S3 design file and its Chinese reading copy (v1.1); roadmap (S3 row,
+  decisions 13 and 14); experiment registry (EXP-0080; the block note);
+  the three scripts `research/experiments/exp0080_s3a_env_v0.py`, `exp0081_s3a_render_v0.py`
+  and `exp0082_s3a_score_v0.py` and their README rows; outputs on the drive under `s3/exp0080/`,
+  `s3/exp0081/` and `s3/exp0082/`. AGENTS.md and the methodology are unchanged: the S3 sentence for rule 7 is
+  proposed in the draft's §14 and waits for the freeze.
+
 ## 2026-11-29 — S2: clean-stage collection nearly done; hand-checked years (EXP-0062)
 
 - **What:** scheduled runs of 2026-11-27 to 29 sent 75 requests (63 full, 12 empty), all
@@ -224,6 +493,70 @@ Newest first. What changed, why, on what evidence, and what it affects.
   CFO commentary only. 258 requests left: 15 clean (IR companies, source change only), 184 next,
   59 old. EXP-0047 runs after the 2026-11-30 batch.
 - **Assets affected:** experiment registry (EXP-0060 aliases, EXP-0062); call documents.
+
+## 2026-11-27 — Sub-study S3 drafted: the LLM as a probabilistic information processor
+
+- **What:** a third sub-study, drafted in
+  `research/design/substudy_s3_probabilistic_forecasting.md` and not approved. The owner's brief
+  of 2026-11-27 is kept verbatim in `docs/proposal/s3_v0.1.md`. S3 asks how far a commercial
+  model's probability is from the best one achievable on the same information, what kind of
+  mistake the gap is, and which inference-time methods close it at equal cost on tasks they were
+  not built on. Its instrument is a generated world with a known posterior: four development
+  families (independent sources, copies, common cause, uninformative sources), three held out
+  (a Gaussian threshold, a regime chain, a reversal of a development regularity), three levels
+  (known, learnable, partially observable), renderings that carry the same information by
+  construction, and a prospective track. The pilot is S3-a (feasibility and headroom) and three
+  experiments: Bayesian updating with the dependence stated formally, in words or by provenance
+  only; representation invariance; and instructions, examples and experience, with every learned
+  artefact built in ten development pools.
+- **Why:** the owner's request. S2 cannot say what a perfect reader would score, has 30 to 197
+  clean episodes per experiment, and cannot yet run a learning loop without look-ahead.
+- **Literature:** three new streams, `research/literature/streams/15a_probabilistic_reasoning`,
+  `15b_forecasting_evaluation` and `15c_inference_time_learning`, each with its CSV: 84 rows
+  checked against their sources on 2026-11-27 and 21 notes in `papers/`. Not merged into
+  `matrix.csv` or `gaps.md`. The pass changed the draft in six places. (1) For a thinking model,
+  Bayes on a few independent signals given in numbers is at the ceiling in published work, so
+  that cell is the control, and the subject is dependence described in language, which no
+  benchmark with an exact posterior covers. (2) Order, repetition and a requester's note are the
+  perturbations with large published effects; cover story gave nulls. (3) Published gains of
+  experience memories mostly fail their controls (one pool in ten; beaten by filler of the same
+  length; matched by a 15-token instruction), and a lesson written after a chance failure
+  carried the chance forward in 11.6% of next decisions in a registered study, though not for
+  Claude Opus 5.5 or Sonnet 5.5; so Experiment 03 resamples the pool and adds filler, an empty
+  scaffold, one-line instructions, yoked outcomes and a planted directive. (4) H7 is answered in
+  direction (a one-parameter recalibration is worth about 0.005 Brier and cannot add
+  discrimination) and is measured, not tested. (5) ForecastBench's fortnightly question sets (CC
+  BY-SA 4.0) are proposed as the second prospective source, answered from a packet built by code.
+  (6) The drift monitor follows the detection literature: 30 items, ten samples, before and
+  after every batch.
+- **Spot check:** a fresh reviewer re-opened eight sources (BNqMark, the experience-memory
+  re-evaluation, the lessons-and-luck study, ForecastBench with its live site and repository,
+  the AIA report, the BIN paper, and two triaged papers) for 24 figures the draft uses. 23 were
+  supported. One denominator was wrong and is corrected: BNqMark's raw accuracies are on the
+  queries that fit each model's context, not on all 434. Four qualifications were taken into
+  the draft and into the syntheses of 15a and 15b: the order effect of 1.00 against 0.20 is one
+  scenario of three, with per-item questions about likelihoods; the grouping instruction worked
+  for GPT-5.5 and not for two small models; only a supervisor that fetches nothing loses to the
+  mean of the forecasts it reads; and other entrants' ForecastBench forecasts were in the
+  repository for one round only, so a paired comparison with them is not yet assured.
+- **Evidence of our own (provisional, ad hoc runs of 2026-11-27 kept on the drive under
+  `s3/draft_2026-11-27/`, to be re-run by script in S3-a):** scoring against the known posterior
+  needs 3 to 15 times fewer items than scoring against outcomes (planning value 240 to 300 items
+  per experiment); the copies family separates a double counter from Bayes on 41% of items, and
+  the common-cause family only when drawn in its saturating regime (excess Brier 0.0015 as first
+  drawn, 0.016 there). API facts (no sampling parameters on current Claude models; reasoning
+  cannot be switched off on Opus 5.5; prices) are from the reference bundled with Claude Code,
+  cached 2026-11-03.
+- **Proposed, not applied:** an S3 clause in AGENTS.md rule 7 (commercial part reopened for S3;
+  effort variants of the roster definitions, or bare API calls if the owner provides a key);
+  "or generated at random by code from a known process" in the methodology's definition of
+  clean; three lines for methodology §10.
+- **Assets affected:** roadmap (status table; open decisions 12 to 15); experiment registry
+  (EXP-0080 to EXP-0089 held for S3); new files: the brief, the design file, the three streams,
+  their CSVs and 21 notes. A Chinese reading copy of the design sits beside it and stays out of
+  git (`.git/info/exclude`), as S2's does. Nothing of S1's or S2's is touched. No hypothesis is
+  pre-registered, no model has been called for S3, nothing has been pulled and no agent
+  definition has been created.
 
 ## 2026-11-27 — S1: R1.7 kept in-family; full GSM8K training split for general data; main experiment drafted
 

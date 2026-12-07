@@ -49,6 +49,18 @@ change.
   created in S2-a: the same pinned model IDs, effort and tool ban, a system prompt that allows
   recall. Every call whose answer is scored as the model's own judgement still uses the roster
   definitions.
+- **Sub-study S3** (owner, 2026-11-29: "不使用api key 使用claude进行" and "使用opus模型"): the
+  commercial part is reopened for S3, on Claude Opus 5.5 only, with no API key, headless from a
+  script on EXP-0027's isolated transport. S3 uses the roster definition and
+  `.claude/agents/roster-claude-opus-5-5-low.md`, which differs from it in the effort line only.
+  In a headless call that line does not set effort (EXP-0085: the two definitions billed the
+  same output tokens, and the CLI's `--effort` flag changed them sixfold), so S3 names effort
+  on the command line, and a call without the flag runs at the CLI's default, which Claude
+  Code's documentation gives as `medium` for this model. "Effort pinned at `high`" above is
+  what that documentation describes for a subagent started inside a session; for headless
+  calls through EXP-0027's `one`, S2's among them, it describes the definition, not what ran.
+  S3's items are generated, so the roster prompt's "answer only from the text in the message" is
+  what is wanted. Its results are "Claude Code subagent, no tools" results (§10).
 
 ## 3. Contamination labels
 

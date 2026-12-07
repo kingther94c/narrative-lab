@@ -58,7 +58,12 @@ The reasoning behind the research rules is in
    no-tool definitions `s2-recall-claude-*.md` (methodology §2). For S2, the same definitions may
    also be run headless from a script, one fresh process per item
    (`claude -p --agent <definition> --tools ""`), which offers the model no tool at all and keeps
-   the items out of the session (changelog, 2026-11-21).
+   the items out of the session (changelog, 2026-11-21). Sub-study S3 calls Claude Opus 5.5 the
+   same headless way and with no API key, through the roster definition and an effort-low
+   variant that differs from it in the effort line only (`roster-claude-opus-5-5-low.md`)
+   (owner, 2026-11-29; changelog). In a headless call that line does not set effort: S3 names
+   it on the command line (`--effort`), and a call without the flag runs at the CLI's default
+   (EXP-0085).
 8. **Simple baselines first.** A rule-based baseline sets the bar before any model result is read.
 9. **Every number is traceable** to a script and a run record: the command, the model repo and
    revision or the commercial model ID, and the date. Keep the raw request and response of every
