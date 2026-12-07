@@ -2074,6 +2074,13 @@ can be regenerated.
   and counted (kept original text would bring the style back). Development on 3 clean episodes of
   EXP-0026 (12 calls, seed 20261208), which the gate does not use; judged by placeholder survival, length, and
   Claude's reading of the paragraphs against the base for facts added or lost.
+  **Progress 2026-12-07** (`exp0122_s2_prose_rewrites.py`, development, 3 clean episodes, 271 paragraphs): 11
+  Sonnet calls answered. M2 done: every mark back after one retry, nothing left out, length 0.99 of the
+  base, but 52% of five-word runs survive: from the paragraphs read so far the rewrite is faithful and
+  shallow ("increased" to "rose"), so the prompt needs a stronger version before the gate. M3: Chinese
+  and German steps done with every mark back; German to English stopped at the subscription's
+  five-hour limit, with 3 calls left. Base faults seen in reading: "Net Income Per Share" reads
+  "Net Income [Person 5] Share", and one company's name stands as "[Product 18]".
 - **EXP-0123** — S2 wave 3, M5's calibration (design §3.6; 2026-12-07, before any code). What the PM would
   see as numbers (EXP-0036's code facts: growth of the quarter and of the four before, margins with
   their year-ago values) is attacked by nearest neighbour over every company-quarter in EXP-0020's
