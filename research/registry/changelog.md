@@ -2,6 +2,17 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-07 — S2 wave 3: the base views were damaged; rebuilt before any model saw them (EXP-0124); time views (EXP-0121)
+
+- **Correction:** EXP-0068's views coded core lines ("Net revenue", "Operating income") as segments, common
+  words as segments and amounts as products: 196 of 1,231 core line items lost, in 35 of 90 views.
+  Its entry said core lines are never renamed; that held for one of its three rules. Found by
+  reading the first time-blinded views, before any call.
+- **EXP-0124:** base v2.2 from the raw releases with EXP-0120's noise; 10 of 1,231 lost, as many clue terms
+  left as before (1,932 against 1,901). It is the base for phase 1 and for the PM screens.
+- **EXP-0121:** M4 (no quarter names, no dating events) and M6 (one false year throughout) as code.
+- **Assets affected:** experiment registry (EXP-0121 to 0124 registered; 0121 and 0124 checked).
+
 ## 2026-12-07 — S2 wave 3: noise engine v3 keeps the arithmetic (EXP-0120)
 
 - **What:** noise as a few factors per release instead of a draw per number; the true scenario passes

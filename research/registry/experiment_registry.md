@@ -2048,7 +2048,64 @@ can be regenerated.
   the check printed "(1)" as "(1.000)"; corrected and rerun, shares unchanged). 538 of 609 scenario
   texts pass EXP-0069's acceptance, as before. Price: ratios of two amounts of the same period
   (margins, mix) survive exactly.
-- **EXP-0121 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
+- **EXP-0121** — S2 wave 3, M4 and M6 as code (design §3.5, §3.7; 2026-12-07, before any code). Input:
+  EXP-0068's 90 views, whose years are relative already ("Year T"). M4 removes what still dates a
+  quarter: quarter names become relative to the reported one ("the current quarter", "the next
+  quarter", "the year-ago quarter"), and dating events (pandemic, named storms, wars, tariff rounds,
+  generative AI, tax and industry acts, accounting standards, shutdowns) neutral words from a fixed
+  list. M6 takes the same event list, keeps quarter names, and writes false years: the true year
+  moved by 2 to 5 years in either direction, at random (seed per episode), inside 2016 to 2025, and
+  the same shift throughout, dates after "ended" and in the dateline included. Both run on any text
+  built from the base, so also after M2 and M3. `check`: quarter names, event terms and absolute
+  years left per view; for M6, that every year printed carries the same shift. No model.
+  **Checked 2026-12-07** on EXP-0124's views (the input was changed from EXP-0068's, see there). M4: 2,259
+  quarter names and 464 event terms in the base, none left; M6: one event term left, every view's
+  commonest year is the false year or the one before it. Most shifts go back (73 of 90), since
+  the false year must not pass 2025. In 2 views no reported quarter could be
+  read and quarter names fall back on the year alone. A first version turned "the prior-year third
+  quarter" into "the prior-year current quarter"; found by reading, corrected.
+- **EXP-0122** — S2 wave 3, prompts and placeholder code for M2 and M3 (design §3.3, §3.4, §5.5; 2026-12-07,
+  before any code). Claude Sonnet 5.5 without tools through EXP-0027's transport. Prose only: the view is
+  split into tables (kept as they are) and numbered paragraphs; numbers and bracketed codes become
+  placeholders; the model returns every paragraph under its number. M2: one call, facts and
+  statements kept, the company's phrasing replaced. M3: three calls, English to Chinese to German to
+  English, each seeing only its input. Code checks that every paragraph and every placeholder comes back
+  once; a paragraph that fails is sent once more, and if it fails again it is left out of the view
+  and counted (kept original text would bring the style back). Development on 3 clean episodes of
+  EXP-0026 (12 calls, seed 20261208), which the gate does not use; judged by placeholder survival, length, and
+  Claude's reading of the paragraphs against the base for facts added or lost.
+- **EXP-0123** — S2 wave 3, M5's calibration (design §3.6; 2026-12-07, before any code). What the PM would
+  see as numbers (EXP-0036's code facts: growth of the quarter and of the four before, margins with
+  their year-ago values) is attacked by nearest neighbour over every company-quarter in EXP-0020's
+  series, by EXP-0022's fingerprint. For rounding steps of 0.1, 0.5, 1, 2 and 5 points: the share of the
+  60 old episodes whose true company is among the 1, 10 and 25 nearest, and how far the facts then move
+  the revenue call's inputs (share of episodes whose sign of this quarter's growth minus the
+  year-ago quarter's changes). The coarsest step that keeps that share under 5% and the finest that takes
+  the true company out of the top 10 in 90% of episodes are reported; M5 goes on if they overlap. No
+  model.
+- **EXP-0124** — S2 wave 3, base blinding v2.2 (2026-12-07, before any code). Reading EXP-0121's first
+  output showed that EXP-0068's views are damaged: its segment rule takes row labels under a segment
+  heading as segment names, so "Net revenue", "Operating income", "Gross profit" or "Interest expense"
+  became "Segment C" in some views, and "The" or "This" in about 8; its model rule read amounts such as
+  "$604M" as products ("Product 2"). EXP-0068's statement that core lines are never renamed held for its
+  line-item rule only. No model has seen these views. v2.2 rebuilds them from the raw releases:
+  EXP-0120's noise (the quarter shifted by at most 5 basis points, free percentages), EXP-0066's scaling, periods and
+  names, then the code map with two filters: a segment name may hold no accounting word and no
+  common word, and a product may be no amount, period, tenor, page mark, footnote mark or capital ratio.
+  Decimals after scaling keep the release's relative precision. This base replaces EXP-0068's in the gate and is also
+  the one the PM screens use, so that the attacked text and the forecast text are the same. `check`
+  on the 90 episodes: core line items in the view against the raw release (target: none lost), numbers
+  lost, EXP-0030's clue terms left (EXP-0068: 1,901, part of it bought by the damage), arithmetic
+  relations that hold; Claude reads five views. No model.
+  **Checked 2026-12-07** (`exp0124_s2_base_blinding_v22.py`): of 1,231 core line items in the raw
+  releases' tables 10 are lost (EXP-0068: 196, in 35 of 90 views); the rest of the losses came from
+  EXP-0066's name rule, which took "Net Revenue" or "Operating Profit" in capitals for a name (phrases
+  of accounting words are now refused). 23 segment names and 68 products are coded; Claude read
+  the list: every segment is one, and about eight products are footnote marks or stray codes; clue terms left 1,932, as many as with the damage; no year left; one hidden word left ("STATE", in
+  STT's view, a common word). Arithmetic relations hold in 95.6% at the release's own rounding, not
+  widened by the scale. Known limits: rare line items still take generic names (an insurer's "medical
+  care costs" reads "Other expenses"), and headlines in capitals lose words to the name rule.
+- **EXP-0125 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
   used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
