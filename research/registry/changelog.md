@@ -2,6 +2,49 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-07 — S1: on-policy distillation damages the student (EXP-0077); a majority of 8 samples helps it
+
+- **What:** one round of on-policy distillation from the 4B took H from 78.1 to 42.7 on test R
+  (−35.4 [−38.2, −32.6]; HF4a not supported) and from 81.6 to 59.8 on B (HF4b not supported). The
+  development gate stopped round 2. No fault was found in the loop; the likely cause, not tested,
+  is that the 4B scored the samples without the brief instruction it had when it wrote H's
+  chains. A majority of 8 samples lifts H to 83.3 (+5.2 [3.0, 7.3]; HM supported), not
+  distinguishable from the 4B's greedy 82.6, at four times its generated tokens.
+- **Evidence:** `s1/exp0077/scores.json`; registry EXP-0077 verdict.
+- **Assets affected:** experiment registry; roadmap (S1's student is H, F3 dropped; S1's report
+  next).
+
+## 2026-12-06 — Owner decides the programme review: section R as the first factorial test bed; EXP-0001 drafted now with Opus; labelling time given
+
+- **What:** the owner chose option (a) on each of the review's open questions ("都是a"):
+  1. **The spine:** keep the plan and add S1's section R as the first test bed for the factorial
+     of the four methods (review §5, step 3), ahead of Benchmark v0.
+  2. **WP5 (EXP-0001):** draft it now and seal it with S2's and S3's prospective arms under one
+     procedure; the roster is the local models plus Claude Opus 5.5 through the subscription
+     transport (the commercial part of Phase 0, set aside since 2026-11-14, comes back for WP5).
+  3. **Labelling:** about 7 hours in mid-December and 7 more fourteen days later (WP4).
+  4. The four orphaned `yes` processes (running since 2026-11-17 at full CPU each) were ended at
+     the owner's word.
+- **Why:** the review of 2026-12-01 (`research/design/programme_review_2026-12.md`) ranked the
+  gaps; these choices address G1 (the prospective seal), G2, G4 and G5 (no common test bed, no
+  retrieval, no commercial reference) and G3 (no gold for Benchmark v0).
+- **Assets affected:** the review (status: decided); roadmap; WP4 and WP5 plans; EXP-0001 to be
+  drafted.
+
+## 2026-12-06 — S1: the heading fix works (EXP-0076: HH1, HH2, HH3 supported); F3 started (EXP-0077)
+
+- **What:** H, F2-8k's recipe trained on chains that write each figure with the year from its
+  column heading, follows the year headings: test flip rate 82.5 against F2-8k's 37.6 (+44.9
+  [40.1, 49.6]) and P0's 49.3, hold stability 90.0; R 78.1 against 72.5 (+5.6 [3.1, 8.2]); on
+  the 291 prior-first test items 72.1 against 56.1. B test 81.6 against 82.4. With HH2 every
+  part of EXP-0059's HF2 now holds for H. R1.6 (−21) and R1.9 (−10) fall, not yet explained.
+- **Also:** EXP-0077's check with both models failed before any update (the 0.8B's gated-delta
+  kernel has no gradient outside training mode); fixed, run again (9.64 GiB, 9.0 seconds a step)
+  and pushed (`02cb9b7`). EXP-0077 started 2026-12-06 17:22 with S = H (development R 79.3
+  against 76.1).
+- **Evidence:** `s1/exp0076/scores.json`; registry EXP-0076 verdict.
+- **Assets affected:** experiment registry (EXP-0076 verdict, EXP-0077 status); roadmap.
+
 ## 2026-12-06 — S2 wave 3: base blinding v2.1 codes products, segments and rare line items (EXP-0068)
 
 - **What:** the owner chose codes for segment names and agreed to the rest of the table plan

@@ -1,6 +1,7 @@
 # Programme review, 2026-12-01: where the sub-studies leave the proposal, and what closes the gap
 
-Status: DRAFT for the owner, 2026-12-01. Asked for the same day ("重新看一下我们整个大课题里面推荐的
+Status: DECIDED by the owner 2026-12-06: option (a) on all three questions in §6 ("都是a"); see
+`changelog.md`. Drafted 2026-12-01. Asked for the same day ("重新看一下我们整个大课题里面推荐的
 哪些小课题，现在进度在哪里，然后重新去想一想，我们还有哪些 step 去 close 这个 gap"). Nothing here
 changes an approved plan until the owner decides; decisions go to `changelog.md` only then. Claim
 types follow AGENTS.md rule 10: **[finding]**, **[fact]**, **[judgement]**, **[open]**. The S2

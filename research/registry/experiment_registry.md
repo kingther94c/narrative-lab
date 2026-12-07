@@ -957,6 +957,51 @@ can be regenerated.
   about 1.5; test about 4 (F3 R, twins, B, section A 3.5; maj@8 on 1,503 items about 1.5). About
   20 hours after EXP-0076, one MLX job at a time.
 
+### VERDICT
+- **Pre-registration commit:** approved 2026-12-03; script `0a97936`, fixed in `02cb9b7` before
+  any training step. Run 2026-12-06 17:22 to 2026-12-07 10:58 by `queue`, complete, 17.6 hours:
+  round 1 sampling 0.2, training 4.7 (2,500 steps, peak 9.72 GiB), development 2.7, test 10.0.
+  Output: `s1/exp0077/scores.json`, `gate.json`, `dev.json`.
+- **Start and gate:** S = H (development R 79.3, F2-8k 76.1). Round 1 lowered development R to
+  42.3 (B 79.3 to 59.2), more than 3 points below S, so round 2 was not run and F3 is the round-1
+  student, as registered. Development maj@8: H 81.4, F3 40.0, so M = H.
+- **Result** (test, 1,503 R base items, 905 companies; B test 3,000 items):
+
+  | Arm | R [95% CI] | B test | Flip rate | Hold stability | Forced | Tokens |
+  |---|---|---|---|---|---|---|
+  | H (S) | 78.1 [76.1, 80.1] | 81.6 | 82.5 | 90.0 | 0.2% | 172 |
+  | F3 (round 1) | 42.7 [40.6, 44.8] | 59.8 | 37.6 | 81.6 | 16.9% | 351 |
+  | H, maj@8 | 83.3 [81.4, 85.1] | | | | | 1,460 |
+  | T (4B) | 82.6 [81.2, 84.0] | | | | 10.3% | 363 |
+
+- **Decision rules:**
+  - **HF4a not supported:** F3 minus H on R = −35.4 points [−38.2, −32.6]. F3 is also below the
+    released 0.8B (51.8).
+  - **HF4b not supported:** F3 minus H on B test = −21.8 [−23.7, −19.9].
+  - **HM supported:** maj@8 minus greedy for H on R = +5.2 [3.0, 7.3].
+- **Failure analysis** (development only):
+  1. No fault was found in the loop. Each sample is used once, so the logged KL is taken on
+     samples not yet trained on, and it falls from 0.46 (first 100 steps) to 0.26 (last 100): the
+     student did move toward the 4B on its own samples.
+  2. F3 loses 188 of the 446 development items in answers H had right, all with a valid answer:
+     R1.9 38, R1.8 32, R1.7 27, R1.4 21, R1.1 19, R1.6 17, R1.3 16, R1.5 11, R1.2 7. Claude read
+     7 of them, drawn at random. They are fluent and laid out in long numbered steps; they get
+     divisions wrong, take another row for one the table lacks, or say a derivable figure cannot
+     be determined. Median length rises from 159 to 335 tokens.
+  3. **Reading, not tested:** the 4B scored the samples without the note and BRIEF under which it
+     wrote H's training chains, so the loss pulled H from short checked chains back to the 4B's
+     default long style, which the 0.8B cannot carry out. This entry fixed that choice ("no
+     BRIEF"); a teacher given the same instruction as in SFT would test the reading.
+- **Also reported:** maj@8 with H minus the 4B's greedy answer = +0.7 [−1.6, 2.9]: no difference
+  found, at 1,460 generated tokens an item against 363 (descriptive, no equivalence rule was
+  registered). Section A (100 items a source) F3 / H: FinQA 10 / 23, CFA-easy 32 / 31, FinanceIQ
+  33 / 24.
+- **Not established:** that on-policy distillation fails in general: one seed, one round, one
+  learning rate, one teacher prompt. What failed is this recipe.
+- **Contamination label:** clean.
+- **Consequences:** F3 is dropped. S1's student is H, greedy or with a majority of 8. No further
+  S1 training is approved; S1's report (G7) is next.
+
 ## EXP-0076 — S1 heading fix: a student trained on chains that name each figure's period (2026-12-01)
 
 ### PRE-REGISTRATION
@@ -1042,6 +1087,59 @@ can be regenerated.
   4,500 samples an hour, pilot 3 and EXP-0059); training about 17.5 (F2-8k's took 17.3);
   development about 1; test about 5 (R 0.5, twins 1, prior-first items for four arms 1.5, B and
   section A 1.7, scoring under 0.5). About 35 to 38 hours, one MLX job at a time.
+
+### VERDICT
+- **Pre-registration commit:** approved 2026-12-03; script `cd5e902` pushed before the first
+  chain. Run 2026-12-03 19:51 to 2026-12-05 11:10 by `queue`, complete, about 39 hours against
+  35 to 38 estimated: chains and checks 14.4 hours, training 18.7 (67,264 s, peak 8.73 GiB),
+  development 0.75, test 5.5. Output: `s1/exp0076/scores.json`, `dev.json`.
+- **Data:** 11,000 balanced items plus the prior-first ones gave 7,991 items with a kept chain,
+  9 short of 8,000, so one block of 1,000 was added (12,183 items, 48,732 samples): 8,745 items
+  with a kept chain. Check 5 failed 7,101 samples; it bit most on mover (1,587 of 3,024),
+  co-movement (1,098 of 4,060) and derived items (1,063 of 3,072), least on margin items (117
+  and 132 of about 5,000). Set H: all 262 prior-first items with a kept chain, 7,738 others;
+  6,317 of its 8,000 factory items are also in F2-8k's set; sequences 518 tokens median.
+- **Development** (before any test item): H R 79.3 against F2-8k 76.1; B 79.3 against 80.2;
+  flip rate on the 233 development twins 81.7 against 37.0; 92.2% of H's answers write a year
+  beside a figure (F2-8k 28.9%).
+- **Result** (test, R v1 draw, 1,503 base items; company bootstrap, EXP-0059's resamples):
+
+  | Arm | R [95% CI] | Flip rate | Hold stability | Writes a year beside a figure | Tokens |
+  |---|---|---|---|---|---|
+  | P0 | 51.8 [49.5, 54.2] | 49.3 | 67.9 | 89.5% | 367 |
+  | F2-8k | 72.5 [70.6, 74.4] | 37.6 | 92.3 | 29.3% | 104 |
+  | H | 78.1 [76.1, 80.1] | 82.5 | 90.0 | 93.5% | 172 |
+  | T (4B) | 82.6 [81.2, 84.0] | | | 85.4% | 363 |
+
+- **Decision rules:**
+  - **HH1 supported:** H's flip rate minus F2-8k's = 44.9 points [40.1, 49.6]. By template
+    (F2-8k → H): R1.1 56.5 → 95.1, R1.2 4.0 → 85.5, R1.3 35.5 → 89.7, R1.4 31.3 → 68.9, R1.5
+    27.1 → 69.8, R1.8 66.4 → 83.1.
+  - **HH2 supported:** H's flip rate 82.5 and hold stability 90.0 against P0's 49.3 and 67.9.
+    EXP-0059's HF2 twin condition, which F2-8k failed, is met.
+  - **HH3 supported:** H minus F2-8k on R = +5.6 points [3.1, 8.2]; the rule asked only for a
+    lower bound above −3.
+- **Also reported:**
+  1. **By template (F2-8k → H):** R1.1 73.1 → 74.7, R1.2 48.5 → 89.7, R1.3 87.5 → 91.0, R1.4
+     70.0 → 76.6, R1.5 79.1 → 72.4, R1.6 91.5 → 70.3, R1.7 22.8 → 56.9, R1.8 82.0 → 83.8, R1.9
+     97.6 → 87.4. The gain is R1.2 and R1.7 (on R1.7 H is far above the 4B, 13.2); R1.6, R1.9
+     and R1.5 fall, R1.6 by 21 points. Not yet explained.
+  2. **Prior-first items** (291 items, 35 companies, no rule): P0 45.2, F2-8k 56.1, H 72.1, T
+     81.9; H − F2-8k +15.9 [1.4, 29.2].
+  3. **HF2 for H:** held-out (R1.4, R1.5) H − P0 +14.9 [8.3, 21.3], in-family +29.5 [26.2,
+     32.9]; (a) and (b) both met, so with HH2 every part of EXP-0059's HF2 holds for H.
+  4. **Hold stability** falls a little against F2-8k: −2.3 [−4.3, −0.5].
+  5. **Retention:** B test H 81.6, F2-8k 82.4, P0 60.3. Section A (100 items a source) H / F2-8k
+     / P0: FinQA 23 / 29 / 38, CFA-easy 31 / 21 / 36, FinanceIQ 24 / 30 / 27.
+  6. H writes 172 tokens an answer against F2-8k's 104 (the row lines); forced answers 0.2%.
+- **Not established:** one training seed; the cause of the R1.6 and R1.9 losses; whether the
+  gain comes from the note or from check 5's selection of chains (the arm changes both, and the
+  items: 6,317 of 8,000 shared).
+- **Contamination label:** clean.
+- **Consequences:** the heading fix works: the student now follows the year headings, and the
+  "reads by column position" account of EXP-0074 is supported. H is S for EXP-0077 (development
+  R 79.3 against 76.1), which started on 2026-12-06. The R1.6 and R1.9 losses go to S1's report
+  as an open item.
 
 ## EXP-0073 — S1 room for on-policy distillation in the F2-8k student (2026-12-01)
 
