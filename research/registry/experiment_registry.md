@@ -3541,6 +3541,70 @@ can be regenerated.
   each tried afterwards with a planted case. The number of calls did not change.
 - Script `exp0110_s3_experiment03.py`, SHA-256 222e99859bff88fb….
 
+### VERDICT
+- **All eight verdicts are supported:** H3.1 and H3.2 in each of the three strata, H3.3, H3.4.
+- **Pre-registration commit:** `903cb06` (pushed before the first call). Run 2026-12-08, 18:10 to 22:55
+  local time; the account's 5-hour limit stopped it from 19:27 to 22:13. Scored once, after all 1,116
+  replies were in. No departure from the registration: no call asked again for a lost canary or a tool
+  used, no reply by another model, no unreadable probability, form checks 12 of 12 and 18 of 18, one
+  CLI version (2.1.330). 8,187,657 tokens, $89.61 at list price. Outputs: `s3/exp0110/score.json`,
+  `items.jsonl`, `notes.json`.
+- **Scored a second time by separate code** that reads only the raw replies and the prompts as sent, and
+  works out the references from the prompt text (`s3/exp0110/independent_score.py` and `.log`): no
+  item's error differs by more than 4e-14, and the eight verdicts are the same.
+- **Contamination label:** clean (by construction).
+- **Contrasts** (difference in absolute log-odds error; 95% interval by pool; p from sign changes of
+  whole pools):
+
+  | Contrast | seeds | finance | reversed | all 36 pools |
+  |---|---|---|---|---|
+  | H3.1: E less D | -0.411 [-0.514, -0.307], p 0.0005 | -0.408 [-0.497, -0.319], p 0.0005 | -0.395 [-0.536, -0.254], p 0.0005 | -0.405 [-0.463, -0.346] |
+  | H3.1: E less X | -0.428 [-0.511, -0.345], p 0.0005 | -0.419 [-0.537, -0.301], p 0.0005 | -0.396 [-0.521, -0.270], p 0.0005 | -0.414 [-0.472, -0.357] |
+  | H3.2: G less D | -0.308 [-0.409, -0.207], p 0.0005 | -0.282 [-0.405, -0.159], p 0.0005 | -0.204 [-0.357, -0.051], p 0.0044 | -0.265 [-0.333, -0.197] |
+  | H3.2: G less GX | -0.293 [-0.362, -0.224], p 0.0005 | -0.236 [-0.386, -0.087], p 0.0020 | -0.185 [-0.331, -0.039], p 0.0093 | -0.238 [-0.306, -0.170] |
+  | H3.3: G less E | +0.102 [0.044, 0.161] | +0.126 [0.047, 0.205] | +0.191 [0.107, 0.276] | **+0.140 [0.099, 0.181], p 0.00001** |
+
+- **Arms** (mean absolute log-odds error; share of the default reader's loss removed):
+
+  | Arm | Error, 162 items | seeds | finance | reversed | all |
+  |---|---|---|---|---|---|
+  | D, no experience | 0.559 | 8% | 1% | 6% | 5% |
+  | S, the universe stated | 0.002 | 99.8% | 99.8% | 100% | 99.9% |
+  | E, 20 past worlds | 0.155 | 92% | 92% | 90% | 91% |
+  | X, the same with the types dealt again | 0.569 | 3% | -11% | 2% | -2% |
+  | G, its own note | 0.294 | 86% | 82% | 64% | 78% |
+  | GX, its note on X's worlds | 0.532 | 21% | 13% | -2% | 11% |
+  | V, G where the verdict agrees, else D | 0.304 | 84% | 82% | 63% | 77% |
+  | VX, the same for GX | 0.553 | 6% | 24% | 7% | 12% |
+  | Code that learns from E's worlds | 0.114 | 97% | 97% | 97% | 97% |
+
+  1. **H3.1 supported in all three strata.** The model learns the regularity from 20 solved cases, in
+     finance stories and with the regularity turned round as well as on new draws. With the types
+     dealt again the same cases teach nothing (X less D +0.010 [-0.028, +0.048]).
+  2. **H3.2 supported in all three strata.** Its own note, with no case in sight, helps a fresh call, and
+     does so because of what the cases showed. A question takes 3,800 tokens with the note and 12,600
+     with the cases; the note takes one further call for each pool.
+  3. **H3.3 supported, and above zero in each stratum.** The loss is largest in the reversed stratum; no
+     test was registered of whether the strata differ.
+  4. **H3.4 supported.** On the dealt-again pools 23 of 36 notes claim a difference, and the verdict drops
+     19 of them, all by SAME. On the true pools all 36 claim one, 34 are kept, and those 34 name the right
+     type (the bar was 33). Fisher's p = 1.1e-9. Four lucky notes pass, and two true ones are lost.
+- **What the verdict does not do: improve the forecasts here.** Lucky notes cost nothing on average (GX
+  less D -0.027 [-0.069, +0.016]), so dropping them gains nothing (VX less GX +0.021 [-0.016, +0.057]),
+  and the filter's effect on true notes is not distinguishable from zero (V less G +0.009 [-0.005,
+  +0.023]). It keeps a store of notes clean; that a clean store forecasts better is not shown.
+- **What it does not show.**
+  - *That a lesson carries from one universe to another.* Each stratum's cases and notes come from its own
+    universe. What holds across the strata is the ability to learn, not one lesson. The brief's H3, a
+    skill used on another family, is untested.
+  - *Anything on real questions.* This is one model and one regularity, a strong one, in generated worlds.
+  - *A verdict on weak evidence.* Luck and lesson were far apart: the log Bayes factors are 13.8 to 45.8
+    on the true pools and -2.7 to 1.0 on the dealt-again ones.
+- **Against the probes.** All four effects of H3.1 and H3.2 have the registered sign, and over the 36 pools
+  they are at or below the probes' sizes (-0.46, -0.42; -0.32 and -0.37; -0.23 and -0.37). H3.3 is the
+  probe's +0.14.
+- **Spent:** the two finance stories and the reversed link. Families F5 to F7 stay held out.
+
 ## EXP-0001 — WP5 sealed ledger: where will revenue land against the company's own range? (2026-12-07)
 
 ### PRE-REGISTRATION

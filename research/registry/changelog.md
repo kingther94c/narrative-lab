@@ -2,6 +2,24 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-08 — S3: Experiment 03 is in: the model learns from cases, its own note carries, a verdict keeps luck out (EXP-0110, confirmatory, all eight verdicts supported)
+
+- **What:** 1,116 calls on 162 items unused in development: new draws, the two finance stories, the
+  regularity reversed. The pool is the unit; intervals are 95%.
+- **Learning:** 20 solved cases remove 91% of what the model's defaults cost it (-0.405 [-0.463, -0.346] in
+  log-odds error), and the same cases with the types dealt again remove nothing. It holds in each stratum.
+- **A written lesson:** the model's own note removes 78% (-0.265 [-0.333, -0.197]), also in each stratum, and
+  loses something against the cases (+0.140 [+0.099, +0.181]).
+- **The verdict** drops 19 of 23 lucky notes and keeps 34 of 36 true ones. It does not improve the
+  forecasts, since lucky notes cost nothing on average here.
+- **Not shown:** a lesson carried from one universe to another, a verdict on close evidence, anything on
+  real questions.
+- **Spent:** the finance stories and the reversed link. Families F5 to F7 stay held out.
+- **Corrected:** commit `755d324` had placed the entry on EXP-0113 inside the one before it in this file,
+  and two rows of the experiments README out of order. No text was lost; both are in order again.
+- **What it affects.** S3 only: registry (EXP-0110's verdict), design v1.7 (§8, §9, §13, §15, §16 with a new
+  decision 13), README, roadmap (S3's row, decisions 20 and 21).
+
 ## 2026-12-08 — WP5: the owner spot-checks 60 of EXP-0001's ranges instead of confirming all 319
 
 - **What:** the owner chose ("a") to check 60 test companies in a pre-fixed random order. With at most 3
@@ -143,16 +161,6 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** experiment registry (EXP-0001); AGENTS.md rule 7; methodology §2 and §4;
   roadmap WP5.
 
-## 2026-12-08 — S3: the model writes itself a skill, and lucky ones in the same voice (EXP-0106, EXP-0108); undeclared cues and long documents move nothing (EXP-0107, EXP-0109); the loop once round adds nothing (EXP-0111); a confirmatory Experiment 03 frozen by the owner (EXP-0110)
-
-- **Owner:** 2026-12-07 "好的，继续做吧" (commit, push and go on), 2026-12-08 "继续". The prospective
-  seal went out on 2026-12-07 (the entry below). Then four probes, 828 calls, 4.0 million tokens,
-  $41 at list price, built on 2026-12-07 and run by 2026-12-08; two were built by subagents of
-  this session and checked and registered by it. The usage limit stopped them once, on
-  2026-12-07 at 22:29.
-- **EXP-0106, a lesson written down (132 calls): it carries.** After 20 solved past worlds the
-  model writes notes to itself, and later questions see the notes and no case. The notes remove
-  79% of what its defaults cost it (the cases 91%), -0.317 [-0.413, -0.224] in log-odds error
 ## 2026-12-08 — S3: Experiment 03 started (EXP-0110); a universe whose lesson is in the outcomes (EXP-0113)
 
 - **EXP-0110** was registered and pushed in `903cb06`, and its first call was made after the push. It is
@@ -163,6 +171,16 @@ Newest first. What changed, why, on what evidence, and what it affects.
   leaked up to 69% of the lesson without outcomes; it was found before registration and dropped.
 - **What it affects.** S3 only: design §8 ("The loop, once round"), registry, README, roadmap.
 
+## 2026-12-08 — S3: the model writes itself a skill, and lucky ones in the same voice (EXP-0106, EXP-0108); undeclared cues and long documents move nothing (EXP-0107, EXP-0109); the loop once round adds nothing (EXP-0111); a confirmatory Experiment 03 frozen by the owner (EXP-0110)
+
+- **Owner:** 2026-12-07 "好的，继续做吧" (commit, push and go on), 2026-12-08 "继续". The prospective
+  seal went out on 2026-12-07 (the entry below). Then four probes, 828 calls, 4.0 million tokens,
+  $41 at list price, built on 2026-12-07 and run by 2026-12-08; two were built by subagents of
+  this session and checked and registered by it. The usage limit stopped them once, on
+  2026-12-07 at 22:29.
+- **EXP-0106, a lesson written down (132 calls): it carries.** After 20 solved past worlds the
+  model writes notes to itself, and later questions see the notes and no case. The notes remove
+  79% of what its defaults cost it (the cases 91%), -0.317 [-0.413, -0.224] in log-odds error
   against no experience and -0.229 [-0.326, -0.135] against notes from the same worlds with the
   types dealt again, at 3,800 tokens a question against 12,500 with the cases. EXP-0108 repeats it
   on twelve fresh pools: 83%, -0.370 [-0.477, -0.266].

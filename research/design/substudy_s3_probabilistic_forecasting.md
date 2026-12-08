@@ -1,7 +1,8 @@
 # Sub-study S3: the LLM as a probabilistic information processor
 
-**Status: DRAFT v1.6, 2026-12-08. The plan as a whole is not frozen; its confirmatory Experiment 03
-(EXP-0110) is, since 2026-12-08.** The owner settled the transport and the model on
+**Status: DRAFT v1.7, 2026-12-08. The plan as a whole is not frozen; its confirmatory Experiment 03
+(EXP-0110) was frozen, run and scored on 2026-12-08: all eight verdicts are supported (§8).**
+The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
 2026-11-29 and 30: 1,022 calls to Claude Opus 5.5 (EXP-0083, EXP-0085). They found the model exact
@@ -32,7 +33,7 @@ for the freeze (decision 12), which he gave on 2026-12-08 ("冻结"). EXP-0111, 
 
 This is the initial research proposal the owner's brief asks for before any large build. The brief
 is kept verbatim in `docs/proposal/s3_v0.1.md` (received 2026-11-27 with the request
-"一个新的子课题，计划一下"). At this draft no hypothesis is pre-registered and no data has been pulled;
+"一个新的子课题，计划一下"). At the first draft no hypothesis was pre-registered and no data had been pulled;
 S3-a's steps (EXP-0080 to 0087) are engineering measurements with no hypothesis. The literature
 pass was done on 2026-11-27: streams 15a, 15b and 15c in `research/literature/streams/`, 84 rows
 checked against their sources and 21 notes in `research/literature/papers/`, merged into
@@ -1010,7 +1011,7 @@ and does worse than no experience with outcomes exchanged or turned. Next, and t
 a probe of whether the model uses the rule when it is stated and what it assumes when it is not, and
 then EXP-0111's comparison again (the loop, a careful look, outcomes turned) on 20 cases.
 
-### Experiment 03, confirmatory (proposed and frozen 2026-12-08)
+### Experiment 03, confirmatory (proposed, frozen, run and scored 2026-12-08)
 
 **Question.** Does Claude Opus 5.5 learn a regularity of an unknown universe from experience at
 inference time, from what the experience shows; does a lesson it writes itself carry to new tasks;
@@ -1082,6 +1083,40 @@ H3.4) and the wording of the macro story, which contradicted itself, and not the
 The script is written and checked without a model. The owner froze the test on 2026-12-08 ("冻结");
 the pre-registration, with its seeds, is in the registry (EXP-0110). The script refuses to prepare a
 call until that entry is on `origin` with the script and every module it loads.
+
+**Result (run and scored 2026-12-08, EXP-0110): all eight verdicts are supported.** 1,116 calls, no
+departure from the registration; a second scorer, written apart and working from the raw replies, gives
+the same verdicts.
+
+| Arm | Error in log-odds | Share of the default gap removed: new draws / finance / reversed / all |
+|---|---|---|
+| No experience (D) | 0.559 | 8% / 1% / 6% / 5% |
+| The universe stated (S) | 0.002 | 99.8% / 99.8% / 100% / 99.9% |
+| 20 past worlds (E) | 0.155 | 92% / 92% / 90% / 91% |
+| The same, types dealt again (X) | 0.569 | 3% / -11% / 2% / -2% |
+| Its own note (G) | 0.294 | 86% / 82% / 64% / 78% |
+| Its note on the dealt-again worlds (GX) | 0.532 | 21% / 13% / -2% / 11% |
+| Code on the same 20 worlds | 0.114 | 97% / 97% / 97% / 97% |
+
+18. **The model learns at inference time, from what the cases show; this is now confirmed.** Over the 36
+    pools, 20 cases against none: -0.405 [-0.463, -0.346]; against the same cases with the types dealt
+    again: -0.414 [-0.472, -0.357]. It holds in each stratum, at nearly the same size.
+19. **A lesson it writes itself carries to new questions, and loses something in the writing.** The note
+    against no experience: -0.265 [-0.333, -0.197]; against the cases themselves: +0.140 [+0.099,
+    +0.181]. It holds in each stratum and costs under a third of the tokens a question.
+20. **A separate verdict keeps luck out of the notes, and does not improve the forecasts.** It drops 19 of
+    23 lucky claims and keeps 34 of 36 true notes (the bar was 33). Lucky notes cost nothing on average
+    here (-0.027 [-0.069, +0.016] against no experience), so there was nothing for the filter to win
+    back. Its use is a clean store of notes, whose worth over many rounds is untested.
+
+What it does not settle. Each stratum learned from cases of its own universe, so what generalises is the
+ability to learn and not one lesson carried to another family (H3 of §9 is open). The regularity is
+strong: the evidence in every true pool was overwhelming and in every dealt-again pool about nil, so the
+verdict was not tried on close cases. And nothing here is about real questions.
+
+What it changes. An engine may keep notes in place of cases where tokens matter, at a known loss, and
+should pass each note through a separate verdict or a check by code before it is stored. Next, and the
+owner's to order (decision 13): the loop, in the universe where only outcomes teach.
 
 ### Experiment 01. Bayesian updating: where is the error, and of what kind?
 
@@ -1308,7 +1343,8 @@ it here. Thresholds are set at pre-registration.
   skill built on development families lowers excess loss on held-out families by a stated share
   of its in-distribution gain, across pools, and does not raise it on the reversal family beyond
   the margin. Refuted if the gain is confined to the development distribution, or if G does not
-  beat G-shuf, Empty, Fill and L-shrink.
+  beat G-shuf, Empty, Fill and L-shrink. After EXP-0110: a note helps on new questions of the universe
+  it was learned in, and beats its shuffled control; no note has been tried on another family.
 - **H4, compression trade-off.** Mixed elsewhere: rules won on some tasks and cases on others,
   and a distilled rulebook swung from 0.03 to 0.98 across pools. Here: raw and retrieved
   experience lose more of their gain under a family shift than the distilled skill does.
@@ -1529,7 +1565,7 @@ $21.72.
 | Done 2026-12-03 to 12-07: views (EXP-0100), words (EXP-0104), the two-types universe and experience (EXP-0102, EXP-0105), the clean quarter with a ledger (EXP-0088), the prospective forecasts (EXP-0089) | 1,606 | 2,100 (a view) to 17,000 (a release), measured | 16.5 million | $157 |
 | Done 2026-12-07 and 08: written lessons (EXP-0106), undeclared cues (EXP-0107), the guard (EXP-0108), long documents (EXP-0109) | 828 | 1,900 (a short item) to 12,800 (a guarded note), measured | 4.0 million | $41 |
 | Done 2026-12-08: the loop, once round (EXP-0111) | 675 | 3,700 (a forecast) to 5,100 (a note after turned outcomes), measured | 2.8 million | $33 |
-| Experiment 03, confirmatory (§8), frozen 2026-12-08 | 1,116 | 3,600 to 13,100, measured | about 8.5 million | about $95 |
+| Done 2026-12-08: Experiment 03, confirmatory (§8, EXP-0110) | 1,116 | 3,600 (an item) to 12,900 (an item with the cases), measured | 8.2 million | $90 |
 | Experiment 01, redrawn (§8) | 1,920 | 3,000 to 8,000 | about 11 million | about $140 |
 | Experiment 02: the probe; blocks 1 and 2 if it earns them | 288; up to 3,800 | about 2,400 | 0.7 million; up to 9 million | $9; up to $115 |
 | Experiment 03, core | 6,200 | about 5,000 | about 31 million | about $400 |
@@ -1546,8 +1582,8 @@ $21.72.
   item from tallies and 3,800 from a table, at the default effort.
 - **Effort is the main lever, and it has a price in lapses** (§8): low saves a fifth of a Level
   2 call, and max doubles the tokens of a Level 1 call (five times the output).
-- **To 2026-12-08 S3 has made 4,515 calls and used 27.9 million tokens ($292 at list price).** The
-  rows below the "done" rows and the confirmatory one are the plan of 2026-11-30 and have not been
+- **To 2026-12-08 S3 has made 5,631 calls and used 36.1 million tokens ($382 at list price).** The
+  rows below the "done" rows are the plan of 2026-11-30 and have not been
   redone for what the last week found: Experiment 02 is now one probe, and Experiment 03's cells
   are those of §8. The account's 5-hour limit, not the plan's total, sets the pace: it stopped the
   runs four times between 2026-12-03 and 2026-12-07, at about 6 to 9 million tokens of calls a window with S1's and S2's
@@ -1601,7 +1637,7 @@ $21.72.
 | Experiment 02 | Experiment 01's default arm | Weeks 2 to 3 |
 | Written lessons, undeclared cues, a guard against luck, long documents (EXP-0106 to EXP-0109) | Nothing | Done 2026-12-08 |
 | The loop, once round (EXP-0111); a universe whose lesson is in the outcomes (EXP-0113, no model) | Nothing | Done 2026-12-08 |
-| Experiment 03, confirmatory (§8) | The freeze (decisions 1, 7 and 12); its pre-registration committed and pushed before the first call | The day after the freeze; two to three allowance windows |
+| Experiment 03, confirmatory (§8) | The freeze (decisions 1, 7 and 12); its pre-registration committed and pushed before the first call | Done 2026-12-08 (EXP-0110) |
 | Prospective v0: the form tried on the clean quarter (EXP-0088), then the seal (EXP-0089) | Decision 5, approved 2026-12-03; the commit and push of the manifest are the owner's to order | EXP-0088 done 2026-12-06; EXP-0089 made and sealed 2026-12-07 |
 | Experiment 03, wave 1 | Experiments 01 and 02 | Weeks 3 to 4 |
 | Experiment 03, wave 2 | Wave 1; the loop scripts | Weeks 4 to 6 |
@@ -1689,8 +1725,13 @@ The brief's deliverables against these steps:
     stories and the reversed link among them; four hypotheses with their signs; 1,116 calls and
     about 8.5 million tokens. Before its first call the pre-registration, with the seeds, is
     committed and pushed. **Frozen by the owner 2026-12-08** ("冻结"). This settles decision 7 for
-    the finance stories and the reversed link, which the run spends; the rest of decisions 1 and 7
-    (the plan as a whole, families F5 to F7) stays open.
+    the finance stories and the reversed link, which the run has spent; the rest of decisions 1 and 7
+    (the plan as a whole, families F5 to F7) stays open. Run and scored the same day.
+13. **Model calls in the universe whose lesson is in the outcomes** (EXP-0113; §8, "The loop, once
+    round"). First a probe of 100 to 200 calls: does the model use the rule when it is stated, and what
+    does it assume when it is not? If that leaves room to learn, EXP-0111's comparison again with 20
+    cases. Recommended: it is the first fair test of the brief's loop. The owner's "好的" of 2026-12-08
+    covered building the universe by code, and no call. Open.
 
 ## 17. What would change this plan
 
@@ -1757,8 +1798,8 @@ The brief's deliverables against these steps:
     89% of the lesson and it takes 38%, in two pools of six almost nothing. Whether it is
     caution with few cases or a different reading of them is not known. (By pool the distance from
     code was itself open, +0.156 [-0.031, +0.342], EXP-0112. With 27 fresh pools it holds and is
-    smaller, +0.116 [+0.042, +0.189]: 79% of the gap removed against 91%, EXP-0111. The reason is
-    still not known.)
+    smaller, +0.116 [+0.042, +0.189]: 79% of the gap removed against 91%, EXP-0111. With twenty cases
+    EXP-0110 has 91% against 97%, a difference it did not test. The reason is still not known.)
 16. Is the level of a real forecast a view of the world or a habit of answering? The stated
     base rates are low, and so is the complement: yes and no sum to 0.92 on two questions.
     A map can correct a habit; it cannot correct a view that changes with the quarter.
