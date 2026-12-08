@@ -11,6 +11,13 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-08 — S2 wave 3: hidden time and wrong dates, registered (EXP-0130)
+
+- **EXP-0130:** the blinded base, M4 and M6 on 60 old and 60 clean episodes, judged by the PM's leak; 360 calls, to run after EXP-0129.
+- **Views corrected before any call:** EXP-0121's M6 misdated guidance and year-ago periods, and its M4 miscounted fiscal quarters
+  where the fiscal year is not the calendar year.
+- **Assets affected:** experiment registry (EXP-0130), experiments README.
+
 ## 2026-12-08 — S2 wave 3: M1, the scenario line-up, registered (EXP-0129)
 
 - **EXP-0129:** four versions of each release, the true quarter and three with altered growth, shown one at a time and together, names given;

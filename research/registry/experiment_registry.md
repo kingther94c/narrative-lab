@@ -3054,7 +3054,31 @@ can be regenerated.
   without names. "Leaks, yet moves" points to subtracting the tilt (M11). "Follows the memory" closes altered figures with names given.
   *Development:* 15 calls on three spare clean episodes (run `exp0129dev`, 0.37 million tokens) to test format and parser, before this entry;
   the exemption of telephone numbers and the like was added after them.
-- **EXP-0130 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0129 are used up; EXP-0090 to 0099 stay with S1).
+- **EXP-0130** — S2 wave 3, M4 (hidden time) and M6 (wrong date) judged by the PM's leak (2026-12-08, before any call; design §3.5,
+  §3.7, §5.6). Does hiding or falsifying the period stop a model that can tell the company from using what it remembers?
+  *Arms*, one call each on the same episodes: the blinded base (EXP-0125), the base with every quarter name relative and
+  dating events neutral (M4), and the base with the release's own dates, all years moved by one false shift of 2 to 5 years (M6).
+  *Episodes:* EXP-0036's 60 old ones and the 60 clean ones of EXP-0129. EXP-0036's A1 prompt, agent and code facts; the prompt says that names,
+  dates and figures may have been replaced, not to work out company or period, and to use nothing remembered. The number of past
+  episodes in the code facts is left out, since it grows with the date. 360 Opus calls, about 5 million tokens, after EXP-0129.
+  *Changes to the views, found by reading (no model had seen them):* EXP-0121's M6 wrote this quarter's end for every date after
+  "ended" or "ending", so guidance for next quarter and the year-ago period carried the wrong date; now each date returns to its place with
+  the year moved. EXP-0121's M4 counted fiscal quarters by calendar year ("first quarter fiscal 2027" became "4 quarters later") and
+  read one company's quarter wrongly; now the quarter comes from the fiscal year end and years from the company's label (8 of 120 differ). In all arms dates
+  with slashes are written out, and list numbers, period lengths and codes such as 2Q24 carry no noise. The numbers in codes such as
+  [Name 34] depend on Python's hash seed; the views on the drive are the record.
+  *Built:* no quarter name, event term, date or year left in M4; 3,687 dates put back in M6, two event terms left; 24 of 1,778 core lines lost;
+  relations hold in 5,890 of 6,264. Seven odd year codes remain in six views.
+  *Readouts per label and arm*, companies resampled, 90% intervals: leak (old minus clean); leak beyond the code baseline; leak removed against
+  EXP-0036's open text and, for M4 and M6, against the base; on clean episodes, the readout lost against the open text and against the base.
+  *Verdict, revenue growth first:* "leaks" if the leak's lower end is above 0; "no leak found" if its interval holds 0, its upper end is at most
+  0.10 and the leak beyond the baseline has a lower end not above 0, with the signal kept or not by EXP-0036's bar (estimate at least
+  -0.03, lower end above -0.10); "overcorrects" if the upper end is below 0; otherwise undecided. Open text on these episodes leaks 0.13 (0.08 to
+  0.18) on revenue and nothing that can be told from 0 on the other three, which are therefore descriptive. If nothing leaks, the bar on the leak's interval is met in
+  93% of simulated samples.
+  *What follows:* time matters only if M4 or M6 removes leak against the base (interval above 0). If neither does, time is set aside as a lever; if the base
+  already shows no leak, the arms are compared on signal alone.
+- **EXP-0131 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0130 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
