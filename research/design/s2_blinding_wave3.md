@@ -235,6 +235,10 @@ Phases 0 to 2 come to about 2,500 calls and an estimated 40 to 50 million tokens
 subscription allowance: the line-up about 14 million, the attacker gate about 6, rewrites and
 translations about 7, the PM screens about 13 for five designs. **[judgement]**
 
+**2026-12-08:** the attacker gate is not run as drawn. EXP-0126 shows that tables and prose each name the company
+on their own, and EXP-0123 that rounding does not hide the numbers. M9 goes first, redrawn within its
+240 calls (EXP-0127). How phase 1 is redrawn is open (owner).
+
 ## 5. Owner's decisions, 2026-12-01
 
 "好的，我同意，就按表上来吧" — §4's order stands. Then:

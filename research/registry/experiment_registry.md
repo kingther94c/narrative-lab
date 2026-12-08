@@ -2105,6 +2105,13 @@ can be regenerated.
   year-ago quarter's changes). The coarsest step that keeps that share under 5% and the finest that takes
   the true company out of the top 10 in 90% of episodes are reported; M5 goes on if they overlap. No
   model.
+  **Result 2026-12-08** (`exp0123_s2_coarse_numbers.py`; 1,362 companies, 36,737 company-quarters, 60 old
+  episodes): no step passes. The true company is among the 10 nearest with probability 0.98 up to a step of
+  2 points and 0.91 at 5 points; with the five growth figures alone 0.98 and 0.80; with the quarter known 0.98
+  throughout. The sign is lost in 2 to 5% of episodes (coarsest step under 5%: 2 points). M5 as rounding does not go
+  on. The series lacks gross margin, so the facts shown to a PM identify at least as well. This attacker
+  holds every filed figure; a model's memory is weaker (EXP-0036's brief, whole percents: named in 50% of
+  old episodes and 27% of clean ones).
 - **EXP-0124** — S2 wave 3, base blinding v2.2 (2026-12-07, before any code). Reading EXP-0121's first
   output showed that EXP-0068's views are damaged: its segment rule takes row labels under a segment
   heading as segment names, so "Net revenue", "Operating income", "Gross profit" or "Interest expense"
@@ -2168,7 +2175,39 @@ can be regenerated.
   10: the gate is redrawn so that every arm shows coarse code facts (EXP-0123) in place of the tables. (b) Prose m2b named in at
   most half as many as prose: m2b stays; otherwise the rewrite must also drop what the business is. (c) Clues
   that are holes of the base are closed in code before the gate.
-- **EXP-0127 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
+  **Result 2026-12-08:** 40 calls answered. Company named: whole view 10 of 10, tables alone 9 of 10, prose alone 10 of 10,
+  rewritten prose 10 of 10; the quarter right each time the company was; confidence 97 to 99. The tenth tables text was
+  empty (a slide deck whose figures stand in the prose), so the tables named 9 of 9. Clues in the tables: the
+  segment layout, rare lines, share counts, and year-ago figures matched at one constant scale. Clues in the
+  rewritten prose: what the business is, its segments, deals and plants. All ten quarters end in June 2026, the
+  latest the model can think of, so the quarter is easier here than in old episodes.
+  **Reading, as fixed before the calls:** (a) holds and (b) fails. Tables and prose each name the company on their
+  own, so the phase 1 gate as drawn (seven designs that each leave one of them standing) is not run. What could
+  still pass is a text without tables and without the business, which is a brief; EXP-0036's brief lost 0.059 of
+  readout on revenue against a permitted 0.03. How the gate is redrawn is the owner's decision.
+  (c) Holes to close if the base is used again: dates such as "6/30/26" (one release), years split by a space ("202 6"),
+  "C.H. ... Worldwide", "Global Partners", Apple's system names.
+- **EXP-0127** — S2 wave 3, M9: which outcomes does the model not remember? (2026-12-08, before any call). A company that
+  is recognised does no harm if its outcome is not remembered. With the release open, EXP-0036 found old
+  minus clean of 0.12 on revenue acceleration but 0.02 (90% interval -0.03 to 0.07) on net income, with 50 old
+  episodes. The design (§3.10) gave 240 closed-book calls to 60 old episodes, one label a call, without clean ones; the same 240
+  calls answer more as follows. The 89 companies among the 250 largest of training and development that have
+  both an old quarter (filed from 2019, outcome filed by 2025, quarter end May to July) and the clean one (filed after the cutoff,
+  outcome filed since): one clean and one old quarter each, a second old one for 62 (seed 20261212). Company named,
+  quarter dated, this quarter's figures stated by code in both groups, so that remembering the present is no advantage;
+  the model is told to use anything it remembers. One call asks the probability that five lines are higher
+  next quarter, in random order: revenue growth (the control), gross margin, operating margin, net income, inventory over
+  revenue (the derived quantity; capital expenditure is left out, since its quarters must be taken from
+  year-to-date figures).
+  Opus 5.5, `s2-recall-claude-opus-5-5`.
+  *Readout:* probability given to what happened; leak = old minus clean, companies resampled, 90% interval.
+  *Second reading:* the same after subtracting EXP-0036's code baseline (not available for inventory).
+  *Verdict per line:* "leaks" if the lower end is above 0; "needs little blinding" if the upper end is at most 0.06 and
+  the second reading's lower end is not above 0; otherwise undecided. If revenue does not leak, the probe is blind and
+  the other lines are not read. With EXP-0036's spread the half-width is 0.04 to 0.05, a leak of 0.12 is
+  found with probability 0.99 and a line without leak passes with probability 0.6 to 0.8. Four lines, no
+  correction: a screen. A line that passes goes to a PM screen on the open release before any use in replay.
+- **EXP-0128 and EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
   used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

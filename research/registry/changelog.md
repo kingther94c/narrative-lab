@@ -2,6 +2,17 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-08 — S2 wave 3: tables and prose each name the company; the phase 1 gate is not run as drawn (EXP-0123, EXP-0126)
+
+- **EXP-0126 (10 clean releases):** the attacker named the company from the tables alone in 9 of 9, from the prose alone in 10 of
+  10 and from the rewritten prose in 10 of 10. Seven designs that each change only one of the two would all
+  have failed, at about 660 calls.
+- **EXP-0123 (no model):** rounding does not hide the numbers: at 5 points the true company is still among the 10
+  nearest in 91% of old episodes. M5 as rounding stops.
+- **EXP-0127 registered (M9):** which outcomes the model does not remember, with the company named.
+- **Open, owner:** how phase 1 is redrawn.
+- **Assets affected:** experiment registry (EXP-0123, 0126, 0127); `design/s2_blinding_wave3.md` §4.
+
 ## 2026-12-08 — S2 wave 3: rewriting alone hides nobody; holes of the base closed (EXP-0122, EXP-0125)
 
 - **EXP-0122 (development, 3 releases):** the stronger rewrite keeps the facts and 6% of five-word runs (the first
