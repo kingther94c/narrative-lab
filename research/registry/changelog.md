@@ -2,6 +2,15 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-08 — WP5: DianJin-R1-7B leaves EXP-0001's roster; longer replies for the local models
+
+- **What:** the owner chose ("a") to drop DianJin-R1-7B from EXP-0001 and to give the other local
+  models at most 1,500 new tokens instead of 600. No forecast had been made.
+- **Why:** on 20 training-company releases DianJin gave no readable reply within 600 tokens, and 14 of
+  20 at best with 4,000 and sampling. Qwen3.5-9B ran into the 600 once.
+- **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
+- **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
+
 ## 2026-12-08 — S2 wave 3: with the company and quarter known, the model remembers every line tested (EXP-0127)
 
 - **EXP-0127 (M9, 240 calls):** old minus clean 0.33 on revenue growth, 0.18 to 0.20 on margins and net income, 0.07 on

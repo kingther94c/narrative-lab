@@ -2476,6 +2476,30 @@ can be regenerated.
   exception to methodology §4 above is withdrawn. Opus: at most 319 calls, about 4.6 million tokens;
   the owner's time stays at about 3 hours; accuracy differences of about 9 points at 80% power
   before any company is dropped. Nothing else changes.
+- **Development (2026-12-08, `exp0001_forecast.py`; 20 training-company releases of past October and
+  November seasons, the three longest among them; no accuracy computed).** With the registered 600
+  new tokens Qwen3.5-4B and Gemma 4 12B gave 20 readable replies of 20, Qwen3.5-9B 19 (one ran into
+  the cap; with 1,500 it ended at 632) and DianJin-R1-7B none: it always reasons first and never
+  reached an answer. With 4,000 tokens, greedy, DianJin ended 4 of 20 first replies and went round
+  in circles in the rest; sampled at temperature 0.7, 14 of 20 were readable after two asks (14 of
+  the 18 whose length occurs in the sample), many of them 0 / 100 / 0. Opus: 5 of 5. Mean seconds
+  an item: 14, 24, 34 and, for DianJin, 128; peaks of 4.7, 7.0, 8.2 and 6.1 GiB, within budget. The
+  longest of the 319 test releases has about 27,200 tokens, so no release is cut.
+- **Details the entry left open, fixed in the script before any forecast:** {period} reads "the quarter
+  (or the fiscal year) ending about" the reported quarter's end plus 91 days. All models read the
+  same text (a cut, if any, at 31,500 tokens of the strictest tokenizer). A second ask of a local
+  model is sampled at temperature 0.7, since a greedy one would repeat the first. B0 and B1 use the
+  releases whose next quarter closes the year, outcome filed before 2026-07-01 (1,021 releases, 276
+  companies); B1's regression has C = 1, growth rates clipped to -50% and +100%, medians and a flag
+  for missing figures. In ten folds by company its score is 0.154 against B0's 0.176. The ranked
+  probability score is divided by 2, so it runs from 0 to 1. Holm uses two-sided bootstrap p-values.
+  "Revenue definition changed" means that the new filing's figure for the year-ago quarter differs
+  by more than 5% from the one first filed (32 of 1,037 in the training history). The seal and the
+  score were run from end to end on made-up replies.
+- **Second amendment, before any forecast (owner, 2026-12-08, "a"):** DianJin-R1-7B leaves the roster, on
+  the development run above; no hypothesis used it. The three other local models get at most 1,500
+  new tokens instead of 600. The local runs should take about 6 hours in all. The roster is now
+  Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and Claude Opus 5.5.
 - **Roster** (frozen at approval): Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and DianJin-R1-7B, all 4-bit
   on the drive, at `feasibility.md`'s revisions; Claude Opus 5.5 (`claude-opus-5-5`) from the
   no-tool roster definition, headless on EXP-0027's isolated transport, `--effort medium` named on
