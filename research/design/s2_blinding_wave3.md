@@ -310,6 +310,19 @@ stays on record.
   checked for identifying content of their own, since they are not rewritten ("对表格要保持原样吧，但
   是要注意表格上有没有什么特殊信息啊").
 
+### 5.6 Owner's decision, 2026-12-08: the bar is use, not recognition
+
+EXP-0126 and EXP-0127: tables and prose each name the company, and once company and quarter are known
+the model remembers every outcome tested. Claude proposed, and the owner agreed ("好的"):
+
+- A design passes by the PM's leak (readout on old minus clean episodes), no longer by the attacker's
+  hit rate. The attacker gate of phase 1 is dropped.
+- First EXP-0128: EXP-0127's items with the instruction to work only from the figures.
+- Then M1, the line-up, with names given as planned; the question is whether the call follows the
+  altered figures or the memory.
+- M4 and M6 are judged by the PM's leak. The brief (EXP-0036's arm B) stays in reserve: its leak on
+  revenue spans 0, but it lost 0.059 of readout against a permitted 0.03.
+
 ## 6. Decisions still open
 
 None at present. M3's language chain stays English, Chinese, German, English (no objection
@@ -324,16 +337,3 @@ there against the source: `levy-2026` (Levy, Caution Ahead, JAR 64(3)); `jia-202
 (IncogniText); `staab-2025` (Language Models are Advanced Anonymizers, ICLR 2025);
 `merchant-2025` (Merchant and Levy, divergence decoding; recall-set rule); `wu-2026-memtrial`
 (MemTrial).
-
-### 5.6 Owner's decision, 2026-12-08: the bar is use, not recognition
-
-EXP-0126 and EXP-0127: tables and prose each name the company, and once company and quarter are known
-the model remembers every outcome tested. Claude proposed, and the owner agreed ("好的"):
-
-- A design passes by the PM's leak (readout on old minus clean episodes), no longer by the attacker's
-  hit rate. The attacker gate of phase 1 is dropped.
-- First EXP-0128: EXP-0127's items with the instruction to work only from the figures.
-- Then M1, the line-up, with names given as planned; the question is whether the call follows the
-  altered figures or the memory.
-- M4 and M6 are judged by the PM's leak. The brief (EXP-0036's arm B) stays in reserve: its leak on
-  revenue spans 0, but it lost 0.059 of readout against a permitted 0.03.
