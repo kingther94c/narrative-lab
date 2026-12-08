@@ -2223,7 +2223,24 @@ can be regenerated.
   **What it does not show:** that a PM uses this memory. Here the model was told to use it. EXP-0036's PM, told to work
   with the text, had gaps of 0.12, 0.05, 0.06 and 0.02 on the first four lines, on other episodes, with a
   release. Whether the instruction makes the difference needs the same items under both. **[open]**
-- **EXP-0128 and EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
+- **EXP-0128** — S2 wave 3, the control for EXP-0127 (2026-12-08, before any call; agreed by the owner the same day, "好的").
+  Does the instruction to work only from the figures keep the memory out? The same 240 items: company, dates,
+  figures and order of statements unchanged. Three changes, taken as one treatment: the message says "work only from the
+  figures below", not to use anything remembered, and to judge as if the next quarter had not been reported; the agent is the roster's
+  (`roster-claude-opus-5-5`, "Answer only from the text in the message"), which is the PM's; the question whether the model
+  remembers is gone, since it invites remembering. One call an item, 240 Opus calls, about 0.5 million tokens.
+  *Readouts per line*, companies resampled, 90% intervals: the leak (old minus clean) under this instruction; the leak
+  removed (EXP-0127's minus this one's, the same items); on clean items, this readout minus EXP-0127's (what the
+  instruction costs in honest knowledge of the company); the leak beyond EXP-0036's code baseline.
+  *Verdict per line:* "the instruction is enough" if the leak's interval holds 0, its upper end is at most 0.06 and the
+  leak beyond the baseline has a lower end not above 0; "still leaks, less" if the leak's lower end is above 0 and the removed
+  part's too; "still leaks, no less" if only the first; "overcorrects" if the leak's upper end is below 0; otherwise undecided. The signal
+  counts as kept by EXP-0036's bar (estimate at least -0.03, lower end above -0.10).
+  *What follows:* where the instruction is enough, the open text with this instruction is the arm every blinding design has to
+  beat, and M1 tests it with altered figures, because a model may hide its memory in hedged
+  probabilities without leaving it unused. Where it still leaks, the size left is what M1, M4 and M6 have to remove.
+  *Limit:* bare figures, no release. A release gives the memory more to hold on to.
+- **EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
   used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

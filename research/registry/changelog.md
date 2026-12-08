@@ -11,6 +11,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-08 — S2 wave 3: phase 1 redrawn by the owner; blinding is judged by the PM's leak, not by recognition
+
+- **Decision (owner, "好的"):** the bar for a blinding design changes from "the attacker does not recognise the company" to "recognising it
+  does not help the PM": the PM's readout on old minus clean episodes. The attacker gate on seven designs is dropped.
+- **Order:** EXP-0128 (EXP-0127's items, told to work only from the figures), then M1's line-up (about 600 calls), then M4 and M6
+  judged by the PM's leak. The brief stays in reserve.
+- **Assets affected:** experiment registry (EXP-0128 registered); `design/s2_blinding_wave3.md` §4 and §5.6.
+
 ## 2026-12-08 — S2 wave 3: with the company and quarter known, the model remembers every line tested (EXP-0127)
 
 - **EXP-0127 (M9, 240 calls):** old minus clean 0.33 on revenue growth, 0.18 to 0.20 on margins and net income, 0.07 on
