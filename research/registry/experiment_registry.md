@@ -3105,6 +3105,17 @@ can be regenerated.
   already shows no leak, the arms are compared on signal alone.
   **Amended 2026-12-08, before any call:** the open-text reference is EXP-0131's rerun on the same 120 episodes, not EXP-0036's calls of 2026-11-22 (see
   EXP-0129's open question).
+  **Result 2026-12-08** (360 calls, all answered). Revenue growth, 90% intervals; the open text is EXP-0131's rerun.
+
+  | Arm | Readout, old / clean | Leak | Beyond the code baseline | Leak removed against the base | Clean readout against the open text | Verdict |
+  |---|---|---|---|---|---|---|
+  | Open text | 0.82 / 0.71 | 0.11 (0.04 to 0.17) | | | | |
+  | Blinded base | 0.78 / 0.68 | 0.09 (0.03 to 0.16) | 0.07 (0.01 to 0.13) | | -0.026 (-0.045 to -0.006) | leaks |
+  | M4, hidden time | 0.79 / 0.68 | 0.11 (0.05 to 0.17) | 0.09 (0.02 to 0.15) | -0.02 (-0.03 to 0.00) | -0.028 (-0.051 to -0.002) | leaks |
+  | M6, wrong date | 0.79 / 0.66 | 0.13 (0.06 to 0.19) | 0.10 (0.04 to 0.17) | -0.04 (-0.07 to -0.00) | -0.049 (-0.083 to -0.014) | leaks, signal not kept |
+
+  Neither design removes leak against the base, so by the rule above **time is set aside as a lever**; the base itself removes nothing that can be told from 0 against the open
+  text (0.01, -0.01 to 0.04). A wrong date costs signal and the gap grows a little. On the other three labels the open text shows no leak that can be told from 0, and the arms add no reading.
 - **EXP-0131** — S2 wave 3, control for EXP-0129 and EXP-0130 (2026-12-08, after EXP-0129's result, before any call). EXP-0036's open-text
   prompts (A1) again, word for word, on EXP-0130's 120 episodes (60 old, 60 clean): does the same prompt give the same readout 16 days later? 120 Opus
   calls, about 2 million tokens, run before EXP-0130.
@@ -3140,7 +3151,17 @@ can be regenerated.
   quarter's growth reaches, are within 1 point; "no sign" if the lower end is not above 0.5 and no more figures are within 1 point than this quarter's growth reaches (or 2);
   otherwise undecided. Old episodes are the positive control.
   *What follows:* if it knows them, the clean set is no longer clean for this model and S2's leak estimates of 2026-12-08 are lower bounds; new clean episodes are then needed.
-- **EXP-0133 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0132 are used up; EXP-0090 to 0099 stay with S1).
+- **EXP-0133** — S2 wave 3, no model call (2026-12-08, after EXP-0130's result, before EXP-0132's was read). Is the gap between old and clean episodes memory, or are the old
+  quarters easier? The instruction, altered figures, hidden names, hidden time and wrong dates all leave a gap of about 0.10 on revenue growth. Memory would explain it; so would old
+  quarters, 2020 to 2022 among them, in which growth swings more and its direction is easier to see. S2 has read the gap as leak, beyond a weak code baseline only.
+  *Data:* EXP-0131's open text and EXP-0130's three arms on 120 episodes. *Ease:* the logarithm of the absolute change in growth, and the code baseline's readout. *Memory:* whether
+  EXP-0132's closed-book figure lies within 1 point of the truth.
+  *Readouts per arm*, least squares, companies resampled, 90% intervals: the gap; the gap at equal ease; within old episodes, the readout of recalled against not recalled ones at equal ease.
+  *Verdict per arm:* "memory" if both of the last two have a lower end above 0; "ease" if both intervals hold 0; otherwise undecided. "Ease" on 60 old episodes would mean no memory
+  found, not none. *Known weakness:* recall is not assigned at random; what is easy to remember may be easy to forecast in ways the two measures miss.
+  *What follows:* "memory" keeps the leak reading and the next step is M11 (measure and subtract). "Ease" means that the bar of old minus clean has overstated the leak, and S2's
+  verdicts on designs are read again at equal ease.
+- **EXP-0134 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0133 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

@@ -335,6 +335,11 @@ show the revenue figure in a form the engine can move, or a scenario text fails 
 presentations. Version T with names given does not give blind calls at any distance tested (§3.2's usable window is empty up to 4 points and undecided from 4 to 8).
 Against the open text answered on the same day (EXP-0131) the instruction and the noise remove nothing: 0.000 (-0.016 to 0.016).
 
+### 5.8 M4 and M6, 2026-12-08 (EXP-0130)
+
+Judged by the PM's leak on revenue growth, neither helps: blinded base 0.09, hidden time 0.11, wrong date 0.13, open text 0.11. Time is set aside as a lever. Since no design of
+this wave moves the gap, EXP-0133 asks whether it is memory at all or easier old quarters.
+
 ## 6. Decisions still open
 
 None at present. M3's language chain stays English, Chinese, German, English (no objection

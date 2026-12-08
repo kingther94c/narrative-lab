@@ -21,6 +21,12 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-08 — S2 wave 3: hiding or falsifying the period does not remove the leak (EXP-0130); memory or ease? registered (EXP-0133)
+
+- **EXP-0130 (360 calls):** on revenue growth the blinded base leaks 0.09, with hidden time 0.11, with a wrong date 0.13. Time is set aside as a lever.
+- **EXP-0133 (no call):** whether the gap of about 0.10 that no design moves is memory or easier old quarters.
+- **Assets affected:** experiment registry (EXP-0130, 0133), experiments README, design §5.8.
+
 ## 2026-12-08 — S2: the same prompts give better calls than 16 days before (EXP-0131); closed-book check registered (EXP-0132)
 
 - **EXP-0131 (120 calls):** EXP-0036's open-text prompts, word for word, read 0.71 on clean revenue growth against 0.60 on 2026-11-22, and 0.07 to 0.09 higher on the other
