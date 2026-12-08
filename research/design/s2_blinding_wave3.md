@@ -343,7 +343,7 @@ this wave moves the gap, EXP-0133 asks whether it is memory at all or easier old
 ### 5.9 What the gap is, 2026-12-08 (EXP-0132, EXP-0133)
 
 Closed-book, the model knows next quarter's revenue growth within 1 point on 56 of 60 old episodes and gives no figure on the clean ones. The old quarters are not easier by the two
-measures tried: at equal ease the gap stays at 0.08 to 0.11. Memory is the likelier reading, not a shown one, because almost every old episode is recalled and there is little to compare within them.
+measures tried: at equal ease the gap stays at 0.08 to 0.11. Memory is the likelier reading, not a shown one, because the model has the direction right closed-book on all 60 old episodes: there is nothing to compare within them.
 
 ## 6. Decisions still open
 

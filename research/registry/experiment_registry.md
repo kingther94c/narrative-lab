@@ -3184,9 +3184,10 @@ can be regenerated.
   | M4, hidden time | 0.11 (0.05 to 0.17) | 0.09 (0.04 to 0.15) | 0.17 (-0.04 to 0.39) | 0.80 / 0.69 |
   | M6, wrong date | 0.13 (0.06 to 0.19) | 0.11 (0.05 to 0.17) | 0.18 (-0.03 to 0.39) | 0.80 / 0.68 |
 
-  The two measures of ease do not explain the gap: it keeps most of its size and every interval stays above 0. The half of the test that looks at memory directly points towards
-  memory, but it rests on the 4 old episodes that are not recalled, so it could hardly decide; that was not foreseen at registration. The four arms share their episodes and are not four
-  confirmations. "Undecided" has no registered consequence: the leak reading is neither confirmed nor withdrawn, and the next step goes to the owner.
+  The two measures of ease do not explain the gap: it keeps most of its size and every interval stays above 0. The half of the test that looks at memory directly could hardly
+  decide. It rests on the 4 old episodes counted as not recalled, and those are not free of memory: their closed-book figures miss by 1.0, 1.4, 3.1 and 6.1 points and the direction
+  is right in all four. EXP-0024 had already found recall near the decimal for large companies in every period up to the cutoff, so this should have been foreseen at registration. The
+  four arms share their episodes and are not four confirmations. "Undecided" has no registered consequence: the leak reading is neither confirmed nor withdrawn, and the next step goes to the owner.
 - **EXP-0134 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0133 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
