@@ -36,6 +36,7 @@ import exp0121_s2_time_views as e121  # noqa: E402
 import exp0124_s2_base_blinding_v22 as e124  # noqa: E402
 import exp0125_s2_base_blinding_v23 as e125  # noqa: E402
 import exp0129_s2_lineup as e129  # noqa: E402
+import exp0131_s2_open_text_again as e131  # noqa: E402
 
 OUT = e22.DRIVE / "s2" / "exp0130"
 RUN = "exp0130"
@@ -264,7 +265,7 @@ def score(_: argparse.Namespace) -> None:
     got = {r["id"]: r["reply"] for r in e23.records(e23.ROOT / RUN) if r["canary_ok"]}
     if len(got) < 3 * len(key):
         sys.exit(f"{len(got)} of {3 * len(key)} calls answered: no score before all are")
-    open_text, code = e129.references(key)
+    open_text, code = e131.again(key), e129.references(key)[1]  # the open text as answered in the same days as these arms
     bt = e129.Boot(key, np.random.default_rng(SEED), 10_000)
     gap = lambda v: bt.mean(v, "old") - bt.mean(v, "clean")  # noqa: E731
     out: dict = {"answered": len(got)}

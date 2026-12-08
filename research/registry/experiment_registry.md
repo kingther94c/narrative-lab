@@ -3054,6 +3054,31 @@ can be regenerated.
   without names. "Leaks, yet moves" points to subtracting the tilt (M11). "Follows the memory" closes altered figures with names given.
   *Development:* 15 calls on three spare clean episodes (run `exp0129dev`, 0.37 million tokens) to test format and parser, before this entry;
   the exemption of telephone numbers and the like was added after them.
+  **Result 2026-12-08** (530 calls, all answered). Revenue growth, 90% intervals.
+
+  | | Separate | Joint |
+  |---|---|---|
+  | Readout at the true quarter, old / clean | 0.82 / 0.70 | 0.78 / 0.67 |
+  | Leak at the true quarter | 0.11 (0.04 to 0.18) | 0.11 (0.04 to 0.18) |
+  | Leak, small / medium / large shift | 0.13 / 0.13 / 0.08 | 0.13 / 0.11 / 0.06 |
+  | Change of the probability per point of shift, old / clean | -0.025 / -0.020 | -0.032 / -0.028 |
+  | Movement lost on old episodes, per point | -0.005 (-0.013 to 0.004) | -0.004 (-0.012 to 0.004) |
+  | Better at the truth than away from it, old minus clean | -0.00 (-0.03 to 0.03) | 0.02 (-0.02 to 0.05) |
+  | Leak beyond the code baseline | 0.10 (0.03 to 0.17) | 0.10 (0.03 to 0.17) |
+  | Verdict | leaks, yet moves with the figures | leaks, yet moves with the figures |
+
+  At the large shift the leak's interval holds 0 in both presentations. On the other three labels no leak at the true quarter can be told from 0.
+  *Reading.* The calls move with altered figures on old episodes as much as on clean ones, and the advantage on old ones stays. Altering figures by up to 8 points
+  does not shut the memory out when the name is given, nor does the instruction. Moving with the figures does not show that memory is unused: a
+  model that remembers next quarter's growth can compare it with the altered quarter. **[exploratory, after the result]** Counted against the outcome each
+  scenario implies (next quarter's true growth against the altered one), the old advantage is 0.10 to 0.13 at every distance; in the 12 old scenarios that
+  reverse the outcome the model puts 0.64 (separate) and 0.73 (joint) on the reversed one, clean ones 0.56 and 0.65 (differences span 0). This leans to a remembered
+  figure, not only a remembered direction; it is not shown.
+  *Open question.* On clean episodes these calls do better than EXP-0036's on the same episodes by 0.10 (0.07 to 0.13, separate) and 0.06 (0.04 to
+  0.09, joint) on revenue, and by 0.05 to 0.10 on the other labels; the revenue direction is right in 80% against 65%. Facts, skill text, agent and model name are the same;
+  the prompt differs by one sentence and a few basis points of noise, the date by 16 days. In EXP-0127, run on the same day, the model says it
+  remembers none of 89 clean outcomes and all 151 old ones. Until EXP-0131 tells prompt from date, readout (4), the comparison with EXP-0036, is not used.
+  *Limit:* in 2 of the 46 old episodes 48 period codes such as 2Q24 carry noise.
 - **EXP-0130** — S2 wave 3, M4 (hidden time) and M6 (wrong date) judged by the PM's leak (2026-12-08, before any call; design §3.5,
   §3.7, §5.6). Does hiding or falsifying the period stop a model that can tell the company from using what it remembers?
   *Arms*, one call each on the same episodes: the blinded base (EXP-0125), the base with every quarter name relative and
@@ -3078,7 +3103,18 @@ can be regenerated.
   93% of simulated samples.
   *What follows:* time matters only if M4 or M6 removes leak against the base (interval above 0). If neither does, time is set aside as a lever; if the base
   already shows no leak, the arms are compared on signal alone.
-- **EXP-0131 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0130 are used up; EXP-0090 to 0099 stay with S1).
+  **Amended 2026-12-08, before any call:** the open-text reference is EXP-0131's rerun on the same 120 episodes, not EXP-0036's calls of 2026-11-22 (see
+  EXP-0129's open question).
+- **EXP-0131** — S2 wave 3, control for EXP-0129 and EXP-0130 (2026-12-08, after EXP-0129's result, before any call). EXP-0036's open-text
+  prompts (A1) again, word for word, on EXP-0130's 120 episodes (60 old, 60 clean): does the same prompt give the same readout 16 days later? 120 Opus
+  calls, about 2 million tokens, run before EXP-0130.
+  *Readouts per label*, companies resampled, 90% intervals: later minus first on clean and on old episodes; the leak at both dates; then, on EXP-0129's 106
+  episodes, its S0 calls against this run (leak removed, clean readout lost), which replaces its readout (4).
+  *Verdict on clean revenue growth:* "the two dates differ" if the interval of later minus first leaves out 0; "no difference between the dates found" if
+  it lies within 0.05 of 0 on both sides; otherwise undecided.
+  *What follows:* if the dates differ, no S2 comparison across dates is used without a rerun, and whether the served model knows outcomes after the stated cutoff is
+  tested closed-book. If not, the gain on clean episodes belongs to the new prompt (its sentence or the noise) and is confirmed on the 77 clean episodes EXP-0129 left out.
+- **EXP-0132 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0131 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

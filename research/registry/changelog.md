@@ -21,6 +21,15 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-08 — S2 wave 3: with altered figures the call moves, and still leaks (EXP-0129); a rerun of the open text registered (EXP-0131)
+
+- **EXP-0129 (530 calls):** on revenue growth the call moves with altered figures as much on old episodes as on clean ones, and keeps a leak of 0.11 (0.04 to
+  0.18), shown one at a time or together. Altered figures plus the instruction do not shut memory out when the name is given.
+- **Open:** clean episodes do better than in EXP-0036 by 0.05 to 0.10. EXP-0131 reruns EXP-0036's prompts word for word to tell the prompt from the date; EXP-0130 takes
+  that rerun as its reference (amended before any call).
+- **Allowance:** the owner let S2 use the weekly allowance up to 100% ("继续跑 允许到100%").
+- **Assets affected:** experiment registry (EXP-0129, 0130, 0131), experiments README, design §5.7.
+
 ## 2026-12-08 — S2 wave 3: hidden time and wrong dates, registered (EXP-0130)
 
 - **EXP-0130:** the blinded base, M4 and M6 on 60 old and 60 clean episodes, judged by the PM's leak; 360 calls, to run after EXP-0129.

@@ -331,6 +331,9 @@ old against clean (§3.2's analysis b): a model that remembers next quarter's fi
 nearer the truth is not enough by itself. The sample is 46 old episodes, not 60: in the others the release does not
 show the revenue figure in a form the engine can move, or a scenario text fails its checks.
 
+**Result:** the call moves with the altered figures on old episodes as on clean ones, and the leak on revenue growth stays at 0.11 (0.04 to 0.18) in both
+presentations. Version T with names given does not give blind calls at any distance tested (§3.2's usable window is empty up to 4 points and undecided from 4 to 8).
+
 ## 6. Decisions still open
 
 None at present. M3's language chain stays English, Chinese, German, English (no objection
