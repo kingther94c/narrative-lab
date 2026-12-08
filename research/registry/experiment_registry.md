@@ -3006,6 +3006,22 @@ can be regenerated.
   beat, and M1 tests it with altered figures, because a model may hide its memory in hedged
   probabilities without leaving it unused. Where it still leaks, the size left is what M1, M4 and M6 have to remove.
   *Limit:* bare figures, no release. A release gives the memory more to hold on to.
+  **Result 2026-12-08** (240 calls, all answered, 0.46 million tokens). 90% intervals.
+
+  | Line | Leak, memory allowed | Leak, told not to | Beyond the code baseline | Clean readout, change | Verdict |
+  |---|---|---|---|---|---|
+  | Revenue growth | 0.33 | 0.18 (0.15 to 0.21) | 0.12 (0.09 to 0.15) | -0.05 | still leaks, less |
+  | Gross margin | 0.18 | 0.05 (0.00 to 0.10) | 0.07 (0.04 to 0.11) | -0.04 | still leaks, less |
+  | Operating margin | 0.18 | 0.03 (-0.02 to 0.08) | 0.04 (0.00 to 0.07) | -0.05 | undecided |
+  | Net income | 0.20 | 0.03 (-0.02 to 0.08) | 0.02 (-0.02 to 0.06) | -0.07 | undecided |
+  | Inventory over revenue | 0.07 | -0.01 (-0.05 to 0.03) | not available | -0.03 | the instruction is enough |
+
+  The instruction removes 0.13 to 0.17 on the four income-statement lines and 0.08 on inventory, every interval above 0. On revenue it leaves
+  more than half: the direction is right in 94% of old items and 72% of clean ones. Replies on old items say that they
+  rest "only on the figures" and argue from the comparison base, so a stated reason is no evidence that memory
+  was not used. (The few replies read are four; no count was made.)
+  The instruction has a price: on clean items, where there is nothing to remember, the readout falls by 0.03 to 0.07, and only
+  inventory keeps its signal by EXP-0036's bar. The comparison is with a model allowed all it knows of the company.
 - **EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
   used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the

@@ -11,6 +11,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-08 — S2 wave 3: telling the model not to remember removes part of the leak, not on revenue (EXP-0128)
+
+- **EXP-0128 (240 calls):** the instruction cuts the leak on revenue growth from 0.33 to 0.18 and on gross margin from 0.18 to 0.05, both
+  still above 0; operating margin and net income come to 0.03, undecided; on inventory over revenue it is enough.
+  It costs 0.03 to 0.07 of readout on clean items.
+- **Next:** M1's line-up on revenue growth, the line that still leaks.
+- **Assets affected:** experiment registry (EXP-0128).
+
 ## 2026-12-08 — S2 wave 3: phase 1 redrawn by the owner; blinding is judged by the PM's leak, not by recognition
 
 - **Decision (owner, "好的"):** the bar for a blinding design changes from "the attacker does not recognise the company" to "recognising it
