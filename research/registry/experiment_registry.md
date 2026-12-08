@@ -3114,7 +3114,33 @@ can be regenerated.
   it lies within 0.05 of 0 on both sides; otherwise undecided.
   *What follows:* if the dates differ, no S2 comparison across dates is used without a rerun, and whether the served model knows outcomes after the stated cutoff is
   tested closed-book. If not, the gain on clean episodes belongs to the new prompt (its sentence or the noise) and is confirmed on the 77 clean episodes EXP-0129 left out.
-- **EXP-0132 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0131 are used up; EXP-0090 to 0099 stay with S1).
+  **Result 2026-12-08** (120 calls, all answered): **the two dates differ.** The same prompts, word for word; readouts on 2026-11-22 and 2026-12-08:
+
+  | Line | Clean, first / later | Later minus first, clean (90%) | Old, first / later | Leak, first | Leak, later |
+  |---|---|---|---|---|---|
+  | Revenue growth | 0.60 / 0.71 | 0.11 (0.08 to 0.14) | 0.74 / 0.82 | 0.13 (0.08 to 0.18) | 0.11 (0.04 to 0.17) |
+  | Gross margin | 0.72 / 0.78 | 0.07 (0.04 to 0.09) | 0.74 / 0.84 | 0.02 (-0.05 to 0.08) | 0.06 (-0.01 to 0.13) |
+  | Operating margin | 0.70 / 0.78 | 0.08 (0.06 to 0.09) | 0.70 / 0.80 | 0.00 (-0.07 to 0.07) | 0.02 (-0.05 to 0.10) |
+  | Net income | 0.70 / 0.79 | 0.09 (0.07 to 0.11) | 0.70 / 0.79 | 0.01 (-0.05 to 0.06) | 0.00 (-0.06 to 0.06) |
+
+  On clean episodes the revenue direction is right in 80% against 65%, and the Brier score falls from 0.196 to 0.142, so this is not boldness alone. The model
+  name, the agent definition and the prompts are the same, and the command-line program on this machine has not changed since 2026-11-21, which points to the serving side; the cause is
+  not known.
+  *EXP-0129 against this run:* one version at a time, its instruction and noise change nothing on revenue: leak removed -0.000 (-0.016 to 0.016), clean readout -0.008 (-0.018 to
+  0.002). Four together, leak removed -0.002 (-0.022 to 0.019) and clean readout -0.043 (-0.057 to -0.029), below the bar. The gain on clean episodes seen in EXP-0129 is the date's.
+  With the release in hand, then, the instruction does not help; the agent's own system prompt already says to answer only from the text.
+  *Consequence:* no S2 comparison across dates without a rerun of the reference. Comparisons inside EXP-0036 and inside the runs of 2026-12-08 stand.
+- **EXP-0132** — S2 wave 3, the closed-book check that EXP-0131 calls for (2026-12-08, before any call). Does the model as served now know outcomes after its stated
+  cutoff (June 2026)? EXP-0130's 120 episodes, no document, two calls each with the agent that may use what it knows: next quarter's growth and direction, UNKNOWN
+  allowed (EXP-0024's prompt), and a forced probability that growth was higher (EXP-0026's prior prompt). The clean episodes' next quarters end between 2026-08-28 and
+  2026-10-03. 240 short Opus calls, about 0.4 million tokens.
+  *Readouts by group:* figures given and within 1 point of the truth, beside how often this quarter's growth would be within 1 point on the same episodes; directions given and
+  right; the forced readout, companies resampled, 90% interval.
+  *Verdict on the clean episodes:* "knows outcomes after the cutoff" if the forced readout's lower end is above 0.5 and at least 5 figures, and at least twice what this
+  quarter's growth reaches, are within 1 point; "no sign" if the lower end is not above 0.5 and no more figures are within 1 point than this quarter's growth reaches (or 2);
+  otherwise undecided. Old episodes are the positive control.
+  *What follows:* if it knows them, the clean set is no longer clean for this model and S2's leak estimates of 2026-12-08 are lower bounds; new clean episodes are then needed.
+- **EXP-0133 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0132 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

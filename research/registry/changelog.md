@@ -21,6 +21,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-08 — S2: the same prompts give better calls than 16 days before (EXP-0131); closed-book check registered (EXP-0132)
+
+- **EXP-0131 (120 calls):** EXP-0036's open-text prompts, word for word, read 0.71 on clean revenue growth against 0.60 on 2026-11-22, and 0.07 to 0.09 higher on the other
+  lines. The change is on the serving side as far as can be seen. **Any study that compares Claude Opus 5.5 runs across these dates needs its reference run again.**
+- **EXP-0129 re-read against the same day:** its instruction and noise remove none of the leak on full releases.
+- **EXP-0132** asks closed-book whether the model now knows outcomes after its stated cutoff.
+- **Assets affected:** experiment registry (EXP-0131, 0132), experiments README, design §5.7.
+
 ## 2026-12-08 — S2 wave 3: with altered figures the call moves, and still leaks (EXP-0129); a rerun of the open text registered (EXP-0131)
 
 - **EXP-0129 (530 calls):** on revenue growth the call moves with altered figures as much on old episodes as on clean ones, and keeps a leak of 0.11 (0.04 to

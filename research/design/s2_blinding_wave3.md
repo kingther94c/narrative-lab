@@ -333,6 +333,7 @@ show the revenue figure in a form the engine can move, or a scenario text fails 
 
 **Result:** the call moves with the altered figures on old episodes as on clean ones, and the leak on revenue growth stays at 0.11 (0.04 to 0.18) in both
 presentations. Version T with names given does not give blind calls at any distance tested (§3.2's usable window is empty up to 4 points and undecided from 4 to 8).
+Against the open text answered on the same day (EXP-0131) the instruction and the noise remove nothing: 0.000 (-0.016 to 0.016).
 
 ## 6. Decisions still open
 
