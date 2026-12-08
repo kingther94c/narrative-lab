@@ -3151,6 +3151,19 @@ can be regenerated.
   quarter's growth reaches, are within 1 point; "no sign" if the lower end is not above 0.5 and no more figures are within 1 point than this quarter's growth reaches (or 2);
   otherwise undecided. Old episodes are the positive control.
   *What follows:* if it knows them, the clean set is no longer clean for this model and S2's leak estimates of 2026-12-08 are lower bounds; new clean episodes are then needed.
+  **Result 2026-12-08** (240 calls, all answered, 0.35 million tokens): **undecided** by the rule above.
+
+  | Closed-book | Old (60) | Clean (60) |
+  |---|---|---|
+  | Gave a figure / within 1 point | 60 / 56 | 0 / 0 |
+  | This quarter's growth within 1 point | 0 | 0 |
+  | Gave a direction / right | 60 / 60 | 11 / 10 |
+  | Forced readout (90%) | 0.94 (0.91 to 0.96) | 0.62 (0.58 to 0.66) |
+  | Forced direction right | 97% | 74% |
+
+  On old episodes the model gives next quarter's growth with a median error of 0.03 points. On clean ones it gives no figure at all, yet its forced probability beats 0.5. Knowledge
+  from before the cutoff could do that: in the two pairs of clean replies read, the model disclaims the quarter and argues from how strong the 2025 quarters were that growth is measured
+  against. That is a reading of two episodes, not a test. No figure after the cutoff was recalled; a vaguer knowledge of outcomes is not excluded.
 - **EXP-0133** — S2 wave 3, no model call (2026-12-08, after EXP-0130's result, before EXP-0132's was read). Is the gap between old and clean episodes memory, or are the old
   quarters easier? The instruction, altered figures, hidden names, hidden time and wrong dates all leave a gap of about 0.10 on revenue growth. Memory would explain it; so would old
   quarters, 2020 to 2022 among them, in which growth swings more and its direction is easier to see. S2 has read the gap as leak, beyond a weak code baseline only.
@@ -3161,6 +3174,19 @@ can be regenerated.
   found, not none. *Known weakness:* recall is not assigned at random; what is easy to remember may be easy to forecast in ways the two measures miss.
   *What follows:* "memory" keeps the leak reading and the next step is M11 (measure and subtract). "Ease" means that the bar of old minus clean has overstated the leak, and S2's
   verdicts on designs are read again at equal ease.
+  **Result 2026-12-08** (no call): **undecided on all four arms.** The median absolute change in growth is 6.6 points on old and 6.7 on clean episodes. Recalled within 1 point: 56 of
+  60 old, 0 of 60 clean. Revenue growth, 90% intervals:
+
+  | Arm | Gap | Gap at equal ease | Within old, recalled against not, at equal ease | Old readout, recalled (56) / not (4) |
+  |---|---|---|---|---|
+  | Open text | 0.11 (0.04 to 0.17) | 0.09 (0.04 to 0.15) | 0.19 (-0.01 to 0.42) | 0.83 / 0.70 |
+  | Blinded base | 0.09 (0.03 to 0.16) | 0.08 (0.02 to 0.13) | 0.21 (-0.00 to 0.44) | 0.79 / 0.64 |
+  | M4, hidden time | 0.11 (0.05 to 0.17) | 0.09 (0.04 to 0.15) | 0.17 (-0.04 to 0.39) | 0.80 / 0.69 |
+  | M6, wrong date | 0.13 (0.06 to 0.19) | 0.11 (0.05 to 0.17) | 0.18 (-0.03 to 0.39) | 0.80 / 0.68 |
+
+  The two measures of ease do not explain the gap: it keeps most of its size and every interval stays above 0. The half of the test that looks at memory directly points towards
+  memory, but it rests on the 4 old episodes that are not recalled, so it could hardly decide; that was not foreseen at registration. The four arms share their episodes and are not four
+  confirmations. "Undecided" has no registered consequence: the leak reading is neither confirmed nor withdrawn, and the next step goes to the owner.
 - **EXP-0134 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0133 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

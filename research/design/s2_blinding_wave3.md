@@ -340,9 +340,14 @@ Against the open text answered on the same day (EXP-0131) the instruction and th
 Judged by the PM's leak on revenue growth, neither helps: blinded base 0.09, hidden time 0.11, wrong date 0.13, open text 0.11. Time is set aside as a lever. Since no design of
 this wave moves the gap, EXP-0133 asks whether it is memory at all or easier old quarters.
 
+### 5.9 What the gap is, 2026-12-08 (EXP-0132, EXP-0133)
+
+Closed-book, the model knows next quarter's revenue growth within 1 point on 56 of 60 old episodes and gives no figure on the clean ones. The old quarters are not easier by the two
+measures tried: at equal ease the gap stays at 0.08 to 0.11. Memory is the likelier reading, not a shown one, because almost every old episode is recalled and there is little to compare within them.
+
 ## 6. Decisions still open
 
-None at present. M3's language chain stays English, Chinese, German, English (no objection
+The next step after EXP-0133, whose verdict is undecided: M11 (measure and subtract) or the remaining text designs (2026-12-08, with the owner). M3's language chain stays English, Chinese, German, English (no objection
 2026-12-01); the local translator is chosen in EXP-0063.
 
 ## Sources

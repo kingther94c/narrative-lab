@@ -21,6 +21,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-08 — S2 wave 3: old outcomes are known to a few hundredths of a point, outcomes after the cutoff are not given (EXP-0132); easier quarters do not explain the gap (EXP-0133)
+
+- **EXP-0132 (240 calls), undecided:** closed-book, the model gives next quarter's revenue growth within 1 point on 56 of 60 old episodes and gives no figure on any of 60 clean
+  ones. Its forced probability on clean episodes still beats 0.5 (0.62, 0.58 to 0.66), so a vaguer knowledge of outcomes is not excluded.
+- **EXP-0133 (no call), undecided:** at equal ease the gap between old and clean episodes stays at 0.08 to 0.11, above 0 on every arm. Whether it is memory cannot be settled
+  within the old episodes, since only 4 of 60 are not recalled.
+- **Assets affected:** experiment registry (EXP-0132, 0133), experiments README, design §5.9.
+
 ## 2026-12-08 — S2 wave 3: hiding or falsifying the period does not remove the leak (EXP-0130); memory or ease? registered (EXP-0133)
 
 - **EXP-0130 (360 calls):** on revenue growth the blinded base leaks 0.09, with hidden time 0.11, with a wrong date 0.13. Time is set aside as a lever.
