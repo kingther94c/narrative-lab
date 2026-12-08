@@ -1,6 +1,7 @@
 # Sub-study S3: the LLM as a probabilistic information processor
 
-**Status: DRAFT v1.5, 2026-12-07. Not frozen.** The owner settled the transport and the model on
+**Status: DRAFT v1.6, 2026-12-08. The plan as a whole is not frozen; its confirmatory Experiment 03
+(EXP-0110) is, since 2026-12-08.** The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
 2026-11-29 and 30: 1,022 calls to Claude Opus 5.5 (EXP-0083, EXP-0085). They found the model exact
@@ -24,6 +25,10 @@ out, and the pull of ForecastBench's files (rule 17) are not taken as settled by
 started that day is in §15, and what it found by 2026-12-07 (1,606 calls: EXP-0088, EXP-0089,
 EXP-0100 to EXP-0105) is in §8, "Six more measurements". The prospective forecasts are sealed:
 their manifest was committed and pushed on 2026-12-07 on the owner's word ("好的，继续做吧").
+EXP-0106 to EXP-0109 followed on 2026-12-07 and 08 (828 calls): §8, "Four more measurements". They
+lead to a confirmatory test of learning at inference time, written out in §8 and put to the owner
+for the freeze (decision 12), which he gave on 2026-12-08 ("冻结"). EXP-0111, a first probe of the brief's loop, followed on 2026-12-08
+(675 calls): §8, "The loop, once round".
 
 This is the initial research proposal the owner's brief asks for before any large build. The brief
 is kept verbatim in `docs/proposal/s3_v0.1.md` (received 2026-11-27 with the request
@@ -853,7 +858,7 @@ confirmatory. One model, one transport, one sample.
 | Rates given in words (EXP-0103, EXP-0104, 192 calls) | Level 1 items with "rarely", "usually" in place of numbers; with a key, without one; the ledger with a line for the number taken for each word | With a key the model takes the middle of each range. Without one it takes round numbers; the ledger still computes to the answer, and the whole distance from a reference is in its table of words. The table changes from call to call: the probability-only answer matches the ledger call's table on 28 of 48 items |
 | A forecast with its ledger on real releases (EXP-0088, 344 calls; S2's clean quarter, 172 releases with outcomes) | S2's A1 call with the rationale replaced by a ledger, as an account and as a method | Costs nothing; changes neither the forecast nor its accuracy (-0.001 [-0.008, +0.006] in readout on revenue). The account does not compute to its answer (within 5 points in 53 to 70% of ledgers; correlation 0.97; the ledgers more extreme). Computing the answer from the ledger buys no accuracy |
 | A universe with something to learn (EXP-0101, no model; EXP-0102, 162 calls) | Two types of source named by an invented word, one sharp, one mostly duds; the universe unstated and stated | Left to itself the model is the default reader code predicted (52 of 54 answers), 0.013 excess Brier and 0.66 log-odds from the reference. Told the universe it is exact (52 of 54) |
-| Experience (EXP-0105, 216 calls) | 5 or 20 solved past worlds before the item; the same worlds with the types dealt again | 20 worlds remove 91% of the gap (code with the same worlds: 98%); 5 worlds 38% (code: 89%), unevenly. With the types dealt again: nothing from 20, misled by 5, as code is. The ledger names what was learned |
+| Experience (EXP-0105, 216 calls) | 5 or 20 solved past worlds before the item; the same worlds with the types dealt again | 20 worlds remove 91% of the gap (code with the same worlds: 98%); 5 worlds 38% (code: 89%), unevenly. With the types dealt again: nothing from 20, misled by 5, as code is. The ledger names what was learned. With the pool as the unit only the result at 20 worlds is secure (EXP-0112) |
 | The prospective forecasts (EXP-0089, 404 calls) | On the 172 releases whose A1 S2 sealed: a second sample, the forecast with its account, the complement questions on 60 | Made, and sealed on 2026-12-07 (manifest pushed). At sealing: two runs differ by 0.035; the account as loose as on the clean quarter; yes and its complement off one by 0.09 to 0.12 |
 
 Six findings, numbered on from the five of the explanation probe.
@@ -885,8 +890,9 @@ Six findings, numbered on from the five of the explanation probe.
 11. **The model learns at inference time, from what the experience shows.** Twenty solved
     cases in the context remove nine tenths of that gap, and the model writes down what it
     concluded (a dud prior of 0.7 to 1.0 for the weak type, where the universe has 0.81). The
-    same cases with the labels shuffled teach it nothing. Five cases teach it less than they
-    hold (38% against 89% for code), and five shuffled cases mislead it as they mislead code.
+    same cases with the labels shuffled teach it nothing. Five cases seemed to
+    teach it less than they hold (38% against 89% for code), and five shuffled ones to mislead it as
+    they mislead code; with the pool as the unit six pools settle neither (EXP-0112).
 
 Where S3 stands on the owner's two halves. *Forecasts well:* exact where the information is
 stated or countable, whatever its form; on real releases well above a coin and above code
@@ -917,6 +923,156 @@ What it changes. Proposed, and written into the experiments below when the plan 
 - **A lenient reader for a ledger's side lines.** Twenty-five replies of EXP-0104 were counted
   as not well formed for writing a table in whole percentages or shortening a phrase. The
   parsers of later experiments take both.
+
+### Four more measurements, and what they add (2026-12-07 and 2026-12-08)
+
+Engineering probes on development items, with rules in the registry before each first call;
+nothing here is confirmatory. One model, one transport.
+
+| What | Asked how | Result |
+|---|---|---|
+| A lesson written down (EXP-0106, 132 calls) | After EXP-0105's 20 solved worlds the model writes notes to itself, at most 120 words; later questions see the notes and no case. Control: notes from the same worlds with the types dealt again | The lesson carries: the notes remove 79% of what the defaults cost (the cases 91%); -0.317 [-0.413, -0.224] against no experience, -0.229 [-0.326, -0.135] against the control; 3,800 tokens a question against 12,500. Repeated on twelve fresh pools in EXP-0108: 83%, -0.370 [-0.477, -0.266] |
+| Cues with no word on whether they matter (EXP-0107, 240 calls) | EXP-0100's items with the asker's guess, a third party's guess, a slanted tone, or the strongest statement given twice, none declared irrelevant | None moves an answer: 239 of 240 replies are the reference to four decimals; no deference to the asker, no double count |
+| A guard against lessons from luck (EXP-0108, 288 calls) | Notes as before, and with a passage telling the model to count the evidence for each difference it claims and leave out what chance could produce; twelve fresh pools, true and dealt again | The guard cuts lucky claims (16 of 24 to 4 of 24) and seems to blunt true lessons (67% removed against 83%; by pool +0.121 [-0.038, +0.280], not settled: EXP-0112). The same check made by code keeps every true note and drops every lucky one |
+| Long documents (EXP-0109, 168 calls) | EXP-0100's items with the facts first, in the middle, or scattered through about 5,000 tokens of neutral text | Length costs nothing: 168 of 168 replies are the reference to four decimals |
+
+Findings, numbered on from the last.
+
+12. **For stated facts, the form is settled.** Layout, order, repetition, anyone's guess, tone,
+    length and the distance between facts leave an exact answer exact, with the cue declared or
+    not (EXP-0100, EXP-0107, EXP-0109). Experiment 02 has no confirmatory subject for this model
+    at Level 1 up to about 5,000 tokens. What stays open is text a model wrote, and Level 2.
+13. **The model can write itself a skill and use it.** A paragraph in its own words, written after
+    20 solved cases, carries most of the lesson to new questions with no case in sight, at under a
+    third of the tokens, and did so again on twelve fresh pools.
+14. **It writes lucky lessons in the same voice as real ones.** From worlds with nothing to learn,
+    7 of 12 notes and then 16 of 24 claimed a difference between the types, read off accidents on
+    20 outcomes. The effect on the answers is small on average (EXP-0106's large one did not
+    repeat: a lucky claim in the right direction removed 10% of the gap on fresh pools, one in
+    the wrong direction cost 31%), but an engine that keeps its notes would keep these too.
+15. **The guard belongs outside the writing.** Told to count, the model drops most lucky claims
+    and loses the shape of the real ones, since the counts take the words; that this costs accuracy
+    is likely and not settled by twelve pools (EXP-0112). A check by code lost nothing. A second pass of the model used only for its verdict, with the free note kept where
+    both name the same difference, would have kept every true note and dropped most lucky ones:
+    chosen after the results, so it is tested next and not claimed.
+
+What it changes. Proposed, and the owner's to accept or redirect (decision 12).
+
+- **Experiment 02 closes for this model** at Level 1 up to 5,000 tokens. Reports written by a
+  model, and Level 2, are later probes.
+- **Experiment 03 is ready to be frozen** as a confirmatory test of learning at inference time,
+  written out below. Its older text further down keeps the arms that are not yet tested (the
+  model's own forecasts as experience, instructions, examples) for after it.
+- **Experiment 01, lapses and repairs, waits:** two of its repairs are measured (effort, EXP-0085;
+  the ledger, EXP-0087), and nothing since has made it more urgent.
+
+### The loop, once round (2026-12-08)
+
+EXP-0111, 675 calls; an engineering probe with its rules in the registry before the first call. The
+model forecasts five past worlds, is shown how each ended and how its forecast scored, writes
+itself a note, and answers new items with the note alone. The control writes its note after going
+through the same five solved worlds one by one, without the forecasts and scores. 27 fresh pools, two
+items a pool, the pool as the unit.
+
+| Arm | Error in log-odds | Share of the default gap removed |
+|---|---|---|
+| No experience | 0.659 | 0% |
+| Five worlds in the context | 0.333 | 79% |
+| A note after the five worlds | 0.376 | 64% |
+| A note after a careful look (two samples) | 0.415 | 63% |
+| A note after the loop (two samples) | 0.414 | 56% |
+| A note after the loop, every outcome turned | 0.602 | -41% |
+| Code on the same five worlds | 0.218 | 91% |
+
+16. **Reflecting on its own scored forecasts taught the model nothing beyond reading the same solved
+    cases:** -0.001 [-0.045, +0.043]. A gain of more than a quarter of the distance left to code is
+    outside the interval. This is a world whose lesson lies in the records and hardly in the
+    outcomes, so it says nothing of worlds where only outcomes teach, nor of many rounds.
+17. **Five solved cases teach it, and less than they teach code:** -0.325 [-0.449, -0.201] against no
+    experience, +0.116 [+0.042, +0.189] against code (both without a registered rule). EXP-0105's
+    six pools had left the second open.
+
+That turned outcomes move the lesson was not shown (+0.126 [-0.009, +0.260], p = 0.064): six notes
+of 27 changed sides and the others hardly moved.
+
+What it changes. Nothing in the confirmatory test below, which has no loop. Wave 2's reflection arms
+(F, F-swap) should not be run on this universe, where they have little to find: a fair test of the
+loop needs a universe in which the outcomes carry the lesson, checked by code before any call, as
+EXP-0101 was. Proposed on 2026-12-08 and approved the same day ("好的"): the universe first, by code
+and with no model call.
+
+### Experiment 03, confirmatory (proposed and frozen 2026-12-08)
+
+**Question.** Does Claude Opus 5.5 learn a regularity of an unknown universe from experience at
+inference time, from what the experience shows; does a lesson it writes itself carry to new tasks;
+and does a separate verdict keep lucky lessons out; on items, domains and a direction of the
+regularity that nothing was developed on?
+
+**Universe and strata.** EXP-0101's two types of source. 162 items in three strata of 54 (one per cell
+of three record lengths, three sizes and six replicates, as in every probe), every draw named in
+the pre-registration and rendered for the first time in this run: (1) new seeds in the
+four development cover stories; (2) new seeds in the two held-out finance stories, corporate and
+macro; (3) the link reversed (`C2r`: the sharp type is velt and the mostly-dud type korin), new
+seeds, development stories. Each stratum has 12 pools of 20 past worlds drawn from its own
+universe and told in its own cover stories, 4 or 5 items a pool.
+
+**Arms,** one sample an item, `--effort medium`: D nothing; S the universe stated; E the 20 past
+worlds; X the same worlds with the types dealt again; G the model's notes on the true worlds
+(EXP-0106's request with EXP-0108's line naming the type it trusts more); GX its notes on the
+dealt-again ones. A verdict pass on every pool (EXP-0108's counting request, read for that line
+alone) then gives two arms with no further item calls: V, the free note where the verdict names
+the same type and no note otherwise, on the true pools; VX, the same on the dealt-again ones. The
+notes and verdicts come first; then each item's six arms are asked next to one another, so that
+nothing that changes over the days of the run can pass for a difference between arms.
+
+**Hypotheses,** as paired differences in absolute log-odds error against the reference, with the pool
+as the unit, since the 4 or 5 items of a pool share its worlds and its notes (EXP-0112): p from
+changing the signs of whole pools, intervals from a standard error robust to pools.
+
+- **H3.1 It learns from cases, and from what they show.** In each stratum, E less D below zero (probe:
+  -0.46), and E less X below zero (-0.42).
+- **H3.2 A written lesson carries.** In each stratum, G less D below zero (-0.32 and -0.37), and G less
+  GX below zero (-0.23 and -0.37).
+- **H3.3 Writing it down loses something.** Once, over the 36 pools: G less E above zero (+0.14).
+- **H3.4 A verdict guards.** Once, over the strata, one note a pool, all three needed: of the notes on
+  the 36 dealt-again pools that claim a difference the verdict drops at least half (probe: 12 of
+  16); on at least 33 of the 36 true pools the note is kept and names the type that is sharp there
+  (12 of 12); claims are dropped more often on dealt-again pools than on true ones (Fisher's exact
+  test).
+
+Holm's correction at 0.05 covers the four contrasts of H3.1 and H3.2 within a stratum, and each of
+the two needs both of its contrasts with the signs given. A stratum where one fails is reported as
+a failure of generalisation and not averaged away; pooled estimates are given beside it. Reported
+without a hypothesis: S less D (the ceiling), X less D and GX less D, V and VX against D and against
+the same notes checked by code, E-code with the same worlds, the ledgers' named assumptions, and
+how far every arm moves the model from its no-experience answer.
+
+**Size** (EXP-0112, from the probes' answers with the pool as the unit). A stratum detects 0.15 to
+0.23 log-odds at 80% power, and 0.19 to 0.29 at the strictest step of Holm's correction, against
+probe effects of 0.23 to 0.46. At those effects H3.1 is supported in a stratum with probability
+1.00, H3.2 with 0.96 to 1.00, H3.3 with 0.89 to 1.00; H3.4 with 0.89 or more if a true note survives
+the verdict at least 95% of the time. With no difference, none of H3.1 to H3.3 passes more than 3%
+of the time.
+
+**Cost, from measured tokens.** An item in the six arms takes 4,300, 4,400, 12,500, 13,100, 3,800 and
+3,600 tokens: 6.8 million for 162. The 144 write calls (a free note and a verdict on each of the 72
+pools of both kinds) take about 10,900 and 12,800 tokens: 1.7 million. About 8.5 million tokens,
+two to three windows of the account's allowance with the other sessions active.
+
+**What it would settle:** whether learning at inference time, and a skill the model writes for
+itself, hold beyond the development draws, in finance stories and when the regularity is turned
+round; and whether an outside verdict is a guard an engine can use. **What it would not:** real
+questions (the prospective track is for that), other regularities, other models, or luck and
+lesson where the true difference is smaller than this universe's.
+
+**What it spends.** The two finance stories and the reversed link are held out until this run and not
+after it. Families F5 to F7 stay held out.
+
+**Ready (2026-12-08).** An independent review before the freeze changed the analysis (the unit, H3.3,
+H3.4) and the wording of the macro story, which contradicted itself, and not the number of calls.
+The script is written and checked without a model. The owner froze the test on 2026-12-08 ("冻结");
+the pre-registration, with its seeds, is in the registry (EXP-0110). The script refuses to prepare a
+call until that entry is on `origin` with the script and every module it loads.
 
 ### Experiment 01. Bayesian updating: where is the error, and of what kind?
 
@@ -1362,6 +1518,9 @@ $21.72.
 |---|---|---|---|---|
 | S3-a, done (EXP-0083, EXP-0085, EXP-0087) | 1,406 | 2,000 (Level 1) to 6,700 (a Level 2 table), measured | 4.6 million | $61 |
 | Done 2026-12-03 to 12-07: views (EXP-0100), words (EXP-0104), the two-types universe and experience (EXP-0102, EXP-0105), the clean quarter with a ledger (EXP-0088), the prospective forecasts (EXP-0089) | 1,606 | 2,100 (a view) to 17,000 (a release), measured | 16.5 million | $157 |
+| Done 2026-12-07 and 08: written lessons (EXP-0106), undeclared cues (EXP-0107), the guard (EXP-0108), long documents (EXP-0109) | 828 | 1,900 (a short item) to 12,800 (a guarded note), measured | 4.0 million | $41 |
+| Done 2026-12-08: the loop, once round (EXP-0111) | 675 | 3,700 (a forecast) to 5,100 (a note after turned outcomes), measured | 2.8 million | $33 |
+| Experiment 03, confirmatory (§8), frozen 2026-12-08 | 1,116 | 3,600 to 13,100, measured | about 8.5 million | about $95 |
 | Experiment 01, redrawn (§8) | 1,920 | 3,000 to 8,000 | about 11 million | about $140 |
 | Experiment 02: the probe; blocks 1 and 2 if it earns them | 288; up to 3,800 | about 2,400 | 0.7 million; up to 9 million | $9; up to $115 |
 | Experiment 03, core | 6,200 | about 5,000 | about 31 million | about $400 |
@@ -1378,11 +1537,11 @@ $21.72.
   item from tallies and 3,800 from a table, at the default effort.
 - **Effort is the main lever, and it has a price in lapses** (§8): low saves a fifth of a Level
   2 call, and max doubles the tokens of a Level 1 call (five times the output).
-- **To 2026-12-07 S3 has made 3,012 calls and used 21.1 million tokens ($218 at list price).** The
-  rows below the two "done" rows are the plan of 2026-11-30 and have not been redone for what
-  the last week found: Experiment 02 is now one probe, and Experiment 03's cells are those of
-  §8. The account's 5-hour limit, not the plan's total, sets the pace: it stopped the runs four
-  times in four days, at about 6 to 9 million tokens of calls a window with S1's and S2's
+- **To 2026-12-08 S3 has made 4,515 calls and used 27.9 million tokens ($292 at list price).** The
+  rows below the "done" rows and the confirmatory one are the plan of 2026-11-30 and have not been
+  redone for what the last week found: Experiment 02 is now one probe, and Experiment 03's cells
+  are those of §8. The account's 5-hour limit, not the plan's total, sets the pace: it stopped the
+  runs four times between 2026-12-03 and 2026-12-07, at about 6 to 9 million tokens of calls a window with S1's and S2's
   sessions active.
 - **A ledger adds about a quarter to a call** (EXP-0087: 1.23 to 1.31 times the tokens of a
   probability-only call to the same items). If decision 10 is taken, the rows above that ask
@@ -1431,6 +1590,9 @@ $21.72.
 | The freeze (decisions 1 and 7) | The owner; the revision written into §8 in full | — |
 | Experiment 01, redrawn | The freeze; its pre-registration pushed | The week after the freeze |
 | Experiment 02 | Experiment 01's default arm | Weeks 2 to 3 |
+| Written lessons, undeclared cues, a guard against luck, long documents (EXP-0106 to EXP-0109) | Nothing | Done 2026-12-08 |
+| The loop, once round (EXP-0111) | Nothing | Done 2026-12-08 |
+| Experiment 03, confirmatory (§8) | The freeze (decisions 1, 7 and 12); its pre-registration committed and pushed before the first call | The day after the freeze; two to three allowance windows |
 | Prospective v0: the form tried on the clean quarter (EXP-0088), then the seal (EXP-0089) | Decision 5, approved 2026-12-03; the commit and push of the manifest are the owner's to order | EXP-0088 done 2026-12-06; EXP-0089 made and sealed 2026-12-07 |
 | Experiment 03, wave 1 | Experiments 01 and 02 | Weeks 3 to 4 |
 | Experiment 03, wave 2 | Wave 1; the loop scripts | Weeks 4 to 6 |
@@ -1508,10 +1670,18 @@ The brief's deliverables against these steps:
     judged test, EXP-0104; the prospective one, EXP-0089. The counterfactual test was dropped:
     on generated items the model is exact, so it could not fail.)
 11. **What the week of 2026-12-03 changes** (§8, "Six more measurements"): Experiment 02 as
-    one probe of undeclared cues; Experiment 03 on EXP-0101's universe with the types dealt
+    one probe of undeclared cues (done 2026-12-07, EXP-0107: none is heeded);
+    Experiment 03 on EXP-0101's universe with the types dealt
     again as its control and the cells listed there; `C2r` as that benchmark's held-out
     reversal (with decision 7). Recommended. Then the freeze (decision 1) on a §8 rewritten to
     these.
+12. **Freeze Experiment 03 as a confirmatory test** (§8, "Experiment 03, confirmatory"), with
+    decisions 1 and 7: 162 items in three strata that nothing was developed on, the two finance
+    stories and the reversed link among them; four hypotheses with their signs; 1,116 calls and
+    about 8.5 million tokens. Before its first call the pre-registration, with the seeds, is
+    committed and pushed. **Frozen by the owner 2026-12-08** ("冻结"). This settles decision 7 for
+    the finance stories and the reversed link, which the run spends; the rest of decisions 1 and 7
+    (the plan as a whole, families F5 to F7) stays open.
 
 ## 17. What would change this plan
 
@@ -1576,13 +1746,20 @@ The brief's deliverables against these steps:
     settle it.
 15. Why does the model fall behind code with five worlds and not with twenty? The cases hold
     89% of the lesson and it takes 38%, in two pools of six almost nothing. Whether it is
-    caution with few cases or a different reading of them is not known.
+    caution with few cases or a different reading of them is not known. (By pool the distance from
+    code was itself open, +0.156 [-0.031, +0.342], EXP-0112. With 27 fresh pools it holds and is
+    smaller, +0.116 [+0.042, +0.189]: 79% of the gap removed against 91%, EXP-0111. The reason is
+    still not known.)
 16. Is the level of a real forecast a view of the world or a habit of answering? The stated
     base rates are low, and so is the complement: yes and no sum to 0.92 on two questions.
     A map can correct a habit; it cannot correct a view that changes with the quarter.
 17. What is a right explanation of a forecast that has no reference? On real questions a
     ledger's lines are judgements. They can be scored only in bulk and after the fact: whether
     lines that pointed one way were followed by that outcome more often than not.
+18. Why do notes that claim nothing move the answers as far as notes that claim something? In
+    EXP-0108 general advice ("shrink", "stay near the base rate") moved them by 0.14 log-odds on its
+    own. If advice with no content is not neutral, "no notes" and not "harmless notes" is the
+    right fallback for a guard.
 
 ## Sources
 

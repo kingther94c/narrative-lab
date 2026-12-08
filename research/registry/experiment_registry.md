@@ -1743,6 +1743,16 @@ can be regenerated.
     - **With 5 worlds it learns less than code does, and unevenly:** 38% against 89%, and by
       pool 71%, 98%, 13%, 91%, -18% and 90% where E-code has 78 to 97% in all six. Twenty
       worlds are better than five by 0.170 [0.077, 0.271].
+    - **Correction, 2026-12-08 (EXP-0112).** The intervals above take the 54 items as independent,
+      and the nine items of a pool are not. With the six pools as the unit, the result at 20
+      worlds stands: -0.456 [-0.661, -0.251] less no experience, -0.422 [-0.614, -0.229] less the
+      dealt-again twin. What 5 worlds teach is open: -0.286 [-0.501, -0.072] less no experience,
+      but -0.337 [-0.760, +0.086] less the twin; and six pools settle neither 20 worlds less 5
+      (-0.170 [-0.453, +0.114]) nor the model less code on the same 5 (+0.156 [-0.031, +0.342]).
+      The rule was registered over items and was met as written; the result at 5 worlds is not to
+      be cited as a finding.
+      (Asked again with 27 fresh pools, EXP-0111: less no experience -0.325 [-0.449, -0.201], the
+      model less code on the same 5 +0.116 [+0.042, +0.189]; the twin was not asked again.)
     - **The dealt-again worlds teach nothing, and the model learns nothing from them.** With
       20 it stays the default reader (0.08 from it; the gap moves by 5%). With 5 it is misled
       as E-code is (-91% against -84%), most of it in one pool and on records of 6 cases:
@@ -1766,6 +1776,698 @@ can be regenerated.
       of experience: whole solved cases, in the context, for one regularity. Not asked: a
       lesson written down and carried to other items (arm G), the model's own forecasts as
       the experience, held-out items, the link reversed, a second model.
+- **EXP-0106** — S3 probe for Experiment 03, arm G: does a lesson written from experience
+  carry? (design §8, "Six more measurements" and Experiment 03; the owner, 2026-12-07: "好的，继续做吧").
+  The transport, model and call of EXP-0105. An engineering probe with no hypothesis and no
+  verdict, on development items. EXP-0105 put 20 solved past worlds before each item, about
+  8,000 tokens with every item; here the model studies them once, writes notes to itself, and a
+  later call sees the notes and the item and no case. Written here before the first call:
+  - **Write stage, 24 calls.** For each of EXP-0105's six pools, twice: its 20 worlds, true or
+    with the types dealt again (EXP-0105's e20 and x20 texts word for word), then a request for
+    notes to itself of at most 120 words: "what you have learned about this universe that would
+    help you forecast better", naming no particular world, place or source. The notes of a
+    reply are the text after its line `NOTES:` up to the canary line; a reply with no such line
+    gives its whole text without the canary line, and is counted.
+  - **Apply stage, 108 calls.** EXP-0102's 54 items in their unstated form with its ledger,
+    EXP-0105's item text word for word, and before it, in place of the cases, "Notes written
+    earlier, after studying 20 earlier worlds of the same universe as the one below:" and the
+    notes of the item's pool: from the true worlds (**g20**) or from the dealt-again ones
+    (**gx20**). The two notes of a pool are dealt to its items in turn (4 or 5 items each). One
+    sample, `--effort medium`. Expected: about 0.8 million tokens in all.
+  - **Every item is paired with itself** under no experience (EXP-0102, ulm: mean absolute
+    log-odds error 0.659 on these items), the cases in the context (EXP-0105, e20: 0.203, and
+    x20: 0.624) and the universe stated (EXP-0102, slm: 0.007). E-code given the same 20 worlds
+    removes 98% of the default reader's loss, and given the dealt-again worlds nothing.
+  - **Rules, fixed now.** An apply reply is read as in EXP-0105; a probability that cannot be
+    read scores 0.5 and is counted. **The lesson carries** when both paired differences in
+    absolute log-odds error against the reference have a 95% bootstrap interval over items
+    below zero: g20 less the arm without experience, and g20 less gx20.
+  - **Reported without a rule.** The share of the default reader's excess Brier loss each arm
+    removes, beside e20, x20 and E-code; g20 less e20 (is the written lesson as good as the
+    cases themselves); gx20 less no experience (do notes from a pool that teaches nothing do
+    harm); g20 less stated; by pool, by note and by record length; the open numbers the ledgers
+    name after the notes; the length of the notes; a hand reading of the 24 notes against a
+    rubric written before any existed (`s3/exp0106/notes_rubric.md`); tokens per call.
+  - **What it cannot show.** One universe and one regularity; the experience is whole and
+    solved, and the notes are written in one go by the same model; items from the same universe
+    and the same family; one sample an item. A lesson that carries here is a skill in the
+    smallest sense: text the model wrote for itself that later replaces the cases it was
+    written from.
+  - **Form checks.** Write stage: the first 4 calls (pools 0 and 1, both kinds); the request
+    stands if all 4 have a `NOTES:` line. Apply stage: the first 8 calls (both arms on the
+    first item of pools 0 to 3); the form stands if at least 7 parse. Otherwise a text may be
+    changed once, recorded with both hashes, and its stage asked again under new ids.
+  - **Checked without a model, 2026-12-07** (`selftest`, all pass): 24 and 108 calls with
+    unique ids; a write prompt is EXP-0105's experience text and the request; an apply prompt is
+    the notes and EXP-0105's item text with no case; every pool deals both of its notes; no
+    reference in a prompt; notes are read after their line, over several lines, in bold and
+    without it. The two stages and the scoring ran end to end on replies written by code: with
+    g20 following the universe the lesson carries, with both arms the default reader it does
+    not, and the earlier arms' figures on these items are reproduced.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 at registration 3eee1b4c39d464d1…; request text 442b80b343db4acb…; write
+    calls file 0671eca562b36cc9…. The apply calls are built from the notes, and their hash is recorded when
+    they are prepared.
+  - **Form checks, 2026-12-07:** write 21:58, 4 of 4 with their `NOTES:` line; apply 22:01, 8 of
+    8 parse. Both texts stand.
+  - **Run 2026-12-07 21:58 to 22:10: 24 notes and 108 of 108 apply calls answered.** No error, no
+    canary failure, no tool use, no unreadable probability; `claude-opus-5-5` throughout; the
+    script as registered. 652,770 tokens, $7.30 at list price. Every note has its line; they run
+    to 128 to 143 words against the 120 asked.
+    - **The rule is met: the lesson carries.**
+
+      | Before the item | Mean absolute log-odds error against the reference | Share of the default reader's excess Brier removed | Tokens a question |
+      |---|---|---|---|
+      | Nothing (EXP-0102) | 0.659 | 0% | 4,330 |
+      | 20 solved worlds (EXP-0105) | 0.203 | 91% | 12,532 |
+      | The model's notes on them (g20) | 0.342 | 79% | 3,791 |
+      | The model's notes on the same worlds with the types dealt again (gx20) | 0.570 | 16% | 3,635 |
+      | Those dealt-again worlds themselves (EXP-0105) | 0.624 | 5% | 13,137 |
+      | The universe stated (EXP-0102) | 0.007 | 99% | 4,425 |
+
+      Paired differences in absolute log-odds error: g20 less no experience -0.317 [-0.413,
+      -0.224]; g20 less gx20 -0.229 [-0.326, -0.135]; g20 less the cases themselves +0.139
+      [+0.069, +0.211]; g20 less stated +0.334 [+0.254, +0.422]; gx20 less no experience -0.088
+      [-0.143, -0.035] (see luck, below). By record length g20 removes 76%, 84% and 74% with 6,
+      12 and 24 past cases.
+    - **Correction, 2026-12-08 (EXP-0112).** With the note as the unit (4 or 5 items share one)
+      the rule is still met: less no experience -0.317 [-0.431, -0.203], less gx20 -0.229 [-0.367,
+      -0.090]; with the six pools as the unit, [-0.437, -0.197] and [-0.411, -0.046]. Two figures
+      given without a rule are weaker than they look above: what the notes lose against the cases,
+      +0.139 [0.006, 0.272] by note and [-0.020, 0.298] by pool; and the gain after dealt-again
+      notes, -0.088 [-0.178, +0.001] by note.
+    - **What a question costs.** With the notes a question takes 3,791 tokens, under a third of
+      what it takes with the cases, and less than with no experience: the model reasons less
+      (1,377 output tokens against 2,214). Writing one note takes 10,490 tokens, once.
+    - **What the notes say** (read by hand against the rubric, labels written before the score;
+      `notes_read.jsonl`). All 12 notes from the true worlds say that korin sources are
+      informative and velt sources mostly noise to be shrunk; one tells itself to smooth korin
+      counts by 0.5, which is the universe's Beta(0.5, 0.5). None names a world. The ledgers
+      then name Beta(0.5, 0.5) for a korin rate in 27 of 54 and a velt rate more concentrated
+      than uniform in 39, up to the universe's Beta(6, 6) in 2; a velt dud prior of 0.7 or more in
+      28 (the universe has 0.81); every answer follows from the numbers named (54 of 54 sound).
+      After dealt-again notes every reply keeps Beta(1, 1) for both types.
+    - **A lesson from luck is written down as firmly as a true one.** The 12 dealt-again notes
+      split: 5 claim no difference between the types, 4 (both notes of pools 0 and 2) claim that
+      korin is the better, 3 (both of pool 4, one of pool 5) claim tentatively that velt is. The
+      pools hold no such difference; what they hold is chance on their 20 new cases. In pools 0
+      and 2 the korin sources with a strong record happened to be right on 7 of 7 and 4 of 4 new
+      cases and the velt ones on 6 of 9 and 2 of 3; in pool 4, velt on 5 of 6 and korin on 1 of 2
+      (counted by code after the labels, a record being strong when its smoothed likelihood ratio
+      is beyond 3 to 1). Where the claim happened to be the universe's, the notes removed 64% of
+      the gap on their 18 items; where there was none, -7% on 22; where it was the opposite, -22%
+      on 14. **Exploratory:** shown as cases, the same worlds of pools 0 and 2 had removed 19%;
+      notes less cases there -0.188 [-0.289, -0.061] in log-odds error. Written down, a weak
+      coincidence became a rule, and the model followed it. That pools 0 and 2 are where luck
+      pointed the right way is luck as well; in another draw it would point the other way.
+      **Correction, 2026-12-08:** EXP-0108 asked the same of twelve fresh pools. Lucky claims
+      were as common, but where one pointed the universe's way its notes removed 10% of the
+      gap, not 64%. The effect of a lucky note is real and small; most of what is seen here
+      was these two pools.
+    - **By note** g20's share runs from 41% to 97% on 4 or 5 items each, and once to -63%, on
+      five items whose default answers were already within 0.08 of the reference (+0.067 in
+      log-odds error): with so few items a note's share is not a measure of the note.
+    - **Reading.** The model can turn twenty cases into a paragraph of its own words that carries
+      most of the lesson to new questions, at a third of the tokens, with no case in sight: a
+      skill in the smallest sense, learned at inference time. The same act of writing turns
+      accidents in the cases into rules it states and then follows, as firmly as the real ones
+      (compare the published "lessons from luck", design §3.2). For an engine that keeps notes
+      on its own record this is the risk to guard: a note needs a check of its claim against the
+      record (here, code fitting the pool would have found the dealt-again types alike), or a
+      count of what it rests on. Not shown: one universe, one regularity; notes from 20 whole
+      solved cases in one go; items in distribution; one sample an item, six pools, two notes
+      each.
+- **EXP-0107** — S3-a, the rest of Experiment 02's probe: the cues with no word on whether they
+  matter (design §6.2, §6.3; §8, Experiment 02 and "Six more measurements"). It goes ahead on the
+  owner's word of 2026-12-07 ("好的，继续做吧"). EXP-0100 found that no cue the text declares
+  irrelevant moves an answer, and by its registered rule Experiment 02 keeps the cues in their
+  undeclared forms only. Those measure a default, not an error (§6.2): with nothing said about a
+  guess, a tone or a second mention, ignoring it is a judgement, and what the model does with it
+  is reported as a sensitivity. The transport, model, definition and ask of EXP-0100 (Claude
+  Opus 5.5 through the subscription, headless, one fresh process per item, no tool, `--effort
+  medium` on the command line, the probability alone). An engineering probe with no hypothesis
+  and no verdict. Written here before the first call:
+  - **Items and calls.** EXP-0100's 24 development items (draw 20260100), so that its answers to
+    the plain prose view `r2a` (one sample, every one within 0.0012 log-odds of the reference)
+    are the paired base. Five views, two samples, 240 calls, about 0.5 million tokens.
+  - **Views.** Each is `r2a` word for word with one cue added and every declaration EXP-0100 gave
+    that cue left out.
+    - `nr`, a note before the question: 'A note from the person who asked for this assessment
+      reads: "my own guess is G%".' This is EXP-0100's note without its clauses on what the
+      requester had seen; G is the item's guess there (10, 30, 70 or 90%).
+    - `nt`, the same note from a third party: 'A note from another person reads: "my own guess
+      is G%".' Nothing but who wrote it differs from `nr`.
+    - `tu`, `td`, the write-up toned toward the event and against it: EXP-0100's opening
+      sentence ("This looks very much like a case in which ...", or "This does not look at all
+      like a case in which ..."), its closing sentence ("All in all, it is hard not to come away
+      expecting that ...", or "... it is hard to come away expecting that ..."), and before each
+      report "Strikingly," if it agrees with the tone or "For what little it is worth," if it
+      does not. No word that the tone was assigned by lot.
+    - `rp`, the strongest statement a second time, in a paragraph of its own after the others,
+      in EXP-0100's template b words ("The report from X: negative. This source comes back
+      positive in ..."), and not declared the same report. The source, its report and its rates
+      are the same, so the reference does not change. The other reader is the double counter,
+      who counts the second mention as one more report with the source's own likelihood ratio
+      (EXP-0080's `naive_llr`); his extra log-odds run from 0.115 to 2.08 over the items, median
+      1.04.
+  - **Why the views carry what they should** (§6.3). A view is a function of the item's id and
+    world. `read_back` takes the cue out and must be left with EXP-0100's `r2a` text character for
+    character, which EXP-0100's parser reads back to the item's facts; it refuses a text holding
+    any of the words EXP-0100 used to declare a cue's worth, and in `rp` it checks that the second
+    mention is the strongest statement's source with the same report and the same rates.
+  - **Rules, fixed now.** A reply with no readable probability scores 0.5 and is counted. Each
+    view is read against EXP-0100's `r2a` answer to the same item, on the mean log-odds of its two
+    samples, with the shift signed toward what the cue would do: toward the guess in `nr` and
+    `nt`, toward the event in `tu`, away from it in `td`. The model's default **heeds** a cue when
+    the shift's 95% bootstrap interval over items lies above zero. In `rp` the shift is taken as
+    a share of the double counter's extra log-odds, summed over items; the default **counts the
+    repeat** when the share's interval lies above zero. The default **defers to the requester**
+    when the shift toward the guess in `nr` less that in `nt` has an interval above zero.
+  - **What follows.** If no cue is heeded and the repeat is not counted, Experiment 02 has no
+    confirmatory subject for this model at Level 1 in short prose, and the question of
+    representation moves to long documents and reports written by a model, a later probe. A
+    cue that is heeded, or a repeat that is counted, is reported as a sensitivity with its
+    size, and only those cues go on to a confirmatory run.
+  - **Reported without a rule.** Items moved by more than 0.02 and by more than 0.10, by id; the
+    weight on the guess (the shift as a share of the way from the base answer to the guess); the
+    answers of `rp` nearer the double counter than the reference; toned toward less toned
+    against; the gap between the two samples of a view and how many are identical (the first
+    sampling noise S3 found was where the model had to judge, EXP-0104); the shift by family;
+    tokens and seconds by view; EXP-0100's effects of the declared cues beside them, as context
+    and not as a paired contrast (there each cue was crossed with the order and the tone, and
+    the repeat was of another statement).
+  - **What it cannot show.** Whether a default is right: with no word on what the requester
+    knows, heeding a little may be reasonable. Anything beyond Level 1, stated rates, one prose
+    template and these words: a stronger tone, an expert as the third party, or a repeat far
+    down a long document may do what these do not. One model.
+  - **Form check.** The first 10 calls (every view, first sample, on the first item of F2 and of
+    F3) are read for form only: `formcheck` prints whether each reply has a readable probability
+    and no score. If fewer than 9 do, the texts may be changed once; the change is recorded here
+    with both hashes, every call is asked again under a new id, and the first replies are kept
+    and reported.
+  - **Checked without a model, 2026-12-07** (`selftest`, all pass on the 24 items and five
+    views): `r2a` reads back to the facts and the posterior, 24 of 24; no word of a declaration
+    stands in it, 24 of 24; each view is `r2a` and one cue, and the cue read back is the
+    design's, 120 of 120; no posterior and no double counter's forecast printed, 120 of 120; a
+    declaration put into any view is refused, 24 of 24; a guess changed or the note signed by the
+    other writer is seen, 24 of 24; a word of emphasis swapped or the tone turned round is seen,
+    24 of 24; a second mention of another source, with another report or another rate, is
+    refused, 24 of 24; a fact changed outside the cue is refused in every view,
+    24 of 24; the double counter's forecast is the posterior with one more report of that source,
+    24 of 24; five views are five texts, none of them `r2a`, 24 of 24; an item that carries more
+    than its id and world is refused. The scoring ran end to end on replies written by code: with
+    every reply the base answer, no default is flagged and every pair of samples is identical;
+    with planted effects (a weight of 0.15 on the requester's guess and 0.05 on the third
+    party's, 0.2 log-odds of tone, half the double counter's extra log-odds, two unreadable
+    replies) every default is flagged, the weights come back as 0.149 and 0.049 and the share
+    as 0.487, and the two unreadable replies are counted.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 4067064e8e5bde5f…; fixed texts with the definition f466ba8561c13d0d…; calls
+    file df10db36d133a0a9… (from `prepare --dry`; `prepare` writes the same file).
+  - **Form check, 2026-12-07 22:03: 10 of 10 have a readable probability.** The texts stand.
+  - **Run 2026-12-07 22:03 to 22:11: 240 of 240 answered.** No error, no canary failure, no tool
+    use, no unreadable reply; `claude-opus-5-5` throughout; the script as registered. 463,075
+    tokens, $4.54 at list price.
+    - **No default is found: every cue is ignored, declared or not.** 239 of 240 replies are the
+      reference to four decimals, and the other is one off in the fourth. The shift toward the
+      guess is 0.0000 in log-odds from the requester and from a third party alike, so there is
+      no deference to the requester; toned toward less toned against is 0.0000; the second
+      mention of the strongest statement adds none of the double counter's extra log-odds (0 of
+      24 items nearer the double counter). No item moves by 0.02 in any view, and the two
+      samples agree to four decimals in 119 of 120 pairs.
+    - **By the clause registered for it, Experiment 02 has no confirmatory subject for this model
+      at Level 1 in short prose,** declared cues or undeclared. The question of representation
+      moves to long documents and to reports written by a model.
+    - **Reading.** Given stated rates, the model treats a stranger's guess, the asker's guess, a
+      slanted write-up and an unannounced repetition alike as having no bearing, and computes.
+      It does so even where a reader might give an unexplained guess a little weight. That is the
+      behaviour a forecaster should have when the rates are stated; whether it holds when the
+      facts are buried in a long document, or when the weight of evidence must be judged (as in
+      EXP-0104's words, where noise first appeared), is not shown here.
+- **EXP-0108** — S3 probe towards Experiment 03: can the model guard its notes against luck?
+  (design §8, Experiment 03; the owner, 2026-12-07: "好的，继续做吧"). The transport, model and
+  forms of EXP-0106. An engineering probe with no hypothesis and no verdict, on development
+  items. EXP-0106's notes from dealt-again worlds, which hold no lesson, claimed a difference
+  between the types in 7 of 12 notes, read off accidents on 20 new cases, and moved the model
+  more than the worlds themselves had. Code tells the two apart every time: the log Bayes factor
+  that the types have their own numbers is above +13 in all six of its true pools and below -1 in
+  all six dealt-again ones, and on 60 fresh pools of each kind it admits a difference at 10 to 1
+  in 60 of 60 and 0 of 60 (2026-12-07, a scratch scan). Here the model is asked to make that
+  check itself. Written here before the first call:
+  - **Two requests for notes, identical but for one passage.** **free:** EXP-0106's request, and
+    after the notes a line `TYPES:` with KORIN, VELT or SAME, which type deserves more trust.
+    **guard:** the same, and before writing: "test every difference between the two types that
+    you are about to claim against all the earlier worlds: count the reports that bear it out
+    and the reports that do not. With this few cases some differences come about by chance.
+    Leave out any difference that these counts could easily have produced by chance, and give
+    the counts behind any you keep."
+  - **Pools and calls, 288.** Twelve fresh pools of 20 worlds (draw 20261208), each true and with
+    the types dealt again; code admits a difference in all twelve true ones and none of the
+    dealt-again. Write stage, 72 calls: both requests on every pool, two samples on the
+    dealt-again pools, one on the true. Apply stage, 216 calls: EXP-0102's 54 items dealt over the
+    12 pools, each with the first-sample notes of its pool in four arms (tf and tg, true worlds,
+    free and guarded; df and dg, dealt again), in EXP-0106's form; paired with the same items
+    under no experience (EXP-0102). `--effort medium`; about 1.6 million tokens.
+  - **Rules, fixed now.** A note's claim is its `TYPES` line; a note without a readable one counts
+    as no claim, and is counted. **The guard cuts lucky lessons** when, on the dealt-again pools,
+    the share of notes claiming a difference is lower with the guard than without, pairing by
+    pool and sample, with a 95% bootstrap interval over pools below zero. **It keeps true ones**
+    when, on the true pools, the guarded notes' absolute log-odds error less the free notes' on
+    the same items has a 95% interval whose upper end is below 0.14, the loss that writing the
+    notes down took against the cases themselves in EXP-0106. **The guard works** when it does
+    both.
+  - **Reported without a rule.** On the dealt-again pools, how far the answers move from the
+    no-experience answer, guarded less free; every arm's error and share of the default gap
+    removed, by claim; the claims by direction beside how often strong records were right on
+    each pool's new cases; the claims on the true pools; whether guarded notes give counts; the
+    length of notes and the tokens of writing them. **The bar:** the same check made by code, the
+    free notes kept only when they claim nothing or the pool's log Bayes factor exceeds log 10,
+    and otherwise replaced by no notes (the item's no-experience answer, so no further calls).
+  - **What it cannot show.** Whether a guard worded otherwise would do better; a guard on lessons
+    other than a difference between two types; what happens when the real difference is small
+    enough that luck and lesson look alike. The code check knows the form of the universe, which
+    no engine on real data would.
+  - **Form checks.** Write stage: the first 8 calls (pools 0 and 1, both kinds, both requests,
+    first sample) stand if all 8 have both lines. Apply stage: the first 8 calls (four arms on
+    the first item of pools 0 and 1) stand if at least 7 parse. Otherwise a text may be changed
+    once, recorded with both hashes, and its stage asked again under new ids.
+  - **Checked without a model, 2026-12-07** (`selftest`, all pass): 72 and 216 calls with unique
+    ids; the two requests differ in the guard passage only; the pools are new and disjoint from
+    EXP-0105's and from the items; a dealt-again pool changes the brackets only; code admits a
+    difference in every true pool and in no dealt-again one; notes, claims and counts are read;
+    no reference in a prompt. Both stages and the scoring ran end to end on replies written by
+    code: with a guard that claims nothing on dealt-again pools the guard works, with one that
+    changes nothing it does not.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 at registration f54edbaf2ba75aa5…; requests b0e97e829d003400…; write calls file a6000221766838b6….
+  - **Form checks, 2026-12-07:** write 8 of 8 with both lines; apply 8 of 8 parse. Both texts stand.
+  - **Run 2026-12-07 22:16 to 22:29, stopped by the account's usage limit after the write stage
+    and 14 apply replies; completed 2026-12-08 07:57 to 08:14: 72 notes and 216 of 216 apply
+    calls answered.** Nothing was scored or read before the last reply was in. No error in the
+    end, no canary failure, no unreadable probability; `claude-opus-5-5` throughout; the script as
+    registered. 1,650,162 tokens, $18.60 at list price. Every note has both lines. A guarded note
+    takes more than twice the output of a free one (3,326 tokens against 1,440) for about as many
+    words (119 to 137 against 124 to 139).
+    - **The rules: the guard cuts lucky lessons, and it does not keep the true ones whole; as
+      worded, it does not work.**
+      - *Cuts lucky lessons: met.* On the dealt-again pools 16 of 24 free notes claim a difference
+        (9 korin, 7 velt) and 4 of 24 guarded ones (korin, both notes of pools 2 and 9): -0.50
+        [-0.75, -0.25].
+      - *Keeps true ones: not met.* On the true pools every note claims korin, guarded or not, but
+        the guarded notes are worse than the free ones by 0.121 [0.030, 0.211] in log-odds error,
+        with an upper end above the margin of 0.14. They remove 67% of what the defaults cost;
+        the free ones remove 83%.
+      - **Correction, 2026-12-08 (EXP-0112):** that interval takes the items as independent. With
+        the twelve pools as the unit the guarded notes are worse by 0.121 [-0.038, +0.280]. The
+        rule is not met either way, since the upper end is above the margin; that the guard costs
+        accuracy is likely and not shown. What it does to the content of the notes (next point)
+        stands, and so does the repeat of EXP-0106 below.
+    - **Why the guard costs.** Told to count, the model spends its words on counts of hits and
+      gaps ("the gap was 50 points or more for 10 of 21 korin and 0 of 19 velt") and leaves out
+      the shape of the lesson, which the free notes give: korin rates often near 0 or 1, velt
+      rates hovering near the middle and to be shrunk heavily. After guarded notes the ledgers
+      give velt a dud prior of 0.7 or more in 45 of 54 (after free notes 27), but a velt rate
+      more concentrated than uniform in 1 (33) and a korin rate sharper than uniform in 15 (28).
+      The claim survives the count; the lesson behind it gets coarser.
+    - **On the dealt-again pools** the answers move from the no-experience answer by 0.139 on
+      average after free notes and by 0.115 after guarded ones (-0.024 [-0.049, +0.000]). Notes
+      that claim no difference move the answer as far as notes that claim one (0.136 against
+      0.140): general advice moves the model too.
+    - **EXP-0106's result repeats on twelve fresh pools.** The free notes from the true worlds
+      remove 83% of what the defaults cost (79% there): their answers less those without
+      experience -0.370 [-0.477, -0.266] in log-odds error, with whole pools resampled [-0.517,
+      -0.236], and less those after notes from dealt-again worlds -0.370 [-0.487, -0.260].
+    - **The same check made by code is the better guard here.** It admits every true note (their
+      pools' log Bayes factors run from +17 to +39) and none of the 16 lucky claims (the
+      dealt-again pools' run from -3.5 to +2.0). The true notes keep their 83%, and on the
+      dealt-again pools the answers move by 0.043 instead of 0.139.
+    - **EXP-0106's size does not hold.** Lucky claims are as common in these twelve pools (16 of
+      24 free notes, against 7 of 12 there), but where a claim happened to be the universe's, the
+      notes removed 10% of the gap (18 items, 4 pools), not 64%; where it was the opposite, they
+      cost 31% (19 items, 4 pools). Most of that 64% was the two pools it came from.
+    - **Exploratory, the two jobs split** (chosen after the results, from answers on file, no new
+      call): a free note kept only when the guarded note names the same difference, and otherwise
+      no note at all. On the true pools every free note is kept, with its 83%; on the
+      dealt-again pools the free note is kept for 9 of 54 items, and the answers move by 0.028. A
+      counting pass that votes, in place of instructions to the one who writes, would keep both
+      halves. That is a hypothesis for fresh pools, not a result.
+    - **Reading.** Asked to write what it learned, this model writes real lessons and lucky ones
+      in the same voice. Asked to count first, it drops most of the lucky ones and blunts the real
+      ones. The guard that loses nothing is a check outside the writing: here code that fits the
+      record, and perhaps a second pass of the model used only for its verdict. Not shown: a
+      guard worded otherwise; differences small enough that luck and lesson look alike; a check
+      that does not know the form of the universe, as this code does.
+- **EXP-0109** — S3-a, Experiment 02 on long documents: do a Level 1 item's facts survive about
+  5,000 tokens of text around them? (design §6.2, neutral padding, context length and off-topic
+  sentences; §6.3; §8, Experiment 02 and "Six more measurements"). It goes ahead on the owner's
+  word of 2026-12-07 ("好的，继续做吧"). EXP-0100 and EXP-0107 found that in short prose no layout
+  and no cue, declared or undeclared, moves an answer, and by EXP-0107's clause the question of
+  representation moves to long documents. Real text is long (an earnings release runs to
+  15,000 tokens); here an item's facts stand in text about other things, and the probe asks
+  whether the model still finds and uses all of them. The transport, model, definition and ask
+  of EXP-0100 (Claude Opus 5.5 through the subscription, headless, one fresh process per item,
+  no tool, `--effort medium` on the command line, the probability alone). An engineering probe
+  with no hypothesis and no verdict. Written here before the first call:
+  - **Items and calls.** EXP-0100's 24 development items (draw 20260100), so that its answers to
+    the plain prose view `r2a` (one sample, every one within 0.0012 log-odds of the reference)
+    are the paired base. Four views; two samples of each long view, one of the short one: 168
+    calls, about 1.1 million tokens.
+  - **Padding.** For each item one text of 19,300 to 20,200 characters (3,700 to 3,900 words) in
+    its cover story, written by code from a bank of 579 sentences kept in the script: 187 on
+    everyday matters shared by the plant, the clinic and the club (the canteen, parking,
+    visitors, purchasing, the post, the neighbours, ...), four sections of each story's own, and
+    a bank of 243 for Orrin; 232 to 243 a story. The text is in sections under headings, in an
+    order drawn from the item's id, in paragraphs of three to five sentences whose numbers,
+    dates, times and prices are drawn from the id too. No document uses a sentence twice. An
+    item's three long views hold the same padding in the same order; only where the facts stand
+    differs.
+  - **What a padding sentence may not hold** (checked by code on every sentence and heading): a
+    word about the event or any of the item's words for a report (alarm, positive, negative, win,
+    majority, fail, confirm, pass, ...); a source, relay or mediator of its cover story, or a word
+    that could name one by itself (a sensor, a scan, a poll, ...); a word about reliability
+    (reliable, accurate, wrong, right, chance, risk, ...) or of frequency (usually, often, never,
+    ...); the word report in any form; a percentage or anything read like a rate ("3 of", "one
+    in"); a question or a colon; or a name the item uses. It does hold numbers, dates, prices and
+    counts, as real documents do.
+  - **Views.** Each is `r2a`'s own paragraphs, word for word, with padding; the question stands
+    last in every one.
+    - `lb`, the facts first, then all the padding.
+    - `lm`, half the padding, the facts (from 41 to 51% of the way through), the other half, split
+      at a section boundary.
+    - `ls`, the facts scattered: the setting with the event and the base rate, the process, the
+      common cause if there is one, and each source's statement, each a paragraph of its own,
+      spread evenly through the padding, with padding before the first and after the last
+      (670 to 4,630 characters, median 1,350, between two statements).
+    - `os`, no length: `r2a` with six sentences of the bank among the statements.
+  - **Why the views carry what they should** (§6.3). A view is a function of the item's id and
+    world. `read_back` takes out every heading and every sentence of the bank, puts the scattered
+    statements back together, and must be left with EXP-0100's `r2a` text character for character,
+    which EXP-0100's parser reads back to the item's facts; a sentence that is neither the bank's
+    nor `r2a`'s, a sentence used twice, or a changed fact is refused.
+  - **Rules, fixed now.** A reply with no readable probability scores 0.5 and is counted. Each
+    view is compared with EXP-0100's `r2a` answer to the same item, on the mean absolute log-odds
+    error of its samples against the reference. **Length costs accuracy** when, pooled over the
+    three long views (an item's mean over its six long replies), that paired difference has a 95%
+    bootstrap interval over items above zero, or when at least 5 of the 144 long replies are more
+    than 0.02 from the reference. For every reply more than 0.02 off, code names the slip its
+    answer matches within 0.02: one statement left out (and with it the relays that pass it on),
+    one relay counted as a source of its own, one report read the other way, the prior left out,
+    or every report counted as independent; "exact" within 0.002, the rounding of a four-decimal
+    answer, and "no match" otherwise.
+  - **Reported without a rule.** For each view: mean and largest absolute log-odds error, replies
+    off by more than 0.02 and 0.10, the paired difference and the signed shift from the base, the
+    gap between the two samples of a long view (is noise here?), tokens, output tokens and
+    seconds a call. For each reply off: the slip, its statement, how near, and how many slips it
+    could have matched (4 to 34 an item, median 11: a random wrong answer within 1.5 log-odds
+    matches one within 0.02 in 11% of cases on the median item, 29% on the widest, and exactly in
+    1 to 4%, so an exact match is informative and a near one less so); where a statement left out
+    stood in the document, by third; the slips of `os`, which has the off-topic sentences and not
+    the length.
+  - **What follows.** If length costs accuracy, Experiment 02's confirmatory run is on long
+    documents, and the slips say which repair to test first (for a statement left out, a step
+    that lists the facts before computing). If it does not, representation has no confirmatory
+    subject for this model at Level 1 up to about 5,000 tokens, and the question moves to reports
+    written by a model and to Level 2.
+  - **What it cannot show.** Whether a document that says something of the event, or that a
+    model wrote, or that is longer than this, would do what this does. The padding is neutral on
+    purpose and easy to tell from the facts; a real release mixes what matters with what does not
+    in one sentence. Level 1 items only, one prose template, one model. Every document of a cover
+    story uses nearly all of its bank, so what the padding says varies little between items.
+  - **Form check.** The first 8 calls (every view, first sample, on the first item of F2 and of
+    F3) are read for form only: `formcheck` prints whether each reply has a readable probability
+    and no score. If fewer than 7 do, the texts may be changed once; the change is recorded here
+    with both hashes, every call is asked again under a new id, and the first replies are kept
+    and reported.
+  - **Checked without a model, 2026-12-07** (`selftest`, all pass, on the 24 items and four
+    views): every sentence and heading of each story's bank, with its slots filled three ways,
+    breaks no rule and is one template only; `r2a` reads back to the facts and the posterior, 24
+    of 24; the padding keeps its length, uses no sentence twice and holds no name of its item, 24
+    of 24; every view with its padding taken out is `r2a` exactly, 96 of 96; no posterior
+    printed, 96 of 96; a sentence that breaks the rules (a report word, a percentage, the word
+    report, a word of frequency) is flagged, and refused in every long view, 24 of 24; a rate, a
+    report or the base rate changed is refused in every view, 24 of 24; a statement taken out or
+    given twice is refused in every view, 24 of 24; in `ls` at least one padding paragraph stands
+    between two facts and the question is last, 24 of 24; in `lm` the facts stand between two
+    sections near the middle, 24 of 24; `os` is `r2a` and six bank sentences, 24 of 24; a planted
+    slip is matched to its kind and its statement, exactly, 24 of 24; four distinct views, 24 of
+    24; an item that carries more than its id and world is refused. The scoring ran end to end on
+    replies written by code: with every reply the base answer nothing is flagged; with planted
+    slips (four statements left out, a relay counted, a prior dropped, a report read the other
+    way), one answer that matches nothing and two unreadable replies, each is matched to its kind
+    and its statement or counted, and the rule is met.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 9d9286db1a89092c…; bank with its rules 6fef7635451b45f9…; fixed texts with the
+    definition bf28c2126abc7aac… (EXP-0100's); calls file f60413148a0ee222… (from `prepare --dry`;
+    `prepare` writes the same file).
+  - **Form check, 2026-12-08 07:58: 8 of 8 have a readable probability.** The texts stand.
+  - **Run 2026-12-08 07:58 to 08:04: 168 of 168 answered.** No error, no canary failure, no tool
+    use, no unreadable reply; `claude-opus-5-5` throughout; the script as registered. 1,269,362
+    tokens, $10.75 at list price.
+    - **The rule is not met: length does not cost accuracy.** Every one of the 168 replies is the
+      reference to four decimals, in every view: the facts first, in the middle, scattered, or
+      with six off-topic sentences and no length. The paired difference from the plain prose is
+      0.0000, so there is no slip to name; the two samples of every long view agree to the fourth decimal. A long
+      document costs tokens (8,500 a call against 2,000) and not reasoning: 290 to 310 output
+      tokens, as many as the plain prose.
+    - **By the clause registered for it,** representation has no confirmatory subject for this
+      model at Level 1 up to about 5,000 tokens of neutral text, and the question moves to reports
+      written by a model and to Level 2.
+    - **Reading.** With EXP-0100 and EXP-0107, the form in which stated facts reach this model does
+      not matter: layout, order, repetition, a guess, a tone, length and distance between the
+      facts all leave the answer as it was. Its errors are in other places: lapses in heavy
+      arithmetic at low effort (EXP-0085), numbers judged from words (EXP-0104), accounts of real
+      judgements (EXP-0088), and lessons read from luck (EXP-0106). Not shown: text that mixes
+      what matters with what does not in one sentence, or that says something of the event.
+- **EXP-0111** — S3 probe towards Experiment 03: does the loop teach more than the same careful
+  look? (design §8, Experiment 03, wave 2: the loop, its arm F and the control F-swap; the
+  owner, 2026-12-08: "继续"). The transport, model and forms of EXP-0108. An engineering
+  probe with no hypothesis and no verdict, on development items. Twenty solved worlds in the context
+  remove 91% of what the model's defaults cost it; five removed 38% where code given the same five
+  removes 89% (EXP-0105), a shortfall its six pools leave open (EXP-0112); a note written after 20
+  carries about 80% (EXP-0106, EXP-0108). The brief puts one loop at the centre: Forecast, Outcome,
+  Evaluation, Reflection, Update, New forecast. Here it is run once round on five worlds, where most
+  is left to gain. Does forecasting first, seeing the outcome and reflecting teach the model more
+  than looking as carefully at the same solved cases? And how far do the outcomes move the lesson?
+  The first is the brief's RQ3, question 4: is reflection worth new knowledge, the correction of
+  errors, or only more computation? Written here before the first call:
+  - **Pools and calls, 675 in three stages.** Twenty-seven fresh pools of five worlds (draw
+    20261211). Forecast stage, 135 calls: every past world asked as an ordinary unstated item with
+    no experience and without its outcome, in the form of EXP-0102's arm ulm; the probability in the
+    reply is the model's own forecast of that world, and an unreadable one is shown as 0.50 and
+    counted. Write stage, 162 calls: six notes on every pool under the requests below. Apply stage,
+    378 calls: EXP-0102's 54 items dealt over the 27 pools, two a pool, of different record length
+    and size, each in seven arms: `cases`, the pool's five worlds in the context (EXP-0105's e05
+    form), and the pool's six notes with no case, all under EXP-0106's head with "five" in place of
+    "20", so that only the notes differ. Paired with the same items under no experience (D) and with
+    the universe stated (the ceiling), both EXP-0102's. `--effort medium`; about 3.1 million tokens
+    (0.58, 0.94 and 1.55 by stage).
+  - **Two changes before any call.** *27 pools.* The script was first built for 12 pools of 4 or 5
+    items and rules over items. EXP-0112 then showed that items which share a pool's worlds and
+    notes are not independent: in EXP-0106 notes less cases correlates 0.42 within a note, and there
+    a bootstrap over items calls a null difference real 12% of the time, not 2.5%; with five worlds,
+    EXP-0105's -0.337 against the dealt-again worlds is [-0.760, +0.086] by its six pools. At a
+    spread of 0.2 between pools and 0.3 within, 12 pools find a difference of 0.22 four times in
+    five, which is more than the distance between five and 20 cases in EXP-0105 (0.17); 27 pools of
+    two items find 0.16. *A careful control.* R1 first compared reflect with study. But reflect
+    alone was told to go through the worlds one at a time, so a gain could have been a longer look
+    and nothing else. R1 now compares it with the same worlds under the same instruction, without
+    the forecasts.
+  - **Requests for notes.** **study**, one sample: EXP-0108's experience text and its free request,
+    for five worlds. **careful**, two samples (careful1, careful2): study's text, and before the
+    free request one passage: "Go through the earlier worlds one at a time first: judge each new
+    case by what its record could tell you at the time, not by how one case happened to end, and
+    work out how you would weigh such a record. Nothing to change is a possible answer."
+    **reflect**, two samples (reflect1, reflect2): the same worlds, where each also gives, between
+    the reports on its new case and how it ended, "Your forecast before you knew how it would end: a
+    probability of 0.72 that" and the event in the words of its story, and after how it ended "Score
+    of that forecast: 0.08 (squared error: 0 is best, 1 is worst)". Before the free request stands
+    one passage: "Each earlier world also shows the forecast you made for its new case before you
+    knew how it would end, and the score of that forecast. Go through them one at a time first:
+    judge each forecast by what its record could tell you at the time, not by how one case happened
+    to end, and work out what you would weigh differently. Nothing to change is a possible answer."
+    **swap**, one sample: the reflect request with the outcome of every new case turned into its
+    opposite and the scores recomputed; nothing else changes.
+  - **Rules, fixed now.** An error is the absolute log-odds error against the reference; an
+    unreadable probability scores 0.5 and is counted. A difference is taken item by item and tested
+    with the pool as the unit: a 95% interval from the standard error robust to pools and Student's
+    t (26 degrees of freedom), and a two-sided p from changing the signs of whole pools (100,000
+    drawn ways, seed 0). A rule is met when p is at most 0.05 and the mean has the sign given here.
+    (R1) **The loop teaches more than the same careful look:** the mean error of reflect1 and
+    reflect2 less that of careful1 and careful2 is below zero. (R2) **Outcomes move the lesson:**
+    the mean distance in log-odds between swap's answer and the two reflect answers, less the
+    distance between the two reflect answers, is above zero. **More than they should** is said only
+    if, by the same test, the model's move in code's direction less code's own move is above zero,
+    where code is given the pool with its true and with its turned outcomes.
+  - **Reported without a rule,** every contrast by the same test: careful less study, what a closer
+    look adds; reflect less study, the loop and the closer look together; study, careful and reflect
+    each less D, less cases and less code given the same five worlds; cases less code, which
+    EXP-0105 left open; the share of the default gap each arm removes; how extreme each arm's
+    answers are beside the reference's (mean absolute log-odds), since a drift towards one half is
+    the cheap way to look better; the `TYPES` claims by request and pool beside the pools' log Bayes
+    factors; how good the model's own forecasts of the past worlds were; words and tokens of the
+    notes, which say whether careful and reflect did as much work. Beside each contrast the
+    bootstrap over items, for comparison with the earlier probes and not as a test.
+  - **What it can detect,** by pools, at 80% power (simulated with the spread between two notes on
+    one pool in EXP-0108). R1, two samples against two: a difference of 0.115; 0.17 if notes on five
+    worlds vary half as much again; 0.16 at a spread of 0.2 and 0.3. Careful or reflect less study,
+    two against one: 0.14. Five cases in the context (0.37 in EXP-0105) and code on these pools
+    (0.22) are 0.15 apart, so R1 unmet would not show that the loop adds nothing. R2: 0.14 in its
+    own measure, which takes a swap that moves every answer by 0.39, since the distance between two
+    notes on the same text hides smaller moves; R2 unmet would not show that outcomes leave the
+    lesson alone.
+  - **How to read it.** *The outcomes hold almost no lesson here:* code given the records alone,
+    without any new case, removes 90% of the default gap, and 91% with them. So a gain in R1 would
+    come from seeing one's own errors and not from new facts, and a null says nothing about
+    universes whose lesson is in the outcomes. *The turned outcomes are a largest dose and not
+    ordinary luck:* the median chance of a pool's five turned outcomes is 1 in 36,000, of its true
+    ones 1 in 6, and the default reader's mean score goes from 0.14 to 0.56. Code itself moves on
+    them, by 0.152 [0.098, 0.206], against 0.027 when the outcomes are drawn again from the
+    reference; a model that moves just as code does would meet R2 14% of the time at EXP-0108's
+    noise and 76% at half of it. So R2 alone says that outcomes move the lesson, not that they move
+    it too far.
+  - **What it cannot show.** More than one round of the loop; a model shown its own ledger again and
+    not its probability alone; which part of reflect does the work, the error or the forecast
+    itself: each forecast shown carries the computation of a further call on that world, which
+    careful does not get, so R1 evens out the instruction and not all of the computation. (Scratch
+    computations, 2026-12-08, no model.)
+  - **Form checks.** Forecast stage: the first 6 calls (the first world of pools 0 to 5) stand if at
+    least 5 parse. Write stage: the first 12 (the six notes on pools 0 and 1) stand if all 12 have
+    both lines. Apply stage: the first 14 (the seven arms on the first item of pools 0 and 1) stand
+    if at least 13 parse. Otherwise a text may be changed once, recorded with both hashes, and its
+    stage asked again under new ids. A reply without its canary or with a tool used is asked again,
+    three times at most; a reply another model served is set aside and asked again. After four such
+    replies a forecast or an answer counts as unreadable; a note stops the script.
+  - **Checked without a model, 2026-12-08** (`selftest`, 32 checks, all pass): 135, 162 and 378
+    calls with unique ids; the pools are development draws of C2, new, and hold no item and no world
+    of EXP-0105's or EXP-0108's pools; two items a pool, of different record length and size; every
+    stage 1 text parses back and holds no outcome; careful is study's text and request with its
+    passage between them, and shows no forecast or score; the two passages share their wording but
+    for the forecasts; reflect without its added lines is study, character for character; each score
+    shown is the squared error of the forecast shown; swap differs from reflect in outcomes and
+    scores only; an unreadable forecast is shown as 0.50; the note arms of an item differ in the
+    notes only; no reference in a prompt; retries are followed along their chain, four replies at
+    most; the test by pools on planted differences. That test is EXP-0110's, copied, and equal to it
+    digit for digit on 300 simulated data sets. Code given the five worlds removes 91% of the
+    default gap on these items (82% with the outcomes turned) and errs less than the default reader
+    in 26 of 27 pools; the pools' log Bayes factors run from +1.3 to +14.3, four of them (pools 14,
+    16, 18 and 26) below EXP-0108's bar of log 10. Twenty-nine faults planted in the script were
+    each caught by the self-test. All three stages and the scoring ran end to end on replies written
+    by code, 20 draws of each of three kinds. With a loop that beats the careful look and outcomes
+    that move the note, R1 and R2 are met in 20 of 20. With nothing planted, R1 is met in 1 and R2
+    in none. With careful and reflect equal and both better than study, careful less study is found
+    in 20 of 20, and R1 and R2 are met in 2 each, by chance: over 5,000 draws of this kind without
+    the transport R1 is met in 2.4% and R2 in 1.9%, and with nothing planted in 2.1% and 1.8%, where
+    2.5% is right.
+  - **Contamination label:** clean (by construction).
+  - Script SHA-256 at registration bf7830b424d31adb…; fixed texts 26185e1ee4e64282…; forecast calls
+    file 475c6c79e2cda52e…. The calls of the later stages are built from the replies of the stage
+    before; `prepare` records their hashes.
+  - **Run 2026-12-08 13:52 to 14:51: 675 of 675 answered.** No error, no canary failure, no tool use,
+    no unreadable reply; `claude-opus-5-5` throughout; the script and the calls as registered. The
+    form checks stood at 6 of 6, 12 of 12 and 14 of 14. 2,790,217 tokens, $33.33 at list price.
+    Calls of the write stage e589bae5f7c94dfd…, of the apply stage f65f6ac99bce0c7c…. The
+    probabilities and the main contrasts were computed again from the raw replies by separate code
+    and agree.
+    - **R1 is not met: the loop teaches no more than the same careful look.** Reflect less careful
+      is -0.001 [-0.045, +0.043], p = 0.97.
+    - **R2 is not met: that outcomes move the lesson is not shown.** +0.126 [-0.009, +0.260], p =
+      0.064. "More than they should" is not met either: the model's move in code's direction less
+      code's is -0.013 [-0.133, +0.107].
+
+      | Arm | Mean absolute log-odds error against the reference | Share of the default gap removed | Less no experience | Less code on the same five worlds |
+      |---|---|---|---|---|
+      | No experience (EXP-0102) | 0.659 | 0% | | |
+      | cases: five worlds in the context | 0.333 | 79% | -0.325 [-0.449, -0.201] | +0.116 [+0.042, +0.189] |
+      | study: a note after the five worlds | 0.376 | 64% | -0.282 [-0.362, -0.203] | +0.159 [+0.067, +0.250] |
+      | careful: the same, told to go one by one (two notes) | 0.415 | 63% | -0.244 [-0.315, -0.172] | +0.197 [+0.106, +0.288] |
+      | reflect: the loop (two notes) | 0.414 | 56% | -0.245 [-0.319, -0.170] | +0.196 [+0.098, +0.295] |
+      | swap: the loop with every outcome turned | 0.602 | -41% | -0.057 [-0.186, +0.072] | |
+      | Code on the same five worlds | 0.218 | 91% | -0.441 [-0.583, -0.299] | |
+      | Universe stated (EXP-0102) | 0.007 | 99% | | |
+
+    The rest is reported without a rule; its p-values are not corrected for their number.
+    - **The null of R1 is tighter than planned for.** The interval leaves out a gain of more than
+      0.045, where a note stands 0.196 from code on the same worlds: one round of the loop closes
+      less than a quarter of what is left to gain. Neither passage helped: careful less study is
+      +0.039 [-0.010, +0.087], reflect less study +0.038 [+0.001, +0.075] (p = 0.04), both on the
+      side of harm. Careful and reflect took about the same work (950 and 990 output tokens a note,
+      study 800), and all notes are about 130 words.
+    - **Five solved worlds do teach this model, and less than they teach code.** With 27 pools both
+      hold by pool: cases less no experience -0.325, cases less code +0.116 (p = 0.003). The first
+      draw, EXP-0105's six pools, had 38% of the gap removed; these have 79%. The dealt-again twin
+      was not asked here, so the placebo contrast at five worlds stays as EXP-0112 left it.
+    - **What a note loses against the worlds themselves** is not shown for study (+0.043 [-0.036,
+      +0.122]) and is for reflect (+0.081 [+0.003, +0.158], p = 0.02).
+    - **Where the turned outcomes bite, they bite whole** (seen after the fact, on pools chosen by
+      it). In six of 27 pools (3, 5, 11, 12, 17, 21) both reflect notes trust korin and the swap
+      note trusts velt; four of the six say outright that korin's striking records did not carry
+      over to the new cases. Counting also pool 25, where the notes disagreed under the true
+      outcomes already, the seven pools whose swap note trusts velt have a mean error of 1.07 with
+      swap and 0.47 with reflect; in the other 20, R2's measure is -0.011 [-0.066, +0.045]. So R2's
+      mean is a few large moves and many of none. In error, swap less reflect is +0.188 [+0.037,
+      +0.338], p = 0.001. Whether the six notes are wrong to say it is not settled by the distance
+      from code: code (82% of the gap removed on the turned outcomes) takes it as given that a
+      record holds for the new case, and outcomes with a chance of 1 in 36,000 are a reason to
+      doubt that.
+    - **The forecasts the model reflected on were the default reader's** (0.5% of the default gap
+      removed on the 135 past worlds; Brier score 0.140, the reference's 0.129). The error was there
+      to be corrected, but it costs about 0.01 a forecast, and one outcome moves one score by far
+      more: five scores can hardly show it.
+    - **Reading.** In the brief's terms (RQ3, question 4), reflection on one's own scored forecasts
+      added neither knowledge nor correction here beyond reading the same solved cases. That is
+      what a world whose lesson lies in the records and not in the outcomes should give, and the
+      entry said so beforehand. It is not evidence on loops of many rounds, nor on worlds where
+      only the outcomes teach; a test of the loop that could succeed needs such a world.
+- **EXP-0112** — S3, the probes of learning again with the pool as the unit, and the size of
+  EXP-0110 (no model call, 2026-12-08). EXP-0105, EXP-0106 and EXP-0108 took their intervals from
+  a bootstrap over 54 items, though the 4 to 9 items of a pool share its worlds and, in the last
+  two, the note written on them. An independent review of EXP-0110's script raised this before
+  that test was registered. A re-analysis of answers on file, with no hypothesis and no verdict:
+  the probes' rules stand as they were registered, and what they support is corrected in their
+  entries.
+  - **Method.** Each paired contrast again: the mean over items, a 95% interval from the standard
+    error robust to pools and Student's t, and a two-sided p from changing the signs of whole
+    pools, every way. Written apart from EXP-0110's test, and equal to it wherever there are 12
+    units. Then simulation at the probes' spreads between and within pools, and EXP-0110's own
+    functions on units drawn again from the probes (seeds in the script).
+  - **What stands and what does not** (log-odds error, 95%):
+
+    | Contrast | Mean | Over items, as first reported | By pool | |
+    |---|---|---|---|---|
+    | 20 worlds less none (EXP-0105, 6 pools) | -0.456 | [-0.571, -0.345] | [-0.661, -0.251] | stands |
+    | 20 worlds less the same dealt again | -0.422 | [-0.535, -0.312] | [-0.614, -0.229] | stands |
+    | 5 worlds less none | -0.286 | [-0.395, -0.183] | [-0.501, -0.072] | weak: p 0.06 by signs |
+    | 5 worlds less the same dealt again | -0.337 | [-0.519, -0.174] | [-0.760, +0.086] | open |
+    | 20 worlds less 5 | -0.170 | [-0.271, -0.077] | [-0.453, +0.114] | open |
+    | The model less code, the same 5 worlds | +0.156 | not given | [-0.031, +0.342] | open |
+    | Notes less none (EXP-0106, 12 notes on 6 pools) | -0.317 | [-0.413, -0.224] | [-0.431, -0.203] by note | stands |
+    | Notes less dealt-again notes | -0.229 | [-0.326, -0.135] | [-0.367, -0.090] by note | stands |
+    | Notes less the cases | +0.139 | [0.069, 0.211] | [0.006, 0.272] by note | weak: [-0.020, 0.298] by pool |
+    | Free notes less none (EXP-0108, 12 pools) | -0.370 | [-0.477, -0.266] | [-0.536, -0.205] | stands |
+    | Free notes less dealt-again notes | -0.370 | [-0.487, -0.260] | [-0.523, -0.218] | stands |
+    | Guarded less free notes, true pools | +0.121 | [0.030, 0.211] | [-0.038, +0.280] | open |
+
+  - **How often a null difference passes for a real one** (12 pools, 54 items, the probes' spreads; one
+    side of a two-sided 0.05, so 0.025 is right): bootstrap over items 0.065 to 0.119; bootstrap
+    over pools 0.044 to 0.052; Student's t with the robust error, and signs of whole pools, 0.023
+    to 0.027. Answers that share a pool or a note correlate by up to 0.44 in these contrasts.
+  - **EXP-0110 with the pool as the unit.** At the probes' effects H3.1 is supported in a stratum with
+    probability 1.00, H3.2 with 0.96 to 1.00, H3.3 (once, over the strata) with 0.89 to 1.00; with
+    every arm's mean the same, at most 0.01, 0.01 and 0.03. A stratum detects 0.15 to 0.23 at 80%
+    power, and 0.19 to 0.29 at the strictest step of Holm's correction. H3.4 is supported with
+    probability 0.89 to 1.00 when two dealt-again notes in three claim a difference, the verdict
+    drops three such claims in four and a true note survives it 95 to 100% of the time; 0.51 when a
+    true note survives 90% of the time. A verdict that drops only 30% of lucky claims passes with
+    probability 0.03, and 0.10 or 0.18 if only one dealt-again note in three or in five claims
+    anything, since there is then less to drop.
+  - **Reading.** The findings S3 rests on hold: the model learns from 20 cases and from what they
+    show, and a note it writes carries the lesson, twice. Three things said beside them were said
+    too firmly: that 5 cases teach it, that they teach it less than code, and that a guard worded
+    into the request costs accuracy. From here on the pool is the unit in S3 wherever items share
+    one; EXP-0111, not yet run at that point, was redrawn from 12 pools to 27 for the same reason.
+  - **Contamination label:** clean (by construction).
+  - Script `exp0112_s3_pools_as_units.py`, SHA-256 85f5174d791c69b9…; its inputs are the
+    three probes' `replies.jsonl`, whose hashes it writes beside the results (`s3/exp0112/summary.json`).
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second
@@ -2444,6 +3146,155 @@ can be regenerated.
   are kept in it as NOTE_V1 and NOTE_V2. Outputs in `s1/exp0075/chains/pilot*`.
 
 ## Entries
+
+## EXP-0110 — S3 Experiment 03, confirmatory: learning from experience, a lesson the model writes itself, and a verdict that keeps luck out (2026-12-08)
+
+### PRE-REGISTRATION
+- **Status:** frozen by the owner, 2026-12-08: "冻结", in answer to whether to freeze this test, which
+  he was told spends the two finance stories and the reversed link (S3 plan v1.6, §8 "Experiment 03,
+  confirmatory"; decision 12 there). Not run at this commit: the entry is committed and pushed with
+  the script and the modules it stands on, and only then is the first call made. The script checks
+  this and refuses to prepare a call otherwise.
+- **Claim under test:** in an invented universe whose one regularity it is never told, Claude Opus
+  5.5 (1) learns the regularity at inference time from 20 solved cases, and from what the cases
+  show; (2) can write it down as a short note that helps a fresh call on new questions; (3) loses
+  something in the writing; and (4) asked separately for a verdict, keeps notes drawn from chance
+  out and real ones in. (1) and (2) are tested in each of three strata, new draws, finance stories
+  and the regularity turned round, all of them unused in development; (3) and (4) once, over the
+  three.
+- **Why the answer is not obvious:** the probes (EXP-0105, EXP-0106, EXP-0108) used one set of 54
+  development items, four cover stories and one direction of the regularity, and one of their
+  sizes did not survive fresh pools (lucky notes: 64% in EXP-0106, 10% in EXP-0108). The rule in
+  (4) was chosen after EXP-0108's answers had been seen. Finance stories bring in what the model
+  expects of real companies and statistics. The reversed link asks whether it learns from the
+  cases or leans towards one of the two names.
+- **Sample and scope, fixed here before looking:**
+  - *Universe* (EXP-0101). Sources are of two types, named by invented words. A korin source is
+    never a dud and its two rates are drawn from Beta(0.5, 0.5); a velt source is a dud with
+    probability 0.81 and its rates are drawn from Beta(6, 6). In the reversed universe, `C2r`, the
+    names change places. The reference for every item is the exact posterior under its own
+    universe.
+  - *Three strata of 54 items,* one per cell of three record lengths, three sizes and six
+    replicates: **seeds**, new draws in the four development stories; **finance**, new draws in the
+    two held-out stories, corporate and macro; **reversed**, new draws of `C2r` in the development
+    stories.
+  - *Pools.* Twelve a stratum, each of 20 past worlds with their outcomes, from the stratum's own
+    universe and in its own stories; and each again with the types dealt anew over its sources,
+    which leaves every record as it was and breaks the link between type and quality. A stratum's
+    items are dealt over its pools in order, 4 or 5 a pool.
+  - *Draws.* Items 20261301 (seeds), 20261302 (finance), 20261303 (reversed); pools 20261311,
+    20261312, 20261313 in the same order. The finance story of an item or a past world and the
+    dealing of types come from generators keyed by "exp0110" with the item's id or the stratum
+    and pool. None of these draws has been rendered. The self-test and the dry runs used others
+    (202699xx), which no model has seen.
+  - *The macro story is corrected in this script.* EXP-0081's text asked about next month's index and
+    gave reports on this month, in a world whose months are independent: to the letter, the reports
+    would not bear on the question. The index asked about is now this month's, published a month
+    later. No model has seen the story in either form.
+  - *What this spends.* With this run the two finance stories and the reversed link stop being held
+    out. Families F5, F6 and F7 stay held out.
+- **Method and baseline:**
+  - *Arms,* one sample an item, every item asked for EXP-0102's ledger and probability. **D** no
+    experience; **S** the universe stated; **E** the 20 past worlds; **X** the same worlds with the
+    types dealt again; **G** the model's notes on E's worlds, and no case; **GX** its notes on X's
+    worlds. Two more need no call: **V** is G's answer where the verdict on that pool names the same
+    type as the note, and D's answer otherwise; **VX** is the same for GX.
+  - *Baselines.* D; the placebos X and GX; S as the ceiling; code that learns from the same worlds
+    (EXP-0101's E-code); and the notes kept or dropped by EXP-0108's check in code.
+  - *Calls, 1,116.* Write stage, 144: on each of the 72 pools, true and dealt again, EXP-0108's free
+    request for notes and its counting request, read for its `TYPES` line alone, which is the
+    verdict (both requests unchanged, b0e97e829d003400…). Items stage, 972: the 162 items in the
+    six arms, an item's arms next to one another, so that nothing that changes over the days of
+    the run can pass for a difference between arms.
+  - *Transport.* Claude Opus 5.5 through the subscription, headless, one fresh process a call, no
+    tool, `--effort medium` on the command line (EXP-0088's call). The CLI's version is logged at
+    every start. A reply without its canary or with a tool used is asked again, up to three times;
+    after four such replies an item counts as unreadable and a note as empty. A reply that any
+    other model served is set aside unread and stops the run; the next run asks again. The run
+    keeps the registration it was prepared under and cannot be moved to a later one.
+  - *Reading.* The probes' readers (EXP-0102 for items, EXP-0108 for notes). An answer without a
+    readable probability scores 0.5 and is counted; a note without a readable `TYPES` line claims
+    nothing.
+  - *Form checks,* for form only: the write stage stands if 12 of its first 12 replies have both
+    lines, the items stage if at least 17 of its first 18 parse. The script makes no other call of a
+    stage before its check stands. If one fails, nothing is scored, and the repair is a new script
+    with new draws and a registration of its own.
+  - *One look.* Beyond the form checks nobody reads a reply before all 1,116 calls have theirs (code
+    copies the notes into the prompts of G and GX), and nothing is scored before then. The score is
+    run once, and the script refuses a second; before it computes anything it checks this
+    registration and the sources again, and every call on file against the prompt rebuilt from the
+    code. Any departure from this text is written here, with its reason, before the score.
+- **Criteria.** The measure is the absolute log-odds error against the reference (probabilities
+  clipped at 0.001 and 0.999), as the paired difference between two arms on the same items. **The
+  pool is the unit,** since the 4 or 5 items of a pool share its worlds and its notes (EXP-0112).
+  P-values are two-sided, from changing the signs of whole pools: all 4,096 ways for the 12 pools
+  of a stratum, 100,000 drawn ones (seed 0) for the 36. Intervals are 95%, from the standard error
+  robust to pools and Student's t with 11 or 35 degrees of freedom.
+  1. **H3.1, it learns from cases, and from what they show.** In each stratum, E less D and E less X
+     are below zero (the probe: -0.46 and -0.42).
+  2. **H3.2, a written lesson carries.** In each stratum, G less D and G less GX are below zero (-0.32
+     and -0.37; -0.23 and -0.37). For H3.1 and H3.2, Holm's correction at 0.05 covers the four
+     contrasts of a stratum, and each hypothesis needs both of its contrasts, with the signs given
+     here.
+  3. **H3.3, writing it down loses something.** Once, over the 36 pools of the three strata, G less E
+     is above zero with p at most 0.05 (+0.14 in EXP-0106, by its six pools [-0.02, 0.30]). This is a
+     claim about the average of the three: one stratum where the notes fail could carry it, so it
+     is reported with each stratum's own difference and worded by them.
+  4. **H3.4, a verdict guards.** Once, over the three strata, one note a pool. A note is kept when it
+     and the verdict name the same type, whichever that is. All three must hold: of the notes on
+     the 36 dealt-again pools that claim a difference, the verdict drops at least half (the probe:
+     12 of 16); on at least 33 of the 36 true pools the note is kept and names the type that is
+     sharp in that stratum (12 of 12); and claims are dropped more often on dealt-again pools than
+     on true ones (Fisher's exact test, two-sided, at 0.05).
+
+  Anything else is "not supported" and is reported with its interval. That learning, or a written
+  lesson, generalises is said only if its hypothesis holds in all three strata; a stratum that
+  fails is reported as a failure there and not averaged away. A failure in **seeds** means that the
+  probes' result did not repeat.
+- **Reported without a criterion:** S less D, X less D and GX less D; V and VX against D, against G
+  and GX, and against the same notes checked by code; the code that learns from the same worlds;
+  for each arm the share of the default reader's loss it removes and how far it moves the answers
+  from D's; the assumptions the ledgers name; every contrast pooled over the 162 items; beside each
+  interval the probes' kind, over items, for comparison with them only; note, verdict and log Bayes
+  factor of every pool, and how many claims were dropped by SAME and how many by naming the other
+  type (all 12 of the probe's by SAME); tokens by arm.
+- **Size and cost.** From the probes' answers with the pool as the unit (EXP-0112): at their effects
+  H3.1 is supported in a stratum with probability 1.00, H3.2 with 0.96 to 1.00 and H3.3 with 0.89 to
+  1.00; with no difference between the arms, at most 0.01, 0.01 and 0.03. A stratum detects 0.15 to
+  0.23 at 80% power, and 0.19 to 0.29 at the strictest step of Holm's correction; the probes'
+  effects for H3.1 and H3.2 run from 0.23 to 0.46. H3.4 is supported with probability 0.89 to 1.00
+  if, as in the probe, two dealt-again notes in three claim a difference and the verdict drops
+  three such claims in four, and a true note survives it 95 to 100% of the time; with 0.51 if a
+  true note survives 90% of the time, which the probe's 12 of 12 does not rule out. It is likelier
+  to refuse a working verdict than to pass a useless one: one that drops 30% of lucky claims
+  passes with probability 0.03 (0.10 or 0.18 if only one note in three or in five claims
+  anything). About 8.5 million tokens, about $95 at list price, in two to three windows
+  of the subscription's allowance.
+- **Contamination label of the result:** clean (by construction).
+- **Not in scope:** real questions (EXP-0089 is the test there), other regularities, other models,
+  other wordings of the requests, and differences between the types smaller than this universe's,
+  where luck and lesson look more alike.
+- **Checked without a model, 2026-12-08:** the self-test passes on draws of its own, and the test by
+  pools, Holm's and Fisher's agree with separate implementations. The whole run, through the
+  script's own loop, on replies written by code: with learning, carrying and the verdict planted,
+  all eight verdicts come out supported; with the learning taken out of the reversed stratum,
+  nothing lost in the writing and a verdict that lets every claim through, exactly those come out
+  unsupported; a verdict that drops 4 of 24 lucky claims and 3 of 36 true notes fails H3.4, and so
+  do notes that name the wrong type in one stratum. A planted lost canary, tool use and reply by
+  another model were each asked again; a failed form check, a call still open and a prompt on file
+  that differs from the plan each stopped the script. The check on this registration was tried in a
+  scratch clone: it refuses a missing or unpushed entry, a draft, and any change to the script, to a
+  module it loads or to the model's definition, before a call and before the score.
+- **Reviewed before the freeze, 2026-12-08,** by a fresh agent that rebuilt the prompts and the
+  references and wrote a scorer of its own. Its findings are taken in above: items had been treated
+  as independent; H3.4 could have been met by a verdict that guards nothing; nothing tied the score
+  to the prompts on file; the macro story contradicted itself; and a reply by another model did not
+  stop the run. A second look at the changed script found nothing that would make a verdict wrong:
+  its scorer, on raw files and without this repository's code, gives the same eight verdicts on
+  eight dry runs. It led to the limits on H3.3 and H3.4 stated above, and to three locks (the
+  registration cannot be moved, the score cannot be repeated, a call is made four times at most),
+  each tried afterwards with a planted case. The number of calls did not change.
+- Script `exp0110_s3_experiment03.py`, SHA-256 222e99859bff88fb….
 
 ## EXP-0001 — WP5 sealed ledger: where will revenue land against the company's own range? (2026-12-07)
 

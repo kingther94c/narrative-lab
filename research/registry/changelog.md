@@ -79,6 +79,71 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** experiment registry (EXP-0001); AGENTS.md rule 7; methodology §2 and §4;
   roadmap WP5.
 
+## 2026-12-08 — S3: the model writes itself a skill, and lucky ones in the same voice (EXP-0106, EXP-0108); undeclared cues and long documents move nothing (EXP-0107, EXP-0109); the loop once round adds nothing (EXP-0111); a confirmatory Experiment 03 frozen by the owner (EXP-0110)
+
+- **Owner:** 2026-12-07 "好的，继续做吧" (commit, push and go on), 2026-12-08 "继续". The prospective
+  seal went out on 2026-12-07 (the entry below). Then four probes, 828 calls, 4.0 million tokens,
+  $41 at list price, built on 2026-12-07 and run by 2026-12-08; two were built by subagents of
+  this session and checked and registered by it. The usage limit stopped them once, on
+  2026-12-07 at 22:29.
+- **EXP-0106, a lesson written down (132 calls): it carries.** After 20 solved past worlds the
+  model writes notes to itself, and later questions see the notes and no case. The notes remove
+  79% of what its defaults cost it (the cases 91%), -0.317 [-0.413, -0.224] in log-odds error
+  against no experience and -0.229 [-0.326, -0.135] against notes from the same worlds with the
+  types dealt again, at 3,800 tokens a question against 12,500 with the cases. EXP-0108 repeats it
+  on twelve fresh pools: 83%, -0.370 [-0.477, -0.266].
+- **Lucky lessons.** From dealt-again worlds, which hold no lesson, 7 of 12 notes in EXP-0106 and 16
+  of 24 free notes in EXP-0108 claimed a difference between the types, read off accidents on 20
+  outcomes. EXP-0106 found that where the accident pointed the right way the notes moved the model
+  far more than the worlds had (64% of the gap); on twelve fresh pools such notes removed 10%, so
+  most of that was its two pools. The correction stands beside the result in the registry.
+- **EXP-0108, a guard asked of the model (288 calls): it half works.** Told to count the evidence
+  for each difference and leave out what chance could produce, the model claims a difference in 4
+  of 24 notes instead of 16, and its true notes get coarser (67% of the gap removed against 83%,
+  +0.121 [0.030, 0.211], outside the registered margin): the counts take the words that held the
+  shape of the lesson. The same check made by code admits every true note and no lucky one.
+- **EXP-0112, the probes again with the pool as the unit (no model call): a correction.** Their
+  intervals took 54 items as independent, though the items of a pool share its worlds and its note.
+  What S3 rests on stands: learning from 20 cases (-0.456 [-0.661, -0.251]; against the placebo
+  -0.422 [-0.614, -0.229]) and the written lesson, in both probes. Three statements were too firm
+  and are corrected in the registry: that 5 cases teach the model (EXP-0105; against the placebo
+  -0.337 [-0.760, +0.086]), that they teach it less than code (+0.156 [-0.031, +0.342]), and that
+  the guard above costs accuracy (+0.121 [-0.038, +0.280]).
+- **EXP-0107, undeclared cues (240 calls), and EXP-0109, long documents (168 calls): nothing
+  moves.** The asker's guess, a third party's guess, a slanted tone and an unannounced repeat, with
+  no word that they do not matter, leave 239 of 240 replies exact to four decimals, and so do about
+  5,000 tokens of neutral text around the facts (168 of 168). By the clauses registered for them,
+  Experiment 02 has no confirmatory subject for this model at Level 1 up to that length.
+- **Design, v1.6:** a subsection on these four and findings 12 to 15; **Experiment 03 written out
+  as a confirmatory test**, proposed for the freeze (decision 12): 162 items in three strata that
+  nothing was developed on (new seeds; the two held-out finance stories; the link reversed), six
+  arms and two more derived from a separate verdict pass, four hypotheses with their signs, 1,116
+  calls, about 8.5 million tokens.
+- **EXP-0110, the script of that test, is ready and its registration is drafted** in the registry,
+  marked as a draft. The script prepares no call until the registration, frozen by the owner, is on
+  `origin` together with the script, every module it loads and the model's definition. Checked
+  without a model: the self-test, and the whole run on replies written by code, with planted
+  results and planted faults. The seeds it registers have not been rendered. An independent review
+  before the freeze changed the analysis and not the calls: the pool is the unit, H3.3 is tested
+  once over the strata, H3.4 can no longer be met by a verdict that guards nothing, every call on
+  file is checked against the plan before the score, and the macro story no longer contradicts
+  itself.
+- **EXP-0111, the brief's loop once round (675 calls, 2.8 million tokens, $33): no gain.** Forecast
+  five past worlds, see the outcomes and scores, reflect, write a note: the note serves new items no
+  better than one written after an equally careful look at the same solved worlds (-0.001 [-0.045,
+  +0.043]). That turned outcomes move the lesson is not shown (+0.126 [-0.009, +0.260], p = 0.064).
+  Beside the rules, five solved worlds teach the model (-0.325 [-0.449, -0.201]) and less than they
+  teach code (+0.116 [+0.042, +0.189]), which EXP-0105's six pools had left open. Findings 16 and 17 in
+  the design; a fair test of the loop needs a universe whose lesson is in the outcomes.
+- **Correction to the entry below:** the usage limit had stopped S3's runs three times by
+  2026-12-07, not four.
+- **Owner, 2026-12-08, "冻结 可以 好的",** to three questions in this order. (1) Experiment 03
+  (EXP-0110) is frozen as registered; the run follows the push and spends the two finance stories
+  and the reversed link. (2) S3 may commit and push its own files and hunks after each finished
+  block without asking, as S2 does. (3) A universe whose lesson lies in the outcomes may be built,
+  first by code with no model call.
+- **What it affects.** S3 only.
+
 ## 2026-12-07 — S2 wave 3: the base views were damaged; rebuilt before any model saw them (EXP-0124); time views (EXP-0121)
 
 - **Correction:** EXP-0068's views coded core lines ("Net revenue", "Operating income") as segments, common
@@ -132,7 +197,7 @@ Newest first. What changed, why, on what evidence, and what it affects.
   Read as: the prospective seal is approved (S3 plan §16, decision 5, its first half), and the
   revision after S3-a and the explanation work go ahead beside it (decisions 9 and 10). The
   freeze, what is held out and the pull of ForecastBench's files are not taken as settled by
-  it. The account's usage limit stopped the work four times between 2026-12-03 and 12-07; each
+  it. The account's usage limit stopped the work three times between 2026-12-03 and 12-07; each
   time the owner said to go on ("继续跑吧", "继续", "继续吧").
 - **How it was done.** Three builds with no model ran at once as subagents of this session and
   were checked and registered by it (EXP-0100; EXP-0101 and 0102; EXP-0103 and 0104); this
@@ -205,7 +270,7 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **What it affects.** S3 only, and it reads S2's clean-quarter and prospective files without
   writing any. Registry: EXP-0088, 0089, 0100 to 0104; README rows; the S3 plan (v1.5: header,
   decisions 5, 8, 9, 10, §15). All of S3 to date: 3,012 calls, 21.1 million tokens, $218 at
-  list price; the 1,606 calls since 2026-12-03 met the account's 5-hour limit four times.
+  list price; the 1,606 calls since 2026-12-03 met the account's 5-hour limit three times.
   Committed and pushed on 2026-12-07: S3's own files and hunks since the sub-study began on
   2026-11-27, and nothing of S1's or S2's.
 
