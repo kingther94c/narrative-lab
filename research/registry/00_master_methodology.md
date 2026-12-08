@@ -61,6 +61,9 @@ change.
   calls through EXP-0027's `one`, S2's among them, it describes the definition, not what ran.
   S3's items are generated, so the roster prompt's "answer only from the text in the message" is
   what is wanted. Its results are "Claude Code subagent, no tools" results (§10).
+- **WP5** (owner, 2026-12-08): the commercial part is reopened for EXP-0001's sealed forecasts, on
+  Claude Opus 5.5 only, headless on the same transport, from the roster definition with
+  `--effort medium`.
 
 ## 3. Contamination labels
 
@@ -97,7 +100,9 @@ signal, and for guidance it removes the numbers, which are the label.
   development and 30% in training. Co-registrants that share a filing go together. The split
   depends on nothing observed about a company, covers companies that file for the first time
   later, and is frozen; a change is a new version. Post-cutoff releases of development companies
-  form a clean development set. Census on the EXP-0003 universe: EXP-0004.
+  form a clean development set. Census on the EXP-0003 universe: EXP-0004. One exception (owner,
+  2026-12-08): EXP-0001 samples all three sides, because its outcomes do not exist yet and no model
+  on its roster was trained on these companies; the test side is also reported alone.
 - Adding a model with a later cutoff to the roster moves the test boundary for that model's
   results.
 

@@ -2,6 +2,25 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-08 — WP5: EXP-0001 approved with a new target; headless Opus and all three split sides allowed for it
+
+- **What:** the owner approved EXP-0001 as drafted ("a"). It changes four things that stood before:
+  1. **Primary target:** where first-filed revenue lands against the company's own range (below,
+     inside, above), in place of the direction of next quarter's guidance.
+  2. **The descriptive target** (a hard event within six months) is dropped: 304 companies would
+     give about 0.5 to 2 events.
+  3. **Rule 7** now covers headless calls to Claude Opus 5.5 for EXP-0001.
+  4. **Split v1:** training and development companies are sampled beside test companies, for this
+     experiment only; the test side is also reported alone.
+- **Also approved with it:** the owner confirms every range before a forecast is made (about 3
+  hours); EDGAR is asked for later earnings 8-Ks just before the seal.
+- **Why:** of 810 test companies with numeric guidance and a known fiscal calendar, 716 (88%)
+  close their fiscal year with the next release, and codebook v1 does not count guidance for a new
+  year as a revision. The new target needs no labels after the outcome.
+- **Evidence:** `exp0001_pool_count.py`; `wp5/exp0001/pool.json` and `history.json`.
+- **Assets affected:** experiment registry (EXP-0001); AGENTS.md rule 7; methodology §2 and §4;
+  roadmap WP5.
+
 ## 2026-12-07 — S2 wave 3: the base views were damaged; rebuilt before any model saw them (EXP-0124); time views (EXP-0121)
 
 - **Correction:** EXP-0068's views coded core lines ("Net revenue", "Operating income") as segments, common

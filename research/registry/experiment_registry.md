@@ -32,7 +32,8 @@ can be regenerated.
   engineering measurement, so it has no hypothesis and no verdict; results go to
   `research/design/feasibility.md`. Run 2026-11-12/13: inference fits whole documents; LoRA on
   Qwen3.5 is limited to short sequences by its Gated DeltaNet layers.
-- **EXP-0001** — Sealed zero-shot forecasts on 2026 third-quarter earnings releases. To be
+- **EXP-0001** — Approved 2026-12-08 with another primary target: see its entry. The original
+  reservation: sealed zero-shot forecasts on 2026 third-quarter earnings releases. To be
   pre-registered and sealed before 2027-01-10. Primary target: the direction of next quarter's
   guidance. Descriptive target: a hard event within six months; the pre-registration states the
   expected count (at 0.3 to 1.5% a year, 800 companies yield two to twelve bankruptcies). The
@@ -2316,6 +2317,99 @@ can be regenerated.
   are kept in it as NOTE_V1 and NOTE_V2. Outputs in `s1/exp0075/chains/pilot*`.
 
 ## Entries
+
+## EXP-0001 — WP5 sealed ledger: where will revenue land against the company's own range? (2026-12-07)
+
+### PRE-REGISTRATION
+- **Status:** approved by the owner 2026-12-08 ("a"), as drafted on 2026-12-07; no forecast made.
+  Only design counts have run (`exp0001_pool_count.py`, no model, no network). It replaces the
+  roadmap's primary target.
+- **Why the target changes [finding].** The roadmap's target is the direction of next quarter's
+  guidance. Of 810 test companies whose last release (2026-10-01 to 11-10) is flagged numeric and
+  whose fiscal calendar is known, 716 (88%) close their fiscal year with the next release, and
+  codebook v1 (§5, rule 2) says guidance for a new year is not a revision. For most companies the
+  label would not exist.
+- **Target:** the company's own revenue range in the sampled release, for the next quarter or,
+  failing that, for the fiscal year that the next quarter closes. First-filed revenue lands
+  `below`, `inside` (ends included) or `above` it. Code resolves it from SEC company facts. On
+  training companies' releases of 2019 to 2026-06 with the year's last quarter still to come, the
+  shares were 17.5 / 36.7 / 45.7% for yearly ranges (422 releases) and 7.4 / 37.0 / 55.7% for
+  quarterly ones (230), by the unchecked parser.
+- **Claim under test:** a model that reads the whole release forecasts this better than code that
+  sees only the range and the company's past figures; and the commercial model does so better
+  than the best-placed local one.
+- **Why the answer is not obvious:** companies set ranges they expect to meet or beat, so the base
+  rate is a strong forecast; ranges are narrow (median width 2.3% of the midpoint); and S2 found
+  an edge over code on another target in one clean quarter only (EXP-0036).
+- **Sample, fixed here before looking:** companies of split v1 whose last release on the drive was
+  filed 2026-10-01 to 2026-11-10 and gives a dollar range for total revenue. By the count: 179 test,
+  35 development and 90 training companies, 304 in all. All three sides are used, the test side
+  also reported alone: no roster model was trained on any of them and no outcome exists yet. This is an
+  exception to methodology §4, which keeps training companies' releases out of test sets.
+- **The ranges are confirmed by the owner (rule 6).** In a hand check of 40 parsed training-company,
+  pre-cutoff sentences (read by Claude), 5 were wrong and 1 doubtful: an old range quoted beside
+  the new one, part of revenue, "adjusted" revenue (twice), a quarter already finished. The run
+  script's parser fixes these on training companies' pre-cutoff text only. It then proposes one
+  range per company with its sentence, and the owner marks each right, wrong (with the right
+  numbers) or drop, before any forecast is made. The final sample is what the owner confirms; its
+  size and the hash of its ids are added here before the run.
+- **Roster** (frozen at approval): Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and DianJin-R1-7B, all 4-bit
+  on the drive, at `feasibility.md`'s revisions; Claude Opus 5.5 (`claude-opus-5-5`) from the
+  no-tool roster definition, headless on EXP-0027's isolated transport, `--effort medium` named on
+  the command line. Rule 7 allows headless calls for S2 and S3 only; approval extends it to WP5.
+- **Input and prompt:** one call an item: the release as filed (at most 32,000 tokens, cut at the
+  end), then this text. Local models greedy, thinking off where the model has the switch, at most
+  600 new tokens.
+
+  > The text above is a company's earnings release, filed on {date}. In it the company gives a
+  > range for its total revenue for {period}: {low} to {high}. Using only the release, estimate
+  > where the revenue the company later reports for that period will land. Give three
+  > probabilities that sum to 1: below the range, inside it (ends included), above it. Reason
+  > briefly, then end with one line of JSON: {"below": p, "inside": p, "above": p}
+
+  A reply without readable probabilities is asked once more, then scored as B0's forecast and
+  counted. Probabilities are rescaled to sum to 1.
+- **Baselines, sealed with the rest:** B0, the base rate by period kind in the history above, after the
+  parser's fixes. B1, a multinomial logistic regression on the same history (period kind,
+  range width, the growth the range implies for what is left of the period, growth so far, the
+  last quarter's growth, size band), fitted only on outcomes filed before 2026-07-01. B1 is the
+  bar (rule 8).
+- **Development:** the prompt, the reply parser and the speed and memory of each local model at
+  full length (not yet measured for Gemma and DianJin) are checked on 20 training-company releases
+  from before the cutoff. No accuracy is computed on them.
+- **Sealing, one procedure for the three prospective arms:** forecasts and inputs stay on the
+  drive. `research/registry/seals/exp0001_manifest.json` holds one line per item and model
+  (`research/ledger/README.md`'s fields) and the hashes of the prompt, the confirmed ranges, the
+  baselines and the scoring script. The same commit adds an index with the SHA-256 of this
+  manifest, of S2's (EXP-0048) and of S3's (EXP-0089). S2 and S3 keep their own seals and dates
+  and wait for nothing here. The push is the time stamp. Just before it, EDGAR is asked for later
+  earnings 8-Ks of the sampled companies; a company with one is dropped and listed. Planned
+  2026-12-21, at the latest 2027-01-10. By filing date plus 91 days no company in the count is due
+  before 2026-12-31 and one by 2027-01-10.
+- **Outcomes:** first-filed revenue from a company facts snapshot of about March 2027, the one
+  EXP-0048 needs. A company whose figure is missing, or whose revenue definition changed, is
+  dropped and listed.
+- **Criteria, scored once.** Score: the ranked probability score (the classes are ordered; lower is
+  better). Paired differences, 95% intervals from 10,000 resamples of companies, seed 20261207.
+  Three contrasts, Holm-corrected at 5%:
+  1. **HW1:** B1 minus Opus; supported if above 0.
+  2. **HW2:** B1 minus Qwen3.5-9B; supported if above 0.
+  3. **HW3:** Qwen3.5-9B minus Opus; supported if above 0. No difference found is not equivalence.
+
+  An interval wholly below 0 refutes the hypothesis. Descriptive: every arm against B0, accuracy,
+  Brier score, calibration, the test side alone, yearly and quarterly ranges, size band.
+- **Power [judgement]:** for accuracy, if two arms disagree on 30% of items, 304 companies detect
+  about 9 points at 80% power and the 179 test companies about 12. One quarter, small: the result
+  describes this season.
+- **Contamination label of the result:** prospective.
+- **Not in scope:** the direction of guidance for the 12% whose year goes on (it needs owner-entered
+  tuples; Benchmark v0's task); hard events within six months, which the roadmap lists as a
+  descriptive target (at 0.3 to 1.5% a year, 304 companies give about 0.5 to 2 events); fine-tuned
+  students; retrieval and tools.
+- **Estimated cost:** the owner about 3 hours (304 ranges at about 35 seconds); Opus 304 calls, about
+  4.4 million tokens of the allowance (EXP-0036's 14,400 a call); MLX about 10 to 15 hours
+  (releases have a median of 51,000 characters), to be measured in development; a few
+  hundred EDGAR requests at sealing.
 
 ## EXP-0077 — S1 F3: on-policy distillation from the 4B, and a majority of 8 samples at test (2026-12-01)
 

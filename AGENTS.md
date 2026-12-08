@@ -63,7 +63,8 @@ The reasoning behind the research rules is in
    variant that differs from it in the effort line only (`roster-claude-opus-5-5-low.md`)
    (owner, 2026-11-29; changelog). In a headless call that line does not set effort: S3 names
    it on the command line (`--effort`), and a call without the flag runs at the CLI's default
-   (EXP-0085).
+   (EXP-0085). WP5's sealed forecasts (EXP-0001) call Claude Opus 5.5 the same headless way,
+   through the roster definition, with the effort named (owner, 2026-12-08; changelog).
 8. **Simple baselines first.** A rule-based baseline sets the bar before any model result is read.
 9. **Every number is traceable** to a script and a run record: the command, the model repo and
    revision or the commercial model ID, and the date. Keep the raw request and response of every
