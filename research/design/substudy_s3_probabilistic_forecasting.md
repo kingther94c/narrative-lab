@@ -1001,6 +1001,15 @@ loop needs a universe in which the outcomes carry the lesson, checked by code be
 EXP-0101 was. Proposed on 2026-12-08 and approved the same day ("好的"): the universe first, by code
 and with no model call.
 
+**That universe exists (EXP-0113, 2026-12-08, no model call).** Each source is listed with two rates,
+and its type says what the listing is worth: one type's real rates are twice as far apart as listed,
+the other's are the same. No item shows it, and past cases show it only by how they ended: without
+the outcomes the two types are exactly interchangeable. Code removes 34%, 59%, 74% and 86% of the
+face-value reader's loss with 5, 10, 20 and 40 past cases, at most 2% with their outcomes masked,
+and does worse than no experience with outcomes exchanged or turned. Next, and the owner's to order:
+a probe of whether the model uses the rule when it is stated and what it assumes when it is not, and
+then EXP-0111's comparison again (the loop, a careful look, outcomes turned) on 20 cases.
+
 ### Experiment 03, confirmatory (proposed and frozen 2026-12-08)
 
 **Question.** Does Claude Opus 5.5 learn a regularity of an unknown universe from experience at
@@ -1591,7 +1600,7 @@ $21.72.
 | Experiment 01, redrawn | The freeze; its pre-registration pushed | The week after the freeze |
 | Experiment 02 | Experiment 01's default arm | Weeks 2 to 3 |
 | Written lessons, undeclared cues, a guard against luck, long documents (EXP-0106 to EXP-0109) | Nothing | Done 2026-12-08 |
-| The loop, once round (EXP-0111) | Nothing | Done 2026-12-08 |
+| The loop, once round (EXP-0111); a universe whose lesson is in the outcomes (EXP-0113, no model) | Nothing | Done 2026-12-08 |
 | Experiment 03, confirmatory (§8) | The freeze (decisions 1, 7 and 12); its pre-registration committed and pushed before the first call | The day after the freeze; two to three allowance windows |
 | Prospective v0: the form tried on the clean quarter (EXP-0088), then the seal (EXP-0089) | Decision 5, approved 2026-12-03; the commit and push of the manifest are the owner's to order | EXP-0088 done 2026-12-06; EXP-0089 made and sealed 2026-12-07 |
 | Experiment 03, wave 1 | Experiments 01 and 02 | Weeks 3 to 4 |

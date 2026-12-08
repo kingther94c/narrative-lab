@@ -89,6 +89,16 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **EXP-0106, a lesson written down (132 calls): it carries.** After 20 solved past worlds the
   model writes notes to itself, and later questions see the notes and no case. The notes remove
   79% of what its defaults cost it (the cases 91%), -0.317 [-0.413, -0.224] in log-odds error
+## 2026-12-08 — S3: Experiment 03 started (EXP-0110); a universe whose lesson is in the outcomes (EXP-0113)
+
+- **EXP-0110** was registered and pushed in `903cb06`, and its first call was made after the push. It is
+  scored once, when all 1,116 replies are in.
+- **EXP-0113 (no model call): the world a fair test of the loop needs.** What a source's listed rates are
+  worth depends on its type, and only the outcomes of past cases show it. Code removes 74% of the
+  face-value reader's loss with 20 past cases and 2% with their outcomes masked. A first construction
+  leaked up to 69% of the lesson without outcomes; it was found before registration and dropped.
+- **What it affects.** S3 only: design §8 ("The loop, once round"), registry, README, roadmap.
+
   against no experience and -0.229 [-0.326, -0.135] against notes from the same worlds with the
   types dealt again, at 3,800 tokens a question against 12,500 with the cases. EXP-0108 repeats it
   on twelve fresh pools: 83%, -0.370 [-0.477, -0.266].

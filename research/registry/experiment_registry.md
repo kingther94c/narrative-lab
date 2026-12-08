@@ -2468,6 +2468,70 @@ can be regenerated.
   - **Contamination label:** clean (by construction).
   - Script `exp0112_s3_pools_as_units.py`, SHA-256 85f5174d791c69b9…; its inputs are the
     three probes' `replies.jsonl`, whose hashes it writes beside the results (`s3/exp0112/summary.json`).
+- **EXP-0113** — S3 environment for a fair test of the loop: a universe whose lesson is in how past
+  cases ended (design §8, "The loop, once round"; the owner, 2026-12-08, to whether to start building
+  it, code first and no model call: "好的"). An engineering step with no hypothesis and no verdict: no
+  model, no network, nothing pulled. EXP-0111 ran the loop in EXP-0101's universe, where the records
+  hold the lesson and the outcomes add almost nothing, so a loop had little to find.
+  - **The universe, `O2`.** No records. A case has a base rate (exact, 30% to 70%) and sources, each
+    listed with two rates 25 to 40 points apart and of one of two types, `zelk` or `morv`. Over all
+    cases a source says yes as often as its listing implies. The distance between its two real rates
+    is the listed one times a number that depends on the type alone: 2 for zelk, 0 for morv. Items
+    have 4 to 6 sources, the types in equal number or one apart. A past case has one source of each
+    type, its reports and its outcome. The text of an item says that each type has such a number,
+    from 0 to 2.2, and not what it is.
+  - **Why only outcomes can teach it.** A source's share of yes does not depend on its type's number,
+    and the agreement of a case's two reports depends on the product of the two numbers. So without
+    outcomes the likelihood of past cases is the same with the types exchanged, and no reader can
+    tell which type to trust.
+  - **A first construction was dropped before this entry** (scratch, other seeds). It moved the rates
+    on the scale of log-odds and had two or three sources a case. For a reader who takes it that
+    listings point the right way, 40 cases with their outcomes masked removed 69% of the loss: the
+    lesson leaked through how often and how unanimously the sources said yes.
+  - **Computed before any model reply (rule 8).** The reference (the posterior under the real rates);
+    `face`, listings taken as true; `half`, both types at half their distance; `in_item`, indifferent
+    over the two numbers and learning from the item alone; E-code, the same reader after K past
+    cases; the base rate. Four controls of a pool: outcomes masked, exchanged between cases, turned
+    round, and types dealt again. How a model reads an item without experience is not known; that it
+    reads listings at face value is a guess for a probe to check.
+  - **Pass conditions, fixed before the build of record** (thresholds set on scratch draws of other
+    seeds). 1: counts, types, listings, no round number. 2: no bin of the reference's log-odds more
+    than two below even, at most 5% relaxed. 3: the build reproduces byte for byte. 4: the process
+    played out gives the reference on 12 items (|z| < 3.5). 5: outcomes follow the reference on 3,000
+    plain draws, and E-code's forecasts are calibrated where its assumption holds (|z| < 3). 6, on 300
+    plain draws and 40 pools of draw 20261214: (a) `face` has an excess Brier loss of at least 0.04
+    and is more than 0.10 off on at least half the items; (b) one slope, a slope and a level, `half`
+    and `in_item` each remove at most 10% of that loss; (c) E-code removes at least 60% with 20 past
+    cases and 75% with 40; (d) with outcomes masked it removes at most 8% at 5, 10, 20 and 40, and
+    with outcomes exchanged or turned nothing at 20 and 40; (e) masked, its evidence is the same with
+    the types exchanged, to 1e-9. 7: every item parses back in both forms and four stories. 8: pools
+    parse back, and each control changes what it says and nothing else. 9: the finance stories and
+    the rule with the types exchanged (`O2r`) are refused outside a holdout. Ten faults planted in
+    the script beforehand were each caught by one of these.
+  - **Run 2026-12-08 (build `pilot`, draw 20261213, 54 items, items SHA-256 a1d6d804dafffb46…; script
+    SHA-256 1f6399d0a01aa08d…): all pass.** Bins 8, 7, 7, 8, 8, 8, 8. Largest |z| of the played-out
+    process 1.13; level and slope z 0.39 and 0.50 for the reference, -0.60 and -1.10 for E-code.
+    - **The loss at face value.** Excess Brier loss 0.056 (irreducible 0.099), 1.60 in log-odds, more
+      than 0.10 off on 63% of items. A single slope removes 0.1% of it, a slope and a level 0.3%,
+      `in_item` 2%; `half` adds 25%. A slope for each type removes 98%.
+    - **What past cases teach code** (share of that loss removed, mean over 40 pools; in brackets the
+      worst tenth):
+
+      | Past cases | As they ended | Outcomes masked | Exchanged | Turned | Types dealt again |
+      |---|---|---|---|---|---|
+      | 5 | 34% (-2%) | 2% | -2% | -55% | 1% |
+      | 10 | 59% (30%) | 2% | -24% | -92% | 9% |
+      | 20 | 74% (52%) | 2% | -35% | -111% | -15% |
+      | 40 | 86% (75%) | 0% | -43% | -131% | -23% |
+
+      Masked, the evidence is the same with the types exchanged to 4e-14. With true outcomes the type
+      to trust is found in 35, 38, 39 and 40 of 40 pools.
+    - **Reading.** The outcomes are the only teacher here and a noisy one: five cases often mislead
+      and twenty seldom do. That is the setting the loop is meant for, and it leaves room on both
+      sides: code is far from perfect at 20 cases, and wrong lessons cost more than none. A pool of
+      20 cases is about 7,100 characters, of 40 about 13,800.
+  - **Not in it:** any model reply; whether the model can use the rule when it is stated; whether it
+    starts at face value. A probe must ask both before the loop is tried here.
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second
