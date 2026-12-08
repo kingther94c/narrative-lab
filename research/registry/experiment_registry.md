@@ -2082,6 +2082,20 @@ can be regenerated.
   and German steps done with every mark back; German to English stopped at the subscription's
   five-hour limit, with 3 calls left. Base faults seen in reading: "Net Income Per Share" reads
   "Net Income [Person 5] Share", and one company's name stands as "[Product 18]".
+  **M3 finished 2026-12-08** (14 calls in all): every mark back, nothing left out, length 1.05 of the base,
+  35% of five-word runs kept; the paragraphs read (12 of one release) keep every fact.
+  ("[Product 18]" above is no fault: EXP-0022 codes a name printed with a trademark sign that way.)
+  **Added 2026-12-08, before the calls:** a second M2 prompt ("m2b") that asks for every sentence to be
+  built anew and for distinctive descriptions of products, customers and sites at the level of an
+  industry class (3 calls); then EXP-0028's attacker on the 3 development episodes in four texts (base,
+  m2, m2b, m3; 12 Opus calls). Development only: 3 episodes decide nothing about a design; it
+  chooses between m2 and m2b for the gate (fewer identifying clues named, facts kept) and tests the path.
+  **Result 2026-12-08:** m2b: every mark back after one retry, nothing left out, length 0.97, 5.7% of five-word runs
+  kept (m2: 52%); the paragraphs read (8 of one release) keep every fact. Attacker: company and quarter named
+  in 12 of 12, confidence 99 each time. The clues are mostly holes of the base (a word of the name,
+  first names, an address, "Reform Act of Year T-31", "26 vs. 25"), then the business described and
+  year-ago figures matched at one constant scale. m2b goes to the gate: the chief executive's name is
+  no longer among its clues in 2 of 3 releases. The holes are closed in EXP-0125, which is the base from here on.
 - **EXP-0123** — S2 wave 3, M5's calibration (design §3.6; 2026-12-07, before any code). What the PM would
   see as numbers (EXP-0036's code facts: growth of the quarter and of the four before, margins with
   their year-ago values) is attacked by nearest neighbour over every company-quarter in EXP-0020's
@@ -2113,7 +2127,48 @@ can be regenerated.
   STT's view, a common word). Arithmetic relations hold in 95.6% at the release's own rounding, not
   widened by the scale. Known limits: rare line items still take generic names (an insurer's "medical
   care costs" reads "Other expenses"), and headlines in capitals lose words to the name rule.
-- **EXP-0125 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
+- **EXP-0125** — S2 wave 3, base blinding v2.3 (2026-12-08, before any code): EXP-0124's view with two
+  changes. (1) "Per" and other common words leave the list of first names ("Net Income Per Share" read
+  "Net Income [Person 5] Share" in some views). (2) Code drops boilerplate from the prose: forward-looking
+  statement notices, the company's description of itself ("About ..."), contacts, webcast and
+  replay details, and definitions of non-GAAP measures. They identify (risk lists, self-descriptions) and
+  say nothing about the next quarter. A paragraph with guidance or a result is never dropped (a money
+  amount or percentage together with a word of result or outlook), tables never. `check` on the 90
+  episodes: characters of prose dropped, EXP-0030's clue terms left, core line items lost (as EXP-0124), every
+  dropped paragraph that holds a number listed and read by Claude. All arms of the gate and the PM screens use
+  this base, so dropping boilerplate is no arm's advantage. No model.
+  **Added 2026-12-08, after the first check and EXP-0122's 12 attacker calls** (all 12 named the company with
+  confidence 99, in every text; most clues named are holes of the base, not style): (3) page references and
+  telephone numbers are no longer noised, and telephone numbers are hidden; (4) every uncommon word of the company's
+  name is hidden, also with a footnote digit attached ("Marietta6"); (5) a name next to "said" or a post is hidden
+  whole (a first name that is also a word was left: "Ward", "Ron"); (6) a statute loses its year ("Reform Act of
+  Year T-31" gives the year away: 1995 + 31), and a year six or more before T in prose reads "an earlier year";
+  (7) "26 vs. 25" in a column head becomes relative; (8) street addresses and postcodes go; (9) EXP-0022 took any words
+  after a title for a person and "may" for the month ("results [month] differ"): both repaired.
+  (10) A percentage column that prints its sign in the first row only was read as money and multiplied by the hidden
+  scale, and so were margin rows without a sign (114 cells in 13 releases, 43 of them State Street's): read as
+  percentages now.
+  **Checked 2026-12-08** (`exp0125_s2_base_blinding_v23.py`): prose 1.94 to 1.29 million characters; 1,151
+  paragraphs dropped (392 forward-looking notices, 403 non-GAAP definitions, 132 webcast, 120 "About", 104 contacts).
+  Reading the dropped paragraphs that hold a number found four releases whose headline or text went with a
+  contact block, some footnotes with data and one outlook paragraph: rules tightened, all read again. Core line
+  items lost 9 of 1,231; clue terms left 1,573 (from 1,932); codes for persons 197 (from 700, most of them
+  common words); relations hold 3,900 of 4,083 (95.5%).
+  (11) Found by reading: in "$1.45 to $1.49 per share" the first figure took the money scale and the second the
+  per-share scale, so ranges of guidance read "$3.61 to $2.32" (24 ranges in 9 of 90 releases). Repaired.
+  **This fault is EXP-0022's and stands in EXP-0026's views:** 14 of 720 blinded texts hold such a range (EXP-0036's:
+  none). Too few to change its result; its blinded arms were, if anything, slightly worse informed.
+- **EXP-0126** — S2 wave 3, where the recognition comes from (2026-12-08, before any call). EXP-0122's attacker matched
+  the year-ago column to the real figures at one constant scale. If the tables alone name the
+  company, no design that changes only the prose can pass the gate (top-1 at most 0.20), and 420 attacker calls would
+  return the same answer seven times. Ten clean episodes of EXP-0026 (seed 20261211, without EXP-0122's three;
+  the gate uses old ones), EXP-0125's base, four texts each: whole view, tables alone, prose alone, prose
+  alone in m2b. EXP-0028's attacker, one call each (40 Opus), after 10 Sonnet rewrites and retries.
+  Development: counts of 10, no test. Read before the calls as follows. (a) Tables alone named in 5 or more of
+  10: the gate is redrawn so that every arm shows coarse code facts (EXP-0123) in place of the tables. (b) Prose m2b named in at
+  most half as many as prose: m2b stays; otherwise the rewrite must also drop what the business is. (c) Clues
+  that are holes of the base are closed in code before the gate.
+- **EXP-0127 to EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
   used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

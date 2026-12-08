@@ -26,13 +26,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import exp0022_s2a_sanitiser as e22  # noqa: E402
 import exp0023_s2a_dispatch as e23  # noqa: E402
 import exp0026_s2b_views as e26  # noqa: E402
-import exp0124_s2_base_blinding_v22 as e124  # noqa: E402
+import exp0028_s2b_attacker as e28  # noqa: E402
+import exp0125_s2_base_blinding_v23 as e125  # noqa: E402
 
 OUT = e22.DRIVE / "s2" / "exp0122"
 RUN = "exp0122"
+BASE = e125.OUT / "views"  # the development calls of 2026-12-07 and 08 (episodes 65, 76, 81) read EXP-0124's views
 SEED = 20261208
 AGENT = "roster-claude-sonnet-5-5"
-CHAIN = {"m2": None, "m3zh": None, "m3de": "m3zh", "m3en": "m3de"}
+CHAIN = {"m2": None, "m2b": None, "m3zh": None, "m3de": "m3zh", "m3en": "m3de"}
 
 RULES = """Copy every mark such as ⟦N12⟧, ⟦Y3⟧ or ⟦E5⟧ unchanged, each exactly as often as it occurs in its paragraph and attached to the same thing. N marks stand for numbers with their units, Y marks for years, E marks for names and codes. Do not merge, split, reorder or leave out paragraphs.
 
@@ -44,6 +46,15 @@ PROMPT = {
 Keep every fact and every statement about demand, prices, costs, margins, guidance and one-off items, with its direction, its strength and its hedging, and who says it.
 Change slogans, taglines, strategy names and set phrases; branded names of programmes, products, segments and measures (use a plain description of what they are); characteristic sentence patterns and headings; customary legal and closing formulas (say the same in ordinary words).
 Add nothing: no fact, no opinion, no guess about the company. Drop no fact.
+
+""" + RULES,
+    "m2b": """Below are numbered paragraphs from a company's earnings release. Rewrite every paragraph completely, in the plain style of a news agency, so that neither the wording nor the descriptions tell which company wrote it.
+
+Keep every fact about results, demand, prices, costs, margins, guidance and one-off items, with its direction, its strength and its hedging, and who says it. Keep apart what the text reports separately.
+Build every sentence anew: other sentence patterns, other verbs, other connecting words. Keep no run of five or more words of the original except fixed accounting terms.
+Give distinctive descriptions of products, services, brands, customers, sites, programmes, awards and company history only by their general kind, at the level of an industry classification ("a beverage segment", "a large customer", "a plant").
+Replace slogans, taglines, strategy names and set phrases by what they say about the business, in ordinary words.
+Add nothing: no fact, no opinion, no guess about the company.
 
 """ + RULES,
     "m3zh": "Translate the numbered English paragraphs below, from a company's earnings release, into Chinese. Translate the whole meaning into natural Chinese; add nothing and drop nothing.\n\n" + RULES,
@@ -88,7 +99,7 @@ def protect(text: str, table: dict[str, str]) -> str:
 
 
 def source(ep: int) -> tuple[list[dict], dict[int, str], dict[str, str]]:
-    parts = split((e124.OUT / "views" / f"{ep:03d}.txt").read_text(encoding="utf-8"))
+    parts = split((BASE / f"{ep:03d}.txt").read_text(encoding="utf-8"))
     table: dict[str, str] = {}
     paras, n = {}, 0
     for p in parts:
@@ -103,7 +114,9 @@ def episodes(which: str) -> list[int]:
     key = e26.load(e26.OUT / "key.jsonl")
     if which == "gate":
         return [k["episode"] for k in key if k["group"] == "old"]
-    return sorted(random.Random(SEED).sample([k["episode"] for k in key if k["group"] == "clean"], 3))
+    clean = [k["episode"] for k in key if k["group"] == "clean"]
+    dev = sorted(random.Random(SEED).sample(clean, 3))
+    return dev if which == "dev" else sorted(random.Random(SEED + 3).sample([e for e in clean if e not in dev], 10))  # "diag": EXP-0126
 
 
 def replies() -> dict[str, str]:
@@ -150,7 +163,7 @@ def prepare(a: argparse.Namespace) -> None:
 
 def assemble(a: argparse.Namespace) -> None:
     e22.need_drive()
-    got, last = replies(), {"m2": "m2", "m3": "m3en"}[a.design]
+    got, last = replies(), {"m2": "m2", "m2b": "m2b", "m3": "m3en"}[a.design]
     (OUT / a.design).mkdir(parents=True, exist_ok=True)
     rows = []
     for ep in episodes(a.set):
@@ -166,7 +179,7 @@ def assemble(a: argparse.Namespace) -> None:
                 left += 1
         view = re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
         (OUT / a.design / f"{ep:03d}.txt").write_text(view, encoding="utf-8")
-        stages = [last] if a.design == "m2" else ["m3zh", "m3de", "m3en"]
+        stages = [last] if a.design != "m3" else ["m3zh", "m3de", "m3en"]
         src_words, new_words = (sum(len(x.split()) for x in d.values()) for d in (paras, out))
         shared = [len(grams(paras[k]) & grams(v)) / max(1, len(grams(paras[k]))) for k, v in out.items() if len(paras[k].split()) >= 12]
         rows.append({"episode": ep, "paragraphs": len(paras), "left_out": left, "marks": len(table), "words": [src_words, new_words],
@@ -180,6 +193,16 @@ def assemble(a: argparse.Namespace) -> None:
         print(r)
 
 
+def attack(_: argparse.Namespace) -> None:
+    """EXP-0028's attacker on the development episodes' four texts."""
+    with open(OUT / "items_dev_attack.jsonl", "w", encoding="utf-8") as fh:
+        for ep in episodes("dev"):
+            for d in ("base", "m2", "m2b", "m3"):
+                text = (BASE if d == "base" else (OUT / d)).joinpath(f"{ep:03d}.txt").read_text(encoding="utf-8")
+                fh.write(json.dumps({"id": f"att-{d}-{ep:03d}", "agent": e28.AGENT, "prompt": e28.PROMPT.replace("ratios from earlier filings and an earnings release", "an earnings release") + text}, ensure_ascii=False) + "\n")
+    print(f"[attack] items in {OUT / 'items_dev_attack.jsonl'}")
+
+
 def grams(t: str) -> set[tuple[str, ...]]:
     w = re.findall(r"[a-z]+", MARK.sub(" ", t).lower())
     return {tuple(w[i: i + 5]) for i in range(len(w) - 4)}
@@ -189,10 +212,10 @@ def show(a: argparse.Namespace) -> None:
     got = replies()
     _, paras, table = source(a.episode)
     back = lambda s: MARK.sub(lambda m: table[m.group(0)], s)  # noqa: E731
-    out = {d: stage_output(a.episode, s, got)[1] for d, s in (("m2", "m2"), ("m3", "m3en"))}
+    out = {d: stage_output(a.episode, s, got)[1] for d, s in (("m2", "m2"), ("m2b", "m2b"), ("m3", "m3en"))}
     for k in list(paras)[a.start: a.start + a.n]:
         print(f"\n[P{k}] {back(paras[k])}")
-        for d in ("m2", "m3"):
+        for d in out:
             print(f"  {d}: {back(out[d][k]) if k in out[d] else '-'}")
 
 
@@ -200,14 +223,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare")
-    p.add_argument("--set", choices=("dev", "gate"), required=True)
+    p.add_argument("--set", choices=("dev", "diag", "gate"), required=True)
     p.add_argument("--stage", choices=tuple(CHAIN), required=True)
     p.add_argument("--retry", action="store_true")
     p.set_defaults(fn=prepare)
     q = sub.add_parser("assemble")
-    q.add_argument("--set", choices=("dev", "gate"), required=True)
-    q.add_argument("--design", choices=("m2", "m3"), required=True)
+    q.add_argument("--set", choices=("dev", "diag", "gate"), required=True)
+    q.add_argument("--design", choices=("m2", "m2b", "m3"), required=True)
     q.set_defaults(fn=assemble)
+    sub.add_parser("attack").set_defaults(fn=attack)
     s = sub.add_parser("show")
     s.add_argument("--episode", type=int, required=True)
     s.add_argument("--start", type=int, default=0)

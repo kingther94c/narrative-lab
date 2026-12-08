@@ -2,6 +2,18 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-08 — S2 wave 3: rewriting alone hides nobody; holes of the base closed (EXP-0122, EXP-0125)
+
+- **EXP-0122 (development, 3 releases):** the stronger rewrite keeps the facts and 6% of five-word runs (the first
+  one 52%), the translation 35%. The attacker still named company and quarter in all 12 texts, mostly from
+  holes of the base.
+- **EXP-0125:** base v2.3. Boilerplate dropped (a third of the prose), names, addresses, telephone numbers, years of
+  statutes and column heads closed.
+- **Correction:** EXP-0022's reader scaled the two ends of a per-share range differently when the first has no "per
+  share" of its own. 14 of EXP-0026's 720 blinded texts hold such a range; its result stands.
+- **EXP-0126 registered:** tables against prose as the source of recognition, before the phase 1 gate.
+- **Assets affected:** experiment registry (EXP-0122, 0125, 0126).
+
 ## 2026-12-08 — WP5: EXP-0001 samples the test side only
 
 - **What:** the owner chose ("a") the 319 test companies in place of all three split sides. The
