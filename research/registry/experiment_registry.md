@@ -2207,6 +2207,22 @@ can be regenerated.
   the other lines are not read. With EXP-0036's spread the half-width is 0.04 to 0.05, a leak of 0.12 is
   found with probability 0.99 and a line without leak passes with probability 0.6 to 0.8. Four lines, no
   correction: a screen. A line that passes goes to a PM screen on the open release before any use in replay.
+  **Result 2026-12-08** (240 calls, all answered, 0.53 million tokens). Every line leaks; none needs little blinding.
+
+  | Line | Old | Clean | Leak (90% interval) | Leak beyond the code baseline |
+  |---|---|---|---|---|
+  | Revenue growth (control) | 0.97 | 0.65 | 0.33 (0.29 to 0.36) | 0.26 (0.23 to 0.30) |
+  | Gross margin | 0.90 | 0.72 | 0.18 (0.13 to 0.24) | 0.19 (0.14 to 0.24) |
+  | Operating margin | 0.89 | 0.71 | 0.18 (0.12 to 0.23) | 0.18 (0.13 to 0.22) |
+  | Net income | 0.96 | 0.76 | 0.20 (0.16 to 0.24) | 0.19 (0.15 to 0.24) |
+  | Inventory over revenue | 0.76 | 0.69 | 0.07 (0.03 to 0.12) | not available |
+
+  The model says it remembers the next quarter in all 151 old items and in none of the 89 clean ones. In old items the
+  direction of revenue growth is right 151 times of 151; its readout is 0.95 to 0.98 in every year from 2019 to 2025.
+  M9 as a way round blinding is closed for the four income-statement lines; inventory leaks least and still leaks.
+  **What it does not show:** that a PM uses this memory. Here the model was told to use it. EXP-0036's PM, told to work
+  with the text, had gaps of 0.12, 0.05, 0.06 and 0.02 on the first four lines, on other episodes, with a
+  release. Whether the instruction makes the difference needs the same items under both. **[open]**
 - **EXP-0128 and EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
   used up with EXP-0069; EXP-0090 to 0099 are left to S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the

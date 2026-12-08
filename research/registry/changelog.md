@@ -2,6 +2,14 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-08 — S2 wave 3: with the company and quarter known, the model remembers every line tested (EXP-0127)
+
+- **EXP-0127 (M9, 240 calls):** old minus clean 0.33 on revenue growth, 0.18 to 0.20 on margins and net income, 0.07 on
+  inventory over revenue; every interval above 0. No label can be replayed without blinding on the ground
+  that it is not remembered.
+- **Open:** how much of this memory a PM uses when it is told to work from the text.
+- **Assets affected:** experiment registry (EXP-0127); `design/s2_blinding_wave3.md` §4.
+
 ## 2026-12-08 — S2 wave 3: tables and prose each name the company; the phase 1 gate is not run as drawn (EXP-0123, EXP-0126)
 
 - **EXP-0126 (10 clean releases):** the attacker named the company from the tables alone in 9 of 9, from the prose alone in 10 of

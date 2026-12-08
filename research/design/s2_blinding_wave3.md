@@ -237,7 +237,8 @@ translations about 7, the PM screens about 13 for five designs. **[judgement]**
 
 **2026-12-08:** the attacker gate is not run as drawn. EXP-0126 shows that tables and prose each name the company
 on their own, and EXP-0123 that rounding does not hide the numbers. M9 goes first, redrawn within its
-240 calls (EXP-0127). How phase 1 is redrawn is open (owner).
+240 calls (EXP-0127): every label tested is remembered, so M9 offers no way round blinding. How phase 1 is
+redrawn is open (owner).
 
 ## 5. Owner's decisions, 2026-12-01
 
