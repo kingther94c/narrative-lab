@@ -323,6 +323,14 @@ the model remembers every outcome tested. Claude proposed, and the owner agreed 
 - M4 and M6 are judged by the PM's leak. The brief (EXP-0036's arm B) stays in reserve: its leak on
   revenue spans 0, but it lost 0.059 of readout against a permitted 0.03.
 
+### 5.7 M1 as registered, 2026-12-08 (EXP-0129)
+
+§3.2's first pass with three changes. The PM is told that figures may have been altered and not to use what it remembers,
+since EXP-0128 found that such an instruction removes part of the leak. The main test is the slope of the call on the shift,
+old against clean (§3.2's analysis b): a model that remembers next quarter's figure can also look right on an altered quarter, so being right
+nearer the truth is not enough by itself. The sample is 46 old episodes, not 60: in the others the release does not
+show the revenue figure in a form the engine can move, or a scenario text fails its checks.
+
 ## 6. Decisions still open
 
 None at present. M3's language chain stays English, Chinese, German, English (no objection

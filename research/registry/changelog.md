@@ -11,6 +11,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-08 — S2 wave 3: M1, the scenario line-up, registered (EXP-0129)
+
+- **EXP-0129:** four versions of each release, the true quarter and three with altered growth, shown one at a time and together, names given;
+  46 old and 60 clean episodes, 530 calls. The test is whether the call moves with the figures on old episodes as it does on clean ones.
+- **The PM's instruction** now says that figures may have been altered and that nothing remembered is to be used (EXP-0128: such an
+  instruction removes part of the leak).
+- **Assets affected:** experiment registry (EXP-0129; EXP-0130 to 0139 held for S2), experiments README, design §5.7.
+
 ## 2026-12-08 — S2 wave 3: telling the model not to remember removes part of the leak, not on revenue (EXP-0128)
 
 - **EXP-0128 (240 calls):** the instruction cuts the leak on revenue growth from 0.33 to 0.18 and on gross margin from 0.18 to 0.05, both

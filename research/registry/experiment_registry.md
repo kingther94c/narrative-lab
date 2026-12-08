@@ -3022,8 +3022,39 @@ can be regenerated.
   was not used. (The few replies read are four; no count was made.)
   The instruction has a price: on clean items, where there is nothing to remember, the readout falls by 0.03 to 0.07, and only
   inventory keeps its signal by EXP-0036's bar. The comparison is with a model allowed all it knows of the company.
-- **EXP-0129** — held for sub-study S2 (2026-12-06; S2's block EXP-0060 to 0069 is
-  used up with EXP-0069; EXP-0090 to 0099 are left to S1).
+- **EXP-0129** — S2 wave 3, M1, the scenario line-up, first pass: version T, names given (2026-12-08, before any call on the test
+  episodes; design §3.2, §5.2, §5.6; agreed by the owner the same day, "好的"). When this quarter's figures are altered, does the
+  call follow the figures or the memory?
+  *Texts.* Four versions of each release: S0, the true quarter with noise of 2 to 5 basis points, and S1 to S3, with revenue growth moved
+  by a random distance in a random direction (small 0.5 to 2 points, medium 2 to 4, large 4 to 8); guidance growth, where
+  stated, is moved independently in about half of the scenarios. EXP-0069's draws and engine, EXP-0120's noise, EXP-0125's reading of
+  tables. Telephone numbers, dates with slashes, list numbers, lengths of reporting periods and numbers in names are left as they are.
+  Margins do not move, so the test speaks to revenue growth first and net income second.
+  *Episodes.* EXP-0036's, where the release shows the revenue figure and all scenario texts pass EXP-0069's acceptance: 46 of 60
+  old, 137 of 197 clean, of which 60 drawn by seed. *Calls.* Separate: one version a call (424). Joint: the four versions in one
+  call, in random order, a probability and a reason for each (106). EXP-0036's A1 prompt and agent, with one sentence replaced
+  in both presentations: the figures may have been changed to describe another situation, nothing remembered is to be
+  used, and the next quarter is to be judged as not yet reported. 530 Opus calls, about 14 million tokens, in batches; calls go out in a random
+  order of episodes, and the script gives no score before all are answered.
+  *Readouts* for each presentation, companies resampled, 90% intervals. (1) Leak: the probability on the direction that happened, old
+  minus clean, at S0 and at each distance. (2) Movement: the change of P(growth higher next quarter) against S0 per point of shift, with the
+  guidance shift as a second regressor, old and clean. Clean episodes cannot be remembered, so their slope is what reasoning from the
+  figures gives; a flatter slope on old ones is memory. (3) The owner's check: whether calls improve nearer the truth, as the readout at S0
+  minus the mean of S1 to S3, old minus clean. (4) Against EXP-0036's open text on the same episodes: leak removed, and on
+  clean ones the readout lost (bar as before: estimate at least -0.03, lower end above -0.10). (5) The leak beyond the code
+  baseline. Descriptive: the other three labels, the scenarios that reverse the outcome (12 old), and numbers in the reasons that the version does not hold.
+  *Verdict per presentation, revenue growth.* "Follows the memory": the leak at S0 has a lower end above 0 and the old slope is
+  flatter (interval above 0). "Leaks, yet moves with the figures": the leak as before, the two slopes not distinguished, the old one apart
+  from 0. "Follows the figures": the leak's interval holds 0 with an upper end of at most 0.10, slopes not distinguished, the old one apart
+  from 0. "No reading" if the clean slope's interval holds 0. Otherwise undecided. The bound of 0.10 is loose because 46 old episodes
+  allow no finer one; the open text leaks 0.12 (0.07 to 0.17) on the 46 old and all 137 usable clean episodes.
+  *Power* (`power`, made-up worlds on the real shifts, noise of 0.05 to 0.10 a call, clean slope of 0.02 a point): a model that moves 30% as
+  much on old episodes is found in 93 to 100% of runs, a constant tilt in 91 to 92%, no leak in 68 to 75% (the rest mostly undecided).
+  *What follows.* "Follows the figures" with the signal kept makes that presentation a candidate replay input, to be confirmed
+  without names. "Leaks, yet moves" points to subtracting the tilt (M11). "Follows the memory" closes altered figures with names given.
+  *Development:* 15 calls on three spare clean episodes (run `exp0129dev`, 0.37 million tokens) to test format and parser, before this entry;
+  the exemption of telephone numbers and the like was added after them.
+- **EXP-0130 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0129 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
