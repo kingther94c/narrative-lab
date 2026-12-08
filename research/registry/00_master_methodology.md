@@ -100,9 +100,10 @@ signal, and for guidance it removes the numbers, which are the label.
   development and 30% in training. Co-registrants that share a filing go together. The split
   depends on nothing observed about a company, covers companies that file for the first time
   later, and is frozen; a change is a new version. Post-cutoff releases of development companies
-  form a clean development set. Census on the EXP-0003 universe: EXP-0004. One exception (owner,
+  form a clean development set. Census on the EXP-0003 universe: EXP-0004. ~~One exception (owner,
   2026-12-08): EXP-0001 samples all three sides, because its outcomes do not exist yet and no model
-  on its roster was trained on these companies; the test side is also reported alone.
+  on its roster was trained on these companies; the test side is also reported alone.~~ — STRUCK
+  (owner, 2026-12-08, later the same day: EXP-0001 samples the test side only).
 - Adding a model with a later cutoff to the roster moves the test boundary for that model's
   results.
 

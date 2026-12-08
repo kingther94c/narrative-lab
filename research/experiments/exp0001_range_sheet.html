@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP-0001 range check</title>
+<style>
+:root { color-scheme: light dark; --line: #8884; --soft: #8881; --accent: #2563c9; }
+* { box-sizing: border-box; }
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 12px 16px 60px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+progress { flex: 1 1 160px; }
+h1 { font-size: 22px; margin: 16px 0 2px; }
+button, select, input { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+button { cursor: pointer; background: var(--soft); text-align: left; }
+button.main { background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; }
+button.chosen { outline: 3px solid var(--accent); outline-offset: 2px; }
+.small { font-size: 14px; opacity: .8; }
+.range { font-size: 26px; font-weight: 650; margin: 10px 0; }
+.ctx { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 10px 0; overflow-wrap: anywhere; }
+.ctx p { margin: 4px 0; opacity: .7; }
+.ctx p.hit { opacity: 1; }
+mark { background: #ffd84d; color: #000; padding: 0 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+input.n { width: 120px; }
+#msg { color: #c22; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<header>
+  <strong id="pos"></strong><progress id="bar"></progress>
+  <button id="save">Export</button>
+  <label class="small">Load an export <input type="file" id="load" accept=".json,application/json"></label>
+</header>
+<p class="small">Is this the company's newest dollar range for its <b>total, as-reported</b> revenue, for the period named?
+Not right: an old range, part of revenue, "adjusted", pro forma or constant-currency revenue, another period. If no such range exists, drop the company.
+Keys: Enter = right, D = drop, ← → = move, U = next undecided. Progress is kept in this browser; export at the end (or any time, as a backup).</p>
+<main>
+  <h1 id="name"></h1>
+  <div class="small"><span id="meta"></span> · <a id="url" target="_blank" rel="noreferrer">filing on sec.gov</a></div>
+  <div class="range" id="range"></div>
+  <div class="small" id="base"></div>
+  <div class="ctx" id="ctx"></div>
+  <div class="row"><button class="main" id="right">Right</button><button id="drop">Drop</button></div>
+  <div id="othersBox"><div class="small">Or another range found in the release (click = this one is right):</div><div id="others"></div></div>
+  <div class="row"><span class="small">Or type it, in $ million:</span>
+    <select id="kind"><option value="quarter">next quarter</option><option value="year">fiscal year</option></select>
+    <input class="n" id="lo" inputmode="decimal" placeholder="low"><input class="n" id="hi" inputmode="decimal" placeholder="high">
+    <button id="typed">Save typed</button></div>
+  <div id="msg" role="status"></div>
+  <div class="row"><button id="prev">← Back</button><button id="next">Next →</button><button id="undecided">Next undecided</button></div>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent), R = D.rows, $ = id => document.getElementById(id);
+const KEY = "exp0001-ranges-" + D.pool_sha256;
+let dec = {}, i = 0, stored = true;
+try { dec = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { stored = false; }
+const M = v => (v / 1e6).toLocaleString("en-US", { maximumFractionDigits: 3 });
+const PERIOD = { quarter: "Next quarter", year: "Fiscal year" };
+const show = c => `${PERIOD[c.kind]}: $${M(c.lo)} to $${M(c.hi)} million`;
+const WHY = { label: "may be part of revenue", period: "period may not fit", old: "may be the old range" };
+
+function fill(box, c) {
+  box.replaceChildren();
+  const at = c.context.indexOf(c.line);
+  c.context.forEach((t, k) => {
+    const p = document.createElement("p");
+    if (k === at) {
+      p.className = "hit";
+      const j = t.indexOf(c.match);
+      const m = document.createElement("mark"); m.textContent = c.match;
+      j < 0 ? p.append(t) : p.append(t.slice(0, j), m, t.slice(j + c.match.length));
+    } else p.textContent = t;
+    box.append(p);
+  });
+}
+function draw() {
+  const r = R[i], c = r.candidates[r.default], d = dec[r.cik];
+  const side = R.filter(x => x.side === r.side), done = side.filter(x => dec[x.cik]).length;
+  $("pos").textContent = `${r.side}: ${side.indexOf(r) + 1} of ${side.length} (${done} decided)`;
+  $("bar").max = side.length; $("bar").value = done;
+  $("name").textContent = r.name;
+  $("meta").textContent = `filed ${r.filed} · period ends about ${r.target_end}`;
+  $("url").href = r.url;
+  $("range").textContent = show(c);
+  $("base").textContent = "A year earlier: " + ["quarter", "year"].filter(k => r.bases[k]).map(k => `${k} $${M(r.bases[k])} million`).join(", ");
+  fill($("ctx"), c);
+  $("others").replaceChildren();
+  r.candidates.forEach((o, k) => {
+    if (k === r.default) return;
+    const b = document.createElement("button"), x = document.createElement("div");
+    b.textContent = show(o) + (o.doubt ? ` (${WHY[o.doubt]})` : "");
+    if (d && d.action === "other" && d.candidate === k) b.className = "chosen";
+    b.onclick = () => put({ action: "other", candidate: k, kind: o.kind, lo: o.lo, hi: o.hi });
+    x.className = "ctx"; fill(x, o); x.prepend(b);
+    $("others").append(x);
+  });
+  $("othersBox").hidden = r.candidates.length < 2;
+  $("right").classList.toggle("chosen", !!d && d.action === "right");
+  $("drop").classList.toggle("chosen", !!d && d.action === "drop");
+  $("typed").classList.toggle("chosen", !!d && d.action === "typed");
+  const t = d && d.action === "typed";
+  $("kind").value = t ? d.kind : c.kind; $("lo").value = t ? d.lo / 1e6 : ""; $("hi").value = t ? d.hi / 1e6 : "";
+  $("msg").textContent = stored ? "" : "This browser keeps no progress: export before closing.";
+}
+function go(k) { i = Math.max(0, Math.min(R.length - 1, k)); document.activeElement?.blur(); draw(); scrollTo(0, 0); }
+function put(d) {
+  dec[R[i].cik] = { ...d, at: new Date().toISOString() };
+  try { localStorage.setItem(KEY, JSON.stringify(dec)); } catch (e) { stored = false; }
+  if (i + 1 < R.length && R[i + 1].side !== R[i].side) { const s = R[i].side; go(i + 1); $("msg").textContent = `End of the ${s} side.`; }
+  else if (i + 1 < R.length) go(i + 1);
+  else { draw(); $("msg").textContent = "Last company. Export now."; }
+}
+const right = () => { const c = R[i].candidates[R[i].default]; put({ action: "right", kind: c.kind, lo: c.lo, hi: c.hi }); };
+const drop = () => put({ action: "drop" });
+$("right").onclick = right; $("drop").onclick = drop;
+$("typed").onclick = () => {
+  const [lo, hi] = ["lo", "hi"].map(k => Number($(k).value.replace(/[$,\s]/g, "")) * 1e6), kind = $("kind").value, b = R[i].bases[kind];
+  if (!(lo > 0 && hi > lo)) { $("msg").textContent = "Low must be above 0 and below high."; return; }
+  if (b && (lo / b < 0.6 || hi / b > 1.7) && !confirm("Far from the year-ago figure. Are the numbers in $ million, for this period?")) return;
+  put({ action: "typed", kind, lo, hi });
+};
+$("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1);
+const undecided = () => { const k = R.findIndex(r => !dec[r.cik]); k < 0 ? $("msg").textContent = "Every company has a decision." : go(k); };
+$("undecided").onclick = undecided;
+$("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ pool_sha256: D.pool_sha256, decisions: dec }, null, 1)], { type: "application/json" }));
+  a.download = "exp0001_range_decisions.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("msg").textContent = `Exported ${Object.keys(dec).length} decisions.`;
+};
+$("load").onchange = async e => {
+  try {
+    const x = JSON.parse(await e.target.files[0].text());
+    if (x.pool_sha256 !== D.pool_sha256) throw new Error("made on another list");
+    for (const [k, v] of Object.entries(x.decisions)) if (!dec[k] || v.at > dec[k].at) dec[k] = v;
+    try { localStorage.setItem(KEY, JSON.stringify(dec)); } catch (err) { stored = false; }
+    undecided();
+  } catch (err) { $("msg").textContent = "Not loaded: " + err.message; }
+};
+addEventListener("keydown", e => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|BUTTON|A)$/.test(e.target.tagName)) return;
+  const f = { Enter: right, d: drop, D: drop, ArrowLeft: () => go(i - 1), ArrowRight: () => go(i + 1), u: undecided, U: undecided }[e.key];
+  if (f) { e.preventDefault(); f(); }
+});
+const first = R.findIndex(r => !dec[r.cik]); go(first < 0 ? 0 : first);
+</script>
+</body>
+</html>

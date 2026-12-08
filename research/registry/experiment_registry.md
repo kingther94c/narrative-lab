@@ -2353,6 +2353,19 @@ can be regenerated.
   range per company with its sentence, and the owner marks each right, wrong (with the right
   numbers) or drop, before any forecast is made. The final sample is what the owner confirms; its
   size and the hash of its ids are added here before the run.
+- **Parser v2 (2026-12-08, `exp0001_ranges.py`; no model, no forecast).** Built on training
+  companies' pre-cutoff releases, then checked by Claude on a fresh 40 of their October and November
+  releases: none clearly wrong, two doubtful (a constant-currency range, a pro forma one). Run on
+  this season it finds 518 companies, not 304: 319 test, 63 development, 136 training; 23 that v1
+  had found have no default now. Its base rates (below / inside / above, the year's last quarter
+  still to come): yearly ranges 15.7 / 41.4 / 42.9% (553 releases), quarterly ones 7.6 / 37.2 / 55.2%
+  (484). Claude saw counts only for this season. The sheet for the owner is `range_sheet.html`
+  on the drive (pool SHA-256 `231a9c7b…`), the test side first.
+- **Amendment, before any forecast (owner, 2026-12-08, "a"): the sample is the test side only.** The
+  owner confirms the 319 test companies; the development and training companies are not used, so the
+  exception to methodology §4 above is withdrawn. Opus: at most 319 calls, about 4.6 million tokens;
+  the owner's time stays at about 3 hours; accuracy differences of about 9 points at 80% power
+  before any company is dropped. Nothing else changes.
 - **Roster** (frozen at approval): Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and DianJin-R1-7B, all 4-bit
   on the drive, at `feasibility.md`'s revisions; Claude Opus 5.5 (`claude-opus-5-5`) from the
   no-tool roster definition, headless on EXP-0027's isolated transport, `--effort medium` named on

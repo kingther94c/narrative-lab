@@ -2,6 +2,16 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-08 — WP5: EXP-0001 samples the test side only
+
+- **What:** the owner chose ("a") the 319 test companies in place of all three split sides. The
+  exception to methodology §4 approved earlier the same day is withdrawn.
+- **Why:** the second range parser finds 518 companies, not 304, so the test side alone is now as
+  large as the whole approved sample, at about the approved cost, and needs no exception.
+- **Evidence:** `exp0001_ranges.py`; `wp5/exp0001/pool_v2.json` and `history_v2.json`.
+- **Assets affected:** experiment registry (EXP-0001, amended before any forecast); methodology §4;
+  roadmap WP5.
+
 ## 2026-12-08 — WP5: EXP-0001 approved with a new target; headless Opus and all three split sides allowed for it
 
 - **What:** the owner approved EXP-0001 as drafted ("a"). It changes four things that stood before:
