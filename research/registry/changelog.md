@@ -2,6 +2,16 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-08 — WP5: the owner spot-checks 60 of EXP-0001's ranges instead of confirming all 319
+
+- **What:** the owner chose ("a") to check 60 test companies in a pre-fixed random order. With at most 3
+  wrong, the parser's ranges stand for the other 259. This is an exception to rule 6's "tuples are
+  entered by the owner", for EXP-0001 only.
+- **Why:** 319 ranges take about 3 hours, 60 about 35 minutes; a hand check of 40 training-company
+  ranges found none clearly wrong. Having Claude check them was rejected: Opus 5.5 is on the roster.
+- **Evidence:** `exp0001_spot_check.py`; EXP-0001's entry, parser v2.
+- **Assets affected:** experiment registry (EXP-0001, third amendment); roadmap WP5.
+
 ## 2026-12-08 — WP5: DianJin-R1-7B leaves EXP-0001's roster; longer replies for the local models
 
 - **What:** the owner chose ("a") to drop DianJin-R1-7B from EXP-0001 and to give the other local

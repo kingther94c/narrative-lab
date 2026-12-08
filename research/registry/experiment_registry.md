@@ -3503,6 +3503,14 @@ can be regenerated.
   the development run above; no hypothesis used it. The three other local models get at most 1,500
   new tokens instead of 600. The local runs should take about 6 hours in all. The roster is now
   Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and Claude Opus 5.5.
+- **Third amendment, before any forecast and before the owner handed in a decision (owner, 2026-12-08,
+  "a"): a spot check replaces the full confirmation.** The owner checks the first 60 test companies in the
+  sheet's order, a salted hash fixed in db07a84 (`exp0001_spot_check.py`). A range the owner
+  replaces or drops counts as wrong. With at most 3 wrong, the 60 enter as the owner decided and
+  the other 259 with the parser's range, unchecked; with more, nothing runs and the owner decides
+  again. Cost: some wrong ranges may stay in the sample. With 3 wrong of 60 the true share could be
+  about 12% (one-sided 95% bound), with none about 5%. Every arm gets the same range, so the
+  comparisons stay paired. Claude did not check the ranges itself: it is on the roster (rule 6).
 - **Roster** (frozen at approval): Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and DianJin-R1-7B, all 4-bit
   on the drive, at `feasibility.md`'s revisions; Claude Opus 5.5 (`claude-opus-5-5`) from the
   no-tool roster definition, headless on EXP-0027's isolated transport, `--effort medium` named on
