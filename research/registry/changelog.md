@@ -56,7 +56,9 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Owner, 2026-12-09:** "都做". Replay on raw text for gross margin, operating margin and net income, where no leak is found on full releases, and strategy E for revenue growth.
 - **EXP-0136:** the model writes rules over as-filed features; code scores them on 15,529 past episodes and returns aggregates only; three chains of at most 12 versions,
   judged on the 1,495 episodes of the clean window against a logistic regression.
-- **Assets affected:** experiment registry (EXP-0136), experiments README.
+- **EXP-0137:** replay on raw text. Two chains learn a playbook from the same 40 old releases, one from the true outcomes and one from shuffled ones; EXP-0036's 197 clean
+  episodes judge them against no playbook, on the three earnings-side labels.
+- **Assets affected:** experiment registry (EXP-0136, 0137), experiments README.
 
 ## 2026-12-09 — S2 wave 3: the blinded release adds memory to the brief, not signal (EXP-0135); the better calls of 2026-12-08 were of that day only
 

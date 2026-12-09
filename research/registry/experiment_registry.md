@@ -3252,7 +3252,25 @@ can be regenerated.
   window is a candidate input for the PM, to be confirmed on the next clean quarter (EXP-0048's sealed releases, labels about February 2027).
   *Cost:* at most 36 calls, prompts up to about 15,000 tokens. *Development:* before this entry the evaluator was tried on hand-written rules (one scored 0.230 on the
   history) and on forbidden ones; no model call.
-- **EXP-0137 to EXP-0139** — held for sub-study S2 (2026-12-09; EXP-0120 to 0136 are used up; EXP-0090 to 0099 stay with S1).
+- **EXP-0137** — S2 strategy F on raw text, the three earnings-side labels (2026-12-09, before any call; the other half of the owner's "都做"). Does replay on raw old
+  releases teach a playbook that helps the PM on clean episodes? On full releases gross margin, operating margin and net income show no leak (EXP-0036, 0130, 0135), so their old
+  episodes can give real errors to learn from.
+  *Curriculum:* 40 releases from EXP-0021's pull (filed 2019 to 2025), one per company. The companies are among the 500 largest and are none of the companies of EXP-0036's 257
+  episodes; at least two of the three labels are defined. Drawn by seed from 200 candidates of 112 companies, then taken in filing order.
+  *Learning:* two chains on the same 40 releases. At each step the PM forecasts from the raw release (EXP-0036's A0 prompt) with the chain's current playbook. A second call
+  then sees the playbook, the release, that forecast and the directions of what happened, and returns the revised playbook (at most 400 words, general lessons, no names or dates).
+  The real chain sees the true directions. The placebo chain sees those of another curriculum episode, through a fixed permutation with no episode left in place. Only directions
+  are shown, so the placebo cannot be spotted by its figures. 160 calls.
+  *Judge:* EXP-0036's 197 clean episodes, each in three arms, all in random order on the same days: no playbook (EXP-0036's A0 prompt, word for word), the real playbook, the
+  placebo playbook, the last two placed before the release. 591 calls, about 10.6 million tokens of prompt.
+  *Primary:* per episode, the mean readout over whichever of the three labels are defined; real minus none and real minus placebo, paired, companies resampled, 90% intervals.
+  "Learns" if both lower ends are above 0. "Gains, not from the outcomes" if only real minus none's is. "Hurts" if real minus none's upper end is below 0. Otherwise "no gain
+  shown". Each label, and revenue, are reported without a verdict.
+  *What follows:* "learns" is S2's first evidence that replaying history teaches; it is then confirmed with a second curriculum and on the next clean quarter. "Gains, not from
+  the outcomes" means a playbook's form helps, as a checklist would, and the replay adds nothing. "No gain shown" means that at this size replay on raw text teaches nothing
+  measurable; the owner decides what follows.
+  *Known weaknesses:* one curriculum, one order, one chain per arm, one clean quarter. Revenue's old outcomes leak, so lessons about revenue may carry memory; it is not judged.
+- **EXP-0138 to EXP-0139** — held for sub-study S2 (2026-12-09; EXP-0120 to 0137 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
