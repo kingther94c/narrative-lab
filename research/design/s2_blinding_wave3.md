@@ -350,6 +350,10 @@ measures tried: at equal ease the gap stays at 0.08 to 0.11. Memory is the likel
 The owner takes the brief out of reserve ("启用"). Subtracting the tilt on full releases is dropped: at 60 and 60 episodes a test cannot tell a constant tilt from one that acts
 on some episodes only (EXP-0134). EXP-0135 starts from the brief, which showed no leak on 2026-11-22, and adds back the blinded release's tables, its prose, or both.
 
+**Result:** on revenue growth the brief's leak cannot be told from 0 (0.05, -0.01 to 0.11), at a cost of 0.07 against the open text. The blinded tables and the blinded prose
+each bring the whole leak back (0.14 to 0.18) and add nothing measurable to the clean call. With the noise and codes of the base blinding, what the release adds to the brief
+is memory, not signal. No input tested gives both; this line, like the text designs before it, ends there for the revenue call.
+
 ## 6. Decisions still open
 
 None at present. M3's language chain stays English, Chinese, German, English (no objection

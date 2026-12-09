@@ -51,6 +51,16 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-09 — S2 wave 3: the blinded release adds memory to the brief, not signal (EXP-0135); the better calls of 2026-12-08 were of that day only
+
+- **EXP-0135 (600 calls):** on revenue growth the brief shows no leak that can be told from 0 (0.05, -0.01 to 0.11) and loses 0.07 against the open text. Adding the
+  blinded release's tables, its prose or both brings the leak back in full (0.14 to 0.18) and adds nothing measurable to the clean call. No input tested keeps the signal
+  without a leak; the brief line ends with that finding.
+- **Correction to the entry on EXP-0131 below, for S3 and WP5:** the same prompts read 0.61 on clean revenue growth on 2026-12-09, against 0.71 on 2026-12-08 and 0.60 on
+  2026-11-22. The change was not lasting: calls of 2026-12-08 (S2: EXP-0129 to 0132) differ from those on either side, and the model thought about half as long that day.
+  Comparisons within one day stand; a level measured on 2026-12-08 should not be compared with other days without a rerun.
+- **Assets affected:** experiment registry (EXP-0135), experiments README, design §5.10.
+
 ## 2026-12-09 — S2 wave 3: the brief taken out of reserve (EXP-0135); subtracting the tilt dropped for lack of power (EXP-0134)
 
 - **Owner, 2026-12-09:** "启用". The brief (EXP-0036's arm B) is used again.

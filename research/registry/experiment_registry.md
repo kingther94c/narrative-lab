@@ -3212,6 +3212,25 @@ can be regenerated.
   brief is not safe with the model as served. If the leak comes back with the tables and not the prose, or the reverse, that part is the next design's target. If every arm that
   keeps the signal leaks, no input tested gives both for this call and this PM; the brief line ends with that finding, put to the owner.
   *Power:* as EXP-0130, the leak's interval is about ±0.065 at 60 and 60 episodes; paired clean differences about ±0.03.
+  **Result 2026-12-09** (600 calls, all answered, 6.2 million tokens; the 133 calls that hit the 5-hour limit, all five arms of 27 episodes, were answered later the same
+  evening). Revenue growth, 90% intervals:
+
+  | Arm | Readout, old / clean | Leak | Beyond the code baseline | Clean readout against the open text | Added to the brief: leak / clean readout | Verdict |
+  |---|---|---|---|---|---|---|
+  | Open text | 0.73 / 0.61 | 0.12 (0.07 to 0.17) | | | | |
+  | Brief B | 0.59 / 0.54 | 0.05 (-0.01 to 0.11) | 0.02 (-0.04 to 0.08) | -0.070 (-0.096 to -0.045) | | undecided |
+  | B + tables | 0.69 / 0.55 | 0.14 (0.08 to 0.19) | 0.11 (0.06 to 0.17) | -0.061 (-0.091 to -0.033) | 0.09 (0.05 to 0.13) / +0.009 (-0.011 to 0.029) | leaks |
+  | B + prose | 0.72 / 0.54 | 0.18 (0.13 to 0.23) | 0.15 (0.09 to 0.21) | -0.066 (-0.095 to -0.039) | 0.13 (0.09 to 0.17) / +0.004 (-0.023 to 0.029) | leaks |
+  | B + both | 0.72 / 0.55 | 0.17 (0.12 to 0.22) | 0.14 (0.08 to 0.19) | -0.058 (-0.089 to -0.029) | 0.12 (0.08 to 0.16) / +0.012 (-0.014 to 0.036) | leaks |
+
+  No arm keeps the signal, so by the rule above no input tested gives both, and the brief line ends with that finding. Tables and prose each bring the whole leak back and add
+  nothing measurable to the clean call on revenue: what the blinded text adds to the brief is memory. The brief alone loses 0.07; its leak can neither be told from 0 nor bounded
+  below 0.10. On the other three labels the open text shows no leak. There the blinded text adds 0.02 to 0.04 to the brief's clean readout, and the brief alone puts old episodes
+  below clean ones (-0.04 to -0.07; "overcorrects" on operating margin). Old minus clean is therefore not 0 even where memory is not at work.
+  *Drift:* the open text's clean readout is 0.10 (0.07 to 0.13) below EXP-0131's of 2026-12-08 and back at EXP-0036's level of 2026-11-22; B's equals EXP-0036's
+  (-0.002, -0.011 to 0.006). Every record names `claude-opus-5-5`. In the transport's raw output the model thought about half as long on 2026-12-08: median thinking tokens on
+  the old episodes 268, against 540 on 2026-11-22 and 512 on 2026-12-09 (clean 489, 633, 587). The calls of 2026-12-08 (EXP-0129 to 0132) are compared within that day and
+  stand; their levels belong to that day.
 - **EXP-0136 to EXP-0139** — held for sub-study S2 (2026-12-09; EXP-0120 to 0135 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
