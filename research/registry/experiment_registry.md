@@ -3252,6 +3252,21 @@ can be regenerated.
   window is a candidate input for the PM, to be confirmed on the next clean quarter (EXP-0048's sealed releases, labels about February 2027).
   *Cost:* at most 36 calls, prompts up to about 15,000 tokens. *Development:* before this entry the evaluator was tried on hand-written rules (one scored 0.230 on the
   history) and on forbidden ones; no model call.
+  **Result 2026-12-09** (32 calls; chain 0 stopped after 8 versions, one of which could not be applied; chains 1 and 2 ran all 12). **No difference shown:** averaged over
+  the chains, the rules' Brier on the clean window is 0.0025 (-0.0032 to 0.0081) above the baseline's 0.2276, accuracy 0.616 against 0.645; on the hidden set +0.0023 (-0.0007 to
+  0.0054). Each chain, with intervals computed afterwards (exploratory):
+
+  | Chain | Chosen version | Brier, history / hidden / clean | Clean minus baseline |
+  |---|---|---|---|
+  | 0 | 4 of 8 | 0.216 / 0.217 / 0.233 | +0.005 (-0.001 to 0.011) |
+  | 1 | 8 of 12 | 0.205 / 0.206 / 0.223 | -0.004 (-0.010 to 0.002) |
+  | 2 | 10 of 12 | 0.215 / 0.216 / 0.235 | +0.007 (0.001 to 0.013) |
+  | Baseline | | 0.209 / 0.211 / 0.228 | |
+
+  All three chains build their rule on the base effect, next quarter's comparison quarter against this quarter's (EXP-0034's regularity). Two never reach the fitted regression,
+  even on the history they are shown. One passes it by about 0.004 to 0.005 on every set, as much on the clean window as on the hidden set, so nothing here points to hindsight.
+  Choosing that chain by its hidden Brier was not the registered rule. From aggregates the model learns about what a regression fits directly; no gain over code is shown, and no
+  rule becomes a candidate input.
 - **EXP-0137** — S2 strategy F on raw text, the three earnings-side labels (2026-12-09, before any call; the other half of the owner's "都做"). Does replay on raw old
   releases teach a playbook that helps the PM on clean episodes? On full releases gross margin, operating margin and net income show no leak (EXP-0036, 0130, 0135), so their old
   episodes can give real errors to learn from.

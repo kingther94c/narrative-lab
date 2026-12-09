@@ -51,6 +51,12 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-09 — S2 strategy E: rules written from aggregate feedback match the code baseline, no better (EXP-0136)
+
+- **EXP-0136 (32 calls):** three chains of rules over as-filed features, judged on 1,495 clean episodes. Averaged, they are 0.0025 (-0.0032 to 0.0081) above the logistic
+  regression's Brier: no difference shown. One chain beats the regression on every set by about 0.004, the other two fall short even on the history they were shown.
+- **Assets affected:** experiment registry (EXP-0136), experiments README.
+
 ## 2026-12-09 — S2: both next steps taken up; strategy E registered (EXP-0136)
 
 - **Owner, 2026-12-09:** "都做". Replay on raw text for gross margin, operating margin and net income, where no leak is found on full releases, and strategy E for revenue growth.
