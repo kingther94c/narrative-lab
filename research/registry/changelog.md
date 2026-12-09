@@ -51,6 +51,13 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-09 — S2: both next steps taken up; strategy E registered (EXP-0136)
+
+- **Owner, 2026-12-09:** "都做". Replay on raw text for gross margin, operating margin and net income, where no leak is found on full releases, and strategy E for revenue growth.
+- **EXP-0136:** the model writes rules over as-filed features; code scores them on 15,529 past episodes and returns aggregates only; three chains of at most 12 versions,
+  judged on the 1,495 episodes of the clean window against a logistic regression.
+- **Assets affected:** experiment registry (EXP-0136), experiments README.
+
 ## 2026-12-09 — S2 wave 3: the blinded release adds memory to the brief, not signal (EXP-0135); the better calls of 2026-12-08 were of that day only
 
 - **EXP-0135 (600 calls):** on revenue growth the brief shows no leak that can be told from 0 (0.05, -0.01 to 0.11) and loses 0.07 against the open text. Adding the

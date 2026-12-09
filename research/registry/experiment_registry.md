@@ -3231,7 +3231,28 @@ can be regenerated.
   (-0.002, -0.011 to 0.006). Every record names `claude-opus-5-5`. In the transport's raw output the model thought about half as long on 2026-12-08: median thinking tokens on
   the old episodes 268, against 540 on 2026-11-22 and 512 on 2026-12-09 (clean 489, 633, 587). The calls of 2026-12-08 (EXP-0129 to 0132) are compared within that day and
   stand; their levels belong to that day.
-- **EXP-0136 to EXP-0139** — held for sub-study S2 (2026-12-09; EXP-0120 to 0135 are used up; EXP-0090 to 0099 stay with S1).
+- **EXP-0136** — S2 strategy E, the model writes rules and code applies them (2026-12-09, before any call). The owner chose both next steps ("都做"): replay on raw text
+  for the three labels that show no leak, and strategy E for revenue growth. Can a model that never sees an episode learn from all of history, through aggregate feedback
+  alone, a rule for revenue acceleration that beats a logistic regression on the clean window?
+  *Sets*, by code from EXP-0035's episodes (as-filed features, EXP-0020's labels). History: the training companies' episodes whose next quarter was filed by the cutoff (15,529
+  episodes, 864 companies, 49% higher). Hidden: the development companies' episodes of the same kind (5,349; 299), never shown to the model. Clean: training and development
+  episodes whose next quarter was filed after the cutoff (1,495; 949 companies; 51% higher).
+  *Vocabulary:* growth of this quarter and of the four before; EXP-0035's eight accounting gaps and changes, each with a flag for missing; the sector's median growth and the
+  company's distance from it; size tier; calendar quarter; two-digit SIC. No dates or years. A rule is one expression in a small grammar that code evaluates (no other names, no loops).
+  *Loop:* three independent chains on Claude Opus 5.5 (the roster PM agent), at most 12 versions each. Each prompt gives the task, the vocabulary, the training history's base rate
+  and the baseline's Brier and accuracy there, and every earlier version of the chain with its note, its rule and its aggregates on the training history: Brier, accuracy,
+  calibration by tenth, by size tier, by year. A chain stops when its Brier on the hidden set has not improved for 4 versions. Its chosen version is the one with the lowest hidden
+  Brier. These are the three controls of `gencay-2026`: a closed vocabulary, a ledger of every version scored, a stopping rule.
+  *Reference:* EXP-0036's logistic design (growth history and EXP-0035's features), refitted on the training history alone. Its Brier is 0.209 there, 0.211 hidden and 0.228 clean
+  (accuracy 0.645 clean); always the base rate gives 0.250.
+  *Primary:* on the clean window, the per-episode Brier of the three chosen rules, averaged over chains, minus the baseline's; companies resampled, 90% interval. "Beats the code
+  baseline" if the upper end is below 0, "loses" if the lower end is above 0, otherwise "no difference shown". Each chain alone, and the same on the hidden set, are reported.
+  *Reading fixed in advance:* a rule that beats the baseline on the hidden set but not on the clean window points to hindsight in the rules or to a change after the cutoff, which
+  one window cannot tell apart. The model knows how 2020 to 2025 went and sees results by year; only the clean window checks that. A rule that beats the baseline on the clean
+  window is a candidate input for the PM, to be confirmed on the next clean quarter (EXP-0048's sealed releases, labels about February 2027).
+  *Cost:* at most 36 calls, prompts up to about 15,000 tokens. *Development:* before this entry the evaluator was tried on hand-written rules (one scored 0.230 on the
+  history) and on forbidden ones; no model call.
+- **EXP-0137 to EXP-0139** — held for sub-study S2 (2026-12-09; EXP-0120 to 0136 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
