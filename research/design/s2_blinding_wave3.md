@@ -345,9 +345,14 @@ this wave moves the gap, EXP-0133 asks whether it is memory at all or easier old
 Closed-book, the model knows next quarter's revenue growth within 1 point on 56 of 60 old episodes and gives no figure on the clean ones. The old quarters are not easier by the two
 measures tried: at equal ease the gap stays at 0.08 to 0.11. Memory is the likelier reading, not a shown one, because the model has the direction right closed-book on all 60 old episodes: there is nothing to compare within them.
 
+### 5.10 The brief line, 2026-12-09 (EXP-0134, EXP-0135)
+
+The owner takes the brief out of reserve ("启用"). Subtracting the tilt on full releases is dropped: at 60 and 60 episodes a test cannot tell a constant tilt from one that acts
+on some episodes only (EXP-0134). EXP-0135 starts from the brief, which showed no leak on 2026-11-22, and adds back the blinded release's tables, its prose, or both.
+
 ## 6. Decisions still open
 
-The next step after EXP-0133, whose verdict is undecided: M11 (measure and subtract) or the remaining text designs (2026-12-08, with the owner). M3's language chain stays English, Chinese, German, English (no objection
+None at present. M3's language chain stays English, Chinese, German, English (no objection
 2026-12-01); the local translator is chosen in EXP-0063.
 
 ## Sources

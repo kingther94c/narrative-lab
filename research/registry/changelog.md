@@ -51,6 +51,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-09 — S2 wave 3: the brief taken out of reserve (EXP-0135); subtracting the tilt dropped for lack of power (EXP-0134)
+
+- **Owner, 2026-12-09:** "启用". The brief (EXP-0036's arm B) is used again.
+- **EXP-0134 (no call):** a test of whether the tilt towards the truth on old episodes is a constant shift was drafted and dropped before the old episodes were scored: it would
+  find a world in which 38% of old episodes are remembered only 10% of the time.
+- **EXP-0135 (600 calls):** the brief, and the brief with the tables, the prose or the whole of the blinded release, beside the open text, on 60 old and 60 clean episodes.
+- **Assets affected:** experiment registry (EXP-0134, 0135), experiments README, design §5.10.
+
 ## 2026-12-08 — S2 wave 3: old outcomes are known to a few hundredths of a point, outcomes after the cutoff are not given (EXP-0132); easier quarters do not explain the gap (EXP-0133)
 
 - **EXP-0132 (240 calls), undecided:** closed-book, the model gives next quarter's revenue growth within 1 point on 56 of 60 old episodes and gives no figure on any of 60 clean

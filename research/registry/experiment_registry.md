@@ -3188,7 +3188,31 @@ can be regenerated.
   decide. It rests on the 4 old episodes counted as not recalled, and those are not free of memory: their closed-book figures miss by 1.0, 1.4, 3.1 and 6.1 points and the direction
   is right in all four. EXP-0024 had already found recall near the decimal for large companies in every period up to the cutoff, so this should have been foreseen at registration. The
   four arms share their episodes and are not four confirmations. "Undecided" has no registered consequence: the leak reading is neither confirmed nor withdrawn, and the next step goes to the owner.
-- **EXP-0134 to EXP-0139** — held for sub-study S2 (2026-12-08; EXP-0120 to 0133 are used up; EXP-0090 to 0099 stay with S1).
+- **EXP-0134** — S2 wave 3, no model call (2026-12-09; drafted after EXP-0133's result, dropped before the old episodes were scored). Is the old episodes' tilt towards the
+  truth a constant shift, which could be subtracted as EXP-0129's "leaks, yet moves" suggests? Per episode, the mean log-odds of the revenue readout over EXP-0131's open text and
+  EXP-0130's three arms. Two tests, 95% intervals, companies resampled: the change of the spread between the quartiles, old against clean, and the wrong calls on old episodes beyond
+  those the shift predicts. *Power* (`power`, from the clean episodes alone, smoothed bootstrap, 300 made-up worlds): a constant shift is called "not constant" in 4% of worlds; a
+  world in which 38% of old episodes are remembered at 0.95 and the rest not at all is found in only 10%; stretching the log-odds cannot produce the gap of 0.10 even fourfold. At 60
+  and 60 episodes the test cannot tell a shift from a mixture, so `score` is not run and nothing is concluded. *What follows:* subtracting the tilt episode by episode on full
+  releases is not pursued; the brief line goes ahead (EXP-0135).
+- **EXP-0135** — S2 wave 3, the brief line (2026-12-09, before any call). The owner takes the brief out of reserve ("启用"). Which part of the release brings the leak back? On
+  2026-11-22 EXP-0036's brief (code facts and a reader's form; no names, dates or wording of the release) showed no leak, 0.02 (-0.025 to 0.067), but lost 0.06 of readout on
+  revenue growth. The model as served has changed since (EXP-0131).
+  *Arms*, on EXP-0130's 60 old and 60 clean episodes, one call each, 600 Opus calls, about 6 million tokens of prompt: the open text (EXP-0036's A1, word for word, the reference on
+  the same days); the brief B (EXP-0036's B, word for word); B with the tables of EXP-0130's blinded base view (B+T); B with its prose (B+P); B with the whole view (B+T+P). The view
+  is EXP-0125's base blinding as EXP-0130 used it: names coded, every figure noised, dates kept. It still lets some names slip (an investor-relations contact in full in the example
+  read). Tables and prose are split as in EXP-0126. The added arms' introduction says that names were replaced and figures altered; no instruction against memory, so that B stays
+  word for word. Episodes and arms go out in random order.
+  *Readouts* on revenue growth (primary; the other three labels reported), 90% intervals, companies resampled: per arm, the leak (old minus clean readout), the leak beyond the code
+  baseline, and the clean readout against the open text; for the added arms, the leak and the clean readout against B. Descriptive: B's clean readout against EXP-0036's B, and the
+  open text against EXP-0131 (drift).
+  *Verdict per arm*, EXP-0130's rule: "leaks" if the leak's lower end is above 0; "no leak found" if its interval holds 0, the upper end is at most 0.10 and the leak beyond the
+  code baseline has a lower end at or below 0. "Signal kept" if the clean readout is at least the open text's minus 0.03, with a lower end above -0.10.
+  *What follows:* an arm with "no leak found, signal kept" is a candidate replay input, to be confirmed on old episodes not used here before any replay. If B itself now leaks, the
+  brief is not safe with the model as served. If the leak comes back with the tables and not the prose, or the reverse, that part is the next design's target. If every arm that
+  keeps the signal leaks, no input tested gives both for this call and this PM; the brief line ends with that finding, put to the owner.
+  *Power:* as EXP-0130, the leak's interval is about ±0.065 at 60 and 60 episodes; paired clean differences about ±0.03.
+- **EXP-0136 to EXP-0139** — held for sub-study S2 (2026-12-09; EXP-0120 to 0135 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
