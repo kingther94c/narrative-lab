@@ -2,6 +2,18 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-09 — WP5: Claude Fable 5.2, not on the roster, checks EXP-0001's ranges in the owner's place
+
+- **What:** the owner asked ("使用fable来做") that Claude Fable 5.2 check the parsed ranges. It checks all
+  319 test companies, one headless call each; code decides from its replies. The owner's spot check
+  of 60 (2026-12-08) is withdrawn; no decision of his had come in.
+- **Why:** the owner's time. Claude Opus 5.5 could not do it, being on the roster; Fable 5.2 is not,
+  and its knowledge ends before the sampled releases.
+- **Evidence:** `exp0001_range_check.py`; on 30 training-company releases read by hand before, it
+  judged 29 right and dropped a constant-currency range.
+- **Assets affected:** experiment registry (EXP-0001, fourth amendment; an exception to rule 6's
+  "entered by the owner" for this experiment); roadmap WP5. `exp0001_spot_check.py` is not used.
+
 ## 2026-12-08 — S3: Experiment 03 is in: the model learns from cases, its own note carries, a verdict keeps luck out (EXP-0110, confirmatory, all eight verdicts supported)
 
 - **What:** 1,116 calls on 162 items unused in development: new draws, the two finance stories, the

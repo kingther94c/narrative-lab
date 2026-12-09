@@ -3685,6 +3685,22 @@ can be regenerated.
   again. Cost: some wrong ranges may stay in the sample. With 3 wrong of 60 the true share could be
   about 12% (one-sided 95% bound), with none about 5%. Every arm gets the same range, so the
   comparisons stay paired. Claude did not check the ranges itself: it is on the roster (rule 6).
+- **Fourth amendment, before any forecast (owner, 2026-12-09, "使用fable来做"): Claude Fable 5.2 checks
+  all 319 ranges; the owner's spot check is withdrawn.** The owner had handed in no decision.
+  Fable 5.2 (`claude-fable-5-2`) is not on the roster, and its knowledge ends in June 2026, before
+  the sampled releases. One headless call a company (`exp0001_range_check.py`; EXP-0027's
+  transport, no tools, `--effort medium`): the whole release, the parser's candidates and the
+  target's definition. Code decides from the reply. A candidate the model picks enters. A range
+  the model gives itself enters only if its period is eligible, the quote it copied stands in the
+  release, and the range lies within 0.6 to 1.7 times the year-ago figure. A company with no
+  range, a failed test or two unreadable replies is dropped and counted. There is no threshold.
+  Development on 30 training-company releases of past seasons that Claude had read by hand on
+  2026-12-08: 29 judged right and one dropped, a constant-currency range, one of the two marked
+  doubtful by hand; the other, a pro forma range, was accepted. 14,600 tokens a call there;
+  about 3.5 million tokens expected for the 319. This is an exception to rule 6's "entered by the
+  owner", for EXP-0001 only. Limits: no person checks the ranges, and the checker is of the same
+  family as one roster model. The session that wrote the parser and the prompt ran on Opus 5.5
+  until 2026-12-08 and runs on Fable 5.2 for this step; it sees counts only, on either model.
 - **Roster** (frozen at approval): Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and DianJin-R1-7B, all 4-bit
   on the drive, at `feasibility.md`'s revisions; Claude Opus 5.5 (`claude-opus-5-5`) from the
   no-tool roster definition, headless on EXP-0027's isolated transport, `--effort medium` named on
