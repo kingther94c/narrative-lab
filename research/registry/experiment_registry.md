@@ -3285,6 +3285,19 @@ can be regenerated.
   the outcomes" means a playbook's form helps, as a checklist would, and the replay adds nothing. "No gain shown" means that at this size replay on raw text teaches nothing
   measurable; the owner decides what follows.
   *Known weaknesses:* one curriculum, one order, one chain per arm, one clean quarter. Revenue's old outcomes leak, so lessons about revenue may carry memory; it is not judged.
+  **Result 2026-12-10** (751 calls, all answered, 12.7 million tokens; the last 36 judge calls hit the 5-hour limit and were answered about three hours later). Both chains
+  ran 40 steps and every revision parsed. Both playbooks ran past the 400 words asked for: real about 470, placebo about 440. **No gain shown.** Pooled readout on the
+  three labels, 197 clean episodes, 90% intervals:
+
+  | Arm | Readout | Against no playbook | Real against placebo |
+  |---|---|---|---|
+  | No playbook | 0.656 | | |
+  | Real playbook | 0.657 | +0.000 (-0.006 to 0.007) | +0.042 (0.034 to 0.049) |
+  | Placebo playbook | 0.615 | -0.041 (-0.048 to -0.034) | |
+
+  Each label alone, real against no playbook: gross margin -0.005 (-0.013 to 0.004), operating margin -0.001 (-0.011 to 0.008), net income +0.003 (-0.007 to 0.013), revenue
+  -0.000 (-0.008 to 0.007). The PM does use the playbook: lessons drawn from shuffled outcomes cost 0.04 on every label. Lessons drawn from the true outcomes of 40 old releases
+  add nothing measurable, and a gain above 0.007 is excluded. The playbook mostly states, as ranges of probability, regularities the model already applies without it.
 - **EXP-0138 to EXP-0139** — held for sub-study S2 (2026-12-09; EXP-0120 to 0137 are used up; EXP-0090 to 0099 stay with S1).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

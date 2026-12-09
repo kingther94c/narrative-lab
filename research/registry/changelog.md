@@ -51,6 +51,13 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-10 — S2: a playbook learnt from 40 old releases adds nothing; one learnt from shuffled outcomes costs 0.04 (EXP-0137)
+
+- **EXP-0137 (751 calls):** replay on raw text, judged on 197 clean episodes for gross margin, operating margin and net income. The real playbook matches no playbook
+  (+0.000, -0.006 to 0.007); the placebo playbook costs 0.041 (0.034 to 0.048). The PM follows a playbook, and 40 true cases teach it nothing it does not already do.
+- With EXP-0136, neither strategy E (rules from aggregates) nor F (a playbook from raw replay) beats what the model or a regression does without history.
+- **Assets affected:** experiment registry (EXP-0137), experiments README.
+
 ## 2026-12-09 — S2 strategy E: rules written from aggregate feedback match the code baseline, no better (EXP-0136)
 
 - **EXP-0136 (32 calls):** three chains of rules over as-filed features, judged on 1,495 clean episodes. Averaged, they are 0.0025 (-0.0032 to 0.0081) above the logistic
