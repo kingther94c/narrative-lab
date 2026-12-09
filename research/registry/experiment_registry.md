@@ -3725,6 +3725,19 @@ can be regenerated.
   owner", for EXP-0001 only. Limits: no person checks the ranges, and the checker is of the same
   family as one roster model. The session that wrote the parser and the prompt ran on Opus 5.5
   until 2026-12-08 and runs on Fable 5.2 for this step; it sees counts only, on either model.
+- **The check and the final sample (2026-12-09, run from ec2ca9b; no forecast made yet).** 319 calls, all
+  served by `claude-fable-5-2` in one turn, every reply readable at the first ask, 4.69 million
+  tokens (the estimate was 3.5). The model agreed with the parser's choice for 285 companies (89%),
+  picked another candidate for 13, gave a range of its own for 9 and found none that counts for 12.
+  Of the 9 own ranges, all for the next quarter and all with their quote found in the release, one
+  entered and 8 failed the size test (low end against the year-ago quarter: one at 0.3 to 0.6, one
+  whose high end passed 1.7, five at 1.7 to 5, one above 5); the registered rule drops them, and
+  why they are so far off was not looked into, since that needs the text. **Final sample: 299
+  companies** (158 yearly ranges, 141 quarterly; the period changed for 2), ids SHA-256
+  `9cabeb21e81b041ac0381032b8593143bae94527c6cc8398a728dffb7ff7a655`, confirmed ranges SHA-256
+  `6f4602e5…`, replies SHA-256 `5438727c…`. Opus: at most 299 calls. With 34 of 319 defaults not
+  accepted (11%), the spot check of the third amendment would probably have stopped at its limit
+  of 3 in 60.
 - **Roster** (frozen at approval): Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and DianJin-R1-7B, all 4-bit
   on the drive, at `feasibility.md`'s revisions; Claude Opus 5.5 (`claude-opus-5-5`) from the
   no-tool roster definition, headless on EXP-0027's isolated transport, `--effort medium` named on
