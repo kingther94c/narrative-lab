@@ -452,6 +452,9 @@ can be regenerated.
   not). Not needed for EXP-0048's build (the November series already has all 180 September
   quarters); kept for label coverage of smaller filers and the later December-quarter labels.
   No model; an engineering step with no hypothesis.
+  **Run 2026-12-10:** `companyfacts-2026-12-10.zip`, 1,431,696,327 bytes, 20,991 members, SHA-256 9a094b21...c59247. The series covers the same 1,362 companies, 37,076
+  quarters; quarters ending from July 2026 rise from 1,165 to 1,310. `compare`: all 180 of EXP-0048's September quarters are in both series, and no first-filed value differs.
+  The December-quarter labels that EXP-0048 needs require a later snapshot (about March 2027).
 - **EXP-0060 to EXP-0069** — held for sub-study S2 (2026-11-24; EXP-0050 to 0059 are S1's).
 - **EXP-0070 to EXP-0079** — held for sub-study S1 (2026-11-26; S1's block EXP-0050 to 0059 is
   used up but for EXP-0059, kept for the main pre-registration). By decision D5 of

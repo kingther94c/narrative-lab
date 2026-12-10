@@ -51,6 +51,12 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-10 — S2: the December company-facts snapshot taken (EXP-0049)
+
+- **What:** SEC's bulk company facts of 2026-12-10, approved on 2026-11-20 for early December; no model. 145 more quarters ending from July 2026 than the November
+  snapshot; EXP-0048's 180 September quarters are unchanged.
+- **Assets affected:** experiment registry (EXP-0049).
+
 ## 2026-12-10 — S2 pauses new model calls until the next clean quarter; stage summary written
 
 - **Owner, 2026-12-10:** "1": write up where S2 stands and make no new model calls until the labels of the October and November 2026 releases exist (about March 2027),
