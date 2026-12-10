@@ -2535,6 +2535,46 @@ can be regenerated.
       20 cases is about 7,100 characters, of 40 about 13,800.
   - **Not in it:** any model reply; whether the model can use the rule when it is stated; whether it
     starts at face value. A probe must ask both before the loop is tried here.
+- **EXP-0114** — S3 probe in EXP-0113's universe, before any experience: what does the model do with no
+  experience, and can it use the rule when it is told? (design §8, "The loop, once round", and §16, decision
+  13; the owner, 2026-12-10, to the two steps proposed, first a probe of 100 to 200 calls and then EXP-0111's
+  comparison again with 20 cases: "好的"). An engineering probe with no hypothesis, on EXP-0113's 54
+  development items (build `pilot`, items SHA-256 a1d6d804…), which no model has seen. Transport, model and
+  call are EXP-0110's: Claude Opus 5.5 through the subscription, headless, one fresh process a call, no tool,
+  `--effort medium`. Written here before the first call:
+  - **Arms, one sample each, 162 calls.** `ul`: the rule unstated, ledger then probability. `sl`: the rule
+    stated, ledger then probability. `up`: the rule unstated, probability alone. The ledger is EXP-0087's for
+    Level 1 (the prior; for each source or group of sources, the probability of their reports if the event
+    happens and if it does not; the probability), with one line more for each type: "NUMBER ZELK: <the number
+    you took for zelk sources: their two real rates are this many times as far apart as listed; NONE if you
+    took no single number>", and the same for morv.
+  - **The gate for the loop.** The second step is built on this universe only if both hold. *Ceiling:* `sl`'s
+    mean absolute log-odds error against the reference is below 0.10 and its 95th percentile below 0.30
+    (EXP-0082's rule). *Headroom:* `ul`'s excess Brier loss against the reference is at least half the face
+    reader's on the same items, and `ul` less `sl` in absolute log-odds error has a 95% bootstrap interval
+    over items above zero. If either fails, the probe is reported and nothing more is built before the owner
+    has seen it. An answer without a readable probability scores 0.5 and is counted.
+  - **Reported without a rule:** which reader each answer is nearest, within 0.10 in log-odds (the
+    reference; face; half; `mid`, both types at 1.1, the middle of the range the text gives; `in_item`; the
+    base rate; the reader the reply names); the numbers named, and those implied by every ledger line that
+    covers one source, by type, with whether the line keeps the source's share of yes as listed; whether a
+    ledger computes to its answer, and EXP-0087's classes; the weights of the answers' log-odds on each
+    type's evidence read at face value; `ul` against `up`.
+  - **On these items, by code:** the face reader is 1.33 off in log-odds on average (excess Brier 0.069);
+    `half`, `mid` and `in_item` are no better (1.42, 1.36, 1.33), the base rate alone 1.76. The reference's
+    answers, fitted as above, weigh zelk's evidence 2.17 [2.10, 2.25] and morv's -0.01 [-0.08, 0.05]; face's
+    1 and 1.
+  - **Form check.** For every arm the first item of each size, 9 calls, read for form only; it stands if at
+    least 8 parse. Otherwise the form's text may be changed once, recorded with both hashes, and every call
+    asked again under new ids. A reply without its canary or with a tool used is asked again, three times at
+    most; a reply that any other model served is set aside and asked again.
+  - **Checked without a model, 2026-12-10** (`selftest`, five checks, all pass): every prompt parses back to
+    its item, in its form, and shows no outcome or reference; planted ledgers of four readers are read back
+    (answer, numbers named and implied, share kept, lines, class); the gate passes with `sl` at the reference
+    and `ul` at face, and fails with `sl` at face or with `ul` at the reference; planted weights and readers
+    are found, at face and at half.
+  - **Cost:** prompts of 3,100 characters with a ledger and 2,100 without; about 0.7 million tokens.
+  - Script `exp0114_s3a_outcomes_probe.py`, SHA-256 3ba62b9329b20e69….
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second
