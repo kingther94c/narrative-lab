@@ -51,6 +51,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-10 — S2 pauses new model calls until the next clean quarter; stage summary written
+
+- **Owner, 2026-12-10:** "1": write up where S2 stands and make no new model calls until the labels of the October and November 2026 releases exist (about March 2027),
+  rather than a larger replay.
+- **What:** `research/design/s2_stage_summary_2026-12.md`. For revenue, no blinding design removes the leak while keeping the signal. For the three earnings-side labels,
+  raw replay is safe as far as measured but teaches nothing at the size tried. Rules written from aggregates match a regression. EXP-0048 is scored about March 2027.
+- **Assets affected:** roadmap S2 row, S2 stage summary.
+
 ## 2026-12-10 — S2: a playbook learnt from 40 old releases adds nothing; one learnt from shuffled outcomes costs 0.04 (EXP-0137)
 
 - **EXP-0137 (751 calls):** replay on raw text, judged on 197 clean episodes for gross margin, operating margin and net income. The real playbook matches no playbook
