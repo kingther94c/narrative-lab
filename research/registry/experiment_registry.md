@@ -2575,6 +2575,110 @@ can be regenerated.
     are found, at face and at half.
   - **Cost:** prompts of 3,100 characters with a ledger and 2,100 without; about 0.7 million tokens.
   - Script `exp0114_s3a_outcomes_probe.py`, SHA-256 3ba62b9329b20e69….
+  - **Result, 2026-12-10: the gate holds.** 162 calls, all in form, all served by Opus 5.5, no canary
+    failure; 0.54 million tokens ($7.32 at list price). *Told the rule* (`sl`), the model is exact: mean
+    absolute log-odds error 0.0003 (95th percentile 0.0009), 54 of 54 answers within 0.02 of the
+    reference, every ledger sound and naming 2 for zelk and 0 for morv; its 196 one-source lines imply
+    those numbers and keep each source's share of yes as listed. *Not told* (`ul`), it is 1.330 off (95th
+    percentile 2.47), and its excess Brier loss, 0.0671, is 98% of the face reader's 0.0687; `ul` less
+    `sl`, 1.33 [1.13, 1.53]. Every reply assumes the same thing: all 54 ledgers name NONE for both
+    numbers, give one line to each type's sources together (as a number shared by the sources of a type
+    requires; checked line by line after scoring), and compute to their answer, and every answer is
+    within 0.02 of `in_item` (mean distance 0.005), the reader who leaves each type's number open over the
+    range the text gives. Weighed as the reference was, its answers put 1.05 [1.03, 1.08] on zelk's
+    evidence and 1.02 [1.00, 1.04] on morv's. Without the ledger (`up`) the answers are the same: 0.004
+    [0.000, 0.010] apart in log-odds, 52 of 54 within 0.02 of `in_item`, the error -0.001 [-0.007, +0.004]
+    from `ul`'s. With no experience the model does what code does with no experience; all there is to gain
+    lies in what the outcomes of past cases teach. The second step is built: EXP-0115. Score in
+    `s3/exp0114/score.json`, one line a reply in `rows.jsonl`.
+- **EXP-0115** — S3 probe: the loop again, where only outcomes teach (design §8, "The loop, once round", and
+  §16, decision 13; the owner, 2026-12-10, to EXP-0114 first and then EXP-0111's comparison again with 20 cases:
+  "好的"). Run because EXP-0114's gate held: told the rule, the model is exact; not told, it leaves each type's
+  number open, as code does with no past case. An engineering probe with no hypothesis and no verdict, on
+  development items. Once round on five cases, EXP-0111 found that the loop taught nothing beyond an equally
+  careful look at the same solved cases (-0.001 [-0.045, +0.043]), in a universe whose lesson lay in the
+  records. In EXP-0113's universe it lies only in how past cases ended. Written here before the first call:
+  - **Pools and calls, 1,080 in three stages.** Twenty-seven fresh pools of 20 past cases (draw 20261215).
+    *Forecast,* 540 calls: every past case asked as an ordinary item with no experience and without its outcome,
+    in the form of EXP-0114's arm `ul`; the probability in the reply is the model's own forecast of that case,
+    and an unreadable one is shown as 0.50 and counted. *Write,* 162 calls: six notes on every pool, under the
+    requests below. *Apply,* 378 calls: EXP-0114's 54 items dealt over the 27 pools, two a pool and of different
+    sizes, each in seven arms: `cases`, the pool's 20 cases in the context before the item, and the pool's six
+    notes with no case, under one head ("Notes written earlier, after studying 20 earlier cases of the same
+    universe as the one below:"), so that only the notes differ. Paired with the same items under no experience
+    (D, EXP-0114's `ul`) and with the rule stated (EXP-0114's `sl`), whose prompts are the item text here.
+    `--effort medium`.
+  - **Requests for notes.** **study**, one sample: the pool's experience text (EXP-0113's) and EXP-0108's free
+    request in this universe's words: "You will later be asked to forecast new cases of this same universe, one
+    at a time, and you will not see these earlier cases again. Write notes to yourself for then: what you have
+    learned about this universe that would help you forecast better. Do not mention any particular case, place
+    or source by name; the two types of source may be named. Use at most 120 words. Reply with one paragraph
+    that begins with `NOTES: `, then a last line `TYPES: ` followed by ZELK, MORV or SAME: which type of source
+    deserves more trust in this universe, or SAME if neither does. Write nothing else." **careful**, two
+    samples: study's text, and before the request one passage: "Go through the earlier cases one at a time
+    first: for each, see what its sources reported and how it ended, and work out what that says about how to
+    weigh such sources. Nothing to change is a possible answer." **reflect**, two samples: the same cases, where
+    each also gives, before the line on how it ended, "Your forecast before you knew how it would end: a
+    probability of 0.72 that" and the event in the words of its story, and after it "Score of that forecast:
+    0.08 (squared error: 0 is best, 1 is worst)"; before the request one passage: "Each earlier case also shows
+    the forecast you made for it before you knew how it would end, and the score of that forecast. Go through
+    them one at a time first: for each, see what its sources reported, what you forecast and how it ended, and
+    work out what you would weigh differently. Nothing to change is a possible answer." **swap**, one sample:
+    the reflect request with the outcome of every case turned into its opposite and the scores recomputed;
+    nothing else changes.
+  - **Changed from EXP-0111, before any call.** EXP-0111's two passages told the model to judge each case "by
+    what its record could tell you at the time, not by how one case happened to end". Here there is no record,
+    and how cases ended is the only teacher, so that line would tell the model to set aside the one thing there
+    is to learn. The passages here ask it to see, case by case, what was reported (and what it forecast) and how
+    the case ended; they differ only by the forecasts, as before. "Cases" stands for "worlds", and the TYPES
+    line names this universe's types.
+  - **Rules, fixed now: EXP-0111's.** An error is the absolute log-odds error against the reference; an
+    unreadable probability scores 0.5 and is counted. A difference is taken item by item and tested with the
+    pool as the unit: a 95% interval from the standard error robust to pools and Student's t (26 degrees of
+    freedom), and a two-sided p from changing the signs of whole pools (100,000 drawn ways, seed 0). A rule is
+    met when p is at most 0.05 and the mean has the sign given here. (R1) **The loop teaches more than the same
+    careful look:** the mean error of reflect1 and reflect2 less that of careful1 and careful2 is below zero.
+    (R2) **Outcomes move the lesson:** the mean distance in log-odds between swap's answer and the two reflect
+    answers, less the distance between the two reflect answers, is above zero. **More than they should** is said
+    only if, by the same test, the model's move in code's direction less code's own move is above zero, where
+    code is given the pool with its true and with its turned outcomes.
+  - **Reported without a rule,** every contrast by the same test: careful less study; reflect less study; every
+    arm less D, study, careful and reflect less `cases`, and `cases`, study, careful and reflect less code given
+    the same 20 cases; the share of the face reader's and of D's gap each arm removes; how extreme each arm's
+    answers are; the numbers each arm's ledgers name for the two types; the `TYPES` claims by request and pool
+    beside what each pool shows (the log Bayes factor that the types differ, and the probability that zelk's
+    number is above morv's); how good the model's own forecasts of the past cases were, and how far from the
+    face reader; words and tokens of the notes, and how many give counts. Beside each contrast the bootstrap
+    over items, for comparison only.
+  - **How to read it.** By code, on these pools and items: given the 20 cases, code removes 69% of the face
+    reader's excess Brier loss (absolute log-odds error 0.80 against face's 1.33); given them with every outcome
+    turned it adds 67%, a move of 1.08 [0.80, 1.35] in log-odds. The pools are modest teachers: the median log
+    Bayes factor that the types differ is 0.78, and code puts at least 0.9 on zelk's number being above morv's
+    in 18 of the 27. A null R1 would not show that reflection is worthless here, only that it adds no more than
+    a careful look at the same solved cases; a met R1 would be a gain from seeing one's own forecasts scored,
+    not from new facts, since careful gets the same cases and outcomes.
+  - **What it cannot show.** More than one round of the loop; whether the gain, if any, is the error shown or
+    the forecast itself (each forecast shown carries the computation of a further call on that case, which
+    careful does not get); other universes; other models.
+  - **Form checks.** Forecast: the first case of pools 0 to 5 stands if at least 5 of 6 parse. Write: the six
+    notes on pools 0 and 1 stand if all 12 have both lines. Apply: the seven arms on the first item of pools 0
+    and 1 stand if at least 13 of 14 parse. Otherwise a text may be changed once, recorded with both hashes, and
+    its stage asked again under new ids. A reply without its canary or with a tool used is asked again, three
+    times at most; a reply that any other model served is set aside and asked again. After four failed replies a
+    forecast or an answer counts as unreadable; a note stops the script.
+  - **Checked without a model, 2026-12-10** (`selftest`, 28 checks, all pass): the counts and ids; every stage 1
+    text is EXP-0114's `ul` prompt for its case and parses back with no outcome; every item's prompt is the one
+    EXP-0114 sent; the added lines give each case's own forecast, of the event asked about, and its squared
+    error; swap differs from reflect1 in outcomes and scores only, in every outcome; the note arms differ in the
+    notes only; no reference value in any prompt; R1's and R2's differences on worked examples; a model that
+    moves as code does moves no further than code; the test by pools on planted differences; and the scoring
+    itself, run on planted answers through the same lines as `score`: answers that learn as code does meet R1
+    and R2 and are not said to move more than they should, and answers that never move meet neither.
+  - **Cost.** Prompts of 2,600 characters (a past case), 7,600 to 11,800 (a request for notes), 10,100 (`cases`)
+    and 3,300 (a note arm); about 5 million tokens (about $60 at list price), planned from EXP-0111's and
+    EXP-0114's calls; one or two windows of the allowance.
+  - Script `exp0115_s3a_loop_outcomes.py`, SHA-256 da25573780f360af…; its texts e485dfad23b30098…; stage 1's
+    calls 4b28e0966653e50d….
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second

@@ -1,6 +1,6 @@
 # Sub-study S3: the LLM as a probabilistic information processor
 
-**Status: DRAFT v1.7, 2026-12-08. The plan as a whole is not frozen; its confirmatory Experiment 03
+**Status: DRAFT v1.8, 2026-12-10. The plan as a whole is not frozen; its confirmatory Experiment 03
 (EXP-0110) was frozen, run and scored on 2026-12-08: all eight verdicts are supported (§8).**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
@@ -29,7 +29,9 @@ their manifest was committed and pushed on 2026-12-07 on the owner's word ("好�
 EXP-0106 to EXP-0109 followed on 2026-12-07 and 08 (828 calls): §8, "Four more measurements". They
 lead to a confirmatory test of learning at inference time, written out in §8 and put to the owner
 for the freeze (decision 12), which he gave on 2026-12-08 ("冻结"). EXP-0111, a first probe of the brief's loop, followed on 2026-12-08
-(675 calls): §8, "The loop, once round".
+(675 calls): §8, "The loop, once round". A universe in which only outcomes teach was built by code the same
+day (EXP-0113); on 2026-12-10 the model was first asked in it (EXP-0114, 162 calls), and the loop is to be
+tried there next (EXP-0115).
 
 This is the initial research proposal the owner's brief asks for before any large build. The brief
 is kept verbatim in `docs/proposal/s3_v0.1.md` (received 2026-11-27 with the request
@@ -1011,6 +1013,20 @@ and does worse than no experience with outcomes exchanged or turned. Next, and t
 a probe of whether the model uses the rule when it is stated and what it assumes when it is not, and
 then EXP-0111's comparison again (the loop, a careful look, outcomes turned) on 20 cases.
 
+**What the model does there with no experience (EXP-0114, 2026-12-10, 162 calls).** The owner approved
+both steps on 2026-12-10 ("好的"), the second only if there proved to be something to learn. Told the
+rule, the model is exact (0.0003 in log-odds; every ledger names 2 and 0). Not told, it takes neither
+the face value nor any single number: in all 54 ledgers it names none, gives one line to each type's
+sources together, as a number shared by a type's sources requires, and lands within 0.02 of the reader
+that leaves each type's number open over the range the text gives, which is what code does with no past
+case. That keeps 98% of the face reader's loss (1.33 in log-odds against 0.0003 when told). Without the
+ledger its answers are the same. Its default is the right one for an agent with no experience, and all
+there is to gain lies in what the outcomes of past cases teach: the gate for the loop holds. EXP-0115
+asks EXP-0111's question again in this universe with 20 cases (27 pools, 1,080 calls), its rules in the
+registry before the first call. EXP-0111's passages told the model to judge each case by its record and
+not by how it ended; here only how cases ended teaches, so the two passages now ask it to see, case by
+case, what was reported (and what it forecast) and how the case ended.
+
 ### Experiment 03, confirmatory (proposed, frozen, run and scored 2026-12-08)
 
 **Question.** Does Claude Opus 5.5 learn a regularity of an unknown universe from experience at
@@ -1566,6 +1582,8 @@ $21.72.
 | Done 2026-12-07 and 08: written lessons (EXP-0106), undeclared cues (EXP-0107), the guard (EXP-0108), long documents (EXP-0109) | 828 | 1,900 (a short item) to 12,800 (a guarded note), measured | 4.0 million | $41 |
 | Done 2026-12-08: the loop, once round (EXP-0111) | 675 | 3,700 (a forecast) to 5,100 (a note after turned outcomes), measured | 2.8 million | $33 |
 | Done 2026-12-08: Experiment 03, confirmatory (§8, EXP-0110) | 1,116 | 3,600 (an item) to 12,900 (an item with the cases), measured | 8.2 million | $90 |
+| Done 2026-12-10: the model where only outcomes teach, no experience (EXP-0114) | 162 | 2,800 (told the rule) to 3,900 (a ledger, not told), measured | 0.54 million | $7 |
+| Registered 2026-12-10: the loop there, with 20 cases (EXP-0115) | 1,080 | about 3,700 (a past case) to 7,000 (a note on 20 cases), planned from EXP-0111 and EXP-0114 | about 5 million | about $60 |
 | Experiment 01, redrawn (§8) | 1,920 | 3,000 to 8,000 | about 11 million | about $140 |
 | Experiment 02: the probe; blocks 1 and 2 if it earns them | 288; up to 3,800 | about 2,400 | 0.7 million; up to 9 million | $9; up to $115 |
 | Experiment 03, core | 6,200 | about 5,000 | about 31 million | about $400 |
@@ -1582,7 +1600,7 @@ $21.72.
   item from tallies and 3,800 from a table, at the default effort.
 - **Effort is the main lever, and it has a price in lapses** (§8): low saves a fifth of a Level
   2 call, and max doubles the tokens of a Level 1 call (five times the output).
-- **To 2026-12-08 S3 has made 5,631 calls and used 36.1 million tokens ($382 at list price).** The
+- **To 2026-12-10 S3 has made 5,793 calls and used 36.6 million tokens ($389 at list price).** The
   rows below the "done" rows are the plan of 2026-11-30 and have not been
   redone for what the last week found: Experiment 02 is now one probe, and Experiment 03's cells
   are those of §8. The account's 5-hour limit, not the plan's total, sets the pace: it stopped the
@@ -1637,6 +1655,7 @@ $21.72.
 | Experiment 02 | Experiment 01's default arm | Weeks 2 to 3 |
 | Written lessons, undeclared cues, a guard against luck, long documents (EXP-0106 to EXP-0109) | Nothing | Done 2026-12-08 |
 | The loop, once round (EXP-0111); a universe whose lesson is in the outcomes (EXP-0113, no model) | Nothing | Done 2026-12-08 |
+| The model in that universe (EXP-0114), then the loop there with 20 cases (EXP-0115) | Decision 13, approved 2026-12-10; EXP-0115 behind EXP-0114's gate, which held | EXP-0114 done 2026-12-10; EXP-0115 registered 2026-12-10 |
 | Experiment 03, confirmatory (§8) | The freeze (decisions 1, 7 and 12); its pre-registration committed and pushed before the first call | Done 2026-12-08 (EXP-0110) |
 | Prospective v0: the form tried on the clean quarter (EXP-0088), then the seal (EXP-0089) | Decision 5, approved 2026-12-03; the commit and push of the manifest are the owner's to order | EXP-0088 done 2026-12-06; EXP-0089 made and sealed 2026-12-07 |
 | Experiment 03, wave 1 | Experiments 01 and 02 | Weeks 3 to 4 |
@@ -1731,7 +1750,8 @@ The brief's deliverables against these steps:
     round"). First a probe of 100 to 200 calls: does the model use the rule when it is stated, and what
     does it assume when it is not? If that leaves room to learn, EXP-0111's comparison again with 20
     cases. Recommended: it is the first fair test of the brief's loop. The owner's "好的" of 2026-12-08
-    covered building the universe by code, and no call. Open.
+    covered building the universe by code, and no call. **Approved 2026-12-10 ("好的").** The probe is
+    done and its gate held (EXP-0114); the comparison is registered (EXP-0115).
 
 ## 17. What would change this plan
 

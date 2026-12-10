@@ -2,6 +2,20 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-10 — S3: with no experience the model does what code does; the loop is tried where only outcomes teach (EXP-0114; EXP-0115 registered)
+
+- **What:** the first 162 calls in EXP-0113's universe. Told the rule, the model is exact (0.0003 in
+  log-odds). Not told, it names no number for either type, gives one line to each type's sources and
+  lands within 0.02 of the reader that leaves each type's number open over the range given, as code
+  does with no past case, in 54 of 54 items; that keeps 98% of the face reader's loss. The gate holds,
+  so EXP-0111's comparison is registered again there with 20 cases (EXP-0115: 27 pools, 1,080 calls).
+- **Why:** the owner approved both steps ("好的", 2026-12-10). EXP-0111 found that the loop taught nothing
+  beyond a careful look, in a universe whose lesson lay in the records; this one's lies in the outcomes.
+- **Evidence:** `exp0114_s3a_outcomes_probe.py score` (ceiling and headroom both hold);
+  `exp0115_s3a_loop_outcomes.py selftest` (28 checks, the scoring of planted answers among them).
+- **Assets affected:** experiment registry (EXP-0114's result, EXP-0115); `research/experiments/README.md`;
+  S3 plan v1.8 (§8, §13, §15, §16 decision 13); roadmap (S3 row, decision 21).
+
 ## 2026-12-10 — WP5: EXP-0001 sealed, 298 companies and 1,788 forecasts
 
 - **What:** the four models forecast the 299 companies; EDGAR showed a later earnings 8-K for one,
