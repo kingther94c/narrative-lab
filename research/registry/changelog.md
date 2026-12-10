@@ -2,6 +2,21 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-10 — S3: where only outcomes teach, the loop beats a careful look and not a plain read (EXP-0115)
+
+- **What:** 1,080 calls in EXP-0113's universe, 27 pools of 20 past cases. The loop's notes beat notes
+  written after an equally careful look at the same cases (R1 met, -0.141 [-0.249, -0.034]) and are no
+  better than a note after a plain read (-0.014 [-0.177, +0.149]); the careful look is what lost ground.
+  Turned outcomes move the lesson as far as they move code's (R2 met; +0.011 beyond code). 20 cases in the
+  context remove 75% of the face reader's loss (code 69%), a note 66 to 71%. After experience every ledger
+  names the numbers the model took, and 375 of 378 answers are what those numbers give.
+- **Why:** the owner's second step of 2026-12-10 ("好的"), run because EXP-0114's gate held.
+- **Evidence:** `exp0115_s3a_loop_outcomes.py score`; rules registered and pushed before the first call
+  (`ba04a1a`); 3.69 million tokens.
+- **Assets affected:** experiment registry (EXP-0115's result); `research/experiments/README.md`; S3 plan
+  v1.8 (§8 findings 21 to 24, §13, §15, §16 decisions 13 and 14, open question 19); roadmap (S3 row,
+  decisions 21 and 22).
+
 ## 2026-12-10 — S3: with no experience the model does what code does; the loop is tried where only outcomes teach (EXP-0114; EXP-0115 registered)
 
 - **What:** the first 162 calls in EXP-0113's universe. Told the rule, the model is exact (0.0003 in

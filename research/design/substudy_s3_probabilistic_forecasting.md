@@ -30,8 +30,8 @@ EXP-0106 to EXP-0109 followed on 2026-12-07 and 08 (828 calls): §8, "Four more 
 lead to a confirmatory test of learning at inference time, written out in §8 and put to the owner
 for the freeze (decision 12), which he gave on 2026-12-08 ("冻结"). EXP-0111, a first probe of the brief's loop, followed on 2026-12-08
 (675 calls): §8, "The loop, once round". A universe in which only outcomes teach was built by code the same
-day (EXP-0113); on 2026-12-10 the model was first asked in it (EXP-0114, 162 calls), and the loop is to be
-tried there next (EXP-0115).
+day (EXP-0113); on 2026-12-10 the model was first asked in it (EXP-0114, 162 calls), and the loop was tried
+there (EXP-0115, 1,080 calls): it beats a careful look and not a plain read of the same cases.
 
 This is the initial research proposal the owner's brief asks for before any large build. The brief
 is kept verbatim in `docs/proposal/s3_v0.1.md` (received 2026-11-27 with the request
@@ -1027,6 +1027,52 @@ registry before the first call. EXP-0111's passages told the model to judge each
 not by how it ended; here only how cases ended teaches, so the two passages now ask it to see, case by
 case, what was reported (and what it forecast) and how the case ended.
 
+**The loop where only outcomes teach (EXP-0115, 2026-12-10, 1,080 calls).** EXP-0111 again, with 20 past
+cases: 27 fresh pools, two items a pool, the pool as the unit, both rules in the registry before the first
+call.
+
+| Arm | Error in log-odds | Share of the face reader's loss removed |
+|---|---|---|
+| No experience (EXP-0114) | 1.330 | 2% |
+| 20 cases in the context | 0.636 | 75% |
+| A note after the 20 cases | 0.810 | 69% |
+| A note after a careful look (two samples) | 0.937 | 66% |
+| A note after the loop (two samples) | 0.796 | 71% |
+| A note after the loop, every outcome turned | 1.868 | -119% |
+| Code on the same 20 cases | 0.800 | 69% |
+| Told the rule (EXP-0114) | 0.000 | 100% |
+
+21. **Where only outcomes teach, the loop beats an equally careful look, and not a plain read.** Its notes
+    are -0.141 [-0.249, -0.034] (p = 0.013) against notes written after going through the same cases one by
+    one without the forecasts, so R1 is met; against a note after simply reading the cases they are -0.014
+    [-0.177, +0.149]. The careful look is what lost ground: +0.127 [-0.011, +0.265] (p = 0.070) against the
+    plain read here, and +0.039 in EXP-0111. Beside its own scored forecasts the one-by-one passage cost
+    nothing; without them it cost that much. Beyond a plain read, no gain from the loop is shown.
+22. **The lesson comes from the outcomes, as far as they carry it and no further.** With every outcome
+    turned the answers move 1.18 in log-odds from the loop's, against 0.31 between two samples of it:
+    +0.870 [+0.608, +1.131] (p < 0.001), so R2 is met. The move is code's own, +0.011 [-0.223, +0.246]
+    beyond it: not more than it should be. The notes name zelk as the type to trust in 25 of 27 pools, and
+    morv in 25 of 27 when the outcomes are turned; the two pools that name neither, or morv, are the two
+    where the cases show least that the types differ.
+23. **Twenty cases teach the model as much as they teach code, and a note keeps most of it.** In the
+    context they remove 75% of the face reader's loss (code: 69%; the model less code, -0.165 [-0.335,
+    +0.006]); a note keeps 66 to 71%, and loses against the cases (+0.174 [+0.010, +0.339] after a plain
+    read).
+24. **What it learned is in its account.** With no experience no ledger named a number (EXP-0114); after
+    the cases or a note, all 378 name one for each type, and in 375 the answer is what those numbers give.
+    The medians show where the notes fall short: morv's number 0.2 to 0.3, near the truth of 0, and zelk's
+    1.0 to 1.5, short of its 2; with the cases in view, 0.0 and 1.65; after turned outcomes, 0.6 and 0.0.
+
+What it does not settle. One round of the loop; one universe, built so that outcomes carry the lesson; a
+note of at most 120 words. That the careful passage costs is suggested by two probes and tested by
+neither.
+
+What it changes. The model does not need the loop to learn from outcomes: reading the solved cases teaches
+as much, and so does the note it writes after reading them. What the loop adds here is to remove the
+cost of a passage that has twice seemed to hurt, which is no reason to make it an arm of a confirmatory
+test. What EXP-0115 shows strongly is that the model learns from outcomes as far as they carry and says
+in its ledger what it learned; a confirmatory test of that is proposed to the owner (§16, decision 14).
+
 ### Experiment 03, confirmatory (proposed, frozen, run and scored 2026-12-08)
 
 **Question.** Does Claude Opus 5.5 learn a regularity of an unknown universe from experience at
@@ -1583,7 +1629,7 @@ $21.72.
 | Done 2026-12-08: the loop, once round (EXP-0111) | 675 | 3,700 (a forecast) to 5,100 (a note after turned outcomes), measured | 2.8 million | $33 |
 | Done 2026-12-08: Experiment 03, confirmatory (§8, EXP-0110) | 1,116 | 3,600 (an item) to 12,900 (an item with the cases), measured | 8.2 million | $90 |
 | Done 2026-12-10: the model where only outcomes teach, no experience (EXP-0114) | 162 | 2,800 (told the rule) to 3,900 (a ledger, not told), measured | 0.54 million | $7 |
-| Registered 2026-12-10: the loop there, with 20 cases (EXP-0115) | 1,080 | about 3,700 (a past case) to 7,000 (a note on 20 cases), planned from EXP-0111 and EXP-0114 | about 5 million | about $60 |
+| Done 2026-12-10: the loop there, with 20 cases (EXP-0115) | 1,080 | 2,600 (a past case) to 6,500 (a note after turned outcomes), measured | 3.7 million | $41 |
 | Experiment 01, redrawn (§8) | 1,920 | 3,000 to 8,000 | about 11 million | about $140 |
 | Experiment 02: the probe; blocks 1 and 2 if it earns them | 288; up to 3,800 | about 2,400 | 0.7 million; up to 9 million | $9; up to $115 |
 | Experiment 03, core | 6,200 | about 5,000 | about 31 million | about $400 |
@@ -1600,7 +1646,7 @@ $21.72.
   item from tallies and 3,800 from a table, at the default effort.
 - **Effort is the main lever, and it has a price in lapses** (§8): low saves a fifth of a Level
   2 call, and max doubles the tokens of a Level 1 call (five times the output).
-- **To 2026-12-10 S3 has made 5,793 calls and used 36.6 million tokens ($389 at list price).** The
+- **To 2026-12-10 S3 has made 6,873 calls and used 40.3 million tokens ($431 at list price).** The
   rows below the "done" rows are the plan of 2026-11-30 and have not been
   redone for what the last week found: Experiment 02 is now one probe, and Experiment 03's cells
   are those of §8. The account's 5-hour limit, not the plan's total, sets the pace: it stopped the
@@ -1655,7 +1701,7 @@ $21.72.
 | Experiment 02 | Experiment 01's default arm | Weeks 2 to 3 |
 | Written lessons, undeclared cues, a guard against luck, long documents (EXP-0106 to EXP-0109) | Nothing | Done 2026-12-08 |
 | The loop, once round (EXP-0111); a universe whose lesson is in the outcomes (EXP-0113, no model) | Nothing | Done 2026-12-08 |
-| The model in that universe (EXP-0114), then the loop there with 20 cases (EXP-0115) | Decision 13, approved 2026-12-10; EXP-0115 behind EXP-0114's gate, which held | EXP-0114 done 2026-12-10; EXP-0115 registered 2026-12-10 |
+| The model in that universe (EXP-0114), then the loop there with 20 cases (EXP-0115) | Decision 13, approved 2026-12-10; EXP-0115 behind EXP-0114's gate, which held | Done 2026-12-10 |
 | Experiment 03, confirmatory (§8) | The freeze (decisions 1, 7 and 12); its pre-registration committed and pushed before the first call | Done 2026-12-08 (EXP-0110) |
 | Prospective v0: the form tried on the clean quarter (EXP-0088), then the seal (EXP-0089) | Decision 5, approved 2026-12-03; the commit and push of the manifest are the owner's to order | EXP-0088 done 2026-12-06; EXP-0089 made and sealed 2026-12-07 |
 | Experiment 03, wave 1 | Experiments 01 and 02 | Weeks 3 to 4 |
@@ -1751,7 +1797,16 @@ The brief's deliverables against these steps:
     does it assume when it is not? If that leaves room to learn, EXP-0111's comparison again with 20
     cases. Recommended: it is the first fair test of the brief's loop. The owner's "好的" of 2026-12-08
     covered building the universe by code, and no call. **Approved 2026-12-10 ("好的").** The probe is
-    done and its gate held (EXP-0114); the comparison is registered (EXP-0115).
+    done and its gate held (EXP-0114); the comparison is done (EXP-0115).
+14. **What follows the loop** (§8, "The loop, once round"; EXP-0115). The loop beats a careful look and
+    not a plain read, so it is not proposed as an arm of a confirmatory test. What EXP-0115 shows strongly
+    is that the model learns from outcomes, as far as they carry and no further, and names in its ledger
+    what it learned. A confirmatory test of that would move Experiment 03's design to this universe:
+    fresh draws, 20 cases in the context, a note after reading them, the same with the outcomes turned,
+    and every ledger read for the numbers it names; its rules written before any call and frozen by the
+    owner, at about 1,000 calls and 4 to 5 million tokens. Recommended: it turns the probe into a claim,
+    on both halves of the owner's question (whether the model forecasts well, and whether it can account
+    for its probability). Open.
 
 ## 17. What would change this plan
 
@@ -1830,6 +1885,9 @@ The brief's deliverables against these steps:
     EXP-0108 general advice ("shrink", "stay near the base rate") moved them by 0.14 log-odds on its
     own. If advice with no content is not neutral, "no notes" and not "harmless notes" is the
     right fallback for a guard.
+19. Why does going through the cases one at a time cost? Twice a note written after that passage did
+    worse than a note after a plain read (+0.039 in EXP-0111, +0.127 in EXP-0115), and neither probe
+    tested it. With its own scored forecasts beside the cases, the same passage cost nothing.
 
 ## Sources
 

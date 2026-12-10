@@ -2679,6 +2679,27 @@ can be regenerated.
     EXP-0114's calls; one or two windows of the allowance.
   - Script `exp0115_s3a_loop_outcomes.py`, SHA-256 da25573780f360af…; its texts e485dfad23b30098…; stage 1's
     calls 4b28e0966653e50d….
+  - **Result, 2026-12-10: R1 and R2 are met; "more than they should" is not.** 1,080 calls, every one answered
+    on its first reply, all served by Opus 5.5, no canary failure; every note has both lines; 3.69 million
+    tokens ($41.37 at list price). No departure from the plan above. (R1) Reflect less careful: -0.141 [-0.249,
+    -0.034], p = 0.013. (R2) Swap to reflect 1.178 in log-odds, reflect to reflect 0.309: +0.870 [+0.608,
+    +1.131], p < 0.001; code moves 1.076; the model's move in code's direction less code's, +0.011 [-0.223,
+    +0.246], p = 0.92. Arms, mean absolute log-odds error and the share of the face reader's excess Brier loss
+    removed: no experience (D) 1.330, 2%; `cases` 0.636, 75%; study 0.810, 69%; careful 0.937, 66%; reflect
+    0.796, 71%; swap 1.868, -119%; code on the same 20 cases 0.800, 69%; told the rule 0.000. Without a rule:
+    careful less study +0.127 [-0.011, +0.265] (p = 0.070) and reflect less study -0.014 [-0.177, +0.149]
+    (EXP-0111: +0.039 and +0.038), so the loop beats the careful look and not a plain read; `cases` less D
+    -0.694 [-1.039, -0.349]; `cases` less code -0.165 [-0.335, +0.006]; study less `cases` +0.174 [+0.010,
+    +0.339] and reflect less `cases` +0.160 [+0.009, +0.312]; careful less code +0.137 [+0.028, +0.245]. The
+    TYPES line names zelk in 25 of 27 pools under each request with the true outcomes, and morv in 25 of 27
+    under swap; the two pools that name neither or morv (2 and 15) have the lowest log Bayes factors that the
+    types differ (-0.39, -0.17). All 378 ledgers name a number for both types (none did without experience,
+    EXP-0114), and 375 are sound: the answer is what a reader with the numbers named gives, and the ledger
+    computes to it; one swap ledger does not cover each source once and its probability is scored as read.
+    Median numbers named, zelk and morv: `cases` 1.65 and 0.0; study 1.05 and 0.2; careful 1.0 to 1.1 and 0.2 to
+    0.3; reflect 1.2 to 1.45 and 0.3; swap 0.0 and 0.6. The model's own forecasts of the past cases are of
+    EXP-0114's kind (0.818 off, the face reader 0.835). Score in `s3/exp0115/score.json`, one line a reply in
+    `replies.jsonl`, the forecasts and the notes in `forecasts.json` and `notes.json`.
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second
