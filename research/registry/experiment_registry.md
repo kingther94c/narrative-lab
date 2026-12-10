@@ -3827,6 +3827,18 @@ can be regenerated.
   `6f4602e5…`, replies SHA-256 `5438727c…`. Opus: at most 299 calls. With 34 of 319 defaults not
   accepted (11%), the spot check of the third amendment would probably have stopped at its limit
   of 3 in 60.
+- **Forecasts and seal (2026-12-10; owner "a": seal now, not on 2026-12-21).** Run from 30ae287 and
+  10be837 on the 299 companies. Opus: 299 calls, all served by `claude-opus-5-5` at effort medium in
+  one turn, all readable at the first ask, 4.43 million tokens. Local models, greedy, at most 1,500
+  new tokens: Qwen3.5-4B readable at once for 295, asked again for 4, unreadable in the end for 1;
+  Qwen3.5-9B 295, 4 and 0; Gemma 4 12B 299, 0 and 0. Each reply that was asked again had hit the cap.
+  Mean seconds a call 12.5, 22.6 and 30.0. EDGAR showed a later earnings 8-K for one company, which
+  is dropped and listed in the manifest. **Sealed: 298 companies, 1,788 forecasts (six arms of
+  298), one Qwen3.5-4B forecast taken from B0.** Sealed at 2026-12-10T12:41:19Z; manifest
+  `research/registry/seals/exp0001_manifest.json` (SHA-256 `cf7f71a8…`), forecasts file SHA-256
+  `51e52ac6…`, scoring script SHA-256 `66472dc5…`; `prospective_index.json` also holds the hashes of
+  EXP-0048's and EXP-0089's manifests as they stood that day. Claude saw counts only. The push is
+  the time stamp.
 - **Roster** (frozen at approval): Qwen3.5-4B, Qwen3.5-9B, Gemma 4 12B and DianJin-R1-7B, all 4-bit
   on the drive, at `feasibility.md`'s revisions; Claude Opus 5.5 (`claude-opus-5-5`) from the
   no-tool roster definition, headless on EXP-0027's isolated transport, `--effort medium` named on

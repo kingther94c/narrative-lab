@@ -2,6 +2,17 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-10 — WP5: EXP-0001 sealed, 298 companies and 1,788 forecasts
+
+- **What:** the four models forecast the 299 companies; EDGAR showed a later earnings 8-K for one,
+  which is dropped. The manifest and the prospective index are committed; the push is the time stamp.
+- **Why:** the owner chose to seal now rather than on 2026-12-21 ("a"), once every forecast was in.
+- **Evidence:** `exp0001_forecast.py report` and `seal` (counts only). Every arm answered all 299;
+  one Qwen3.5-4B reply stayed unreadable and is scored as B0.
+- **Assets affected:** `research/registry/seals/exp0001_manifest.json`,
+  `research/registry/seals/prospective_index.json`; experiment registry (EXP-0001); roadmap WP5.
+  Scoring waits for the company facts snapshot of about March 2027.
+
 ## 2026-12-09 — WP5: Claude Fable 5.2, not on the roster, checks EXP-0001's ranges in the owner's place
 
 - **What:** the owner asked ("使用fable来做") that Claude Fable 5.2 check the parsed ranges. It checks all
