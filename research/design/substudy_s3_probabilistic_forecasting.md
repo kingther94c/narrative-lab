@@ -1,6 +1,6 @@
 # Sub-study S3: the LLM as a probabilistic information processor
 
-**Status: DRAFT v1.8, 2026-12-10. The plan as a whole is not frozen; its confirmatory Experiment 03
+**Status: DRAFT v1.9, 2026-12-11. The plan as a whole is not frozen; its confirmatory Experiment 03
 (EXP-0110) was frozen, run and scored on 2026-12-08: all eight verdicts are supported (§8).**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
@@ -31,7 +31,8 @@ lead to a confirmatory test of learning at inference time, written out in §8 an
 for the freeze (decision 12), which he gave on 2026-12-08 ("冻结"). EXP-0111, a first probe of the brief's loop, followed on 2026-12-08
 (675 calls): §8, "The loop, once round". A universe in which only outcomes teach was built by code the same
 day (EXP-0113); on 2026-12-10 the model was first asked in it (EXP-0114, 162 calls), and the loop was tried
-there (EXP-0115, 1,080 calls): it beats a careful look and not a plain read of the same cases.
+there (EXP-0115, 1,080 calls): it beats a careful look and not a plain read of the same cases. A second
+confirmatory test of Experiment 03, in that universe, is drafted for the owner and not frozen (EXP-0116).
 
 This is the initial research proposal the owner's brief asks for before any large build. The brief
 is kept verbatim in `docs/proposal/s3_v0.1.md` (received 2026-11-27 with the request
@@ -1073,6 +1074,37 @@ cost of a passage that has twice seemed to hurt, which is no reason to make it a
 test. What EXP-0115 shows strongly is that the model learns from outcomes as far as they carry and says
 in its ledger what it learned; a confirmatory test of that is proposed to the owner (§16, decision 14).
 
+### Experiment 03, second confirmatory test: where only outcomes teach (drafted 2026-12-11, not frozen)
+
+Decision 14 proposed it; on 2026-12-11 the owner asked to see its pre-registration first ("好的"). It is
+EXP-0116 in the registry, a draft until the owner freezes it, with its script, a self-test that passes on
+draws of its own, and a size simulation from EXP-0114's and EXP-0115's answers. No call has been made.
+Experiment 03's design is moved to EXP-0113's universe, where a past case without its outcome cannot tell
+the two types apart:
+
+- **Three strata of 54 items:** new draws in the development stories; new draws in the two finance
+  stories; and the lesson turned round (`O2r`: morv informative, zelk void), which the test spends.
+- **Every item has its own 20 past cases,** and the same cases with every outcome turned, so the item is
+  the unit of every test.
+- **Six arms:** D, no experience; S, the universe stated; E, the 20 cases; X, the same with every outcome
+  turned; G, the model's own note on E's cases; GX, its note on X's. Every answer comes with EXP-0114's
+  ledger, which names a number for each type.
+- **Four hypotheses.** H3.5, it learns from how cases ended: E below D and below X, in every stratum.
+  H3.6, a note it writes carries the lesson: G below D and below GX, in every stratum. H3.7, its account
+  names what it learned: under E and under G, at least 41 of 54 ledgers sound and naming the informative
+  type above the void one, in every stratum; since a past case without its outcome cannot tell the types
+  apart and with no case the model names no number, the right order in all three strata can only come from
+  how the cases ended. H3.8, a note keeps more than half
+  of what the cases teach and not all of it, once over the three strata.
+- **Size and cost.** 1,296 calls, about 5.9 million tokens and $66 at list price. At the probe's effects
+  each hypothesis holds in all three strata with probability 0.95 or more; at 0.85 of them, about what
+  EXP-0110's held-out strata kept, 0.78 to 0.95; at two thirds, 0.30 to 0.73.
+
+What it would settle: both halves of the owner's question in one universe, whether the model learns to
+forecast well from outcomes alone and whether the account it gives of each probability names what it
+learned, on stories and a direction of the lesson that nothing was developed on. What it would not: real
+questions, a lesson carried to another universe, and the loop, which added nothing to a plain read here.
+
 ### Experiment 03, confirmatory (proposed, frozen, run and scored 2026-12-08)
 
 **Question.** Does Claude Opus 5.5 learn a regularity of an unknown universe from experience at
@@ -1630,6 +1662,7 @@ $21.72.
 | Done 2026-12-08: Experiment 03, confirmatory (§8, EXP-0110) | 1,116 | 3,600 (an item) to 12,900 (an item with the cases), measured | 8.2 million | $90 |
 | Done 2026-12-10: the model where only outcomes teach, no experience (EXP-0114) | 162 | 2,800 (told the rule) to 3,900 (a ledger, not told), measured | 0.54 million | $7 |
 | Done 2026-12-10: the loop there, with 20 cases (EXP-0115) | 1,080 | 2,600 (a past case) to 6,500 (a note after turned outcomes), measured | 3.7 million | $41 |
+| Drafted 2026-12-11, not frozen: Experiment 03's second confirmatory test (§8, EXP-0116) | 1,296 | 2,800 (told the rule) to 6,700 (an item with its cases), from EXP-0114 and EXP-0115 | about 5.9 million | about $66 |
 | Experiment 01, redrawn (§8) | 1,920 | 3,000 to 8,000 | about 11 million | about $140 |
 | Experiment 02: the probe; blocks 1 and 2 if it earns them | 288; up to 3,800 | about 2,400 | 0.7 million; up to 9 million | $9; up to $115 |
 | Experiment 03, core | 6,200 | about 5,000 | about 31 million | about $400 |
@@ -1702,6 +1735,7 @@ $21.72.
 | Written lessons, undeclared cues, a guard against luck, long documents (EXP-0106 to EXP-0109) | Nothing | Done 2026-12-08 |
 | The loop, once round (EXP-0111); a universe whose lesson is in the outcomes (EXP-0113, no model) | Nothing | Done 2026-12-08 |
 | The model in that universe (EXP-0114), then the loop there with 20 cases (EXP-0115) | Decision 13, approved 2026-12-10; EXP-0115 behind EXP-0114's gate, which held | Done 2026-12-10 |
+| Experiment 03, second confirmatory test (§8, EXP-0116) | Decision 14; the owner's freeze; its pre-registration committed and pushed before the first call | Drafted 2026-12-11 |
 | Experiment 03, confirmatory (§8) | The freeze (decisions 1, 7 and 12); its pre-registration committed and pushed before the first call | Done 2026-12-08 (EXP-0110) |
 | Prospective v0: the form tried on the clean quarter (EXP-0088), then the seal (EXP-0089) | Decision 5, approved 2026-12-03; the commit and push of the manifest are the owner's to order | EXP-0088 done 2026-12-06; EXP-0089 made and sealed 2026-12-07 |
 | Experiment 03, wave 1 | Experiments 01 and 02 | Weeks 3 to 4 |
@@ -1806,7 +1840,9 @@ The brief's deliverables against these steps:
     and every ledger read for the numbers it names; its rules written before any call and frozen by the
     owner, at about 1,000 calls and 4 to 5 million tokens. Recommended: it turns the probe into a claim,
     on both halves of the owner's question (whether the model forecasts well, and whether it can account
-    for its probability). Open.
+    for its probability). Drafted on 2026-12-11 as EXP-0116, at the owner's request to see the
+    pre-registration first ("好的"): one item a pool, so 54 pools a stratum and 1,296 calls, about 5.9
+    million tokens, which buys a test that holds up if the effects shrink by a sixth. The freeze is open.
 
 ## 17. What would change this plan
 

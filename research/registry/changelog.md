@@ -2,6 +2,23 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-11 — S3: a second confirmatory test of Experiment 03, where only outcomes teach, drafted (EXP-0116, not frozen)
+
+- **What:** EXP-0116's pre-registration, script and self-test, as a draft for the owner; no model call.
+  Experiment 03's design in EXP-0113's universe: three strata of 54 items (new draws; the finance stories;
+  the reversed universe `O2r`, which the run would spend), each item with 20 past cases of its own and the
+  same with every outcome turned; arms D, S, E, X, G and GX; 1,296 calls. Hypotheses: it learns from how
+  cases ended (H3.5) and its own note carries the lesson (H3.6), in every stratum; its ledgers name the
+  lesson, the right way round in every stratum (H3.7); a note keeps more than half of what the cases
+  teach, and not all (H3.8).
+- **Why:** the owner asked to see this test's pre-registration first ("好的", 2026-12-11), after EXP-0115
+  (S3 plan decision 14, roadmap decision 22).
+- **Evidence:** `exp0116_s3_experiment03_outcomes.py selftest` (38 checks pass, planted replies scored
+  through the script's own functions among them); `size` (from EXP-0114's and EXP-0115's answers: at the
+  probe's effects each hypothesis holds in all three strata with probability 0.95 or more).
+- **Assets affected:** experiment registry (EXP-0116, draft); `research/experiments/README.md`; S3 plan
+  v1.9 (status, §8, §13, §15, §16 decision 14); roadmap (S3 row, decision 22).
+
 ## 2026-12-10 — S3: where only outcomes teach, the loop beats a careful look and not a plain read (EXP-0115)
 
 - **What:** 1,080 calls in EXP-0113's universe, 27 pools of 20 past cases. The loop's notes beat notes

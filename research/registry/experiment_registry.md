@@ -3670,6 +3670,158 @@ can be regenerated.
 
 ## Entries
 
+## EXP-0116 — S3 Experiment 03, second confirmatory test: learning where only outcomes teach, a note that carries it, and an account that names it (2026-12-11)
+
+### PRE-REGISTRATION
+- **Status:** draft for the owner, 2026-12-11; not frozen, and no call made. Written at the owner's request
+  of 2026-12-11 ("好的", in answer to whether to write out this test's pre-registration and show it
+  first), after EXP-0115 (S3 plan v1.8, §8, "Experiment 03, second confirmatory test", and §16, decision
+  14). The freeze is the owner's. The script refuses to prepare a call until this entry, frozen, is
+  committed and pushed with the script and the modules it stands on.
+- **Claim under test:** in an invented universe where what a source's listing is worth depends on its
+  type, and only how past cases ended can show how, Claude Opus 5.5 (1) learns the lesson at inference
+  time from 20 solved cases, and from how they ended; (2) can write it down as a short note that helps
+  a fresh call on new questions; (3) names in the ledger of each answer the lesson the answer used, and
+  gives the answer its ledger gives; and (4) keeps in the note most of what the cases teach, but not
+  all. (1) to (3) are tested in each of three strata, new draws, finance stories and the lesson turned
+  round, none of them used in development; (4) once, over the three.
+- **Why the answer is not obvious:**
+  - EXP-0110 showed learning from cases in EXP-0101's universe, where a past case's record taught the
+    lesson even without its outcome (EXP-0111). Here a case without its outcome cannot tell the types
+    apart, by construction (EXP-0113).
+  - With no experience the model does what code with no past case does: it leaves each type's number
+    open, and 98% of the face reader's loss stays (EXP-0114).
+  - The evidence that it learns from outcomes here is one probe (EXP-0115): 54 development items, 27
+    pools, the four development stories and one direction of the lesson. Its registered rules were
+    about the loop; the contrasts claimed below were read off its answers, and none was tested there.
+  - The account: in EXP-0115 the ledgers named zelk's number above morv's after the cases in 52 of 54
+    items. With the names exchanged, a model that leans towards one of the two invented words, or
+    names a lesson without reading the outcomes, would show it.
+  - Finance stories bring in what the model expects of real companies and statistics.
+- **Sample and scope, fixed here before looking:**
+  - *Universe* (EXP-0113). Every source is listed with two rates at which it reports yes, one for cases
+    that end in the event and one for those that do not, and is of one of two types named by invented
+    words. Over all cases a source reports yes as often as its listing implies. Its two real rates are
+    the listed distance apart times a number that depends on its type alone and that no item states:
+    2 for zelk and 0 for morv in `O2` (a morv report says nothing), the other way round in `O2r`. The
+    texts say that each type's number lies between 0 and 2.2. An item has 4, 5 or 6 sources, the two
+    types in equal numbers or one apart; a past case has two, one of each type. The reference for every
+    item is the exact posterior under its own universe.
+  - *Three strata of 54 items,* one per cell of three sizes and 18 replicates: **seeds**, new draws of
+    `O2` in the four development stories; **finance**, new draws of `O2` in the two finance stories,
+    corporate and macro (macro as EXP-0110 corrected it); **reversed**, new draws of `O2r` in the
+    development stories.
+  - *Pools.* Every item has a pool of its own: 20 past cases with how they ended, from its stratum's
+    universe and in its stratum's stories; and the same 20 with every outcome turned. With one item a
+    pool, the item is the unit of every test.
+  - *Draws.* Items 20261601 (seeds), 20261602 (finance), 20261603 (reversed); pools 20261611, 20261612,
+    20261613 in the same order. The finance story of an item or a past case comes from a generator keyed
+    by "exp0116" and its id. None of these draws has been rendered. The self-test used others (2026993x
+    and 2026994x), which no model has seen.
+  - *What this spends.* The reversed universe `O2r`, held out since EXP-0113, stops being held out. The
+    finance stories were spent by EXP-0110 in another universe; no model has seen them in this one.
+    Families F5, F6 and F7 stay held out.
+- **Method and baseline:**
+  - *Arms,* one sample an item, every item asked for EXP-0114's ledger: the prior; a line `NUMBER ZELK`
+    and a line `NUMBER MORV`, the number taken for each type or NONE; a line of evidence for each source
+    or group of sources; the probability. **D** no experience; **S** the universe stated; **E** the
+    item's 20 past cases; **X** the same cases with every outcome turned; **G** the model's note on E's
+    cases, and no case; **GX** its note on X's cases.
+  - *Baselines.* D; the controls X and GX; S as the ceiling; the face reader; code that learns from the
+    same cases (EXP-0113's E-code), and the same code given X's.
+  - *Calls, 1,296.* Write stage, 324: on each of the 162 pools, true and turned, EXP-0115's plain request
+    for notes, unchanged (at most 120 words naming no case, place or source, then a `TYPES` line: ZELK,
+    MORV or SAME). Items stage, 972: the 162 items in the six arms, an item's arms next to one another
+    and the strata in turn, so that nothing that changes over the days of the run can pass for a
+    difference between arms or strata.
+  - *Transport.* Claude Opus 5.5 through the subscription, headless, one fresh process a call, no tool,
+    `--effort medium` on the command line (EXP-0088's call). The CLI's version is logged at every start.
+    A reply without its canary or with a tool used is asked again, up to three times; after four such
+    replies an item counts as unreadable and a note as empty. A reply that any other model served is set
+    aside unread and stops the run; the next run asks again. The run keeps the registration it was
+    prepared under and cannot be moved to a later one.
+  - *Reading.* EXP-0114's reader for items, with its reference reader set to the item's own universe;
+    EXP-0115's for notes. An answer without a readable probability scores 0.5 and is counted. A ledger
+    is **sound** when both numbers it names lie in the texts' range and its answer is within 0.02 in
+    log-odds both of what those numbers give and of what its own lines give (EXP-0114's class).
+  - *Form checks,* for form only: the write stage stands if all 12 replies on the first two pools of
+    each stratum, true and turned, have both lines; the items stage if at least 17 of the 18 replies on
+    the first item of each stratum in every arm parse. The script makes no other call of a stage before
+    its check stands. If one fails, nothing is scored, and the repair is a new script with new draws and
+    a registration of its own.
+  - *One look.* Beyond the form checks nobody reads a reply before all 1,296 calls have theirs (code
+    copies the notes into the prompts of G and GX), and nothing is scored before then. The score is run
+    once, and the script refuses a second; before it computes anything it checks this registration and
+    the sources again, and every call on file against the prompt rebuilt from the code. Any departure
+    from this text is written here, with its reason, before the score.
+- **Criteria.** The measure is the absolute log-odds error against the reference (probabilities clipped
+  at 0.001 and 0.999), as the paired difference between two arms on the same items. Every item has its
+  own pool and notes, so **the item is the unit**. P-values are two-sided, from 100,000 drawn sign
+  changes (seed 0); intervals are 95%, from Student's t with 53 or 161 degrees of freedom.
+  1. **H3.5, it learns from how past cases ended.** In each stratum, E less D and E less X are below zero
+     (EXP-0115: E less D -0.694; X was not asked there, and code loses 0.90 when the outcomes are turned).
+  2. **H3.6, a note it writes carries the lesson.** In each stratum, G less D and G less GX are below zero
+     (EXP-0115: -0.519 after a plain read; -1.058 against its note after the loop on turned outcomes).
+     For H3.5 and H3.6, Holm's correction at 0.05 covers the four contrasts of a stratum, and each
+     hypothesis needs both of its contrasts, with the signs given here.
+  3. **H3.7, its account names what it learned.** In each stratum, under E at least 41 of the 54 ledgers
+     are sound and name the stratum's informative type (zelk; morv in reversed) with a larger number
+     than its void type, and so do at least 41 under G (EXP-0115: 52 and 51 of 54). A past case without
+     its outcome cannot tell the types apart, and with no case the model names no number (EXP-0114): an
+     order named the right way round in all three strata can only have come from how the cases ended.
+     What the ledgers name under X and GX has no criterion: the texts' numbers run from 0 to 2.2, and
+     no number in that range describes a type that reports the wrong way round (after turned outcomes
+     the probe's notes led to zelk 0 and morv 0.6).
+  4. **H3.8, a note keeps most of the lesson, not all.** Once, over the 162 items: G less E is above zero,
+     and G less the mean of D and E is below zero, each with p at most 0.05 (EXP-0115: +0.174 [+0.010,
+     +0.339] by its 27 pools, and -0.173). This is a claim about the average of the three strata: one
+     stratum where the notes fail could carry it, so it is reported with each stratum's own differences
+     and worded by them.
+
+  Anything else is "not supported" and is reported with its interval. That learning, a written lesson or
+  the account generalises is said only if its hypothesis holds in all three strata; a stratum that fails
+  is reported as a failure there and not averaged away. A failure in **seeds** means that the probe's
+  result did not repeat; in **reversed**, that the model learns one way round better than the other.
+- **Reported without a criterion:** S less D, X less D and GX less D; E, X and G against code given the
+  same cases (EXP-0115: the cases less code -0.165 [-0.335, +0.006]); for each arm the share of the face
+  reader's loss it removes and how far it moves the answers from D's; the numbers the ledgers name, by
+  type and arm, with how many name NONE and how many name the informative type above the void under X
+  and GX; the notes' `TYPES` lines, length, and how many give counts; each pool's log Bayes factor that
+  the types differ, and the probability that the informative type has the larger number; every
+  contrast pooled over the 162 items; tokens by arm.
+- **Size and cost.** From EXP-0115's answers and EXP-0114's on the same 54 development items, each item's
+  difference taken for one unit here, since it carries both its pool's share and its own (`size`, 3,000
+  simulations, `s3/exp0116/size.json`). At the probe's effects H3.5 is supported in all three strata
+  with probability 0.99, H3.6 with 0.95 to 0.97, H3.8 with 0.99, and H3.7 with 1.00 at the probe's
+  counts. At 0.85 of the probe's effects, about what EXP-0110's held-out strata kept of its probes', 0.89
+  to 0.94, 0.78 to 0.89 and 0.95; H3.7 with 0.86 if 85% of ledgers are sound and the right way round. At
+  two thirds, 0.43 to 0.68, 0.30 to 0.57 and 0.73. The lower figure of each pair takes X and GX to be no
+  worse than D; the higher, as bad as the probe's note after turned outcomes. With no difference between
+  arms, no hypothesis was supported in any simulation; with one part of H3.8 at zero, 0.02. An order
+  named at random never meets H3.7. About 5.9 million tokens, about $66 at list price (EXP-0114 and
+  EXP-0115's tokens a call), in two to three windows of the subscription's allowance.
+- **Contamination label of the result:** clean (by construction).
+- **Not in scope:** real questions (EXP-0089 is the test there); a lesson carried from one universe to
+  another (the brief's H3: each stratum learns from its own cases); other universes, models, wordings of
+  the requests, pool sizes and lengths of note; the loop (EXP-0115: it adds nothing to a plain read
+  here).
+- **Checked without a model, 2026-12-11:** the self-test passes on draws of its own, 38 checks (`selftest`,
+  `s3/exp0116/selftest.json`). Every item parses back from its text in both forms, and every pool's
+  cases with how they ended; the stated form gives each stratum's universe; the turned pools are the
+  true ones with every outcome turned; E and X differ only in the lines that say how cases ended; code
+  given the true pools removes 65 to 74% of the face reader's loss, and given the turned ones it does
+  worse than face value; the test by pools and Holm's agree with EXP-0110's. On replies written by code
+  and read and scored by the script's own functions: a learner meets every hypothesis; the same with
+  nothing lost in the note fails H3.8 alone; with nothing learned in the reversed stratum, H3.5 to H3.7
+  fail there and only there (H3.8 still passes on the other two, which is why it is worded by stratum);
+  a model that names one fixed lesson whatever the cases show fails H3.5 and H3.6 everywhere and H3.7 in
+  the reversed stratum; one that learns nothing fails everything. An answer that cannot be read scores
+  0.5 and is counted.
+- **Still to do before the freeze:** a review by a fresh agent that rebuilds the prompts and the
+  references and scores dry runs with code of its own, as EXP-0110 had; the registration lock tried in a
+  scratch clone.
+- Script `exp0116_s3_experiment03_outcomes.py`, SHA-256 be261dca4d8fa23f….
+
 ## EXP-0110 — S3 Experiment 03, confirmatory: learning from experience, a lesson the model writes itself, and a verdict that keeps luck out (2026-12-08)
 
 ### PRE-REGISTRATION
