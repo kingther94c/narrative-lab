@@ -3860,6 +3860,102 @@ can be regenerated.
   The design, the draws, the criteria and the number of calls did not change.
 - Script `exp0116_s3_experiment03_outcomes.py`, SHA-256 ec39774d613c799b….
 
+### VERDICT
+- **All ten verdicts are supported:** H3.5, H3.6 and H3.7 in each of the three strata, and H3.8.
+- **Pre-registration commit:** `600bacd` (pushed before the first call). Run 2026-12-11, 20:56 to 22:48
+  local time, in one window of the allowance. Scored once, after all 1,296 replies were in. No departure
+  from the registration: no call asked again for a lost canary or a tool used, no reply by another model
+  (1,296 served by Claude Opus 5.5), no unreadable probability, no empty note, form checks 12 of 12 and 18
+  of 18 (12 of the 12 under D, S, E and G with the ledger in full), one CLI version (2.1.330). The run
+  took the calls in the order of the plan. 5,781,158 tokens, $65.88 at list price. Outputs:
+  `s3/exp0116/score.json`, `items.jsonl`, `notes.json`.
+- **Scored a second time by separate code** that reads only the raw replies and the prompts as sent, and
+  works out each reference from the item's text and the universe as the stated arm words it
+  (`s3/exp0116/independent_score.py` and `.log`): no reference differs by more than 4e-16 and no error by
+  more than 2e-15; the contrasts, the counts of H3.7 and the ten verdicts are the same.
+- **Contamination label:** clean (by construction).
+- **Contrasts** (difference in absolute log-odds error, the item the unit; 95% interval; p from 100,000
+  sign changes; every contrast of H3.5 and H3.6 kept by Holm's correction):
+
+  | Contrast | seeds | finance | reversed | all 162 items |
+  |---|---|---|---|---|
+  | H3.5: E less D | -0.787 [-1.013, -0.560], p 0.00001 | -0.742 [-1.013, -0.471], p 0.00001 | -0.590 [-0.801, -0.379], p 0.00001 | -0.706 [-0.841, -0.571] |
+  | H3.5: E less X | -1.430 [-1.799, -1.060], p 0.00001 | -1.255 [-1.604, -0.907], p 0.00001 | -1.132 [-1.464, -0.800], p 0.00001 | -1.272 [-1.471, -1.074] |
+  | H3.6: G less D | -0.512 [-0.722, -0.302], p 0.00001 | -0.415 [-0.607, -0.223], p 0.00004 | -0.385 [-0.568, -0.203], p 0.00004 | -0.437 [-0.548, -0.327] |
+  | H3.6: G less GX | -1.228 [-1.578, -0.879], p 0.00001 | -0.981 [-1.238, -0.725], p 0.00001 | -0.952 [-1.270, -0.633], p 0.00001 | -1.054 [-1.230, -0.877] |
+  | H3.8: G less E | +0.275 [0.127, 0.423] | +0.327 [0.142, 0.512] | +0.205 [0.079, 0.330] | **+0.269 [0.181, 0.357], p 0.00001** |
+  | H3.8: G less the mean of D and E | -0.118 [-0.260, +0.023], p 0.099 | -0.044 [-0.175, +0.087], p 0.51 | -0.090 [-0.206, +0.026], p 0.13 | **-0.084 [-0.158, -0.011], p 0.024** |
+  | S less D | -1.105 | -1.175 | -1.110 | -1.130 [-1.265, -0.995] |
+  | X less D | +0.643 | +0.513 | +0.542 | +0.566 [0.410, 0.722] |
+  | GX less D | +0.716 | +0.567 | +0.566 | +0.616 [0.484, 0.748] |
+  | E less code on the same cases | -0.229 | -0.272 | -0.177 | -0.226 [-0.296, -0.156] |
+  | X less code on the turned cases | +0.145 | +0.095 | +0.146 | +0.129 [0.074, 0.184] |
+  | G less code on E's cases | +0.046 | +0.055 | +0.028 | +0.043 [-0.025, +0.111] |
+
+- **Arms** (mean absolute log-odds error over the 162 items; share of the face reader's loss removed):
+
+  | Arm | Error | seeds | finance | reversed | all |
+  |---|---|---|---|---|---|
+  | D, no experience | 1.138 | 5% | 6% | 3% | 5% |
+  | S, the universe stated | 0.008 | 99.5% | 100% | 100% | 99.8% |
+  | E, 20 past cases with how they ended | 0.432 | 87% | 85% | 78% | 84% |
+  | X, the same with every outcome turned | 1.704 | -128% | -113% | -136% | -125% |
+  | G, its note on E's cases | 0.701 | 74% | 70% | 68% | 71% |
+  | GX, its note on X's cases | 1.754 | -135% | -110% | -141% | -128% |
+  | Code that learns from E's cases | 0.658 | 78% | 75% | 68% | 74% |
+  | The same code on X's cases | 1.575 | -84% | -82% | -89% | -85% |
+  | Face reader | 1.161 | | | | |
+
+- **What the ledgers name** (which type's number is the larger, of 54 in each stratum; the informative
+  type is zelk in seeds and finance and morv in reversed; every ledger had both NUMBER lines read):
+
+  | Arm | seeds: informative above / void above / equal | finance | reversed |
+  |---|---|---|---|
+  | D | none: both NONE in all 54 | the same | the same |
+  | S | 54 / 0 / 0 | 54 / 0 / 0 | 54 / 0 / 0 |
+  | E | 51 / 3 / 0 (51 sound) | 53 / 0 / 1 (53 sound) | 49 / 0 / 5 (49 sound) |
+  | X | 0 / 28 / 26 | 0 / 28 / 26 | 0 / 27 / 27 |
+  | G | 49 / 2 / 3 (49 sound) | 51 / 0 / 3 (51 sound) | 44 / 1 / 9 (44 sound) |
+  | GX | 2 / 47 / 5 | 0 / 47 / 7 | 1 / 42 / 11 |
+
+  1. **H3.5 supported in all three strata.** The model learns from how 20 past cases ended, in a universe
+     where nothing else in a case shows the lesson: with the same cases and every outcome turned it does
+     far worse than with none (X less D +0.57), and worse than code that learns from the turned cases
+     (+0.13), so the answers follow the outcomes and not something else in the cases. With the true
+     outcomes it does better than that code (E less code -0.18 to -0.27, below zero in each stratum).
+  2. **H3.6 supported in all three strata.** Its own note, with no case in sight, helps a fresh call, and
+     does so because of the outcomes it saw: the note written on the turned cases hurts as much as the
+     cases do. The weak point foreseen, H3.6 in reversed, held with -0.385 and -0.952.
+  3. **H3.7 supported in all three strata.** Under E 51, 53 and 49 of the 54 ledgers are sound and name
+     the informative type's number above the void type's (the bar was 41); under G 49, 51 and 44. Every
+     ledger named under E and G is sound. No ledger under D names a number. After turned outcomes the
+     order goes the other way or the two numbers are named equal (most often both 0), and almost never
+     the right way round (3 of 324 under X and GX).
+  4. **The reversed stratum, read as registered.** In reversed the ledgers under E name morv above zelk
+     in 49 of 54 and zelk above morv in none: the model learns the lesson either way round; it does not
+     prefer zelk when the cases do not go against it.
+  5. **H3.8 supported, over the 162 items.** A note loses part of what the cases give (G less E above zero
+     in every stratum) and keeps more than half: 65% of E's gain over D in seeds, 56% in finance, 65% in
+     reversed, 62% over all. That it keeps more than half is shown only over the three strata together:
+     in no stratum alone does G less the mean of D and E reach p 0.05, and finance's is close to zero.
+- **The notes** (`TYPES` line; 54 pools a stratum): on the true pools 51, 51 and 44 name the informative
+  type, the rest SAME or, in three, the void type; on the turned pools 48, 49 and 42 name the void type,
+  and 2, 0 and 1 the informative one. 41 to 46 of each 54 give counts. Mean length 110 to 116 words.
+- **What it does not show.**
+  - *That a lesson carries from one universe to another.* Each stratum's cases and notes come from its
+    own universe; what holds across strata is the ability to learn from outcomes, not one lesson.
+  - *Anything on real questions.* One model, one pair of types, one strong lesson, in generated cases.
+  - *How much a note keeps in a given domain.* H3.8 is a claim about the average of the three strata.
+  - *That the account is how the answer was reached.* A sound ledger gives the answer its own numbers
+    give and names the lesson the cases taught; that the model computed it that way is not tested.
+- **Against the probe (EXP-0115).** E less D is larger than the probe's -0.694 in seeds and finance and
+  smaller in reversed. G less D is the probe's -0.519 in seeds and smaller in finance and reversed; G less
+  GX is larger than the probe's -1.058 in seeds and smaller in the other two. The note loses more than in the probe (G less
+  E +0.27, against +0.17) and keeps less (-0.08, against -0.17). The cases beat code by more than in the
+  probe (-0.23, against -0.17 with an interval that took in zero).
+- **Spent:** the reversed universe `O2r`, and the finance stories in this universe. Families F5 to F7 stay
+  held out.
+
 ## EXP-0110 — S3 Experiment 03, confirmatory: learning from experience, a lesson the model writes itself, and a verdict that keeps luck out (2026-12-08)
 
 ### PRE-REGISTRATION

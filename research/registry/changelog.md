@@ -2,6 +2,22 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-11 — S3: where only outcomes teach, the model learns from them, its note carries them, and its ledgers name them (EXP-0116, all ten verdicts supported)
+
+- **What:** EXP-0116 run (1,296 calls, 20:56 to 22:48 local time, no departure from the registration)
+  and scored once; its verdict written into the registry. H3.5 (it learns from how cases ended), H3.6
+  (its own note carries the lesson) and H3.7 (its ledgers name the informative type above the void one)
+  hold in each of the three strata, new draws, finance stories and the reversed universe; H3.8 (a note
+  keeps more than half of the lesson and not all) holds over the 162 items, and in no stratum alone.
+- **Why:** the owner's freeze and approval of the calls, 2026-12-11 ("好的").
+- **Evidence:** `s3/exp0116/score.json`, `items.jsonl`, `notes.json`; scored again by separate code from
+  the raw replies and the prompts as sent (`s3/exp0116/independent_score.py`, `.log`): the same verdicts,
+  errors equal to 2e-15. E less D -0.706 [-0.841, -0.571] and G less D -0.437 [-0.548, -0.327] over all
+  items; under E and G 44 to 53 of 54 ledgers a stratum are sound and the right way round (bar 41).
+- **Assets affected:** experiment registry (EXP-0116's verdict); S3 plan v1.9 (status, §8 result, §13
+  cost table, §15 order, §16 decision 14) and its Chinese copy; roadmap (S3 row, decision 22);
+  `research/experiments/README.md`. The reversed universe `O2r` is spent.
+
 ## 2026-12-11 — S3: EXP-0116 frozen by the owner (Experiment 03's second confirmatory test)
 
 - **What:** EXP-0116's pre-registration frozen as reviewed: three strata of 54 items, six arms, 1,296
