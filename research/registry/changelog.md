@@ -2,6 +2,18 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-11 — S3: EXP-0116 frozen by the owner (Experiment 03's second confirmatory test)
+
+- **What:** EXP-0116's pre-registration frozen as reviewed: three strata of 54 items, six arms, 1,296
+  calls, hypotheses H3.5 to H3.8. The reversed universe `O2r` is spent by the run.
+- **Why:** the owner's "好的" of 2026-12-11, in answer to whether to freeze EXP-0116 and start its 1,296
+  calls, asked after a fresh agent's review and with the size figures, the weak point (H3.6 in the
+  reversed stratum) and the option of 81 items a stratum set out.
+- **Evidence:** the frozen entry; `exp0116_s3_experiment03_outcomes.py selftest` (43 checks pass); the
+  lock tried in a scratch clone.
+- **Assets affected:** experiment registry (EXP-0116's status); `research/experiments/README.md`; S3 plan
+  v1.9 (status, §8, §13, §15, §16 decision 14); roadmap (S3 row, decision 22).
+
 ## 2026-12-11 — S3: a second confirmatory test of Experiment 03, where only outcomes teach, drafted (EXP-0116, not frozen)
 
 - **What:** EXP-0116's pre-registration, script and self-test, as a draft for the owner; no model call.

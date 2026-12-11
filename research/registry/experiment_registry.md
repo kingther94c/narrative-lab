@@ -3673,11 +3673,12 @@ can be regenerated.
 ## EXP-0116 — S3 Experiment 03, second confirmatory test: learning where only outcomes teach, a note that carries it, and an account that names it (2026-12-11)
 
 ### PRE-REGISTRATION
-- **Status:** draft for the owner, 2026-12-11; not frozen, and no call made. Written at the owner's request
-  of 2026-12-11 ("好的", in answer to whether to write out this test's pre-registration and show it
-  first), after EXP-0115 (S3 plan v1.8, §8, "Experiment 03, second confirmatory test", and §16, decision
-  14). The freeze is the owner's. The script refuses to prepare a call until this entry, frozen, is
-  committed and pushed with the script and the modules it stands on.
+- **Status:** frozen by the owner, 2026-12-11: "好的", in answer to whether to freeze EXP-0116 and start
+  its 1,296 calls, asked after the review below. Written the same day at the owner's request ("好的",
+  in answer to whether to write out this test's pre-registration and show it first), after EXP-0115
+  (S3 plan v1.9, §8, "Experiment 03, second confirmatory test", and §16, decision 14). Not run at this
+  commit: the entry is committed and pushed with the script and the modules it stands on, and only
+  then is the first call made. The script checks this and refuses to prepare a call otherwise.
 - **Claim under test:** in an invented universe where what a source's listing is worth depends on its
   type, and only how past cases ended can show how, Claude Opus 5.5 (1) learns the lesson at inference
   time from 20 solved cases, and from how they ended; (2) can write it down as a short note that helps
