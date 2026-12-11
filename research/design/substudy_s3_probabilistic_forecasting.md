@@ -1098,7 +1098,15 @@ the two types apart:
   of what the cases teach and not all of it, once over the three strata.
 - **Size and cost.** 1,296 calls, about 5.9 million tokens and $66 at list price. At the probe's effects
   each hypothesis holds in all three strata with probability 0.95 or more; at 0.85 of them, about what
-  EXP-0110's held-out strata kept, 0.78 to 0.95; at two thirds, 0.30 to 0.73.
+  EXP-0110's held-out strata kept of learning from cases, 0.78 to 0.95; at two thirds, 0.30 to 0.73. The
+  weak point is H3.6 in the reversed stratum: EXP-0110's kept only about two thirds of what its notes did
+  in seeds, and if this one keeps half to two thirds of the probe's, H3.6 holds in all three strata with
+  about 0.25 to 0.77.
+- **Reviewed before the freeze** by a fresh agent with code of its own, which gave the same verdicts on
+  18 sets of planted replies and found no error of scoring or reading. Its six findings are taken in:
+  the order of the run, a second reading of a failure in the reversed stratum alone, the form check on
+  X, two limits on the size figures, the lock, and what "sound" asks of a ledger's form. The design, the
+  draws, the criteria and the number of calls did not change.
 
 What it would settle: both halves of the owner's question in one universe, whether the model learns to
 forecast well from outcomes alone and whether the account it gives of each probability names what it

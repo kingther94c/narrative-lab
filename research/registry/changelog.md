@@ -13,9 +13,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
   teach, and not all (H3.8).
 - **Why:** the owner asked to see this test's pre-registration first ("好的", 2026-12-11), after EXP-0115
   (S3 plan decision 14, roadmap decision 22).
-- **Evidence:** `exp0116_s3_experiment03_outcomes.py selftest` (38 checks pass, planted replies scored
+- **Evidence:** `exp0116_s3_experiment03_outcomes.py selftest` (43 checks pass, planted replies scored
   through the script's own functions among them); `size` (from EXP-0114's and EXP-0115's answers: at the
-  probe's effects each hypothesis holds in all three strata with probability 0.95 or more).
+  probe's effects each hypothesis holds in all three strata with probability 0.95 or more; H3.6 in the
+  reversed stratum is the weak point). A fresh agent's review, with a scorer of its own, gave the same
+  verdicts on 18 sets of planted replies; its six findings are taken in (the run now takes the calls in
+  the order of the plan, the form check no longer turns on X's NUMBER lines, the lock reads the first
+  status line and the script's SHA-256 in the entry), with no change to the design or the number of
+  calls. The lock was tried in a scratch clone with a scratch origin.
 - **Assets affected:** experiment registry (EXP-0116, draft); `research/experiments/README.md`; S3 plan
   v1.9 (status, §8, §13, §15, §16 decision 14); roadmap (S3 row, decision 22).
 

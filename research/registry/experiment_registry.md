@@ -3731,9 +3731,10 @@ can be regenerated.
     same cases (EXP-0113's E-code), and the same code given X's.
   - *Calls, 1,296.* Write stage, 324: on each of the 162 pools, true and turned, EXP-0115's plain request
     for notes, unchanged (at most 120 words naming no case, place or source, then a `TYPES` line: ZELK,
-    MORV or SAME). Items stage, 972: the 162 items in the six arms, an item's arms next to one another
-    and the strata in turn, so that nothing that changes over the days of the run can pass for a
-    difference between arms or strata.
+    MORV or SAME), pool j of each stratum in turn. Items stage, 972: the 162 items in the six arms, an
+    item's arms next to one another and the strata in turn, so that nothing that changes over the days
+    of the run can pass for a difference between arms or strata. The run takes the calls in this order,
+    and not by id, which would put the strata one after another.
   - *Transport.* Claude Opus 5.5 through the subscription, headless, one fresh process a call, no tool,
     `--effort medium` on the command line (EXP-0088's call). The CLI's version is logged at every start.
     A reply without its canary or with a tool used is asked again, up to three times; after four such
@@ -3742,13 +3743,18 @@ can be regenerated.
     prepared under and cannot be moved to a later one.
   - *Reading.* EXP-0114's reader for items, with its reference reader set to the item's own universe;
     EXP-0115's for notes. An answer without a readable probability scores 0.5 and is counted. A ledger
-    is **sound** when both numbers it names lie in the texts' range and its answer is within 0.02 in
-    log-odds both of what those numbers give and of what its own lines give (EXP-0114's class).
+    is **sound** when it gives every line in the form asked, with a number from 0 to 2.2 on both NUMBER
+    lines, and its answer is within 0.02 in log-odds both of what those numbers give and of what its own
+    lines give (EXP-0114's class). A NUMBER line with NONE, or with a number written otherwise ("2x"), is
+    not sound; in EXP-0115, 375 of 378 answers after experience were what their numbers give.
   - *Form checks,* for form only: the write stage stands if all 12 replies on the first two pools of
-    each stratum, true and turned, have both lines; the items stage if at least 17 of the 18 replies on
-    the first item of each stratum in every arm parse. The script makes no other call of a stage before
-    its check stands. If one fails, nothing is scored, and the repair is a new script with new draws and
-    a registration of its own.
+    each stratum, true and turned, have both lines (in EXP-0115 all 162 notes did, 27 of them after
+    turned outcomes); the items stage if, of the 18 replies on the first item of each stratum in every
+    arm, at least 17 give a probability that can be read and at least 11 of the 12 under D, S, E and G
+    give the ledger in full. The ledgers under X and GX are read for no criterion: X was never asked in
+    development, and after turned outcomes a ledger may name a number below zero, which the reader does
+    not take. The script makes no other call of a stage before its check stands. If one fails, nothing
+    is scored, and the repair is a new script with new draws and a registration of its own.
   - *One look.* Beyond the form checks nobody reads a reply before all 1,296 calls have theirs (code
     copies the notes into the prompts of G and GX), and nothing is scored before then. The score is run
     once, and the script refuses a second; before it computes anything it checks this registration and
@@ -3781,31 +3787,45 @@ can be regenerated.
   Anything else is "not supported" and is reported with its interval. That learning, a written lesson or
   the account generalises is said only if its hypothesis holds in all three strata; a stratum that fails
   is reported as a failure there and not averaged away. A failure in **seeds** means that the probe's
-  result did not repeat; in **reversed**, that the model learns one way round better than the other.
+  result did not repeat. A failure in **reversed** alone has two readings. The model may learn one way
+  round better than the other. Or it may prefer zelk whenever the cases do not go against it, and have
+  learned nothing from outcomes in the other strata either: replies built that way meet H3.5 to H3.7
+  in seeds and finance and fail all three in reversed (self-test). The ledgers under E in the reversed
+  stratum tell the two apart, without a criterion: under the first, most of those that name an order
+  name morv above zelk; under the second, zelk above morv.
 - **Reported without a criterion:** S less D, X less D and GX less D; E, X and G against code given the
   same cases (EXP-0115: the cases less code -0.165 [-0.335, +0.006]); for each arm the share of the face
   reader's loss it removes and how far it moves the answers from D's; the numbers the ledgers name, by
-  type and arm, with how many name NONE and how many name the informative type above the void under X
-  and GX; the notes' `TYPES` lines, length, and how many give counts; each pool's log Bayes factor that
-  the types differ, and the probability that the informative type has the larger number; every
-  contrast pooled over the 162 items; tokens by arm.
+  type, arm and stratum, with how many name NONE, how many name each type above the other, and how
+  many cannot be read; the notes' `TYPES` lines, length, and how many give counts; each pool's log
+  Bayes factor that the types differ, and the probability that the informative type has the larger
+  number; every contrast pooled over the 162 items; tokens by arm.
 - **Size and cost.** From EXP-0115's answers and EXP-0114's on the same 54 development items, each item's
   difference taken for one unit here, since it carries both its pool's share and its own (`size`, 3,000
   simulations, `s3/exp0116/size.json`). At the probe's effects H3.5 is supported in all three strata
   with probability 0.99, H3.6 with 0.95 to 0.97, H3.8 with 0.99, and H3.7 with 1.00 at the probe's
-  counts. At 0.85 of the probe's effects, about what EXP-0110's held-out strata kept of its probes', 0.89
-  to 0.94, 0.78 to 0.89 and 0.95; H3.7 with 0.86 if 85% of ledgers are sound and the right way round. At
-  two thirds, 0.43 to 0.68, 0.30 to 0.57 and 0.73. The lower figure of each pair takes X and GX to be no
-  worse than D; the higher, as bad as the probe's note after turned outcomes. With no difference between
-  arms, no hypothesis was supported in any simulation; with one part of H3.8 at zero, 0.02. An order
-  named at random never meets H3.7. About 5.9 million tokens, about $66 at list price (EXP-0114 and
-  EXP-0115's tokens a call), in two to three windows of the subscription's allowance.
+  counts. At 0.85 of the probe's effects, about what EXP-0110's held-out strata kept of learning from
+  cases, 0.89 to 0.94, 0.78 to 0.89 and 0.95. At two thirds, 0.43 to 0.68, 0.30 to 0.57 and 0.73. The
+  lower figure of each pair takes X and GX to be no worse than D; the higher, as bad as the probe's
+  note after turned outcomes. With no difference between arms, no hypothesis was supported in any
+  simulation; with one part of H3.8 at zero, 0.02.
+  - *The weak point is H3.6 in the reversed stratum.* EXP-0110's reversed stratum kept only about two
+    thirds of what its notes did in seeds (G less D -0.204 and G less GX -0.185, against -0.308 and
+    -0.293). If this one keeps half to two thirds of the probe's effect of a note, while seeds and
+    finance keep 0.85, H3.6 holds in all three strata with about 0.25 to 0.77 (the product of the
+    strata's own figures in `size.json`).
+  - *H3.7* holds in all three strata with 0.86 if 85% of the ledgers under E and G are sound and the
+    right way round, 0.31 at 80% and 0.02 at 75%. An order named at random never meets it. An item's own
+    reports, without its cases, are likelier under its universe than with the types exchanged in only
+    33, 27 and 25 of 54 items (seeds, finance, reversed; the self-test's draws), short of the 41 asked.
+  - About 5.9 million tokens, about $66 at list price (EXP-0114 and EXP-0115's tokens a call), in two to
+    three windows of the subscription's allowance.
 - **Contamination label of the result:** clean (by construction).
 - **Not in scope:** real questions (EXP-0089 is the test there); a lesson carried from one universe to
   another (the brief's H3: each stratum learns from its own cases); other universes, models, wordings of
   the requests, pool sizes and lengths of note; the loop (EXP-0115: it adds nothing to a plain read
   here).
-- **Checked without a model, 2026-12-11:** the self-test passes on draws of its own, 38 checks (`selftest`,
+- **Checked without a model, 2026-12-11:** the self-test passes on draws of its own, 43 checks (`selftest`,
   `s3/exp0116/selftest.json`). Every item parses back from its text in both forms, and every pool's
   cases with how they ended; the stated form gives each stratum's universe; the turned pools are the
   true ones with every outcome turned; E and X differ only in the lines that say how cases ended; code
@@ -3815,12 +3835,29 @@ can be regenerated.
   nothing lost in the note fails H3.8 alone; with nothing learned in the reversed stratum, H3.5 to H3.7
   fail there and only there (H3.8 still passes on the other two, which is why it is worded by stratum);
   a model that names one fixed lesson whatever the cases show fails H3.5 and H3.6 everywhere and H3.7 in
-  the reversed stratum; one that learns nothing fails everything. An answer that cannot be read scores
-  0.5 and is counted.
-- **Still to do before the freeze:** a review by a fresh agent that rebuilds the prompts and the
-  references and scores dry runs with code of its own, as EXP-0110 had; the registration lock tried in a
-  scratch clone.
-- Script `exp0116_s3_experiment03_outcomes.py`, SHA-256 be261dca4d8fa23f….
+  the reversed stratum; one that prefers zelk unless the outcomes are turned meets H3.5 to H3.7 in seeds
+  and finance and fails them in reversed; one that learns nothing fails everything. An answer that
+  cannot be read scores 0.5 and is counted. The run takes the calls in the order of the plan, a retry
+  in its call's place. The form checks, tried on planted replies, stand when X names a number below zero
+  and not when two ledgers under E lack their numbers, two replies lack a probability or a reply is
+  missing.
+- **The registration lock, tried in a scratch clone with a scratch origin, 2026-12-11:** the run refuses
+  a draft entry, a frozen entry not yet pushed, a commit that does not exist, a script, loaded module or
+  model definition that differs from the registered one, a script whose SHA-256 the frozen entry does not
+  give, and an entry whose first status line is not the owner's freeze even if the words appear lower
+  down. It accepts a pushed frozen entry whose sources are as on disk, and one into which a later change
+  has been written with its SHA-256.
+- **Reviewed before the freeze, 2026-12-11,** by a fresh agent that rebuilt the prompts and the
+  references from the universe's definition, parsed the prompts with code of its own, and scored 18 sets
+  of planted replies with a scorer of its own: the same verdicts in every set, and the same contrasts
+  to within 1e-4. It found no prompt that holds the reference, an id, a draw or an item's outcome, and
+  that E and X differ only in how the cases ended. Its findings are taken in above: the run took the
+  calls by id, so the strata would have run one after another; a failure confined to the reversed
+  stratum has a second reading; the items form check could fail on X for a reason that has nothing to
+  do with the claim; the size figures needed the limits now given for H3.6 and H3.7; the lock accepted
+  the words of a freeze anywhere in the entry; and "sound" asks more of the form than the text said.
+  The design, the draws, the criteria and the number of calls did not change.
+- Script `exp0116_s3_experiment03_outcomes.py`, SHA-256 ec39774d613c799b….
 
 ## EXP-0110 — S3 Experiment 03, confirmatory: learning from experience, a lesson the model writes itself, and a verdict that keeps luck out (2026-12-08)
 

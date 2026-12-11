@@ -5,9 +5,10 @@ Design: research/design/substudy_s3_probabilistic_forecasting.md, section 8, "Ex
 (drafted 2026-12-11 for the owner; section 16, decision 14). NOT TO BE RUN before the owner freezes it and its
 pre-registration, with the draws below, is committed and pushed (AGENTS.md rule 4). ``prepare`` refuses otherwise: it
 asks for the registration commit and checks that origin/main holds it, that it holds EXP-0116's PRE-REGISTRATION
-section with the owner's freeze in its status line, and that it holds this script, every module of this repository the
-script loads and the model's definition, byte for byte. ``run`` and ``score`` check the same again, and every call on
-file against the prompt rebuilt here. The registered draws are rendered for the first time in ``prepare``. The
+section with the owner's freeze in the first status line of that section, that the section gives this script's
+SHA-256, and that the commit holds this script, every module of this repository the script loads and the model's
+definition, byte for byte. ``run`` and ``score`` check the same again, and every call on file against the prompt rebuilt
+here. The registered draws are rendered for the first time in ``prepare``. The
 self-test uses draws of its own, and the size simulation only answers on file from EXP-0114 and EXP-0115.
 
 The question: in EXP-0113's universe, where what a source's listing is worth depends on its type and only the outcomes
@@ -36,10 +37,15 @@ Arms, one sample an item, ``--effort medium``, every item asked for EXP-0114's l
 
 The write stage asks every pool, true and turned, for notes (EXP-0115's plain request, "study"): 324 calls. The items
 stage then asks every item in the six arms, an item's arms next to one another and the strata in turn, so that nothing
-that changes over the days of the run can pass for a difference between arms or strata: 972 calls. 1,296 in all. A
+that changes over the days of the run can pass for a difference between arms or strata: 972 calls. 1,296 in all. The
+run takes the calls in the order of the plan (the dispatcher lists them by id, which would put the strata one after
+another). A
 reply without its canary, or with a tool used, is asked again up to three times; after four such replies an item
 counts as unreadable and a note as empty, and it is not asked again. A reply served by any other model is set aside
-unread, stops the run and is asked again by the next one. A stage goes past its form check only if the check stands.
+unread, stops the run and is asked again by the next one. A stage goes past its form check only if the check stands:
+the write stage's if all 12 notes have both lines; the items stage's if at least 17 of its 18 replies give a probability
+that can be read and at least 11 of the 12 under D, S, E and G give the ledger in full. The ledgers under X and GX are
+read for no criterion, and after turned outcomes may name a number below zero, which the reader does not take.
 
 Hypotheses. The measure is the absolute log-odds error against the reference, as paired differences between arms on
 the same items. Every item has a pool and notes of its own, so the item is the unit: p-values are two-sided, from
@@ -77,6 +83,7 @@ import functools
 import hashlib
 import json
 import math
+import re
 import subprocess
 import sys
 import threading
@@ -110,9 +117,11 @@ CASES = {"E": "true", "X": "turned"}
 NOTED = {"G": "true", "GX": "turned"}
 ASKED = ("D", "S", "E", "X", "G", "GX")
 STAGES = ("write", "items")
-CHECK_MIN = {"write": 12, "items": 17}             # of 12 and 18
+CHECK_MIN = {"write": 12, "items": 17}             # of 12 notes with both lines; of 18 replies with a probability that can be read
+CHECK_FULL = 11                                    # items: of the 12 replies under D, S, E and G, those that give the ledger in full
+FULL_FORM = ("D", "S", "E", "G")                   # X and GX, after turned outcomes, may name a number below zero
 MODEL, TRIES, AGENT = p14.MODEL, p14.TRIES, p14.AGENT
-FROZEN = "- **Status:** frozen by the owner"        # how the status line of the registration must begin; a draft's does not
+FROZEN = "- **Status:** frozen by the owner"        # how the first status line of the registration must begin; a draft's does not
 HOLM_FAMILY = (("E", "D"), ("E", "X"), ("G", "D"), ("G", "GX"))
 HYPOTHESES = {"H3.5": (("E", "D"), ("E", "X")), "H3.6": (("G", "D"), ("G", "GX"))}
 MID = "mean of D and E"
@@ -214,6 +223,16 @@ def stage_of(call_id: str) -> str:
     return "write" if call_id.startswith("w.") else "items"
 
 
+def in_plan_order(calls: list[dict], plan_ids: list[str]) -> list[dict]:
+    """The calls in the order of their stage's plan, a retry in its call's place. The dispatcher lists calls by id, and ids begin
+    with the draw, so by id the strata would run one after another."""
+    rank = {cid: i for i, cid in enumerate(plan_ids)}
+    stray = [c["id"] for c in calls if root_of(c["id"]) not in rank]
+    if stray:
+        sys.exit(f"{stray[0]} is not in the plan of its stage; nothing goes on until this is explained in the registry")
+    return sorted(calls, key=lambda c: (rank[root_of(c["id"])], c["id"]))
+
+
 # ---------------------------------------------------------------- the replies of record
 
 def take_in(d: Path) -> dict[str, dict]:
@@ -264,6 +283,18 @@ def sources() -> list[Path]:
     return sorted({Path(__file__).resolve(), REPO / ".claude" / "agents" / f"{AGENT}.md", *(f for f in loaded if REPO in f.parents)})
 
 
+def frozen_in(section: str) -> bool:
+    """Whether the first status line of the section's PRE-REGISTRATION block is the owner's freeze. The words anywhere else do not count."""
+    block = section.split("### PRE-REGISTRATION", 1)[1] if "### PRE-REGISTRATION" in section else ""
+    return next((ln for ln in block.splitlines() if ln.startswith("- **Status:**")), "").startswith(FROZEN)
+
+
+def given_sha(section: str) -> str:
+    """The first 16 hex digits of this script's SHA-256 as the entry gives them; empty if it gives none."""
+    tail = section.split(f"Script `{Path(__file__).name}`, SHA-256 ", 1)
+    return tail[1][:16] if len(tail) == 2 and re.fullmatch(r"[0-9a-f]{16}", tail[1][:16]) else ""
+
+
 def registered(commit: str) -> str:
     """The registration commit: on origin/main, holding EXP-0116's frozen entry and every source of the run as it stands on disk."""
     def git(*a: str) -> subprocess.CompletedProcess:
@@ -278,8 +309,11 @@ def registered(commit: str) -> str:
         sys.exit(f"{sha[:9]} is not on origin/main: the registration must be pushed first")
     entry = git("show", f"{sha}:research/registry/experiment_registry.md").stdout.decode("utf-8", "replace")
     section = (entry.split("\n## EXP-0116 — ", 1) + [""])[1].split("\n## ", 1)[0]
-    if "### PRE-REGISTRATION" not in section or FROZEN not in section:
+    if not frozen_in(section):
         sys.exit(f"{sha[:9]} holds no PRE-REGISTRATION section of EXP-0116 that the owner has frozen (AGENTS.md rule 4)")
+    given = given_sha(section)
+    if not given or not hashlib.sha256(Path(__file__).read_bytes()).hexdigest().startswith(given):
+        sys.exit(f"{sha[:9]}'s entry does not give this script's SHA-256: a change after the freeze is written into the entry first")
     for f in sources():
         held = git("show", f"{sha}:{f.relative_to(REPO)}")
         if held.returncode or held.stdout != f.read_bytes():
@@ -341,8 +375,9 @@ def run(a: argparse.Namespace) -> None:
     take_in(d)                                         # replies without a canary are emitted again here
     if only is None and not form(a.stage)["stands"]:
         sys.exit(f"the form check of the {a.stage} stage is not complete or does not stand; no further call is made")
-    todo = [c for c in e23.calls(d) if stage_of(c["id"]) == a.stage and tries_before(c["id"]) < TRIES and not (d / "inbox" / f"{c['id']}.txt").exists()
-            and (only is None or root_of(c["id"]) in only)][: a.n]
+    plan_ids = [json.loads(ln)["id"] for ln in (OUT / f"calls_{a.stage}.jsonl").read_text(encoding="utf-8").splitlines()]
+    todo = [c for c in in_plan_order([c for c in e23.calls(d) if stage_of(c["id"]) == a.stage], plan_ids)
+            if tries_before(c["id"]) < TRIES and not (d / "inbox" / f"{c['id']}.txt").exists() and (only is None or root_of(c["id"]) in only)][: a.n]
     version = subprocess.run([str(e83.e27.e25.CLAUDE), "--version"], capture_output=True, text=True).stdout.strip()
     with open(OUT / "runs.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps({"started": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "stage": a.stage, "check": a.check,
@@ -370,27 +405,41 @@ def run(a: argparse.Namespace) -> None:
     print(f"[run] {done} answered, {errors} errors" + ("; stopped on a usage limit or another model's reply, run again later" if stop.is_set() else ""))
 
 
-def form(stage: str) -> dict:
-    """The form check of a stage: the latest reply to each of its calls, read for its form alone."""
-    d, want = e23.run_dir(RUN), prepared(stage)["form_check"]
-    by_id = {it["id"]: (s, it) for s in STRATA for it in items(s)}
-    lines, seen, good = [], 0, 0
+def form_of(stage: str, want: list[str], latest: dict[str, tuple[str, int]]) -> dict:
+    """The form check on the latest reply to each of its calls (call id -> the reply and how many replies there were), read for
+    its form alone. Write: both lines of the notes. Items: a probability that can be read, and under D, S, E and G the ledger in
+    full; the ledgers under X and GX are read for no criterion, and after turned outcomes may name a number below zero."""
+    by_id = {it["id"]: it for s in STRATA for it in items(s)} if stage == "items" else {}
+    lines, seen, good, full = [], 0, 0, 0
     for cid in want:
-        tries = [path for k in range(TRIES) if (path := d / "inbox" / f"{cid}{'.r1' * k}.txt").exists()]
-        if not tries:
+        if cid not in latest:
             continue
-        reply = tries[-1].read_text(encoding="utf-8")
+        reply, n = latest[cid]
         seen += 1
         if stage == "write":
-            n = m15.read_note(reply)
-            ok, info = n["has_line"] and n["claim"] is not None, f"{n['words']} words, NOTES line {n['has_line']}, TYPES line {n['claim'] is not None}"
+            nt = m15.read_note(reply)
+            ok, info = nt["has_line"] and nt["claim"] is not None, f"{nt['words']} words, NOTES line {nt['has_line']}, TYPES line {nt['claim'] is not None}"
         else:
             base, arm = cid.rsplit(".", 1)
-            row = read(reply, by_id[base][1], arm)
-            ok, info = row["parsed"], row["why"] or ""
+            row = read(reply, by_id[base], arm)
+            ok = row["f_self"] is not None
+            full += arm in FULL_FORM and row["parsed"]
+            info = ("a probability" if ok else "no probability") + ("; the ledger in full" if row["parsed"] else f"; {row['why']}")
         good += ok
-        lines.append(f"{'ok ' if ok else 'NO '} {cid}  {info}" + (f"  (reply {len(tries)})" if len(tries) > 1 else ""))
-    return {"lines": lines, "good": good, "seen": seen, "want": len(want), "stands": seen == len(want) and good >= CHECK_MIN[stage]}
+        lines.append(f"{'ok ' if ok else 'NO '} {cid}  {info}" + (f"  (reply {n})" if n > 1 else ""))
+    stands = seen == len(want) and good >= CHECK_MIN[stage] and (stage == "write" or full >= CHECK_FULL)
+    return {"lines": lines, "good": good, "full": full, "seen": seen, "want": len(want), "stands": stands}
+
+
+def form(stage: str) -> dict:
+    """The form check of a stage, on the replies on file."""
+    d, want = e23.run_dir(RUN), prepared(stage)["form_check"]
+    latest = {}
+    for cid in want:
+        tries = [path for k in range(TRIES) if (path := d / "inbox" / f"{cid}{'.r1' * k}.txt").exists()]
+        if tries:
+            latest[cid] = (tries[-1].read_text(encoding="utf-8"), len(tries))
+    return form_of(stage, want, latest)
 
 
 def formcheck(a: argparse.Namespace) -> None:
@@ -398,7 +447,8 @@ def formcheck(a: argparse.Namespace) -> None:
     env.need_drive()
     f = form(a.stage)
     print("\n".join(f["lines"]))
-    print(f"[formcheck] {a.stage}: {f['good']} of {f['seen']} in form ({f['want']} in the check; stands if at least {CHECK_MIN[a.stage]} are)")
+    print(f"[formcheck] {a.stage}: {f['good']} of {f['seen']} in form ({f['want']} in the check; stands if at least {CHECK_MIN[a.stage]} are"
+          + (f", and if at least {CHECK_FULL} of the 12 under {', '.join(FULL_FORM)} give the ledger in full: {f['full']} do)" if a.stage == "items" else ")"))
 
 
 # ---------------------------------------------------------------- reading
@@ -721,6 +771,8 @@ def plant(scenario: str) -> dict[str, str | None]:
                 g.update(G=learned, GX=tuple(wrong))
             if scenario == "one fixed lesson":
                 g.update(E=(1.8, 0.1), X=(1.8, 0.1), G=(1.8, 0.1), GX=(1.8, 0.1))
+            if scenario == "zelk, unless the outcomes are turned":     # no lesson from the outcomes, but cases that go against zelk read as D
+                g.update(E=(1.8, 0.1), G=(1.8, 0.1), X=None, GX=None)
             if scenario == "nothing learned" or (scenario == "nothing learned when reversed" and s == "reversed"):
                 g.update(E=None, X=None, G=None, GX=None)
             for arm, v in g.items():
@@ -780,6 +832,43 @@ def selftest(a: argparse.Namespace) -> None:
     ps = {"a": 0.001, "b": 0.02, "c": 0.012, "d": 0.3}
     bad, ok_ = {"canary_ok": False}, {"canary_ok": True}
     finance_prompts = [c["prompt"] for c in wp + ip if c["stratum"] == "finance"]
+    ip_ids, wp_ids = [c["id"] for c in ip], [c["id"] for c in wp]
+    listed = sorted(ip, key=lambda c: c["id"])                         # the dispatcher's order
+    retried = [c["id"] for c in in_plan_order([{"id": ip_ids[7] + ".r1"}, {"id": ip_ids[3]}, {"id": ip_ids[7]}], ip_ids)]
+    want_i, want_w = check_ids("items", ip), check_ids("write", wp)
+    first = {c["id"]: c for c in ip if c["id"] in want_i}
+
+    def in_form(cid: str) -> str:
+        c = first[cid]
+        g, named = (o2.FACE, ("NONE", "NONE")) if c["arm"] == "D" else (o2.UNIVERSE[FAMILY[c["stratum"]]], None)
+        text = p14.write_reply(c["item"], g, named)
+        return re.sub(r"^NUMBER ZELK: .*$", "NUMBER ZELK: -1.6", text, flags=re.M) if c["arm"] == "X" else text
+
+    good_i = {cid: (in_form(cid), 1) for cid in want_i}
+
+    def likelier(it: dict) -> bool:
+        """Whether an item's own reports, with no case, are likelier under its universe than with the two types' numbers exchanged."""
+        w, g = it["world"], o2.UNIVERSE[it["world"]["family"]]
+
+        def lik(nums: tuple) -> float:
+            ll = [math.log(1 - w["prior"]), math.log(w["prior"])]
+            for c, a_, b_, s_ in zip(w["kinds"], w["a"], w["b"], w["new"]):
+                p1, p0 = o2.real(w["prior"], a_, b_, nums[c])
+                ll[1] += math.log(p1 if s_ else 1 - p1)
+                ll[0] += math.log(p0 if s_ else 1 - p0)
+            return float(np.logaddexp(*ll))
+        return lik(g) > lik(g[::-1])
+
+    own_reports = {s: sum(likelier(it) for it in its[s]) for s in STRATA}
+    broken = lambda arm, pattern: {cid: (re.sub(pattern, "", r, flags=re.M) if first[cid]["arm"] == arm and first[cid]["stratum"] != "reversed" else r, n)  # noqa: E731
+                                   for cid, (r, n) in good_i.items()}
+    note = "NOTES: When the two types disagreed, the zelk source was right.\nTYPES: ZELK"
+    forms = {"in form, X naming a number below zero": form_of("items", want_i, good_i),
+             "two ledgers under E without their numbers": form_of("items", want_i, broken("E", r"^NUMBER .*\n")),
+             "two replies under S without a probability": form_of("items", want_i, broken("S", r"^PROBABILITY: .*$")),
+             "a reply missing": form_of("items", want_i, dict(list(good_i.items())[1:])),
+             "notes in form": form_of("write", want_w, {cid: (note, 1) for cid in want_w}),
+             "one note without its TYPES line": form_of("write", want_w, {cid: (note if k else note.split("\n")[0], 1) for k, cid in enumerate(want_w)})}
     checks = {
         "the registered draws are not the self-test's": not ({v for g in DRAWS.values() for v in g.values()} & {v for g in TEST_DRAWS.values() for v in g.values()}),
         "54 items a stratum, 324 and 972 calls, ids unique": all(len(its[s]) == 54 for s in STRATA) and (len(wp), len(ip)) == (324, 972)
@@ -792,6 +881,20 @@ def selftest(a: argparse.Namespace) -> None:
         and reply_of({"q" + ".r1" * k: bad for k in range(TRIES)}, "q") == (True, None) and reply_of({"q": bad}, "q") == (False, None),
         "a call is made four times at most": [tries_before(cid) for cid in ("q", "q.r1", "q.r1.r1", "q.r1.r1.r1")] == [0, 1, 2, 3] and root_of("w.seeds.p00.true.r1.r1") == "w.seeds.p00.true",
         "12 and 18 calls in the form checks": (len(check_ids("write", wp)), len(check_ids("items", ip))) == (12, 18),
+        "the run takes the calls in the order of the plan, a retry in its call's place (by id the strata would run one after another)":
+            [c["id"] for c in in_plan_order(listed, ip_ids)] == ip_ids and [c["id"] for c in in_plan_order(sorted(wp, key=lambda c: c["id"]), wp_ids)] == wp_ids
+            and retried == [ip_ids[3], ip_ids[7], ip_ids[7] + ".r1"] and len({c["stratum"] for c in listed[:324]}) == 1
+            and [c["stratum"] for c in wp[:6:2]] == list(STRATA),
+        "the form checks stand on form alone: a number below zero under X passes, a ledger without its numbers under E does not":
+            [f["stands"] for f in forms.values()] == [True, False, False, False, True, False]
+            and [(f["good"], f["full"]) for f in list(forms.values())[:3]] == [(18, 12), (18, 10), (16, 10)],
+        "an item's own reports, without its cases, point to its informative type in fewer items than H3.7 asks": all(v < ACCOUNTS_MIN for v in own_reports.values()),
+        "the lock reads the first status line of the pre-registration, and the SHA-256 the entry gives":
+            not frozen_in("### PRE-REGISTRATION\n- **Status:** draft for the owner; not frozen.\n- A sentence that quotes " + FROZEN + ".\n")
+            and frozen_in("### PRE-REGISTRATION\n- **Status:** frozen by the owner, 2026-12-12.\n- **Claim under test:** the same.\n")
+            and not frozen_in(FROZEN + ", with no PRE-REGISTRATION block")
+            and given_sha(f"- Script `{Path(__file__).name}`, SHA-256 0123456789abcdef….") == "0123456789abcdef"
+            and given_sha("- Script `another.py`, SHA-256 0123456789abcdef….") == "" and given_sha(f"- Script `{Path(__file__).name}`, SHA-256 SCRIPT_SHA….") == "",
         "finance is told in the finance stories, the others in the development ones": stories["finance"] == set(ren.HELD_OUT_DOMAINS)
         and not (stories["seeds"] | stories["reversed"]) & set(ren.HELD_OUT_DOMAINS) and stories["seeds"] == set(ren.DEV_DOMAINS),
         "the reference is each stratum's own universe": refs == 162,
@@ -841,6 +944,7 @@ def selftest(a: argparse.Namespace) -> None:
             "nothing lost": dict.fromkeys(["H3.5", "H3.6", "H3.7"], (True,) * 3) | {"H3.8": False},
             "nothing learned when reversed": dict.fromkeys(["H3.5", "H3.6", "H3.7"], (True, True, False)) | {"H3.8": None},
             "one fixed lesson": dict.fromkeys(["H3.5", "H3.6"], (False,) * 3) | {"H3.7": (True, True, False), "H3.8": False},
+            "zelk, unless the outcomes are turned": dict.fromkeys(["H3.5", "H3.6", "H3.7"], (True, True, False)) | {"H3.8": False},
             "nothing learned": dict.fromkeys(["H3.5", "H3.6", "H3.7"], (False,) * 3) | {"H3.8": False}}
     planted = {}
     for scenario, verdicts in want.items():
@@ -854,6 +958,8 @@ def selftest(a: argparse.Namespace) -> None:
         checks[f"planted replies, {scenario}: the verdicts come out as built"] = all(v is None or got[h] == v for h, v in verdicts.items())
     checks["an unreadable answer scores 0.5 and is counted"] = planted["learns"]["unreadable under G"] == [1, 0, 0]
     out = {"version": VERSION, "registered_draws": DRAWS, "calls": {"write": len(wp), "items": len(ip)}, "sources": len(gate),
+           "form_checks_tried": {k: {"stands": f["stands"], "good": f["good"], "full": f["full"]} for k, f in forms.items()},
+           "items_whose_own_reports_are_likelier_under_their_universe_than_with_the_types_exchanged": own_reports,
            "prompt_characters_mean": {arm: int(np.mean([len(c["prompt"]) for c in ip if c["arm"] == arm])) for arm in ASKED} | {"write": int(np.mean([len(c["prompt"]) for c in wp]))},
            "code_share_of_the_face_loss_removed": removed, "planted": planted, "checks": checks}
     passed = all(checks.values())
