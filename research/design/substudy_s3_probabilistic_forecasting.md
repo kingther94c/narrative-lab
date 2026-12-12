@@ -1,9 +1,10 @@
 # Sub-study S3: the LLM as a probabilistic information processor
 
-**Status: DRAFT v1.9, 2026-12-11. The plan as a whole is not frozen; its confirmatory Experiment 03
+**Status: DRAFT v1.10, 2026-12-12. The plan as a whole is not frozen; its confirmatory Experiment 03
 (EXP-0110) was frozen, run and scored on 2026-12-08: all eight verdicts are supported (§8). A second
 confirmatory test, where only outcomes teach, was frozen by the owner, run and scored on 2026-12-11
-(EXP-0116): all ten verdicts are supported.**
+(EXP-0116): all ten verdicts are supported. On 2026-12-12 ForecastBench's files were pulled (EXP-0117) and a
+probe of learning from a track record on real releases was drafted (EXP-0118, not approved for calls).**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
@@ -1077,6 +1078,26 @@ cost of a passage that has twice seemed to hurt, which is no reason to make it a
 test. What EXP-0115 shows strongly is that the model learns from outcomes as far as they carry and says
 in its ledger what it learned; a confirmatory test of that is proposed to the owner (§16, decision 14).
 
+### Real releases: learning from a track record (drafted 2026-12-12, EXP-0118)
+
+Asked what to do first after EXP-0116, the recommendation was to see whether learning from outcomes holds on
+real questions; the owner agreed on 2026-12-12 ("好的，都做吧"), with ForecastBench's pull beside it. On real
+releases the weak part of the forecast is its level (EXP-0088): A1's probabilities are too low and too near one
+half, though every prompt gives the base rates of thousands of past episodes. What the model has never seen is
+how its own forecasts turned out.
+
+- **The probe.** EXP-0088's 172 releases, split into halves of 86. Each release is asked with the other half's
+  track record before it: A1's four probabilities on those releases and what happened (T), and the same with
+  every outcome turned (TX); D is EXP-0088's account on file. 344 calls, about 6.7 million tokens.
+- **What it reads.** Whether the model moves its answers the way its record says (measured against code that
+  recalibrates D from the same record), and whether turned outcomes move it the other way. Whether the record
+  makes the forecasts better is reported and cannot be shown here: a learner that recalibrates exactly as code
+  does gains 0.010 Brier [-0.021, +0.001] on these releases. The ledgers' base rates show whether the account
+  carries what was learned.
+- **Where it leads.** If the model learns from its record, a T arm sealed on EXP-0089's releases of October and
+  November 2026, with all 172 of these as its record, before 2027-01-10 (decision 15). That is a real test: an
+  earlier season's record, outcomes that do not yet exist.
+
 ### Experiment 03, second confirmatory test: where only outcomes teach (drafted, frozen, run and scored 2026-12-11)
 
 Decision 14 proposed it; on 2026-12-11 the owner asked to see its pre-registration first ("好的"), and,
@@ -1824,8 +1845,9 @@ The brief's deliverables against these steps:
 5. **Prospective track**: seal v0 on S2's prospective episodes before 2027-01-10. **The seal is
    approved (owner, 2026-12-03); EXP-0088 tried its form on the clean quarter and EXP-0089's
    404 forecasts are sealed: their manifest of hashes and the registry entry that holds their
-   predictions were committed and pushed on 2026-12-07 on the owner's word. The ForecastBench
-   pull below is still open.** On the
+   predictions were committed and pushed on 2026-12-07 on the owner's word. ForecastBench's files
+   were pulled on 2026-12-12 on the owner's word ("好的，都做吧"; EXP-0117); the packet, which needs the
+   series' history and so a further pull, is still open.** On the
    subscription, two further samples per release instead of three, and the complement question
    on 60 releases: about 400 calls and 6 million tokens. And, for v1, pull ForecastBench's
    fortnightly question sets (CC BY-SA 4.0) and answer them from a packet built by code, without
@@ -1888,6 +1910,12 @@ The brief's deliverables against these steps:
     million tokens, which buys a test that holds up if the effects shrink by a sixth. **Frozen by the
     owner on 2026-12-11** ("好的"), after a fresh agent's review, with 54 items a stratum. **Run and
     scored the same day: all ten verdicts are supported** (§8).
+15. **A track record on real releases** (§8, "Real releases: learning from a track record"; EXP-0118).
+    Drafted 2026-12-12 at the owner's word ("好的，都做吧"): 344 calls, about 6.7 million tokens, on S2's clean
+    quarter, with D on file. Recommended: it is the first test of learning from outcomes on real questions,
+    and the only way to a sealed arm on the next quarter before 2027-01-10. Its calls need the owner's
+    approval, recorded in the entry. If it reads well, a T arm sealed on EXP-0089's releases would be the
+    next decision.
 
 ## 17. What would change this plan
 

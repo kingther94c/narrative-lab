@@ -2700,6 +2700,75 @@ can be regenerated.
     0.3; reflect 1.2 to 1.45 and 0.3; swap 0.0 and 0.6. The model's own forecasts of the past cases are of
     EXP-0114's kind (0.818 off, the face reader 0.835). Score in `s3/exp0115/score.json`, one line a reply in
     `replies.jsonl`, the forecasts and the notes in `forecasts.json` and `notes.json`.
+- **EXP-0117** — S3 prospective track: ForecastBench's files pulled (design §10, "The second source", and §16,
+  decision 5). No model call. Owner, 2026-12-12: "好的，都做吧", in answer to whether to draft EXP-0118 and pull
+  ForecastBench at the same time (AGENTS.md rule 17).
+  - **Pulled on 2026-12-12, 22:39 +0800, by a fresh agent, to the drive's `external/forecastbench/`:** `raw/`, a
+    shallow clone of `github.com/forecastingresearch/forecastbench-datasets` at `f412aa79d1bc9dff…` (the nightly
+    update of 2026-12-09): 43 LLM question sets, 2024-07-21 to 2026-12-06, two human ones, 42 resolution sets,
+    the human forecast sets of 2024-07-21 (the public one fetched from its Git LFS object into `lfs/`, its sha256
+    matching the pointer), leaderboards, licence and README. `direct/`, forecastbench.org's two tarballs of every
+    entrant's forecast sets, unextracted, with their headers (1.29 GB and 92 MB; 3,287 files over 42 rounds, labs'
+    submissions among them). 110 files, 1.58 GB, each with its size and sha256 in `manifest.json`. Licence CC BY-SA
+    4.0. No script that came with the data was run; nothing went into git.
+  - **What it holds.** Since 2025-10-26 a round is 500 questions, 250 from series (ACLED, FRED, yfinance, and
+    since 2026-10-11 flight delays through SerpApi; DBnomics and Wikipedia dropped) with horizons of 7, 30, 90,
+    180 and 365 days, and 250 from markets (Metaculus, Polymarket, Kalshi), which resolve when the market does.
+    A series question carries its freeze value and date and a link or series id, not the series' history. The
+    rounds of 2025-10-26 to 2025-11-23 are fully resolved on their series questions (about 240 of 250 each);
+    about half their market questions are. Resolution sets are rewritten every night, so a commit is the only
+    fixed snapshot. The round now open is 2026-12-06; the next is due 2026-12-20.
+  - **For the owner, not done:** a packet that shows a series' history needs a further pull of those series
+    (FRED, ACLED, yfinance, SerpApi), and ACLED has terms of its own beyond CC BY-SA; resolutions for recent
+    rounds arrive only through later pulls, each to be dated with a manifest of its own; the entrants' forecast
+    sets carry their models' reasoning and are kept out of any prompt.
+- **EXP-0118** — S3 prospective track, development probe: does the model learn from its own track record on real
+  releases? (design §8, "Real releases: learning from a track record"). Owner, 2026-12-12: "好的，都做吧", in
+  answer to whether to draft this probe without a model call and show it first.
+  - **Status:** draft, not approved for calls. The script refuses to prepare a call until this line records the
+    owner's approval in a commit on origin/main that gives the script's SHA-256 and holds every source as on disk.
+  - **Why.** EXP-0116 showed in generated worlds that the model learns from how past cases ended. On real
+    releases EXP-0088 found A1's probabilities too low and too near one half (slopes of the outcome's log-odds
+    on A1's of 1.4 to 1.8, positive levels) and its stated base rate below the share of yes on every question,
+    though every prompt already gives the base rates of thousands of past episodes. What it has never seen is
+    how its own forecasts turned out.
+  - **Items and track records.** EXP-0047's 172 releases of July and August 2026 (EXP-0088's), split once into
+    halves of 86 (draw 20261801). A release's track record is the other half, in a fixed order (draws 20261802 and
+    20261803): for each of those 86 releases, A1's four probabilities from EXP-0047's run (same model and
+    definition, effort medium) and what happened, yes, no, or not scored. No company is named; no release sees
+    its own outcome.
+  - **Arms, 344 calls.** **D**, no track record: EXP-0088's `la` replies on file (2026-12-03 and 06), not asked
+    again. **T**, the track record before D's prompt, which is otherwise unchanged. **TX**, the same with every
+    scored outcome turned. One sample, `--effort medium`, EXP-0088's call; a release's T and TX run side by side.
+    About 19,500 tokens a call (a track record adds about 2,300), about 6.7 million tokens, about $60 at list
+    price: one or two windows of the allowance.
+  - **Code on the same track record** (no call): D recalibrated by a logistic map fitted per question on the 86
+    pairs of A1's probability and outcome; the level alone; the share of yes.
+  - **Readings, fixed here.** (1) *It moves its answers the way its record says:* T's move from D in log-odds,
+    signed by the way code's recalibration moves D and averaged over a release's questions (EXP-0115's measure),
+    has a 95% bootstrap interval over releases above zero. (2) *It follows the outcomes:* TX less T in Brier,
+    averaged over a release's questions, has an interval above zero. Reported without a reading: T less D and T
+    less code in Brier, pooled and by question; each arm's calibration (level and slope of the outcome's
+    log-odds on its own); the size of T's move as a share of code's; under each arm the ledgers' mean base rate
+    beside the share of yes in the track record, and how many compute to within 5 points of the answer.
+  - **What it cannot show.** Whether the record makes the forecasts better: a learner that recalibrates exactly
+    as code does gains 0.010 Brier [-0.021, +0.001] on these releases (self-test), so a gain of the size there is
+    to have cannot be told from none. The track record comes from the same reporting season as the test release
+    and carries that season's common state; code given it carries the same. One quarter, outcomes known to the
+    experimenter. Development evidence for the next step: a T arm sealed on EXP-0089's releases of October and
+    November 2026, with all 172 of these releases as its record (an honest earlier season), before 2027-01-10,
+    which would need the owner's word.
+  - **Form check.** The first 12 calls (six releases, both arms) are read for form only; the run goes on if at
+    least 10 hold a well-formed revenue ledger. Replies of another model are set aside and asked again; a reply
+    without its canary is asked again, up to four tries.
+  - **Checked without a model, 2026-12-12** (`selftest`, 15 checks, all pass): the halves and track records;
+    no release sees its own outcome; the probabilities shown are A1's; turned outcomes are the true ones turned
+    and nothing else; T and TX differ only in what happened; every prompt is a track record and then EXP-0088's
+    `la` prompt byte for byte; the recalibration recovers a known map. On replies written by code: a learner
+    that recalibrates from its record meets both readings (its move 0.82 in log-odds, code's 0.81); one that
+    raises every answer whatever the outcomes fails the second; one that ignores the record meets neither.
+  - **Contamination label:** clean stage (releases after the knowledge cutoff, EXP-0036).
+  - Script `exp0118_s3p_track_record.py`, SHA-256 395de30bdf3868bc….
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second

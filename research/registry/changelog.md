@@ -2,6 +2,23 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-12 — S3: ForecastBench's files pulled (EXP-0117); a probe of learning from a track record on real releases drafted (EXP-0118, not approved for calls)
+
+- **What:** (1) ForecastBench's question sets, resolution sets and entrants' forecast sets pulled to the drive's
+  `external/forecastbench/` (EXP-0117; repo commit `f412aa79…`, 110 files, 1.58 GB, CC BY-SA 4.0; no model
+  call, nothing in git). (2) EXP-0118 drafted with its script and self-test: on S2's 172 clean releases, each
+  asked with the other half's track record (A1's probabilities and the outcomes, or the outcomes turned) before
+  EXP-0088's account prompt; 344 calls, about 6.7 million tokens; readings on direction (does it move the way
+  its record says, and the other way when the outcomes are turned).
+- **Why:** the owner's "好的，都做吧" of 2026-12-12, in answer to whether to draft this probe and pull
+  ForecastBench at the same time, after the recommendation to see whether learning from outcomes (EXP-0116)
+  holds on real questions.
+- **Evidence:** `external/forecastbench/manifest.json`; `exp0118_s3p_track_record.py selftest` (15 checks
+  pass; a learner that recalibrates as code does gains 0.010 Brier [-0.021, +0.001], so the readings are on
+  direction and the gain is reported only).
+- **Assets affected:** experiment registry (EXP-0117, EXP-0118); `research/experiments/README.md`; S3 plan
+  v1.10 (status, §8, §16 decisions 5 and 15) and its Chinese copy; roadmap (S3 row).
+
 ## 2026-12-11 — S3: where only outcomes teach, the model learns from them, its note carries them, and its ledgers name them (EXP-0116, all ten verdicts supported)
 
 - **What:** EXP-0116 run (1,296 calls, 20:56 to 22:48 local time, no departure from the registration)
