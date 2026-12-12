@@ -141,6 +141,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-12 — S2: review of the blinding designs (draft for the owner)
+
+- **What:** `research/design/s2_design_review_2026-12-12.md`, asked for by the owner; no model call. The old and clean samples differ in company size (median rank 54 against
+  247) and base rates, so "old minus clean" carries an offset. In EXP-0135 the blinded text adds 0.06 to 0.10 more on old episodes than on clean ones on all four labels,
+  which puts "no leak on the three earnings-side labels" in doubt. Several designs were dropped by recognition and never given a PM arm.
+- **Proposed, not decided:** a matched, larger yardstick first; then a structured ladder from the brief. S2's pause stands.
+- **Assets affected:** the review draft.
+
 ## 2026-12-10 — S2: the December company-facts snapshot taken (EXP-0049)
 
 - **What:** SEC's bulk company facts of 2026-12-10, approved on 2026-11-20 for early December; no model. 145 more quarters ending from July 2026 than the November
