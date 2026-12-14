@@ -2,6 +2,19 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-14 — S3: on real releases the model does not learn from its own track record (EXP-0118)
+
+- **What:** EXP-0118 run (344 calls, no departure from registration `63c4435`) and scored once. Reading (1) not
+  met: given the other half's 86 forecasts and outcomes, the model moves its answers -0.024 [-0.050, +0.001] in
+  log-odds along code's recalibration (code 0.83), no more than a second run would. Reading (2) met: with the
+  outcomes turned its answers fall and score worse (TX less T +0.008 Brier [+0.003, +0.013]). Its ledgers' base
+  rates do not change under the true record.
+- **Why:** the owner's approval of 2026-12-14 ("好的").
+- **Evidence:** `s3/exp0118/score.json`.
+- **Assets affected:** experiment registry (EXP-0118's result); S3 plan v1.10 (status, §8, §16 decision 15) and its
+  Chinese copy; roadmap (S3 row); `research/experiments/README.md`. The sealed T arm on EXP-0089's releases is
+  not proposed.
+
 ## 2026-12-14 — S3: EXP-0118's calls approved by the owner
 
 - **What:** EXP-0118's status set to the owner's approval; the entry, script and sources committed and pushed

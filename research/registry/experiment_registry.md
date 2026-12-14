@@ -2771,6 +2771,34 @@ can be regenerated.
     raises every answer whatever the outcomes fails the second; one that ignores the record meets neither.
   - **Contamination label:** clean stage (releases after the knowledge cutoff, EXP-0036).
   - Script `exp0118_s3p_track_record.py`, SHA-256 395de30bdf3868bc….
+  - **Result, 2026-12-14: reading (1) is not met; reading (2) is.** Registration `63c4435` (pushed before the first
+    call). Run 08:07 to 08:42 local time: form check 12 of 12; 344 calls, every one answered on its first reply,
+    all served by Opus 5.5, no canary failure, CLI 2.1.330; 7,163,098 tokens, $63.47 at list price. Scored once.
+    No departure from the plan above. Outputs: `s3/exp0118/score.json`.
+    - *(1) It does not move the way its record says.* T's move from D along code's direction is -0.024 [-0.050,
+      +0.001] in log-odds, -3% of code's own move (0.83). T moves its answers 0.035 to 0.039 from D's on average,
+      about what A1's two runs differ by (0.030 to 0.037, EXP-0088): T is D asked again. Its probabilities keep D's
+      level (revenue 0.41 against a record whose share of yes is 0.50 to 0.51) and its calibration (slopes of the
+      outcome on its log-odds 1.34 to 2.14 under T, 1.38 to 1.84 under D).
+    - *(2) It follows the outcomes when they are turned.* TX less T +0.0078 Brier [+0.0027, +0.0127]. Under TX the
+      answers move further (0.044 to 0.059) and downward: mean probability on net income 0.568 against 0.606 under
+      D and T, on operating margin 0.534 against 0.561 and 0.563; its move along code's direction is -0.167
+      [-0.201, -0.132]. A record that says yes came rarely lowers its answers; a record that says yes came more
+      often than it said does not raise them.
+    - *Brier, reported without a reading.* T less D -0.002 [-0.007, +0.003]; TX less D +0.006 [-0.000, +0.011];
+      code's recalibration of D from the same record less D -0.008 [-0.019, +0.003] (by question 0.162, 0.131,
+      0.129, 0.139 against D's 0.174, 0.137, 0.138, 0.147); T less code +0.007 [-0.006, +0.018]; the share of yes
+      alone is far worse than any arm (T less it -0.080 [-0.099, -0.062]).
+    - *The account.* Under T the ledgers' base rates are D's (0.443, 0.500, 0.526, 0.556 against 0.445, 0.503,
+      0.520, 0.557), below the record's share of yes on every question. Under TX they drop a little (0.439, 0.490,
+      0.508, 0.545). The answers are within 5 points of what their ledgers compute in 66%, 65%, 76% and 67% under T
+      (D: 65%, 53%, 70%, 66%).
+    - *Reading.* On real releases its own record of 86 forecasts teaches the model nothing that it uses, where
+      code takes a lesson from it (raise the answers and stretch them) and in generated worlds the model took
+      the lesson of 20 solved cases (EXP-0116). It is not that the record goes unread: turned, it pulls the
+      answers down. What this probe cannot tell apart: whether the model cannot draw a calibration from 86 lines
+      of its own numbers, or draws it and does not let it outweigh what it believes about companies. A T arm
+      sealed on EXP-0089's releases is not proposed on this result.
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second

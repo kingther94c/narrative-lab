@@ -1,10 +1,12 @@
 # Sub-study S3: the LLM as a probabilistic information processor
 
-**Status: DRAFT v1.10, 2026-12-12. The plan as a whole is not frozen; its confirmatory Experiment 03
+**Status: DRAFT v1.10, 2026-12-14. The plan as a whole is not frozen; its confirmatory Experiment 03
 (EXP-0110) was frozen, run and scored on 2026-12-08: all eight verdicts are supported (§8). A second
 confirmatory test, where only outcomes teach, was frozen by the owner, run and scored on 2026-12-11
 (EXP-0116): all ten verdicts are supported. On 2026-12-12 ForecastBench's files were pulled (EXP-0117) and a
-probe of learning from a track record on real releases was drafted (EXP-0118); the owner approved its calls on 2026-12-14 ("好的").**
+probe of learning from a track record on real releases was drafted (EXP-0118); the owner approved its calls on 2026-12-14 ("好的"),
+and it was run the same day: given its own record on 86 real releases, the model does not move its answers the way the
+record says, though turned outcomes pull them down.**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
@@ -1078,7 +1080,7 @@ cost of a passage that has twice seemed to hurt, which is no reason to make it a
 test. What EXP-0115 shows strongly is that the model learns from outcomes as far as they carry and says
 in its ledger what it learned; a confirmatory test of that is proposed to the owner (§16, decision 14).
 
-### Real releases: learning from a track record (drafted 2026-12-12, EXP-0118)
+### Real releases: learning from a track record (drafted 2026-12-12, run 2026-12-14, EXP-0118)
 
 Asked what to do first after EXP-0116, the recommendation was to see whether learning from outcomes holds on
 real questions; the owner agreed on 2026-12-12 ("好的，都做吧"), with ForecastBench's pull beside it. On real
@@ -1097,6 +1099,21 @@ how its own forecasts turned out.
 - **Where it leads.** If the model learns from its record, a T arm sealed on EXP-0089's releases of October and
   November 2026, with all 172 of these as its record, before 2027-01-10 (decision 15). That is a real test: an
   earlier season's record, outcomes that do not yet exist.
+
+**Result, 2026-12-14** (344 calls, every one answered, 7.2 million tokens, $63; no departure from the plan).
+**The model does not learn from its own track record here.** Given the other half's 86 forecasts and outcomes, it
+moves its answers -0.024 [-0.050, +0.001] in log-odds along the way code's recalibration moves them (code: 0.83),
+and by no more than a second run of the same call would (0.035 to 0.039 against 0.030 to 0.037). Its level stays
+too low (revenue 0.41 against a record whose share of yes is 0.50) and its ledgers' base rates do not change. The
+record is read: with every outcome turned the answers fall (net income 0.57 against 0.61) and score worse (TX less
+T +0.008 Brier [+0.003, +0.013]). It takes "yes came less often" from a record and not "yes came more often than you
+said". Code given the same record gains 0.008 Brier [-0.019, +0.003], within what 172 releases can show.
+
+What this changes. EXP-0116's learning from outcomes does not carry, in this form, to the model's own record on
+real questions; the place for a record here is code's recalibration, which EXP-0089 already seals as a map. The
+sealed T arm is not proposed. Open: whether the model cannot draw a calibration from 86 lines of its own numbers,
+or draws it and will not let it outweigh what it believes about companies; a record summarised by code (its mean
+forecast beside the share of yes, by band) would tell them apart, at 172 calls (decision 15).
 
 ### Experiment 03, second confirmatory test: where only outcomes teach (drafted, frozen, run and scored 2026-12-11)
 
@@ -1914,8 +1931,9 @@ The brief's deliverables against these steps:
     Drafted 2026-12-12 at the owner's word ("好的，都做吧"): 344 calls, about 6.7 million tokens, on S2's clean
     quarter, with D on file. Recommended: it is the first test of learning from outcomes on real questions,
     and the only way to a sealed arm on the next quarter before 2027-01-10. Its calls need the owner's
-    approval, recorded in the entry: **given 2026-12-14 ("好的").** If it reads well, a T arm sealed on EXP-0089's releases would be the
-    next decision.
+    approval, recorded in the entry: **given 2026-12-14 ("好的").** **Run the same day: the model does not move
+    its answers the way its record says** (§8), so the sealed T arm is not proposed. Proposed instead, as a
+    probe: the record summarised by code, to tell "cannot read a calibration from it" from "will not use it".
 
 ## 17. What would change this plan
 
