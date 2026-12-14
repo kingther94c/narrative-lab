@@ -76,3 +76,36 @@ Outside the owner's scope, noted only: companies the model does not remember (sm
 
 A before anything else, because §1.2 means the present map of "which labels leak" may be wrong. Then B. D is the only route that enlarges the clean sample and is the
 owner's call. S2's pause (2026-12-10) stands until the owner decides.
+
+## 4. Option D looked into (2026-12-14)
+
+The owner, 2026-12-14: "先做A，D也去查一下". Model facts are from the model pages on platform.claude.com, read 2026-12-14; availability was checked with one
+"reply ok" call per model through EXP-0027's flags, no study item. **[fact]**
+
+| Model | ID | Reliable knowledge / training data cutoff | Retirement | Answers on the subscription |
+|---|---|---|---|---|
+| Opus 4.5 | `claude-opus-4-5-20251101` | May 2025 / Aug 2025 | deprecated, retires 2027-01-22 | not tried |
+| Opus 4.6 | `claude-opus-4-6` | May 2025 / Aug 2025 | not before 2027-02-05 | yes |
+| Sonnet 4.6 | `claude-sonnet-4-6` | Aug 2025 / Jan 2026 | not before 2027-02-17 | yes |
+| Opus 4.7 | `claude-opus-4-7` | Jan 2026 / Jan 2026 | not before 2027-04-16 | not tried |
+| Opus 4.8 | `claude-opus-4-8` | Jan 2026 / Jan 2026 | not before 2027-05-28 | yes |
+| Opus 5 | `claude-opus-5` | May 2026 / May 2026 | not before 2027-07-24 | not tried |
+| Opus 5.5 (the PM) | `claude-opus-5-5` | Jun 2026 / Jun 2026 | not before 2027-09-22 | yes |
+
+Labelled episodes of the 500 largest companies by filing window, release on the drive / not yet pulled **[fact]**:
+
+| Filed | On the drive | Not pulled | Clean for |
+|---|---|---|---|
+| Sep to Dec 2025 | 30 | 322 | Opus 4.6 |
+| Jan to Feb 2026 | 0 | 335 | Opus 4.6; Opus 4.8 from February |
+| Mar to Jun 2026 | 341 | 58 | Opus 4.6, Opus 4.8 |
+| after Jun 2026 | 260 | 10 | every model above |
+
+- **Opus 4.8** is the practical learner: the strongest of the older models, served until at least May 2027, and about 600 clean large-cap episodes already on the drive
+  besides Opus 5.5's own quarter (two more quarters). **[judgement]**
+- **Opus 4.6** has four clean quarters (about 1,370 episodes, 631 on the drive; the rest needs a pull of releases filed September 2025 to February 2026, which needs the
+  owner's word), but it is a weaker model and may be retired from February 2027. **[judgement]**
+- Before use, a closed-book probe as EXP-0024 on the chosen model must show that it does not know those quarters' outcomes: a training cutoff is a vendor statement, and
+  for Opus 4.6 the training data runs three months past its reliable knowledge. **[open]**
+- What the older model learns (a playbook, a prompt, which inputs help) is confirmed on Opus 5.5's clean quarters; a lesson that helps a weaker model may not help a
+  stronger one. Using a second model as learner is the owner's decision. **[open]**

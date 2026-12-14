@@ -3537,7 +3537,29 @@ can be regenerated.
   Each label alone, real against no playbook: gross margin -0.005 (-0.013 to 0.004), operating margin -0.001 (-0.011 to 0.008), net income +0.003 (-0.007 to 0.013), revenue
   -0.000 (-0.008 to 0.007). The PM does use the playbook: lessons drawn from shuffled outcomes cost 0.04 on every label. Lessons drawn from the true outcomes of 40 old releases
   add nothing measurable, and a gain above 0.007 is excluded. The playbook mostly states, as ranges of probability, regularities the model already applies without it.
-- **EXP-0138 to EXP-0139** — held for sub-study S2 (2026-12-09; EXP-0120 to 0137 are used up; EXP-0090 to 0099 stay with S1).
+- **EXP-0138** — S2, the leak measured on old and clean episodes of the same companies (2026-12-14, before any call; the owner, the same day: "先做A",
+  option A of the review `research/design/s2_design_review_2026-12-12.md`). Every earlier leak compared old episodes of the 250 largest companies (median rank 54) with clean
+  ones of the 500 largest (median 247), and EXP-0135's brief shows an old-minus-clean offset on the three earnings-side labels (review §1.1, §1.2). Does the leak per label
+  hold when the companies are the same?
+  *Episodes:* the 111 companies of EXP-0036's 197 clean episodes that have an old release on the drive (EXP-0021's pull or the earlier releases), with their 114 clean
+  episodes; old episodes filtered as EXP-0036 filtered the clean ones (labelled, outcome filed before 2026-06-30, at most 80,000 characters, earnings words; no dead band,
+  no balancing), up to two per company drawn by seed: 169, filed 2019 to 2025 (20 of them already in EXP-0036). Median rank 172. Revenue accelerates in 41% of old and
+  54% of clean episodes.
+  *Calls (Claude Opus 5.5, EXP-0027's transport):* run `exp0138a`: EXP-0036's reader on the 149 old episodes without one; a name-only call for all 283 episodes (company,
+  ticker and quarter, EXP-0036's four questions, the agent that may use what it knows), the dose of memory. Run `exp0138b`: EXP-0036's A1 prompt (open text with code
+  facts) and B prompt (the brief), two samples each; the 114 clean episodes and the 20 old ones of EXP-0036 get EXP-0036's prompts word for word, the others are built by
+  EXP-0036's code, and `build` stops unless 12 rebuilt EXP-0036 prompts equal the stored ones. Calls go in company blocks in a seeded company order, so a company's old and
+  clean calls are close in time. About 1,560 calls.
+  *Measures, per label:* readout = mean over the two samples of the probability on the realised direction (NA left out). Leak = mean over companies of (mean old readout
+  minus mean clean readout), companies resampled, 10,000 draws, 90% intervals. Reported for the open text, the brief, the name-only call and the open text minus the brief.
+  Dose: the slope of each arm's readout on the name-only readout, old minus clean, companies resampled.
+  *Verdict per label and arm:* "leaks" if the leak's lower end is above 0; "no leak found" if the interval holds 0 and its upper end is at most 0.06; otherwise
+  "undecided". The base rates differ between the groups even within companies, so a level bias of the PM moves every arm alike: the open text minus the brief and the dose
+  are read beside the verdict, not instead of it.
+  *What follows:* if the open text "leaks" on the earnings-side labels, the stage summary's §2.3 and EXP-0137's premise are corrected, and no line of these companies'
+  history is safe to show as text. If "no leak found" there, §2.3 stands on a matched sample. On revenue the size of the leak is re-estimated. A dose that rises on old
+  episodes only gives a per-episode measure of memory for later designs. Script `research/experiments/exp0138_s2_matched_yardstick.py`.
+- **EXP-0139** — held for sub-study S2 (2026-12-14).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

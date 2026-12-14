@@ -168,6 +168,13 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-14 — S2: the matched yardstick registered (EXP-0138); older models checked
+
+- **Owner, 2026-12-14:** "先做A，D也去查一下": run option A of the review of 2026-12-12 and look into option D. Then "用opus吧": the session runs on Claude Opus 5.5 again.
+- **What:** EXP-0138, old and clean episodes of the same 111 companies, open text and brief, two samples each, a name-only dose; about 1,560 calls. Option D's
+  findings are added to the review (§4).
+- **Assets affected:** experiment registry (EXP-0138, EXP-0139 held), the review draft, `research/experiments/exp0138_s2_matched_yardstick.py`.
+
 ## 2026-12-12 — S2: review of the blinding designs (draft for the owner)
 
 - **What:** `research/design/s2_design_review_2026-12-12.md`, asked for by the owner; no model call. The old and clean samples differ in company size (median rank 54 against
