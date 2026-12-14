@@ -4,7 +4,7 @@
 (EXP-0110) was frozen, run and scored on 2026-12-08: all eight verdicts are supported (§8). A second
 confirmatory test, where only outcomes teach, was frozen by the owner, run and scored on 2026-12-11
 (EXP-0116): all ten verdicts are supported. On 2026-12-12 ForecastBench's files were pulled (EXP-0117) and a
-probe of learning from a track record on real releases was drafted (EXP-0118, not approved for calls).**
+probe of learning from a track record on real releases was drafted (EXP-0118); the owner approved its calls on 2026-12-14 ("好的").**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
@@ -1914,7 +1914,7 @@ The brief's deliverables against these steps:
     Drafted 2026-12-12 at the owner's word ("好的，都做吧"): 344 calls, about 6.7 million tokens, on S2's clean
     quarter, with D on file. Recommended: it is the first test of learning from outcomes on real questions,
     and the only way to a sealed arm on the next quarter before 2027-01-10. Its calls need the owner's
-    approval, recorded in the entry. If it reads well, a T arm sealed on EXP-0089's releases would be the
+    approval, recorded in the entry: **given 2026-12-14 ("好的").** If it reads well, a T arm sealed on EXP-0089's releases would be the
     next decision.
 
 ## 17. What would change this plan

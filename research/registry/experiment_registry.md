@@ -2725,8 +2725,10 @@ can be regenerated.
 - **EXP-0118** — S3 prospective track, development probe: does the model learn from its own track record on real
   releases? (design §8, "Real releases: learning from a track record"). Owner, 2026-12-12: "好的，都做吧", in
   answer to whether to draft this probe without a model call and show it first.
-  - **Status:** draft, not approved for calls. The script refuses to prepare a call until this line records the
-    owner's approval in a commit on origin/main that gives the script's SHA-256 and holds every source as on disk.
+  - **Status:** approved by the owner, 2026-12-14: "好的", in answer to whether to record the approval here, commit
+    and push it, and start the 344 calls. Drafted 2026-12-12. The script refuses to prepare a call unless this line
+    records the owner's approval in a commit on origin/main that gives the script's SHA-256 and holds every source
+    as on disk.
   - **Why.** EXP-0116 showed in generated worlds that the model learns from how past cases ended. On real
     releases EXP-0088 found A1's probabilities too low and too near one half (slopes of the outcome's log-odds
     on A1's of 1.4 to 1.8, positive levels) and its stated base rate below the share of yes on every question,

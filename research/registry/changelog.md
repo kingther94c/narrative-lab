@@ -2,6 +2,16 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-14 — S3: EXP-0118's calls approved by the owner
+
+- **What:** EXP-0118's status set to the owner's approval; the entry, script and sources committed and pushed
+  before the first call. 344 calls, the script unchanged since the draft (SHA-256 395de30bdf3868bc…).
+- **Why:** the owner's "好的" of 2026-12-14, in answer to whether to record the approval, commit and push it,
+  and start the 344 calls.
+- **Evidence:** the entry; `exp0118_s3p_track_record.py selftest` (15 checks pass).
+- **Assets affected:** experiment registry (EXP-0118's status); `research/experiments/README.md`; S3 plan v1.10
+  (status, §16 decision 15); roadmap (S3 row).
+
 ## 2026-12-12 — S3: ForecastBench's files pulled (EXP-0117); a probe of learning from a track record on real releases drafted (EXP-0118, not approved for calls)
 
 - **What:** (1) ForecastBench's question sets, resolution sets and entrants' forecast sets pulled to the drive's
