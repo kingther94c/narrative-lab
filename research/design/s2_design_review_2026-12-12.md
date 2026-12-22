@@ -22,6 +22,8 @@ company size or the label's base rate. So "old minus clean" has an unknown offse
 
 ### 1.2 The offset is visible, and it puts "no leak on the other three labels" in doubt **[fact + judgement]**
 
+*Checked by EXP-0138 (2026-12-22), matched companies:* the open text shows no leak found on gross margin and net income and is undecided on operating margin (at most about 0.06); the open text still adds +0.03 to +0.05 over the brief on old episodes on every label, so the two readings below remain open for those labels.
+
 EXP-0135's brief is the arm least open to memory. Its old-minus-clean readout is not 0 on the three earnings-side labels; the full blinded text moves it up by about as much as on revenue:
 
 | Label | Brief, old minus clean | Brief + whole text | Added by the text (90%) |

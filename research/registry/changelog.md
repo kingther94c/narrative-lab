@@ -219,6 +219,14 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-22 — S2: the leak on matched companies (EXP-0138)
+
+- **What:** 111 companies, 169 old against 114 clean episodes, 1,564 calls. Revenue: open text +0.09, brief +0.04, both "leaks". Gross margin and net income: "no leak
+  found" on the open text; operating margin "undecided" (+0.02, upper end 0.065). The model remembers all four lines from the name alone (+0.13 to +0.22). The open text
+  adds +0.03 to +0.05 over the brief on old episodes on every label. The registered single-arm dose mixes predictability with memory and is not read as memory.
+- **Run note:** the 5-hour limit stopped run `exp0138b` on 12-14; the command-line login had expired by 12-22 and the owner renewed it ("好了").
+- **Assets affected:** experiment registry (EXP-0138), S2 stage summary §2.3, review §1.2.
+
 ## 2026-12-14 — S2: the matched yardstick registered (EXP-0138); older models checked
 
 - **Owner, 2026-12-14:** "先做A，D也去查一下": run option A of the review of 2026-12-12 and look into option D. Then "用opus吧": the session runs on Claude Opus 5.5 again.

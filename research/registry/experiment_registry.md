@@ -3643,6 +3643,33 @@ can be regenerated.
   *What follows:* if the open text "leaks" on the earnings-side labels, the stage summary's §2.3 and EXP-0137's premise are corrected, and no line of these companies'
   history is safe to show as text. If "no leak found" there, §2.3 stands on a matched sample. On revenue the size of the leak is re-estimated. A dose that rises on old
   episodes only gives a per-episode measure of memory for later designs. Script `research/experiments/exp0138_s2_matched_yardstick.py`.
+  **Result 2026-12-22** (1,564 calls, all answered, every canary present). Run `exp0138a`, 432 calls, on 2026-12-14. Run `exp0138b`: 850 calls on 2026-12-14, when the
+  5-hour limit stopped it inside company block 83; the other 282 on 2026-12-22, after the command-line login had expired and the owner renewed it. Blocks 84 to 110 ran
+  whole on 12-22, so only block 83's company has calls on two days. Leak per label, companies matched, 90% intervals:
+
+  | Label | Companies | Name only | Open text | Brief | Open text minus brief | Verdict, open text / brief |
+  |---|---|---|---|---|---|---|
+  | Revenue | 111 | +0.218 (0.186 to 0.250) | +0.094 (0.059 to 0.129) | +0.043 (0.008 to 0.079) | +0.051 (0.026 to 0.075) | leaks / leaks |
+  | Gross margin | 60 | +0.169 (0.125 to 0.211) | +0.009 (-0.034 to 0.053) | -0.026 (-0.067 to 0.017) | +0.033 (0.003 to 0.061) | no leak found / no leak found |
+  | Operating margin | 82 | +0.160 (0.120 to 0.200) | +0.022 (-0.023 to 0.065) | -0.021 (-0.062 to 0.020) | +0.044 (0.013 to 0.074) | undecided / no leak found |
+  | Net income | 96 | +0.128 (0.089 to 0.166) | +0.007 (-0.031 to 0.045) | -0.021 (-0.055 to 0.014) | +0.028 (-0.003 to 0.058) | no leak found / no leak found |
+
+  Open-text readout, old / clean: revenue 0.729 / 0.637, gross margin 0.702 / 0.684, operating margin 0.717 / 0.689, net income 0.693 / 0.688. Two samples of one prompt
+  differ by 0.03 to 0.05 on average.
+  - The model remembers all four lines (name only, +0.13 to +0.22). With the release the PM uses part of that memory on revenue (+0.09) and little on the other three
+    (+0.01 to +0.02, upper ends 0.045 to 0.065).
+  - The brief, undecided on revenue before (EXP-0135), leaks +0.04 on matched companies.
+  - The open text minus the brief is positive on all four labels (+0.03 to +0.05), so the pattern of the review's §1.2 holds on matched companies. On the three earnings
+    labels the brief's old-minus-clean is about -0.02: either the text adds a small leak there (at most about 0.06) or the brief loses more on old releases. Not settled.
+  - Dose: as registered, the slope of a single arm's readout on the name-only readout is lower on old episodes than on clean ones (revenue, open text: -0.47, -0.74 to
+    -0.21). This cannot be read as memory: on clean episodes the name-only readout measures how predictable the quarter is, on old ones what the model remembers, and
+    the registered contrast mixes the two (a flaw seen on reading the result). The slope of the open text minus the brief, old minus clean, is +0.23 (0.03 to 0.45) on
+    revenue: the leak the text adds rises with memory. On the other three labels it is undecided.
+  - Robustness: without block 83's company, and on each run day separately, the picture is the same (revenue open text +0.092 without block 83; +0.078 on the 83
+    companies of 12-14, +0.136 on the 27 of 12-22).
+  **What follows (as registered):** on matched companies the open text is "no leak found" on gross margin and net income and "undecided" on operating margin, so the
+  stage summary's §2.3 stands with a tighter statement: on full releases the earnings-side leak is at most about 0.06, and a text-added leak of 0.03 to 0.04 is not
+  excluded. On revenue the leak is 0.09, and the brief leaks too.
 - **EXP-0139** — held for sub-study S2 (2026-12-14).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
