@@ -15,6 +15,19 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** `reports/2026-12_s1-compression/`, `reports/README.md` (first study reported);
   roadmap S1 row; experiments README.
 
+## 2026-12-22 — S3: told its calibration in counts, the model uses a little of it (EXP-0119)
+
+- **What:** EXP-0119 run (344 calls, no departure from registration `09b2b1c`) and scored once. Both readings
+  met, at a small size: S moves from N along code's recalibration +0.070 [+0.044, +0.095] in log-odds (8.5% of
+  code's 0.82), upward where code raises and not down where code lowers; its stated base rates are 0.64 points
+  [+0.42, +0.85] nearer the record's share of yes. S less N -0.005 Brier [-0.010, -0.001]; code -0.008 [-0.019,
+  +0.003]. No drift between N and EXP-0088's D.
+- **Why:** the owner's approval of 2026-12-22 ("好的").
+- **Evidence:** `s3/exp0119/score.json`.
+- **Assets affected:** experiment registry (EXP-0119's result); S3 plan v1.11 (status, §8, §16 decision 16) and its
+  Chinese copy; roadmap (S3 row); `research/experiments/README.md`; S3 stage summary (§4 and a note at the top).
+  A sealed S arm on EXP-0089's releases is open for the owner.
+
 ## 2026-12-22 — S3: EXP-0119's calls approved by the owner
 
 - **What:** EXP-0119's status set to the owner's approval; the entry, script and sources committed and pushed

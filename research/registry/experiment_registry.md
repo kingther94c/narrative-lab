@@ -2855,6 +2855,34 @@ can be regenerated.
     split: where code lowers, it moves up +0.30, the learner down -0.54 [-0.61, -0.47].
   - **Contamination label:** clean stage (releases after the knowledge cutoff, EXP-0036).
   - Script `exp0119_s3p_stated_calibration.py`, SHA-256 2e8f97038bec1be3….
+  - **Result, 2026-12-22: both readings are met, at a small size.** Registration `09b2b1c` (pushed before the
+    first call). Run 17:08 to 17:41 local time: a first form-check attempt made no call (the CLI's login had
+    expired; the owner logged in again), then form check 12 of 12; 344 calls, every one answered on its first
+    reply, all served by Opus 5.5, no canary failure, CLI 2.1.330; 6,002,497 tokens, $54.00 at list price. Scored
+    once. No departure from the plan above. Outputs: `s3/exp0119/score.json`.
+    - *(1) It moves the way its calibration says, a little.* S's move from N along code's direction is +0.070
+      [+0.044, +0.095] in log-odds, 8.5% of code's own move (0.82). Split: where code raises N's answer S raises
+      it +0.083 [+0.052, +0.114]; where code lowers it S does not move (-0.006 [-0.067, +0.057]). It takes the
+      calibration's "higher" and not its "stretch". The move is on operating margin and net income (mean
+      probability 0.564 to 0.584, 0.603 to 0.626); revenue, where the record says it gave 40 to 42 on average and 50 to 51% happened,
+      stays where it was (0.414, 0.416). S moves its answers 0.032 to 0.044 from N's on average, a little more
+      than two runs differ by (N against D: 0.029 to 0.037).
+    - *(2) Its account carries it, a little.* The stated base rate is +0.64 points [+0.42, +0.85] nearer the
+      record's share of yes under S than under N (a learner stating the share: 11.1). Mean base rates under S
+      0.442, 0.507, 0.532, 0.569 against N's 0.444, 0.501, 0.520, 0.558; the record's shares are 0.50 to 0.73.
+      The answers are within 5 points of what their ledgers compute in 67%, 68%, 70% and 70% under S (N: 63%,
+      59%, 68%, 74%).
+    - *Brier, reported without a reading.* S less N -0.0053 [-0.0095, -0.0011]; by question -0.002, -0.002,
+      -0.012 [-0.019, -0.005] on operating margin, -0.005. Code's recalibration of N from the same record less N
+      -0.008 [-0.019, +0.003]; S less code +0.003 [-0.008, +0.013]; S less T -0.002 [-0.006, +0.003].
+    - *No drift to correct for.* N, asked 2026-12-22, against D of 2026-12-03 and 06: along code -0.007 [-0.032,
+      +0.018], Brier +0.002 [-0.003, +0.006].
+    - *Reading.* Told its calibration in counts, the model uses it, where told the same record row by row it did
+      not (EXP-0118): part of EXP-0118's null lies in reading raw rows. It uses it far less than code does (8.5%
+      of the move), in one direction (up, where the record says yes came more often), on two of four questions,
+      and its base rates move by about a point of the ten the record shows. The rest is the second account: what
+      it believes about the company outweighs a calibration it has been told. As registered, what follows is an
+      S arm sealed on EXP-0089's releases with all 172 of these as its record, which needs the owner's word.
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second

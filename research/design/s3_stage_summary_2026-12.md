@@ -5,6 +5,8 @@ Status: written 2026-12-22 after the owner's word ("都做", 2026-12-22), given 
 to 2026-12-14 (EXP-0118); it is not a report under `reports/`. Claim types follow AGENTS.md rule 10: **[finding]** from a registered experiment, **[fact]**, **[judgement]**,
 **[open]**.
 
+*Added later on 2026-12-22:* EXP-0119 was approved by the owner ("好的") and run the same day; its result is in §3 and §4.
+
 ## 1. The question
 
 The brief (received 2026-11-27, `docs/proposal/s3_v0.1.md`) asks whether an LLM works as a probabilistic information processor. On 2026-12-01 the owner restated the aim by voice note,
@@ -98,21 +100,23 @@ brief; it was taken in as a question of S3 (plan §16, decision 10). The model i
 - **The coherent story so far:** in a generated world both halves of the owner's question get a yes (one model, one universe, one strong lesson, none carried to another universe): the
   model learns from outcomes; on real questions it does not learn from its own raw record; correcting the level bias is code's job for now, which EXP-0089 already seals as a map.
   **[judgement]**
-- **Why it does not learn from its real record** is not known: it may be unable to draw a calibration from 86 lines of its own numbers, or draw it and not let it outweigh what it
-  believes about companies (EXP-0118). **[open]**
+- **Why it does not learn from its real record:** both accounts hold in part. Shown its record counted by code, the model moves its answers +0.070 [+0.044, +0.095] in
+  log-odds along code's recalibration (8.5% of code's 0.82), upward only and on two of four questions, and its stated base rates move 0.64 points [+0.42, +0.85] toward the
+  record; S less N -0.005 Brier [-0.010, -0.001] (EXP-0119). So part of EXP-0118's null lay in reading raw rows, and the rest is that its view of the company outweighs a
+  calibration it has been told. **[finding]**
 - **Whether anything learned in generated worlds carries to real questions** only the prospective track can say, and one quarter of 172 releases detects a Brier difference of about
   0.025 (plan §10, §18 question 1). **[open]**
 
 ## 4. What is paused, what is running, what resumes
 
-- **Running:** nothing; the last S3 model calls were EXP-0118's, on 2026-12-14. **[fact]**
+- **Running:** nothing; the last S3 model calls were EXP-0119's, on 2026-12-22. **[fact]**
 - **Resumes about March 2027:** EXP-0089 is scored once, when the labels exist (the first filings of the December 2026 quarter, in a snapshot of about March 2027). Its seven
   predictions include the recalibration map; it is the first test of both halves on outcomes that did not exist when the forecasts were made.
 - **Waiting on the owner's word:** ForecastBench's files were pulled on 2026-12-12 (EXP-0117; 1.58 GB on the drive, no model call). A packet that shows a series' history needs a
   further pull of those series (FRED, ACLED, yfinance, SerpApi), and ACLED has terms of its own (rule 17).
-- **Drafted, not approved for calls:** EXP-0119, which shows the model its track record summarised by code as a stated calibration (its mean probability beside how often the event
-  happened, by band), 344 calls, to tell "cannot read a calibration" from "will not use it" (plan §16, decision 16).
+- **Run 2026-12-22:** EXP-0119, the track record summarised by code as a stated calibration, 344 calls, 6.0 million tokens, $54 (§3). Open for the owner: an S arm sealed on
+  EXP-0089's releases with all 172 of these as its record, about 172 calls, before 2027-01-10 (plan §16, decision 16).
 - **Later, each behind its gate:** Experiment 01 on lapses and their repairs (two repairs measured, EXP-0085, 0087); Experiment 02 at Level 2 and on text a model wrote; the RQ4 probe
   of acquiring information (Phase 4, gated on Experiment 01); Level 3; open-weight models (decision 6).
 - **Open for the owner:** the freeze of the plan as a whole and what stays held out (families F5 to F7; decisions 1 and 7); how much of the allowance S3 may take (decision 2); the
-  further ForecastBench pull; EXP-0119's calls. **[open]**
+  further ForecastBench pull; a sealed S arm on EXP-0089's releases. **[open]**

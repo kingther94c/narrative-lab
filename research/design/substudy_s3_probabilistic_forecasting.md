@@ -7,7 +7,7 @@ confirmatory test, where only outcomes teach, was frozen by the owner, run and s
 probe of learning from a track record on real releases was drafted (EXP-0118); the owner approved its calls on 2026-12-14 ("好的"),
 and it was run the same day: given its own record on 86 real releases, the model does not move its answers the way the
 record says, though turned outcomes pull them down. On 2026-12-22 a probe with that record counted by code was
-drafted (EXP-0119; its calls approved by the owner the same day, "好的") and a stage summary written (`s3_stage_summary_2026-12.md`).**
+drafted, approved by the owner ("好的") and run the same day (EXP-0119: told its calibration in counts, the model uses a little of it) and a stage summary written (`s3_stage_summary_2026-12.md`).**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
@@ -1138,6 +1138,22 @@ approved by the owner the same day ("好的"). It asks which of EXP-0118's two a
   EXP-0089's October and November releases with all 172 of these as its record (the owner's word needed). Not met:
   the model will not use its calibration even when told it, and the correction on real releases is code's.
 
+**Result, 2026-12-22** (344 calls, every one answered, 6.0 million tokens, $54; no departure from the plan).
+**Told its calibration in counts, the model uses it, a little.** S moves from N along code's recalibration +0.070
+[+0.044, +0.095] in log-odds, 8.5% of code's move (0.82): up where code raises an answer (+0.083 [+0.052, +0.114]),
+not down where code lowers one (-0.006 [-0.067, +0.057]), and on operating margin and net income only; revenue, whose
+record says 40 given and half happened, does not move (0.414, 0.416). Its stated base rates move toward the record's
+share of yes by 0.64 points [+0.42, +0.85] of the ten or so between them. Brier improves: S less N -0.005 [-0.010,
+-0.001] (code -0.008 [-0.019, +0.003]; S less code +0.003 [-0.008, +0.013]). N, asked again, sits where D did: no drift.
+
+What this changes. Both of EXP-0118's accounts hold in part. Row by row, the model drew nothing from its record;
+counted for it, it takes the record's "higher" and enters it in its account, so part of the null lay in reading.
+But it takes a tenth of what code takes, and none of the "stretch": what it believes about the company outweighs a
+calibration it has been told. For the owner's question this is the first real-release case where a lesson enters
+both the forecast and the account of P, and it is small. As registered, the next step would be an S arm sealed on
+EXP-0089's releases with all 172 of these as its record (decision 16), which needs the owner's word; code's map,
+already sealed in EXP-0089, is the stronger correction on this evidence.
+
 ### Experiment 03, second confirmatory test: where only outcomes teach (drafted, frozen, run and scored 2026-12-11)
 
 Decision 14 proposed it; on 2026-12-11 the owner asked to see its pre-registration first ("好的"), and,
@@ -1961,7 +1977,9 @@ The brief's deliverables against these steps:
     2026-12-22 at the owner's word ("都做"): N asked again and S, the record counted by code, 344 calls, about
     6.5 million tokens, about $58. Recommended: it settles what EXP-0118 left open, and with it whether the model's
     account of P can take in a calibration. Its calls need the owner's approval, recorded in the entry:
-    **given 2026-12-22 ("好的").**
+    **given 2026-12-22 ("好的").** **Run the same day: the model uses a stated calibration, a little** (8.5% of
+    code's move, upward only; base rates a point nearer; S less N -0.005 Brier [-0.010, -0.001]; §8). Open for
+    the owner: an S arm sealed on EXP-0089's releases, about 172 calls, before 2027-01-10.
 
 ## 17. What would change this plan
 
