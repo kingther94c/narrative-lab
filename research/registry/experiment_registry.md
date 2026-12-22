@@ -3725,7 +3725,26 @@ can be regenerated.
   No repeat of this quarter's growth hit in any group. Opus 4.8 remembers less than Opus 5.5 before its cutoff (28 of 60 within 1 point, against 56 of 60 for Opus 5.5
   in EXP-0132), still remembers part of the half-year up to it, and gives no figure, no direction and a readout of about 0.5 after it. **What follows (as registered):**
   releases filed from February 2026 are Opus 4.8's clean material; a learning design on them is drafted for the owner.
-- **EXP-0140 to EXP-0149** — held for sub-study S2 (2026-12-22; EXP-0120 to 0139 are used up).
+- **EXP-0140** — S2 option D: Opus 4.8 learns a playbook on quarters it cannot remember; does the playbook help Opus 5.5 on its clean quarter? (2026-12-22, before
+  any call; approved by the owner the same day with the pull of the unpulled releases: "嗯，好的，都批准"; design in the review's §5.) EXP-0139 found no sign that Opus 4.8
+  knows outcomes of releases filed from February 2026.
+  *Pull:* EXP-0021's fetch, unchanged, for the labelled releases of the 500 largest companies, training and development side, filed 2026-02-01 to 2026-06-30, that are
+  not on the drive (about 300); texts in EXP-0021's folder, log in `s2/exp0140/pull/`.
+  *Material:* those releases filtered as EXP-0036 filtered its clean ones. Curriculum: every usable episode of companies outside EXP-0036's 190 clean companies, in filing
+  order. Held-out: the latest usable episode of each company inside them.
+  *Learning (Opus 4.8, new agent `roster-claude-opus-4-8`, the Opus 5.5 roster agent with the model changed):* EXP-0036's A1 prompt (release and code facts; the facts
+  built without a reader form) with the chain's playbook inserted before the release (EXP-0137's insertion). Two chains on the same curriculum: true outcomes, and a
+  placebo with the outcomes of another curriculum episode (a fixed permutation, no episode in place). After every 15 episodes the learner sees the 15 code-fact blocks, its
+  forecasts and the outcomes (directions only, four labels), and revises the playbook (at most 400 words, general lessons, no names or dates).
+  *Judges:* Opus 5.5 on EXP-0036's 197 clean episodes (EXP-0036's A1 prompts word for word) and Opus 4.8 on the held-out episodes, each with no playbook, the true one and
+  the placebo; one call each, in shuffled order, run `exp0140j`.
+  *Measures and verdict, per judge set:* pooled readout over the four labels (NA left out), true minus none and true minus placebo, 90% intervals, companies resampled;
+  by label beside it. "learns" if both lower ends are above 0; "gains, not from the outcomes" if only true minus none is; "hurts" if true minus none's upper end is below
+  0; otherwise "no gain shown". The Opus 5.5 set is primary. On the held-out set the curriculum covers the same calendar quarters, so only true minus placebo is read there
+  as learning (the placebo keeps the period's base rates).
+  *What follows:* "learns" on Opus 5.5 is the first route by which history improves the PM without a leak; it is then confirmed on EXP-0048's quarter. "no gain shown" on
+  both sets closes the playbook route at this size. Script `research/experiments/exp0140_s2_older_learner.py`.
+- **EXP-0141 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

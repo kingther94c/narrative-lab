@@ -232,6 +232,13 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-22 — S2: EXP-0140 approved and registered; the February to June 2026 releases pulled
+
+- **Owner, 2026-12-22:** "嗯，好的，都批准": run EXP-0140 as drafted in the review's §5, and pull the releases filed February to June 2026 that are not on the drive.
+- **What:** a PM agent for Claude Opus 4.8 (`.claude/agents/roster-claude-opus-4-8.md`, the Opus 5.5 roster agent with the model changed); EXP-0140 registered; the pull
+  started with EXP-0021's fetch and `EDGAR_IDENTITY`.
+- **Assets affected:** experiment registry, agent definitions, `research/experiments/exp0140_s2_older_learner.py`, EXP-0021's release folder on the drive.
+
 ## 2026-12-22 — S2: Opus 4.8 shows no knowledge after its cutoff (EXP-0139)
 
 - **What:** 360 closed-book calls. Before its cutoff Opus 4.8 gives 28 of 60 growth figures within 1 point; on releases filed from February 2026 it gives no figure and no
