@@ -15,6 +15,16 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** `reports/2026-12_s1-compression/`, `reports/README.md` (first study reported);
   roadmap S1 row; experiments README.
 
+## 2026-12-22 — S3: EXP-0119's calls approved by the owner
+
+- **What:** EXP-0119's status set to the owner's approval; the entry, script and sources committed and pushed
+  before the first call. 344 calls, the script unchanged since the draft (SHA-256 2e8f97038bec1be3…).
+- **Why:** the owner's "好的" of 2026-12-22, in answer to whether to record the approval, commit and push it,
+  and start the 344 calls.
+- **Evidence:** the entry; `exp0119_s3p_stated_calibration.py selftest` (16 checks pass).
+- **Assets affected:** experiment registry (EXP-0119's status); `research/experiments/README.md`; S3 plan v1.11
+  (status, §8, §16 decision 16); roadmap (S3 row).
+
 ## 2026-12-22 — S3: a probe of a stated calibration drafted (EXP-0119, not approved for calls); S3's stage summary
 
 - **What:** (1) EXP-0119 drafted and registered without a model call: on EXP-0118's releases and halves, the

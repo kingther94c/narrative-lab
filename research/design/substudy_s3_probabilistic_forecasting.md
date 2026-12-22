@@ -7,7 +7,7 @@ confirmatory test, where only outcomes teach, was frozen by the owner, run and s
 probe of learning from a track record on real releases was drafted (EXP-0118); the owner approved its calls on 2026-12-14 ("好的"),
 and it was run the same day: given its own record on 86 real releases, the model does not move its answers the way the
 record says, though turned outcomes pull them down. On 2026-12-22 a probe with that record counted by code was
-drafted (EXP-0119, not approved for calls) and a stage summary written (`s3_stage_summary_2026-12.md`).**
+drafted (EXP-0119; its calls approved by the owner the same day, "好的") and a stage summary written (`s3_stage_summary_2026-12.md`).**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
@@ -1118,8 +1118,8 @@ forecast beside the share of yes, by band) would tell them apart, at 172 calls (
 
 ### Real releases: a stated calibration (drafted 2026-12-22, EXP-0119)
 
-Drafted at the owner's word of 2026-12-22 ("都做", to both this probe and S3's stage summary); its calls wait for
-the owner's approval. It asks which of EXP-0118's two accounts holds: the model cannot read a calibration out of
+Drafted at the owner's word of 2026-12-22 ("都做", to both this probe and S3's stage summary); its calls were
+approved by the owner the same day ("好的"). It asks which of EXP-0118's two accounts holds: the model cannot read a calibration out of
 86 rows of its own numbers, or reads one and will not use it.
 
 - **What it is shown.** EXP-0118's record, the other half's 86 releases, counted by code: per question the releases
@@ -1960,7 +1960,8 @@ The brief's deliverables against these steps:
 16. **A stated calibration on real releases** (§8, "Real releases: a stated calibration"; EXP-0119). Drafted
     2026-12-22 at the owner's word ("都做"): N asked again and S, the record counted by code, 344 calls, about
     6.5 million tokens, about $58. Recommended: it settles what EXP-0118 left open, and with it whether the model's
-    account of P can take in a calibration. Its calls need the owner's approval, recorded in the entry.
+    account of P can take in a calibration. Its calls need the owner's approval, recorded in the entry:
+    **given 2026-12-22 ("好的").**
 
 ## 17. What would change this plan
 

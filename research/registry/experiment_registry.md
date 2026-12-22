@@ -2802,9 +2802,10 @@ can be regenerated.
 - **EXP-0119** — S3 prospective track, development probe: does the model use its calibration when code states it?
   (design §8, "Real releases: a stated calibration"). Owner, 2026-12-22: "都做", in answer to whether to draft this
   probe (no model call) or write S3's stage summary first.
-  - **Status:** drafted 2026-12-22; no call is made until the owner approves. The script refuses to prepare a
-    call unless this line records the owner's approval in a commit on origin/main that gives the script's SHA-256
-    and holds every source as on disk.
+  - **Status:** approved by the owner, 2026-12-22: "好的", in answer to whether to record the approval here, commit
+    and push it, and start the 344 calls. Drafted 2026-12-22. The script refuses to prepare a call unless this line
+    records the owner's approval in a commit on origin/main that gives the script's SHA-256 and holds every source
+    as on disk.
   - **Why.** EXP-0118 left two accounts of its null result open: the model cannot read a calibration out of its
     record's 86 rows, or it reads one and will not let it outweigh its reading of the company. Given the
     calibration already counted, the first account predicts a move and the second none.
