@@ -3832,6 +3832,19 @@ can be regenerated.
   **Pull and material, 2026-12-22:** 297 releases fetched: 289 texts, 8 filings without a press release. 509 usable episodes; curriculum 258 episodes of 187 companies,
   filed February to June 2026, in 18 batches; held-out 165 episodes. Share higher in the curriculum: revenue 0.55, gross margin 0.56, operating margin 0.60, net income
   0.65. Calls: about 550 learning, 1,086 judging.
+  **Result, 2026-12-22 (all 1,086 judge calls answered, no canary failure; learning 552 calls, all 36 revisions parsed): "hurts" on both sets.** Opus 5.5, 197
+  clean episodes, pooled readout: none 0.656, true playbook 0.641, placebo 0.630. True minus none −0.015 (−0.020 to −0.011); true minus placebo +0.011 (+0.007 to
+  +0.016); placebo minus none −0.026. By label, true minus none is below 0 on all four (−0.013 to −0.023); true minus placebo is above 0 on the three margin and income
+  labels (+0.016 to +0.022) and holds 0 on revenue (−0.005). Opus 4.8, 165 held-out episodes: none 0.579, true 0.572, placebo 0.564; true minus none −0.008 (−0.013 to
+  −0.003); true minus placebo +0.008 (+0.004 to +0.013).
+  *Reading:* the outcomes taught the learner something (the true playbook beats the placebo on both judges), but any playbook costs the PM more than that. Not
+  registered, descriptive: a playbook leaves the share of right directions unchanged (Opus 5.5: 0.800 none, 0.797 true, 0.797 placebo) and lowers confidence (mean
+  distance from 0.5: 0.220, 0.200, 0.189); both playbooks tell the PM to stay moderate, the placebo more so. So true minus placebo here is mostly a calibration
+  difference (shuffled outcomes teach "outcomes are noise"), not new directional skill. Also descriptive: on the curriculum itself, forecasts made before each batch's
+  outcomes were seen, the true chain read 0.605 and the placebo 0.585 over batches 2 to 18 (same period, so period-specific lessons count there).
+  *Deviations:* the true playbook ended at 407 words (cap 400, stated in the prompt, not enforced; at most 425 on the way); both playbooks carry one stale `ITEM` line
+  from the learner's own reply (as in EXP-0137), which holds no outcome. *What follows:* the playbook route stays closed at this size; a playbook written by a model
+  that cannot remember the quarters does not help Opus 5.5, so it gives no route by which history improves the PM without a leak.
 - **EXP-0141 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

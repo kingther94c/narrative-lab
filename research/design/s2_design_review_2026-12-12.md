@@ -129,3 +129,6 @@ Proposed as EXP-0140, nothing run:
   Opus 4.8's held-out episodes (does the lesson help the learner itself?).
 - **Cost:** about 320 learning calls and 1,030 judge calls, about 1,350 in all.
 - **Options the owner may add:** a pull of the 297 unpulled releases (a second learning quarter); the call transcripts where Alpha Vantage has them.
+
+**Run as EXP-0140 (2026-12-22), with the pull: "hurts".** The true playbook beat the placebo on both judges, but any playbook lowered the readout below none (Opus
+5.5: −0.015 for true, −0.026 for placebo), by making the PM less confident while its directions stayed as right. See the registry entry.

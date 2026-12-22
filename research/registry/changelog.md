@@ -2,6 +2,12 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-22 — S2: EXP-0140 result: a playbook learned by Opus 4.8 hurts Opus 5.5
+
+- **What:** EXP-0140 run and scored (552 learning calls, 1,086 judge calls). Verdict "hurts" on both judge sets: true playbook minus none −0.015 on Opus 5.5's 197
+  clean episodes and −0.008 on Opus 4.8's held-out ones; true minus placebo +0.011 and +0.008. A playbook lowers confidence and leaves directions as they were.
+- **Assets affected:** experiment registry, the design review's §5; run material in `s2/exp0140/` and `s2/dispatch/exp0140*/` on the drive.
+
 ## 2026-12-22 — S1: the sub-study is reported (`reports/2026-12_s1-compression/`)
 
 - **What:** S1's report under rule 13: findings from EXP-0011 to 0018 and EXP-0059 to 0077, what they
