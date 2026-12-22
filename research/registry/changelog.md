@@ -219,6 +219,13 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-22 — S2: option D chosen; Opus 4.8's closed-book probe registered (EXP-0139)
+
+- **Owner, 2026-12-22:** "D": a model with an earlier cutoff as the learner (review of 2026-12-12, §4), after EXP-0138's result.
+- **What:** a recall agent for Claude Opus 4.8 (`.claude/agents/s2-recall-claude-opus-4-8.md`, the Opus 5.5 one with the model changed); EXP-0139, 360 closed-book calls
+  in three groups by the outcome's filing date against Opus 4.8's January 2026 cutoff. EXP-0140 to 0149 held for S2.
+- **Assets affected:** experiment registry, agent definitions, `research/experiments/exp0139_s2_older_model_probe.py`.
+
 ## 2026-12-22 — S2: the leak on matched companies (EXP-0138)
 
 - **What:** 111 companies, 169 old against 114 clean episodes, 1,564 calls. Revenue: open text +0.09, brief +0.04, both "leaks". Gross margin and net income: "no leak

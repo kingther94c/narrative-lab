@@ -3670,7 +3670,22 @@ can be regenerated.
   **What follows (as registered):** on matched companies the open text is "no leak found" on gross margin and net income and "undecided" on operating margin, so the
   stage summary's §2.3 stands with a tighter statement: on full releases the earnings-side leak is at most about 0.06, and a text-added leak of 0.03 to 0.04 is not
   excluded. On revenue the leak is 0.09, and the brief leaks too.
-- **EXP-0139** — held for sub-study S2 (2026-12-14).
+- **EXP-0139** — S2 option D, first step: does Claude Opus 4.8 know outcomes after its stated cutoff? (2026-12-22, before any call; the owner, the same day: "D",
+  after EXP-0138.) Option D (review `research/design/s2_design_review_2026-12-12.md` §4) uses a model with an earlier cutoff as the learner, on quarters it cannot
+  remember, and confirms what it learns on Opus 5.5's clean quarters. Opus 4.8's stated training data cutoff is January 2026 (model page, read 2026-12-14).
+  *Episodes:* the 500 largest companies, training and development side, revenue label defined; three groups of 60, one episode per company, drawn by seed: outcome
+  filed 2023 to June 2025 ("before", the positive control), outcome filed July 2025 to January 2026 ("around"), release filed from February 2026 ("after"; outcomes filed
+  April to November 2026).
+  *Calls (Claude Opus 4.8, new agent `s2-recall-claude-opus-4-8`, the Opus 5.5 recall agent with the model changed; EXP-0027's transport):* per episode, EXP-0024's
+  closed-book growth question (UNKNOWN allowed) and EXP-0138's name-only questions (four forced probabilities). 360 calls.
+  *Measures per group:* figures given, figures within 1 point of the reported growth, the same count for this quarter's growth (a guess that repeats this quarter's
+  rate), directions given and right, and the forced readout per label with a 90% interval (episodes resampled).
+  *Verdict:* positive control "recalls before its cutoff" if at least 20 of the 60 "before" figures are within 1 point. On "after": "knows outcomes after its cutoff" if
+  the figures within 1 point are at least max(5, twice the repeats); "no sign of knowledge after its cutoff" if at most max(2, the repeats); otherwise "undecided".
+  The forced readouts are reported beside it: Opus 5.5 read 0.54 to 0.61 from the name alone on its clean episodes (EXP-0138), a level without memory.
+  *What follows:* with "no sign of knowledge" on "after", Opus 4.8's quarters filed from February 2026 are its clean material, and a learning design on them is drafted
+  for the owner (EXP-0140 onward). With "knows", option D on this model stops. Script `research/experiments/exp0139_s2_older_model_probe.py`.
+- **EXP-0140 to EXP-0149** — held for sub-study S2 (2026-12-22; EXP-0120 to 0139 are used up).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
