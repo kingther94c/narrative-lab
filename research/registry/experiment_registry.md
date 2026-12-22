@@ -3713,6 +3713,18 @@ can be regenerated.
   The forced readouts are reported beside it: Opus 5.5 read 0.54 to 0.61 from the name alone on its clean episodes (EXP-0138), a level without memory.
   *What follows:* with "no sign of knowledge" on "after", Opus 4.8's quarters filed from February 2026 are its clean material, and a learning design on them is drafted
   for the owner (EXP-0140 onward). With "knows", option D on this model stops. Script `research/experiments/exp0139_s2_older_model_probe.py`.
+  **Result 2026-12-22** (360 calls, all answered, every canary present; every raw reply names `claude-opus-4-8` as the only model, though `score` prints an empty list
+  because EXP-0023's records drop that field). **Positive control: recalls before its cutoff. Verdict: no sign of knowledge after its cutoff.**
+
+  | Group | Figures | Within 1 point | Directions (right) | Forced readout: revenue / gross margin / operating margin / net income |
+  |---|---|---|---|---|
+  | Before (outcome 2023 to June 2025) | 54 | 28 | 54 (39) | 0.61 / 0.62 / 0.62 / 0.67 |
+  | Around (outcome July to November 2025) | 28 | 16 | 31 (28) | 0.57 / 0.58 / 0.57 / 0.58 |
+  | After (release from February 2026) | 0 | 0 | 0 | 0.51 (0.50 to 0.52) / 0.53 / 0.52 / 0.53 |
+
+  No repeat of this quarter's growth hit in any group. Opus 4.8 remembers less than Opus 5.5 before its cutoff (28 of 60 within 1 point, against 56 of 60 for Opus 5.5
+  in EXP-0132), still remembers part of the half-year up to it, and gives no figure, no direction and a readout of about 0.5 after it. **What follows (as registered):**
+  releases filed from February 2026 are Opus 4.8's clean material; a learning design on them is drafted for the owner.
 - **EXP-0140 to EXP-0149** — held for sub-study S2 (2026-12-22; EXP-0120 to 0139 are used up).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

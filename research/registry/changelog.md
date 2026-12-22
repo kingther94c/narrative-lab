@@ -232,6 +232,12 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Evidence:** `exp0001_forecast.py`; `wp5/exp0001/dev/`.
 - **Assets affected:** experiment registry (EXP-0001, second amendment); roadmap WP5.
 
+## 2026-12-22 — S2: Opus 4.8 shows no knowledge after its cutoff (EXP-0139)
+
+- **What:** 360 closed-book calls. Before its cutoff Opus 4.8 gives 28 of 60 growth figures within 1 point; on releases filed from February 2026 it gives no figure and no
+  direction, and its forced readouts sit at 0.51 to 0.53. Those quarters are its clean material for option D. A learning design is drafted for the owner.
+- **Assets affected:** experiment registry (EXP-0139).
+
 ## 2026-12-22 — S2: option D chosen; Opus 4.8's closed-book probe registered (EXP-0139)
 
 - **Owner, 2026-12-22:** "D": a model with an earlier cutoff as the learner (review of 2026-12-12, §4), after EXP-0138's result.
