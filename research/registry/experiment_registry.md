@@ -2943,6 +2943,22 @@ can be regenerated.
     the score favours it.
   - **Contamination label of the result:** prospective.
   - Script `exp0150_s3p_prospective_stated.py`, SHA-256 69ef1fab7b5e06cf….
+  - **Calls, 2026-12-22 18:40 to 19:14 local time** (registration `a6d281a`, pushed before the first call): form
+    check 12 of 12; 344 of 344 answered on their first reply, all served by Opus 5.5, no canary failure, CLI
+    2.1.330; 6,202,386 tokens, $55.84 at list price. No departure from the plan above.
+  - **Read at sealing, with no outcome, 2026-12-22** (`atseal`; `s3/exp0150/atseal.json`): **both readings are met,
+    at the size EXP-0119 found.**
+    - *(1)* S's move from N along EXP-0089's map is +0.073 [+0.044, +0.102] in log-odds, 8.5% of the map's move
+      (0.85) (EXP-0119: +0.070, 8.5%). Where the map raises N's answer S raises it +0.096 [+0.063, +0.129]; where
+      it lowers it S does not move (+0.014 [-0.043, +0.072]). Mean probabilities under S against N: 0.458 and
+      0.455 on revenue, 0.522 and 0.508, 0.599 and 0.582, 0.645 and 0.620; the record's shares of yes are 0.51,
+      0.56, 0.68 and 0.70.
+    - *(2)* The stated base rate is +0.77 points [+0.48, +1.05] nearer the record's share under S. Means 0.457,
+      0.516, 0.532, 0.571 under S against 0.456, 0.512, 0.522, 0.557 under N. Within 5 points of the answer:
+      108 of 172, 101 of 138, 121 of 170, 118 of 172 under S; 103, 93, 123, 128 under N.
+    - *Beside them.* EXP-0089's `la` of 2026-12-06 and 07 sits -0.030 [-0.057, -0.005] from N along the map: a
+      small drift in two weeks, which N, asked beside S, takes out. S moves 0.040 to 0.047 from N on average;
+      EXP-0089's `la` 0.032 to 0.041.
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second

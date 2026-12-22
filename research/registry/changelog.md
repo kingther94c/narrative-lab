@@ -15,6 +15,17 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** `reports/2026-12_s1-compression/`, `reports/README.md` (first study reported);
   roadmap S1 row; experiments README.
 
+## 2026-12-22 — S3: EXP-0150 run; read at sealing, both readings met
+
+- **What:** EXP-0150's 344 calls made (registration `a6d281a`, no departure; 6,202,386 tokens, $55.84) and read at
+  sealing, with no outcome: S moves from N along EXP-0089's map +0.073 [+0.044, +0.102] in log-odds (8.5% of the
+  map's move), upward only; its stated base rates are 0.77 points [+0.48, +1.05] nearer the record's share of yes.
+  EXP-0119's result holds on a new season with an earlier season's record. Not yet sealed.
+- **Why:** the owner's approval of 2026-12-22 ("好的").
+- **Evidence:** `s3/exp0150/atseal.json`.
+- **Assets affected:** experiment registry (EXP-0150); S3 plan v1.11 (§8); roadmap (S3 row). The seal and the push
+  of its manifest wait for the owner's word.
+
 ## 2026-12-22 — S3: EXP-0150's calls approved by the owner
 
 - **What:** EXP-0150's status set to the owner's approval; the entry, script and sources committed and pushed
