@@ -7,7 +7,7 @@ confirmatory test, where only outcomes teach, was frozen by the owner, run and s
 probe of learning from a track record on real releases was drafted (EXP-0118); the owner approved its calls on 2026-12-14 ("好的"),
 and it was run the same day: given its own record on 86 real releases, the model does not move its answers the way the
 record says, though turned outcomes pull them down. On 2026-12-22 a probe with that record counted by code was
-drafted, approved by the owner ("好的") and run the same day (EXP-0119: told its calibration in counts, the model uses a little of it) and a stage summary written (`s3_stage_summary_2026-12.md`).**
+drafted, approved by the owner ("好的") and run the same day (EXP-0119: told its calibration in counts, the model uses a little of it), a sealed arm drafted on it (EXP-0150, not approved for calls) and a stage summary written (`s3_stage_summary_2026-12.md`).**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
@@ -1154,6 +1154,13 @@ both the forecast and the account of P, and it is small. As registered, the next
 EXP-0089's releases with all 172 of these as its record (decision 16), which needs the owner's word; code's map,
 already sealed in EXP-0089, is the stronger correction on this evidence.
 
+**The sealed arm, drafted 2026-12-22 (EXP-0150), at the owner's "好的".** On EXP-0089's 172 October and November
+releases: N, EXP-0089's `la` prompt asked again, and S, the record of all 172 clean-quarter releases counted by code
+under a head that names it the previous season's, then N's prompt; 344 calls, about 6.2 million tokens. Read at
+sealing, with no outcome: EXP-0119's two readings, with EXP-0089's sealed map as code's direction. Predicted, scored
+once in about March 2027: S lowers Brier against N; EXP-0089's map applied to N does at least as well as S. Sealed
+by EXP-0089's rule, its manifest pushed before 2027-01-10 on the owner's word. Its calls wait for the owner's approval.
+
 ### Experiment 03, second confirmatory test: where only outcomes teach (drafted, frozen, run and scored 2026-12-11)
 
 Decision 14 proposed it; on 2026-12-11 the owner asked to see its pre-registration first ("好的"), and,
@@ -1979,7 +1986,9 @@ The brief's deliverables against these steps:
     account of P can take in a calibration. Its calls need the owner's approval, recorded in the entry:
     **given 2026-12-22 ("好的").** **Run the same day: the model uses a stated calibration, a little** (8.5% of
     code's move, upward only; base rates a point nearer; S less N -0.005 Brier [-0.010, -0.001]; §8). Open for
-    the owner: an S arm sealed on EXP-0089's releases, about 172 calls, before 2027-01-10.
+    the owner: an S arm sealed on EXP-0089's releases before 2027-01-10. **Drafted 2026-12-22 at the owner's
+    "好的" as EXP-0150** (N asked again beside S, 344 calls, about 6.2 million tokens; §8); its calls and the push
+    of its manifest need the owner's word.
 
 ## 17. What would change this plan
 

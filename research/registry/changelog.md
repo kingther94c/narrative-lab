@@ -15,6 +15,18 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** `reports/2026-12_s1-compression/`, `reports/README.md` (first study reported);
   roadmap S1 row; experiments README.
 
+## 2026-12-22 — S3: a stated calibration as a sealed arm drafted (EXP-0150, not approved for calls)
+
+- **What:** EXP-0150 drafted and registered without a model call: on EXP-0089's 172 October and November releases,
+  the clean quarter's record counted by code before EXP-0089's `la` prompt (S), against that prompt asked the same
+  day (N); 344 calls. Read at sealing: EXP-0119's two readings, along EXP-0089's sealed map. Predicted, scored once
+  about March 2027: S lowers Brier against N; EXP-0089's map applied to N does at least as well. Sealed by EXP-0089's
+  rule before 2027-01-10. EXP-0150 to 0159 held for S3 (EXP-0120 to 0149 are S2's).
+- **Why:** the owner's "好的" of 2026-12-22, to drafting it after EXP-0119's result.
+- **Evidence:** `exp0150_s3p_prospective_stated.py selftest` (15 checks pass).
+- **Assets affected:** experiment registry (EXP-0150, the S3 block); S3 plan v1.11 (§8, §16 decision 16) and its
+  Chinese copy; roadmap (S3 row); `research/experiments/README.md`. No call is made until the owner approves.
+
 ## 2026-12-22 — S3: told its calibration in counts, the model uses a little of it (EXP-0119)
 
 - **What:** EXP-0119 run (344 calls, no departure from registration `09b2b1c`) and scored once. Both readings

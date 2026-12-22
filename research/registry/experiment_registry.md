@@ -474,6 +474,8 @@ can be regenerated.
   说这个前瞻封存，呃，可以先做啊，但是，嗯，可以可以同时做啊，然后其他的东西都都一起推进，我们尽量早点呃推进快一点，我觉得现在进度有点慢。"
   Read as: the prospective seal is approved, and the revision after S3-a and the explanation
   work (S3 plan §16, decisions 9 and 10) go ahead together with it.
+- **EXP-0150 to EXP-0159** — held for sub-study S3 (2026-12-22): its block EXP-0100 to 0119 is used
+  up, and EXP-0120 to 0149 are S2's.
 - **EXP-0080** — S3-a environment v0 (step S3-a.1 of
   `research/design/substudy_s3_probabilistic_forecasting.md`, §5): Level 1 worlds of the four
   development families (independent sources, copies, common cause, uninformative sources) as
@@ -2883,6 +2885,62 @@ can be regenerated.
       and its base rates move by about a point of the ten the record shows. The rest is the second account: what
       it believes about the company outweighs a calibration it has been told. As registered, what follows is an
       S arm sealed on EXP-0089's releases with all 172 of these as its record, which needs the owner's word.
+- **EXP-0150** — S3 prospective v1: a stated calibration, sealed on EXP-0089's October and November 2026 releases
+  (design §8, "Real releases: a stated calibration", and §16, decision 16). Owner, 2026-12-22: "好的", in answer to
+  whether to draft this sealed arm without a model call and show it first.
+  - **Status:** drafted 2026-12-22; no call is made until the owner approves. The script refuses to prepare a
+    call unless this line records the owner's approval in a commit on origin/main that gives the script's SHA-256
+    and holds every source as on disk (EXP-0089's manifest among them).
+  - **Why.** EXP-0119 found on S2's clean quarter that told its calibration in counts the model uses a little of it
+    (+0.070 [+0.044, +0.095] in log-odds along code's recalibration, 8.5% of code's move, upward only; S less N
+    -0.005 Brier [-0.010, -0.001]). There the record came from the season asked and the outcomes were known. Here
+    the record is an earlier season's, and the outcomes asked about do not exist when the forecasts are sealed.
+  - **Sample and labels.** EXP-0089's: the 172 releases whose A1 forecast S2 sealed (EXP-0048), filed 2026-10-06
+    to 2026-11-10; the four labels from the first filings of the December 2026 quarter, about March 2027, the same
+    labels file as EXP-0089.
+  - **Record.** All 172 releases of the clean quarter (July and August 2026): A1's probabilities (EXP-0047) and the
+    outcomes, counted by code in EXP-0119's form (per question the releases scored, the mean probability given and
+    how often the event happened, over all and by five bands), under a head that says they are the previous
+    season's. These are the pairs EXP-0089's sealed recalibration maps were fitted on, so code and model have the
+    same information. The sample's companies are the record's, a quarter on, and are not named.
+  - **Arms, 344 calls.** **N**, EXP-0089's `la` prompt byte for byte, asked again the same day; **S**, the record
+    and then N's prompt. One sample, `--effort medium`, EXP-0088's call, a release's two arms side by side. About
+    18,000 tokens a call, about 6.2 million tokens, about $56 at list price. EXP-0089's own `la` replies
+    (2026-12-06 and 07) are read beside them.
+  - **Read at sealing, no outcome needed** (`atseal`), EXP-0119's readings on a new season: (1) S's move from N in
+    log-odds, signed by the way EXP-0089's sealed recalibration map moves N's answer and averaged over a release's
+    questions, has a 95% bootstrap interval over releases above zero; (2) S's stated base rate is nearer the
+    record's share of yes than N's (points), interval above zero. Reported: the move apart where the map lowers
+    N's answer and where it raises it; the ledgers' base rates and how many compute to within 5 points.
+  - **Predictions, scored once when the labels exist** (`score`; it reads only the sealed forecasts file and checks
+    its hash against the manifest). Brier, paired by release, pooled over the questions scored in both, 95%
+    bootstrap intervals over releases. (1) S lowers Brier against N, interval below zero (on the clean quarter
+    -0.005 [-0.010, -0.001]). (2) EXP-0089's map applied to N does at least as well as S (S less it, mean at or
+    above zero; on the clean quarter +0.003 [-0.008, +0.013]). Reported without a prediction: each by question;
+    S and N against EXP-0089's `la`; each arm's calibration; the December quarter's share of yes.
+  - **What it can and cannot show.** One quarter of 172 releases: a paired Brier difference of 0.005 was
+    resolved on the clean quarter, but the level of the next quarter may not be the last one's, and then a stated
+    calibration (and code's map) can cost. The record's outcomes were filed up to 2026-11-10, after some of the
+    sample's releases; the forecasts are made now and their outcomes do not yet exist, so nothing asked about is
+    known. It says nothing on whether a line of an account is right.
+  - **Form check.** The first 12 calls (six releases, both arms) are read for form only; the run goes on if at
+    least 10 hold a well-formed revenue ledger. Replies of another model are set aside and asked again; a reply
+    without its canary is asked again, up to four tries.
+  - **Sealing** (`seal`), EXP-0089's rule: a company that has filed an earnings 8-K (Item 2.02) after the release
+    used is dropped and listed; forecasts stay on the drive; a manifest of SHA-256 hashes (the forecasts file,
+    every reply, the calls file, the record's text and counts, EXP-0089's manifest, the script) goes to
+    `research/registry/seals/exp0150_manifest.json`, to be committed and pushed before 2027-01-10 and before any
+    company of the sample reports again. The commit and the push are the owner's to order.
+  - **Checked without a model, 2026-12-22** (`selftest`, 15 checks, all pass): the sample is EXP-0089's; the record
+    is the clean quarter's 172 releases and its counts are the pairs EXP-0089's maps were fitted on (172, 101, 133,
+    159); no release of the sample is in the record; N's prompt is EXP-0089's `la` prompt byte for byte and S's is
+    the record and then N's; the record holds only counts, bands and shares, names no company and gives no
+    instruction; EXP-0089's manifest is the one indexed in `prospective_index.json`. On replies written by code: a
+    learner that applies the map and states the record's share meets both readings at sealing (its move 0.84,
+    the map's 0.85); one that ignores the record meets neither; on labels drawn from the learner's probabilities
+    the score favours it.
+  - **Contamination label of the result:** prospective.
+  - Script `exp0150_s3p_prospective_stated.py`, SHA-256 69ef1fab7b5e06cf….
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second
