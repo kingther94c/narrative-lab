@@ -2799,6 +2799,61 @@ can be regenerated.
       answers down. What this probe cannot tell apart: whether the model cannot draw a calibration from 86 lines
       of its own numbers, or draws it and does not let it outweigh what it believes about companies. A T arm
       sealed on EXP-0089's releases is not proposed on this result.
+- **EXP-0119** — S3 prospective track, development probe: does the model use its calibration when code states it?
+  (design §8, "Real releases: a stated calibration"). Owner, 2026-12-22: "都做", in answer to whether to draft this
+  probe (no model call) or write S3's stage summary first.
+  - **Status:** drafted 2026-12-22; no call is made until the owner approves. The script refuses to prepare a
+    call unless this line records the owner's approval in a commit on origin/main that gives the script's SHA-256
+    and holds every source as on disk.
+  - **Why.** EXP-0118 left two accounts of its null result open: the model cannot read a calibration out of its
+    record's 86 rows, or it reads one and will not let it outweigh its reading of the company. Given the
+    calibration already counted, the first account predicts a move and the second none.
+  - **Items and records.** EXP-0118's: the 172 releases, its halves of 86 (draw 20261801), a release's record the
+    other half's A1 probabilities (EXP-0047) and outcomes. The record is shown summarised by code, per question:
+    the releases scored, the mean probability given and how many happened; then the same by bands of the
+    probability given (0 to 19, 20 to 39, 40 to 59, 60 to 79, 80 to 100), bands with no release left out. About
+    2,000 characters. The text gives counts and shares only, and no instruction to adjust. No company is named.
+  - **Arms, 344 calls.** **N**, no record: EXP-0088's `la` prompt byte for byte, asked again the same day.
+    **S**, the summary before N's prompt, which is otherwise unchanged. One sample, `--effort medium`, EXP-0088's
+    call; a release's N and S run side by side. N is asked because the served model's level moves from day to
+    day under one name (EXP-0131, EXP-0135): S is read against N, not against D of 2026-12-03 and 06. About 19,000
+    tokens a call, about 6.5 million tokens, about $58 at list price: one or two windows of the allowance. On file
+    and not asked: D (EXP-0088) and T (EXP-0118).
+  - **Code on the same record** (no call): N recalibrated by EXP-0118's logistic map fitted per question on the 86
+    pairs of A1's probability and outcome; the level alone.
+  - **Readings, fixed here.** (1) *It moves the way its calibration says:* S's move from N in log-odds, signed by
+    the way code's recalibration moves N and averaged over a release's questions (EXP-0115's measure), has a 95%
+    bootstrap interval over releases above zero. (2) *Its account carries it:* the ledger's stated base rate is
+    nearer the record's share of yes under S than under N (release by release, the mean over the questions where
+    both ledgers are well formed of |base N - share| - |base S - share|, in points), interval above zero.
+    Reported without a reading: S's move apart where code lowers N's answer and where it raises it (a learner of
+    the level alone moves up in both; one that takes the calibration's shape moves down where code does); S's move
+    as a share of code's; S less N and S less code in Brier, pooled and by question; S against T; each arm's
+    calibration; how many ledgers compute to within 5 points of their answer; N against D, the drift since
+    2026-12-03.
+  - **What follows, said before any call.** If (1) is met, EXP-0118's null lies in reading raw rows, and the next
+    step would be an S arm sealed on EXP-0089's releases of October and November 2026 with all 172 of these
+    releases as its record, which would need the owner's word; with (2), the correction is also in its account
+    of P. If (1) is not met, the model does not use its calibration even when stated, and a level correction on
+    real releases is code's to make (EXP-0089 has sealed one).
+  - **What it cannot show.** Whether the summary makes the forecasts better: a learner that recalibrates exactly as
+    code does gains 0.010 Brier [-0.021, +0.001] (EXP-0118's self-test, again here), so a gain of the size there
+    is to have cannot be told from none. The record comes from the same reporting season as the test release and
+    carries its common state; code given it carries the same. One quarter, outcomes known to the experimenter.
+  - **Form check.** The first 12 calls (six releases, both arms) are read for form only; the run goes on if at
+    least 10 hold a well-formed revenue ledger. Replies of another model are set aside and asked again; a reply
+    without its canary is asked again, up to four tries.
+  - **Checked without a model, 2026-12-22** (`selftest`, 16 checks, all pass): the summary's counts equal an
+    independent count from the labels, its shares the record's share of yes, and its bands hold every scored
+    release once; N's prompt is EXP-0088's `la` prompt byte for byte; S's is its half's summary and then N's; the
+    summary holds no number but its counts, bands and shares, names no company and gives no instruction. On
+    replies written by code: a learner that recalibrates from the summary and states the record's share as its
+    base meets both readings (its move 0.82, code's 0.81; its base 11.1 points nearer); one that ignores the
+    summary meets neither; one that pulls every answer toward one half fails (1). One that raises every answer
+    by 0.3 whatever the record meets (1) (its move 0.17, 21% of code's) and fails (2); it is told apart by the
+    split: where code lowers, it moves up +0.30, the learner down -0.54 [-0.61, -0.47].
+  - **Contamination label:** clean stage (releases after the knowledge cutoff, EXP-0036).
+  - Script `exp0119_s3p_stated_calibration.py`, SHA-256 2e8f97038bec1be3….
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second

@@ -1,12 +1,13 @@
 # Sub-study S3: the LLM as a probabilistic information processor
 
-**Status: DRAFT v1.10, 2026-12-14. The plan as a whole is not frozen; its confirmatory Experiment 03
+**Status: DRAFT v1.11, 2026-12-22. The plan as a whole is not frozen; its confirmatory Experiment 03
 (EXP-0110) was frozen, run and scored on 2026-12-08: all eight verdicts are supported (§8). A second
 confirmatory test, where only outcomes teach, was frozen by the owner, run and scored on 2026-12-11
 (EXP-0116): all ten verdicts are supported. On 2026-12-12 ForecastBench's files were pulled (EXP-0117) and a
 probe of learning from a track record on real releases was drafted (EXP-0118); the owner approved its calls on 2026-12-14 ("好的"),
 and it was run the same day: given its own record on 86 real releases, the model does not move its answers the way the
-record says, though turned outcomes pull them down.**
+record says, though turned outcomes pull them down. On 2026-12-22 a probe with that record counted by code was
+drafted (EXP-0119, not approved for calls) and a stage summary written (`s3_stage_summary_2026-12.md`).**
 The owner settled the transport and the model on
 2026-11-29 ("不使用api key 使用claude进行": no API key, Claude through the subscription; "使用opus模型":
 Claude Opus 5.5 only) (§12, §16). On those two instructions S3-a's measurements were made on
@@ -1115,6 +1116,28 @@ sealed T arm is not proposed. Open: whether the model cannot draw a calibration 
 or draws it and will not let it outweigh what it believes about companies; a record summarised by code (its mean
 forecast beside the share of yes, by band) would tell them apart, at 172 calls (decision 15).
 
+### Real releases: a stated calibration (drafted 2026-12-22, EXP-0119)
+
+Drafted at the owner's word of 2026-12-22 ("都做", to both this probe and S3's stage summary); its calls wait for
+the owner's approval. It asks which of EXP-0118's two accounts holds: the model cannot read a calibration out of
+86 rows of its own numbers, or reads one and will not use it.
+
+- **What it is shown.** EXP-0118's record, the other half's 86 releases, counted by code: per question the releases
+  scored, the mean probability it gave and how often the event happened, over all and by five bands of the
+  probability given. On revenue, for instance: "You gave on average 40; it happened in 44 of 86 (51%)", and "You
+  gave 0 to 19: 21 times; it happened 1 time (5%)". Counts and shares only, about 2,000 characters, no instruction.
+- **Arms.** N, EXP-0088's prompt asked again the same day, and S, the summary and then N's prompt, side by side:
+  344 calls, about 6.5 million tokens. N is there because the served model's level moves from day to day
+  (EXP-0131, EXP-0135); 172 calls of S alone, as first proposed, would read the summary against a drift.
+- **Readings.** (1) S moves from N the way code's recalibration of N moves (EXP-0115's measure, interval above
+  zero). (2) S's stated base rate is nearer the record's share of yes than N's: the calibration enters its account
+  of P. Reported: the move apart where code lowers an answer and where it raises it, which tells a learner of the
+  level alone (it raises everything) from one that takes the calibration's shape; Brier against N and against code,
+  without a reading, since 172 releases cannot show a gain of the size there is to have.
+- **What follows.** (1) met: the null of EXP-0118 lies in reading raw rows, and an S arm could be sealed on
+  EXP-0089's October and November releases with all 172 of these as its record (the owner's word needed). Not met:
+  the model will not use its calibration even when told it, and the correction on real releases is code's.
+
 ### Experiment 03, second confirmatory test: where only outcomes teach (drafted, frozen, run and scored 2026-12-11)
 
 Decision 14 proposed it; on 2026-12-11 the owner asked to see its pre-registration first ("好的"), and,
@@ -1934,6 +1957,10 @@ The brief's deliverables against these steps:
     approval, recorded in the entry: **given 2026-12-14 ("好的").** **Run the same day: the model does not move
     its answers the way its record says** (§8), so the sealed T arm is not proposed. Proposed instead, as a
     probe: the record summarised by code, to tell "cannot read a calibration from it" from "will not use it".
+16. **A stated calibration on real releases** (§8, "Real releases: a stated calibration"; EXP-0119). Drafted
+    2026-12-22 at the owner's word ("都做"): N asked again and S, the record counted by code, 344 calls, about
+    6.5 million tokens, about $58. Recommended: it settles what EXP-0118 left open, and with it whether the model's
+    account of P can take in a calibration. Its calls need the owner's approval, recorded in the entry.
 
 ## 17. What would change this plan
 

@@ -2,6 +2,21 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-22 — S3: a probe of a stated calibration drafted (EXP-0119, not approved for calls); S3's stage summary
+
+- **What:** (1) EXP-0119 drafted and registered without a model call: on EXP-0118's releases and halves, the
+  record counted by code (per question the mean probability given beside how often the event happened, over all
+  and by five bands), before EXP-0088's prompt (S), against the same prompt asked the same day (N); 344 calls,
+  about 6.5 million tokens. Two readings fixed: S moves the way code's recalibration of N moves; S's stated base
+  rate is nearer the record's share of yes. (2) `research/design/s3_stage_summary_2026-12.md`: where S3 stands.
+- **Why:** the owner's "都做" of 2026-12-22, to both. EXP-0118 left open whether the model cannot read a
+  calibration from its raw record or will not use one; N is asked beside S because the served model's level moves
+  from day to day (EXP-0131, EXP-0135).
+- **Evidence:** `exp0119_s3p_stated_calibration.py selftest` (16 checks pass; a learner of the level alone is told
+  from one of the calibration's shape by the move where code lowers an answer).
+- **Assets affected:** experiment registry (EXP-0119); S3 plan v1.11 (status, §8, §16 decision 16) and its Chinese
+  copy; roadmap (S3 row); `research/experiments/README.md`. No call is made until the owner approves.
+
 ## 2026-12-14 — S3: on real releases the model does not learn from its own track record (EXP-0118)
 
 - **What:** EXP-0118 run (344 calls, no departure from registration `63c4435`) and scored once. Reading (1) not
