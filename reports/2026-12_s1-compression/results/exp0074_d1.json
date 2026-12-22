@@ -1,0 +1,121 @@
+{
+ "development flip twins": {
+  "words": {
+   "no words": 230,
+   "words": 3
+  },
+  "below": {
+   "none below": 225,
+   "unswapped years below": 8
+  },
+  "order": {
+   "current first": 211,
+   "prior first": 6,
+   "no heading line with both years": 16
+  },
+  "n": 233
+ },
+ "test flip twins": {
+  "n flip twins": 818,
+  "P0": {
+   "words": {
+    "no words": {
+     "n": 809,
+     "base right": 483,
+     "twin right %": 49.5,
+     "base's answer %": 29.0
+    },
+    "words": {
+     "n": 9,
+     "base right": 8,
+     "twin right %": 37.5,
+     "base's answer %": 50.0
+    }
+   },
+   "below": {
+    "none below": {
+     "n": 779,
+     "base right": 464,
+     "twin right %": 49.6,
+     "base's answer %": 28.9
+    },
+    "unswapped years below": {
+     "n": 39,
+     "base right": 27,
+     "twin right %": 44.4,
+     "base's answer %": 37.0
+    }
+   },
+   "order": {
+    "current first": {
+     "n": 773,
+     "base right": 464,
+     "twin right %": 50.2,
+     "base's answer %": 28.2
+    },
+    "no heading line with both years": {
+     "n": 37,
+     "base right": 24,
+     "twin right %": 33.3,
+     "base's answer %": 45.8
+    },
+    "prior first": {
+     "n": 8,
+     "base right": 3,
+     "twin right %": 33.3,
+     "base's answer %": 66.7
+    }
+   }
+  },
+  "F2-8k": {
+   "words": {
+    "no words": {
+     "n": 809,
+     "base right": 589,
+     "twin right %": 37.9,
+     "base's answer %": 56.2
+    },
+    "words": {
+     "n": 9,
+     "base right": 6,
+     "twin right %": 16.7,
+     "base's answer %": 66.7
+    }
+   },
+   "below": {
+    "none below": {
+     "n": 779,
+     "base right": 570,
+     "twin right %": 37.9,
+     "base's answer %": 56.1
+    },
+    "unswapped years below": {
+     "n": 39,
+     "base right": 25,
+     "twin right %": 32.0,
+     "base's answer %": 60.0
+    }
+   },
+   "order": {
+    "current first": {
+     "n": 773,
+     "base right": 565,
+     "twin right %": 37.7,
+     "base's answer %": 56.3
+    },
+    "no heading line with both years": {
+     "n": 37,
+     "base right": 26,
+     "twin right %": 38.5,
+     "base's answer %": 53.8
+    },
+    "prior first": {
+     "n": 8,
+     "base right": 4,
+     "twin right %": 25.0,
+     "base's answer %": 75.0
+    }
+   }
+  }
+ }
+}

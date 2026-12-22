@@ -1,0 +1,67 @@
+{
+ "exp0011_headroom.json": {
+  "experiment": "EXP-0011",
+  "source": "narrative_lab/s1/exp0011/scores.json",
+  "source_sha256": "f868d40a09872be0272583d99e7b7387c331f5e390467699645fd7c1e7826381"
+ },
+ "exp0014_distillation.json": {
+  "experiment": "EXP-0014",
+  "source": "narrative_lab/s1/exp0014/scores.json",
+  "source_sha256": "193647efd1c69b8cc398eb710c3adae530212435017a7a7cc3c427afef9d2d85"
+ },
+ "exp0016_calculator.json": {
+  "experiment": "EXP-0016",
+  "source": "narrative_lab/s1/exp0016/scores.json",
+  "source_sha256": "c05e54c3476c1f170d942d678028ae70449085e15139cfeb0aedcfcd22264820"
+ },
+ "exp0017_calculator_distillation.json": {
+  "experiment": "EXP-0017",
+  "source": "narrative_lab/s1/exp0017/scores.json",
+  "source_sha256": "903e01c722d0ca71eac7d1df8bedd57383d26d3d0d0d2f14a7200eec02f7c7b7"
+ },
+ "exp0018_calculator_inline.json": {
+  "experiment": "EXP-0018",
+  "source": "narrative_lab/s1/exp0018/scores.json",
+  "source_sha256": "cc81472ef7b1484c538568aae83764ddfab9979db252cd0da1ced0ccc7dfabb6"
+ },
+ "exp0050_r_headroom.json": {
+  "experiment": "EXP-0050",
+  "source": "narrative_lab/s1/exp0050/scores.json",
+  "source_sha256": "ca829bcf3495981d0b18209d4b53bbb4f77806fa448ab3a9cce1749f83017884"
+ },
+ "exp0059_main.json": {
+  "experiment": "EXP-0059",
+  "source": "narrative_lab/s1/exp0059/scores.json",
+  "source_sha256": "1bdbef5f056ddef581a0a0ba1ec47b8ab6f7edfad634834e3a31c907b54a3941"
+ },
+ "exp0072_readout.json": {
+  "experiment": "EXP-0072",
+  "source": "narrative_lab/s1/exp0072/readout.json",
+  "source_sha256": "029ede1f6e60aa011fda7120324fc9b7544f18c3a68313d43bb82ab39ecc2a05"
+ },
+ "exp0073_room.json": {
+  "experiment": "EXP-0073",
+  "source": "narrative_lab/s1/exp0073/scores.json",
+  "source_sha256": "12398093e4aea44d22ed6fe5cea5b56a0229f6607dc10294006fb5e4722b16ff"
+ },
+ "exp0074_d1.json": {
+  "experiment": "EXP-0074",
+  "source": "narrative_lab/s1/exp0074/d1.json",
+  "source_sha256": "cb7b66237510e913da216c73197e60e7b6231edeb6f201a605575c9d4dadd41d"
+ },
+ "exp0074_d2.json": {
+  "experiment": "EXP-0074",
+  "source": "narrative_lab/s1/exp0074/d2.json",
+  "source_sha256": "727e6e0e022e8d42f95f41422a2c2198ff651d1ccf96729e9bc65e59efbbb4c9"
+ },
+ "exp0076_heading_fix.json": {
+  "experiment": "EXP-0076",
+  "source": "narrative_lab/s1/exp0076/scores.json",
+  "source_sha256": "8c0adda4bcc3035a1e80e35edcfb9bfe5d7f04214982796df58adcdfa470a096"
+ },
+ "exp0077_f3_maj8.json": {
+  "experiment": "EXP-0077",
+  "source": "narrative_lab/s1/exp0077/scores.json",
+  "source_sha256": "a3737f3b351f1ced00c739bc9ca4bf222defd4db3f21480e3ddb50487c838607"
+ }
+}

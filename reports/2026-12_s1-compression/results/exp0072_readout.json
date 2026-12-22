@@ -1,0 +1,224 @@
+{
+ "twins by template": {
+  "P0": {
+   "R1.1 flip": {
+    "n": 96,
+    "base right": 75,
+    "right %": 58.7,
+    "base's answer %": 28.0,
+    "no valid answer %": 0.0
+   },
+   "R1.1 hold": {
+    "n": 167,
+    "base's answer %": 71.9
+   },
+   "R1.2 flip": {
+    "n": 153,
+    "base right": 73,
+    "right %": 42.5,
+    "base's answer %": 8.2,
+    "no valid answer %": 28.8
+   },
+   "R1.2 hold": {
+    "n": 167,
+    "base's answer %": 58.1
+   },
+   "R1.3 flip": {
+    "n": 159,
+    "base right": 104,
+    "right %": 33.7,
+    "base's answer %": 54.8,
+    "no valid answer %": 1.0
+   },
+   "R1.3 hold": {
+    "n": 167,
+    "base's answer %": 82.6
+   },
+   "R1.4 flip": {
+    "n": 119,
+    "base right": 81,
+    "right %": 61.7,
+    "base's answer %": 30.9,
+    "no valid answer %": 0.0
+   },
+   "R1.4 hold": {
+    "n": 167,
+    "base's answer %": 80.2
+   },
+   "R1.5 flip": {
+    "n": 145,
+    "base right": 80,
+    "right %": 51.2,
+    "base's answer %": 38.8,
+    "no valid answer %": 0.0
+   },
+   "R1.5 hold": {
+    "n": 167,
+    "base's answer %": 63.5
+   },
+   "R1.6 hold": {
+    "n": 167,
+    "base's answer %": 73.1
+   },
+   "R1.7 hold": {
+    "n": 167,
+    "base's answer %": 51.5
+   },
+   "R1.8 flip": {
+    "n": 146,
+    "base right": 78,
+    "right %": 52.6,
+    "base's answer %": 5.1,
+    "no valid answer %": 0.0
+   },
+   "R1.8 hold": {
+    "n": 167,
+    "base's answer %": 68.9
+   },
+   "R1.9 hold": {
+    "n": 167,
+    "base's answer %": 61.7
+   }
+  },
+  "F2-8k": {
+   "R1.1 flip": {
+    "n": 96,
+    "base right": 62,
+    "right %": 56.5,
+    "base's answer %": 6.5,
+    "no valid answer %": 0.0
+   },
+   "R1.1 hold": {
+    "n": 167,
+    "base's answer %": 94.0
+   },
+   "R1.2 flip": {
+    "n": 153,
+    "base right": 75,
+    "right %": 4.0,
+    "base's answer %": 82.7,
+    "no valid answer %": 1.3
+   },
+   "R1.2 hold": {
+    "n": 167,
+    "base's answer %": 85.0
+   },
+   "R1.3 flip": {
+    "n": 159,
+    "base right": 138,
+    "right %": 35.5,
+    "base's answer %": 64.5,
+    "no valid answer %": 0.0
+   },
+   "R1.3 hold": {
+    "n": 167,
+    "base's answer %": 95.8
+   },
+   "R1.4 flip": {
+    "n": 119,
+    "base right": 83,
+    "right %": 31.3,
+    "base's answer %": 68.7,
+    "no valid answer %": 0.0
+   },
+   "R1.4 hold": {
+    "n": 167,
+    "base's answer %": 86.8
+   },
+   "R1.5 flip": {
+    "n": 145,
+    "base right": 118,
+    "right %": 27.1,
+    "base's answer %": 72.9,
+    "no valid answer %": 0.0
+   },
+   "R1.5 hold": {
+    "n": 167,
+    "base's answer %": 94.0
+   },
+   "R1.6 hold": {
+    "n": 167,
+    "base's answer %": 99.4
+   },
+   "R1.7 hold": {
+    "n": 167,
+    "base's answer %": 79.0
+   },
+   "R1.8 flip": {
+    "n": 146,
+    "base right": 119,
+    "right %": 66.4,
+    "base's answer %": 31.1,
+    "no valid answer %": 0.0
+   },
+   "R1.8 hold": {
+    "n": 167,
+    "base's answer %": 97.0
+   },
+   "R1.9 hold": {
+    "n": 167,
+    "base's answer %": 100.0
+   }
+  }
+ },
+ "valid box % by template": {
+  "R1.1": {
+   "P0": 100.0,
+   "F1": 58.7,
+   "F2-8k": 100.0
+  },
+  "R1.2": {
+   "P0": 79.0,
+   "F1": 49.7,
+   "F2-8k": 95.8
+  },
+  "R1.3": {
+   "P0": 99.4,
+   "F1": 38.9,
+   "F2-8k": 100.0
+  },
+  "R1.4": {
+   "P0": 99.4,
+   "F1": 49.1,
+   "F2-8k": 100.0
+  },
+  "R1.5": {
+   "P0": 98.2,
+   "F1": 67.7,
+   "F2-8k": 100.0
+  },
+  "R1.6": {
+   "P0": 100.0,
+   "F1": 83.8,
+   "F2-8k": 100.0
+  },
+  "R1.7": {
+   "P0": 99.4,
+   "F1": 100.0,
+   "F2-8k": 100.0
+  },
+  "R1.8": {
+   "P0": 100.0,
+   "F1": 77.2,
+   "F2-8k": 100.0
+  },
+  "R1.9": {
+   "P0": 100.0,
+   "F1": 100.0,
+   "F2-8k": 100.0
+  }
+ },
+ "in-family items where F1's box is valid": {
+  "n": 849,
+  "of": 1169,
+  "accuracy": {
+   "P0": 46.8,
+   "F1": 41.3,
+   "F2-8k": 72.7
+  },
+  "R score": {
+   "F1": 40.1,
+   "F2-8k": 72.4
+  }
+ }
+}

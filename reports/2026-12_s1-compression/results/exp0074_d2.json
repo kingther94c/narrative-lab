@@ -1,0 +1,58 @@
+{
+ "R1.1": {
+  "n": 30,
+  "T twin right %": 93.3,
+  "F2-8k twin right %": 63.3,
+  "F2-8k base right": 24,
+  "F2-8k base's answer kept %": 8.3,
+  "of those kept, T right %": 50.0
+ },
+ "R1.2": {
+  "n": 45,
+  "T twin right %": 97.8,
+  "F2-8k twin right %": 11.1,
+  "F2-8k base right": 26,
+  "F2-8k base's answer kept %": 69.2,
+  "of those kept, T right %": 100.0
+ },
+ "R1.3": {
+  "n": 45,
+  "T twin right %": 73.3,
+  "F2-8k twin right %": 48.9,
+  "F2-8k base right": 38,
+  "F2-8k base's answer kept %": 52.6,
+  "of those kept, T right %": 65.0
+ },
+ "R1.4": {
+  "n": 35,
+  "T twin right %": 71.4,
+  "F2-8k twin right %": 45.7,
+  "F2-8k base right": 29,
+  "F2-8k base's answer kept %": 58.6,
+  "of those kept, T right %": 70.6
+ },
+ "R1.5": {
+  "n": 39,
+  "T twin right %": 82.1,
+  "F2-8k twin right %": 28.2,
+  "F2-8k base right": 33,
+  "F2-8k base's answer kept %": 81.8,
+  "of those kept, T right %": 77.8
+ },
+ "R1.8": {
+  "n": 39,
+  "T twin right %": 71.8,
+  "F2-8k twin right %": 46.2,
+  "F2-8k base right": 31,
+  "F2-8k base's answer kept %": 38.7,
+  "of those kept, T right %": 75.0
+ },
+ "all": {
+  "n": 233,
+  "T twin right %": 81.5,
+  "F2-8k twin right %": 39.1,
+  "F2-8k base right": 181,
+  "F2-8k base's answer kept %": 53.0,
+  "of those kept, T right %": 77.1
+ }
+}

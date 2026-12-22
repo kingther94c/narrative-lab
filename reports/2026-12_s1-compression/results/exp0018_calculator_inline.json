@@ -1,0 +1,319 @@
+{
+ "repro": {
+  "items": 50,
+  "identical": 50,
+  "gate": 48,
+  "pass": true
+ },
+ "accuracy": {
+  "4B": {
+   "all": 91.3,
+   "B1": 91.9,
+   "B2": 90.7,
+   "B1:eps_diluted": 93.6,
+   "B1:gross_profit": 89.5,
+   "B1:net_income": 90.5,
+   "B1:operating_income": 94.1,
+   "B1:revenue": 90.9,
+   "B2:eps_change": 83.2,
+   "B2:gross_margin": 97.4,
+   "B2:net_margin": 95.2,
+   "B2:operating_margin": 92.8,
+   "B2:revenue_growth": 95.0
+  },
+  "4C": {
+   "all": 89.4,
+   "B1": 90.6,
+   "B2": 87.9,
+   "B1:eps_diluted": 93.6,
+   "B1:gross_profit": 89.5,
+   "B1:net_income": 87.2,
+   "B1:operating_income": 92.2,
+   "B1:revenue": 90.3,
+   "B2:eps_change": 83.0,
+   "B2:gross_margin": 97.4,
+   "B2:net_margin": 92.9,
+   "B2:operating_margin": 94.1,
+   "B2:revenue_growth": 86.1
+  },
+  "C-s1": {
+   "all": 86.3,
+   "B1": 92.3,
+   "B2": 78.9,
+   "B1:eps_diluted": 94.3,
+   "B1:gross_profit": 85.5,
+   "B1:net_income": 95.4,
+   "B1:operating_income": 92.8,
+   "B1:revenue": 90.3,
+   "B2:eps_change": 83.4,
+   "B2:gross_margin": 68.9,
+   "B2:net_margin": 52.4,
+   "B2:operating_margin": 69.7,
+   "B2:revenue_growth": 86.8
+  },
+  "C-s2": {
+   "all": 87.2,
+   "B1": 93.7,
+   "B2": 79.3,
+   "B1:eps_diluted": 94.6,
+   "B1:gross_profit": 90.9,
+   "B1:net_income": 95.6,
+   "B1:operating_income": 93.8,
+   "B1:revenue": 92.1,
+   "B2:eps_change": 71.9,
+   "B2:gross_margin": 86.5,
+   "B2:net_margin": 65.5,
+   "B2:operating_margin": 72.4,
+   "B2:revenue_growth": 90.1
+  },
+  "4I": {
+   "all": 90.7,
+   "B1": 90.6,
+   "B2": 90.8,
+   "B1:eps_diluted": 93.6,
+   "B1:gross_profit": 89.5,
+   "B1:net_income": 87.2,
+   "B1:operating_income": 92.2,
+   "B1:revenue": 90.3,
+   "B2:eps_change": 83.4,
+   "B2:gross_margin": 97.4,
+   "B2:net_margin": 95.2,
+   "B2:operating_margin": 94.1,
+   "B2:revenue_growth": 94.7
+  },
+  "K2-s1": {
+   "all": 88.2,
+   "B1": 92.5,
+   "B2": 83.0,
+   "B1:eps_diluted": 90.0,
+   "B1:gross_profit": 90.5,
+   "B1:net_income": 93.8,
+   "B1:operating_income": 96.6,
+   "B1:revenue": 91.5,
+   "B2:eps_change": 79.8,
+   "B2:gross_margin": 77.2,
+   "B2:net_margin": 77.4,
+   "B2:operating_margin": 88.2,
+   "B2:revenue_growth": 88.7
+  },
+  "K2-s2": {
+   "all": 86.6,
+   "B1": 90.8,
+   "B2": 81.4,
+   "B1:eps_diluted": 92.3,
+   "B1:gross_profit": 83.6,
+   "B1:net_income": 94.4,
+   "B1:operating_income": 89.4,
+   "B1:revenue": 90.9,
+   "B2:eps_change": 77.0,
+   "B2:gross_margin": 71.5,
+   "B2:net_margin": 90.5,
+   "B2:operating_margin": 90.1,
+   "B2:revenue_growth": 86.3
+  },
+  "C": {
+   "all": 86.7,
+   "B1": 93.0,
+   "B2": 79.1,
+   "B1:eps_diluted": 94.5,
+   "B1:gross_profit": 88.2,
+   "B1:net_income": 95.5,
+   "B1:operating_income": 93.3,
+   "B1:revenue": 91.2,
+   "B2:eps_change": 77.6,
+   "B2:gross_margin": 77.7,
+   "B2:net_margin": 58.9,
+   "B2:operating_margin": 71.1,
+   "B2:revenue_growth": 88.5
+  },
+  "K2": {
+   "all": 87.4,
+   "B1": 91.7,
+   "B2": 82.2,
+   "B1:eps_diluted": 91.1,
+   "B1:gross_profit": 87.0,
+   "B1:net_income": 94.1,
+   "B1:operating_income": 93.0,
+   "B1:revenue": 91.2,
+   "B2:eps_change": 78.4,
+   "B2:gross_margin": 74.4,
+   "B2:net_margin": 83.9,
+   "B2:operating_margin": 89.1,
+   "B2:revenue_growth": 87.5
+  }
+ },
+ "HE1": {
+  "value": 2.96,
+  "ci97_5": [
+   1.9,
+   4.07
+  ],
+  "p_le_0": 0.0,
+  "supported": true,
+  "refuted": false
+ },
+ "HE2": {
+  "value": 0.15,
+  "ci97_5": [
+   -0.23,
+   0.58
+  ],
+  "p_le_0": 0.2739,
+  "non_inferior": true,
+  "refuted": false
+ },
+ "also": {
+  "4I-4B all": {
+   "value": -0.63,
+   "ci97_5": [
+    -1.27,
+    0.0
+   ],
+   "p_le_0": 0.9904
+  },
+  "4I-4B B1": {
+   "value": -1.27,
+   "ci97_5": [
+    -2.38,
+    -0.18
+   ],
+   "p_le_0": 0.9971
+  },
+  "4I-4C all": {
+   "value": 1.33,
+   "ci97_5": [
+    0.86,
+    1.84
+   ],
+   "p_le_0": 0.0
+  },
+  "4I-4C B1": {
+   "value": 0.0,
+   "ci97_5": [
+    0.0,
+    0.0
+   ],
+   "p_le_0": 1.0
+  }
+ },
+ "reanalysis": {
+  "EXP-0016 HC2 with 4I: C-4I all": {
+   "value": -3.97,
+   "ci97_5": [
+    -5.69,
+    -2.22
+   ],
+   "p_le_0": 1.0
+  },
+  "C-4I B2": {
+   "value": -11.74,
+   "ci97_5": [
+    -14.32,
+    -9.22
+   ],
+   "p_le_0": 1.0
+  },
+  "EXP-0017 HD3 with 4I: K2-4I all": {
+   "value": -3.3,
+   "ci97_5": [
+    -4.94,
+    -1.68
+   ],
+   "p_le_0": 1.0
+  },
+  "K2-4I B2": {
+   "value": -8.63,
+   "ci97_5": [
+    -11.14,
+    -6.16
+   ],
+   "p_le_0": 1.0
+  }
+ },
+ "mechanisms_against_4B": {
+  "4C": {
+   "B1 | cap hit, answer forced | helped": 1,
+   "B1 | extra rounding | helped": 1,
+   "B1 | extra rounding | hurt": 38,
+   "B1 | items | helped": 22,
+   "B1 | items | hurt": 43,
+   "B1 | items | same": 1585,
+   "B1 | literal unit conversion | helped": 14,
+   "B1 | literal unit conversion | hurt": 40,
+   "B1 | none of these | helped": 7,
+   "B2 | cap hit, answer forced | helped": 2,
+   "B2 | cap hit, answer forced | hurt": 5,
+   "B2 | items | helped": 6,
+   "B2 | items | hurt": 44,
+   "B2 | items | same": 1300,
+   "B2 | none of these | helped": 3,
+   "B2 | none of these | hurt": 2,
+   "B2 | x100 twice | helped": 2,
+   "B2 | x100 twice | hurt": 41
+  },
+  "4I": {
+   "B1 | cap hit, answer forced | helped": 1,
+   "B1 | extra rounding | helped": 1,
+   "B1 | extra rounding | hurt": 38,
+   "B1 | items | helped": 22,
+   "B1 | items | hurt": 43,
+   "B1 | items | same": 1585,
+   "B1 | literal unit conversion | helped": 14,
+   "B1 | literal unit conversion | hurt": 40,
+   "B1 | none of these | helped": 7,
+   "B2 | cap hit, answer forced | helped": 1,
+   "B2 | cap hit, answer forced | hurt": 2,
+   "B2 | items | helped": 4,
+   "B2 | items | hurt": 2,
+   "B2 | items | same": 1344,
+   "B2 | none of these | helped": 3
+  }
+ },
+ "calls_4I": {
+  "B1": {
+   "with_call": 28.4,
+   "calls_mean": 0.33
+  },
+  "B2": {
+   "with_call": 47.4,
+   "calls_mean": 0.59
+  }
+ },
+ "forced_invalid": {
+  "4B": {
+   "forced": 2.3,
+   "invalid": 0.1
+  },
+  "4C": {
+   "forced": 3.6,
+   "invalid": 0.1
+  },
+  "4I": {
+   "forced": 2.3,
+   "invalid": 0.1
+  }
+ },
+ "errors_4I": {
+  "B1": {
+   "no call (lookup wrong)": 64,
+   "sign or unit of the box": 55,
+   "copying or rounding": 16,
+   "wrong setup: excerpt operands, wrong formula": 13,
+   "wrong setup: an operand not in the excerpt": 5,
+   "no number": 2
+  },
+  "B2": {
+   "no call on a B2 item": 57,
+   "wrong setup: excerpt operands, wrong formula": 48,
+   "copying or rounding": 7,
+   "wrong setup: an operand not in the excerpt": 6,
+   "sign or unit of the box": 4,
+   "no number": 2
+  }
+ },
+ "section_A_4I": {
+  "finqa": 66.0,
+  "cfa-easy": 68.0,
+  "financeiq": 50.0
+ }
+}

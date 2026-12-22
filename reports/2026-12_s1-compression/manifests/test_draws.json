@@ -1,0 +1,20 @@
+{
+ "test_B_exp0014": {
+  "items": 3000,
+  "companies": 1360,
+  "releases": 1780,
+  "ids_sha256": "c0de3467e28d81a19c6de5eccf7fcef78c59411c1a0a5c9a5eba63277af0ecc0"
+ },
+ "test_B_exp0016": {
+  "items": 3000,
+  "companies": 1101,
+  "releases": 1310,
+  "ids_sha256": "45bf94684f99696e929697c306e6c168aa07153435b09d439fc91bfb6045ae8c"
+ },
+ "test_R_exp0059": {
+  "items": 1503,
+  "companies": 905,
+  "releases": 1106,
+  "ids_sha256": "22ca2f36b6fbd04a109093b38b853bacdf6a8428a26808f455f2c4d43df63085"
+ }
+}

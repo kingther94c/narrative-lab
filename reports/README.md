@@ -71,4 +71,6 @@ The registry entries, the design documents, and the changelog entries the study 
 - A report is not edited after publication except to correct an error. A correction says what
   changed and when, at the top of the report.
 
-No study has been reported yet.
+## Reported
+
+- [S1: teaching a 0.8B model to read earnings releases](2026-12_s1-compression/README.md), 2026-12-22.

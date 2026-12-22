@@ -2,6 +2,19 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-22 — S1: the sub-study is reported (`reports/2026-12_s1-compression/`)
+
+- **What:** S1's report under rule 13: findings from EXP-0011 to 0018 and EXP-0059 to 0077, what they
+  do not show, and how to reproduce them. `research/experiments/s1_report.py` copies the experiments'
+  aggregate files to `results/` (dropping development item ids and answer counts by label), writes
+  the input manifests (models with revisions; each test draw by item id, CIK, accession and the
+  SHA-256 of the excerpt, with no question, excerpt or gold) and checks 136 quoted numbers against
+  `results/`.
+- **Why:** the owner's "a" of 2026-12-11; S1's last run (EXP-0077) ended on 2026-12-07.
+- **Evidence:** `s1_report.py check`: no mismatch.
+- **Assets affected:** `reports/2026-12_s1-compression/`, `reports/README.md` (first study reported);
+  roadmap S1 row; experiments README.
+
 ## 2026-12-22 — S3: a probe of a stated calibration drafted (EXP-0119, not approved for calls); S3's stage summary
 
 - **What:** (1) EXP-0119 drafted and registered without a model call: on EXP-0118's releases and halves, the

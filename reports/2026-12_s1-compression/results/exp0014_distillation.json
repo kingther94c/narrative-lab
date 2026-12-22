@@ -1,0 +1,306 @@
+{
+ "test_draw": {
+  "items": 3000,
+  "companies": 1360,
+  "by_template": {
+   "B1:eps_diluted:p1": 360,
+   "B1:eps_diluted:p2": 50,
+   "B1:gross_profit:p1": 50,
+   "B1:gross_profit:p2": 50,
+   "B1:net_income:p1": 360,
+   "B1:net_income:p2": 50,
+   "B1:operating_income:p1": 360,
+   "B1:operating_income:p2": 50,
+   "B1:revenue:p1": 360,
+   "B1:revenue:p2": 50,
+   "B2:eps_change:p1": 343,
+   "B2:eps_change:p2": 43,
+   "B2:gross_margin:p1": 43,
+   "B2:gross_margin:p2": 43,
+   "B2:net_margin:p1": 43,
+   "B2:net_margin:p2": 43,
+   "B2:operating_margin:p1": 275,
+   "B2:operating_margin:p2": 43,
+   "B2:revenue_growth:p1": 342,
+   "B2:revenue_growth:p2": 42
+  },
+  "seen": 2400,
+  "sha256_of_ids": "8e6adfc4b300bc553e942cf5c9758fd416cc68061bf4b2a58ef1829c070dddfe"
+ },
+ "accuracy": {
+  "D0-0.8b": {
+   "all": 60.3,
+   "B1": 59.5,
+   "B2": 61.5,
+   "seen": 60.4,
+   "unseen": 60.2
+  },
+  "D0-4b": {
+   "all": 92.7,
+   "B1": 92.9,
+   "B2": 92.5,
+   "seen": 91.8,
+   "unseen": 96.3
+  },
+  "D3-s1": {
+   "all": 72.9,
+   "B1": 93.3,
+   "B2": 44.8,
+   "seen": 75.6,
+   "unseen": 62.0
+  },
+  "D3-s2": {
+   "all": 76.3,
+   "B1": 94.3,
+   "B2": 51.3,
+   "seen": 77.0,
+   "unseen": 73.3
+  },
+  "D2-s1": {
+   "all": 72.3,
+   "B1": 91.3,
+   "B2": 46.0,
+   "seen": 74.3,
+   "unseen": 64.2
+  },
+  "D2-s2": {
+   "all": 63.9,
+   "B1": 81.6,
+   "B2": 39.4,
+   "seen": 64.5,
+   "unseen": 61.3
+  },
+  "D1-s1": {
+   "all": 52.8,
+   "B1": 84.8,
+   "B2": 8.7,
+   "seen": 55.8,
+   "unseen": 40.8
+  },
+  "D1-s2": {
+   "all": 65.0,
+   "B1": 90.2,
+   "B2": 30.1,
+   "seen": 66.5,
+   "unseen": 59.0
+  },
+  "D3": {
+   "all": 74.6,
+   "B1": 93.8,
+   "B2": 48.1,
+   "seen": 76.3,
+   "unseen": 67.7
+  },
+  "D2": {
+   "all": 68.1,
+   "B1": 86.4,
+   "B2": 42.7,
+   "seen": 69.4,
+   "unseen": 62.7
+  },
+  "D1": {
+   "all": 58.9,
+   "B1": 87.5,
+   "B2": 19.4,
+   "seen": 61.1,
+   "unseen": 49.9
+  }
+ },
+ "H1": {
+  "value": 6.52,
+  "ci97_5": [
+   5.04,
+   8.02
+  ],
+  "p_le_0": 0.0,
+  "supported": true,
+  "refuted": false
+ },
+ "H2": {
+  "value": -18.15,
+  "ci97_5": [
+   -20.02,
+   -16.27
+  ],
+  "p_le_0": 1.0,
+  "arm": "D3",
+  "non_inferior": false,
+  "refuted": true
+ },
+ "H3": {
+  "D3_median_tokens": 53.0,
+  "D0_median_tokens": 239.0,
+  "accuracy_gap": 14.25,
+  "supported": true
+ },
+ "by_section": {
+  "D3-D2 B1": {
+   "value": 7.36,
+   "ci97_5": [
+    5.84,
+    8.92
+   ],
+   "p_le_0": 0.0
+  },
+  "D3-D2 B2": {
+   "value": 5.36,
+   "ci97_5": [
+    2.59,
+    8.24
+   ],
+   "p_le_0": 0.0
+  },
+  "D3-D0_4b B1": {
+   "value": 0.92,
+   "ci97_5": [
+    -0.79,
+    2.66
+   ],
+   "p_le_0": 0.1152
+  },
+  "D3-D0_4b B2": {
+   "value": -44.48,
+   "ci97_5": [
+    -47.59,
+    -41.42
+   ],
+   "p_le_0": 1.0
+  },
+  "D3-D1 B1": {
+   "value": 6.26,
+   "ci97_5": [
+    4.7,
+    7.87
+   ],
+   "p_le_0": 0.0
+  },
+  "D3-D1 B2": {
+   "value": 28.69,
+   "ci97_5": [
+    26.19,
+    31.23
+   ],
+   "p_le_0": 0.0
+  },
+  "D2-D0 B1": {
+   "value": 26.95,
+   "ci97_5": [
+    24.2,
+    29.69
+   ],
+   "p_le_0": 0.0
+  },
+  "D2-D0 B2": {
+   "value": -18.81,
+   "ci97_5": [
+    -22.38,
+    -15.33
+   ],
+   "p_le_0": 1.0
+  }
+ },
+ "seed_spread": {
+  "D3": [
+   72.9,
+   76.3
+  ],
+  "D2": [
+   72.3,
+   63.9
+  ],
+  "D1": [
+   52.8,
+   65.0
+  ]
+ },
+ "dev_accuracy": {
+  "D3-s1-e1": 74.8,
+  "D3-s1-e2": 75.0,
+  "D3-s2-e1": 75.3,
+  "D3-s2-e2": 76.7,
+  "D2-s1-e1": 72.8,
+  "D2-s1-e2": 75.0,
+  "D2-s2-e1": 64.0,
+  "D2-s2-e2": 62.5,
+  "D1-s1-e1": 48.3,
+  "D1-s1-e2": 52.8,
+  "D1-s2-e1": 61.8,
+  "D1-s2-e2": 66.8
+ },
+ "forced_rate": {
+  "D0-0.8b": 3.6,
+  "D0-4b": 1.7,
+  "D3-s1": 0.0,
+  "D3-s2": 0.0,
+  "D2-s1": 0.0,
+  "D2-s2": 0.1,
+  "D1-s1": 0.0,
+  "D1-s2": 0.0
+ },
+ "H4_section_A": {
+  "D0-0.8b": {
+   "finqa": 38.0,
+   "cfa-easy": 36.0,
+   "financeiq": 27.0
+  },
+  "D2-s1": {
+   "finqa": 6.0,
+   "cfa-easy": 32.0,
+   "financeiq": 28.0
+  },
+  "D2-s2": {
+   "finqa": 25.0,
+   "cfa-easy": 22.0,
+   "financeiq": 29.0
+  },
+  "D3-s1": {
+   "finqa": 10.0,
+   "cfa-easy": 20.0,
+   "financeiq": 28.0
+  },
+  "D3-s2": {
+   "finqa": 11.0,
+   "cfa-easy": 13.0,
+   "financeiq": 23.0
+  }
+ },
+ "sets": {
+  "training_items": 3596,
+  "N": 1850,
+  "kept": {
+   "D3": 3457,
+   "D2": 1875,
+   "D1": 3596
+  },
+  "why": {
+   "D3": {
+    "kept (attempt 1)": 3232,
+    "kept (attempt 4)": 20,
+    "kept (attempt 2)": 167,
+    "no correct attempt": 92,
+    "kept (attempt 3)": 38,
+    "names a later year": 14,
+    "over 512 tokens": 33
+   },
+   "D2": {
+    "kept (attempt 1)": 999,
+    "kept (attempt 2)": 390,
+    "no correct attempt": 1286,
+    "kept (attempt 4)": 170,
+    "over 512 tokens": 426,
+    "kept (attempt 3)": 316,
+    "names a later year": 9
+   }
+  },
+  "D3 answer tokens median": 50,
+  "D2 answer tokens median": 51,
+  "D1 answer tokens median": 9
+ },
+ "speed": {
+  "s_per_step": 5.54,
+  "N": 1850,
+  "hours_for_2_epochs": 5.7,
+  "epochs": 2,
+  "peak_gib": 7.17
+ }
+}

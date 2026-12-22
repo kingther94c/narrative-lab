@@ -1,0 +1,390 @@
+{
+ "test_draw": {
+  "items": 3000,
+  "companies": 1101,
+  "releases": 1310,
+  "by_section": {
+   "B1": 1650,
+   "B2": 1350
+  },
+  "by_template": {
+   "B1:eps_diluted:p1": 76,
+   "B1:eps_diluted:p2": 313,
+   "B1:gross_profit:p1": 31,
+   "B1:gross_profit:p2": 189,
+   "B1:net_income:p1": 74,
+   "B1:net_income:p2": 316,
+   "B1:operating_income:p1": 37,
+   "B1:operating_income:p2": 284,
+   "B1:revenue:p1": 42,
+   "B1:revenue:p2": 288,
+   "B2:eps_change:p1": 81,
+   "B2:eps_change:p2": 424,
+   "B2:gross_margin:p1": 25,
+   "B2:gross_margin:p2": 168,
+   "B2:net_margin:p1": 5,
+   "B2:net_margin:p2": 79,
+   "B2:operating_margin:p1": 9,
+   "B2:operating_margin:p2": 143,
+   "B2:revenue_growth:p1": 51,
+   "B2:revenue_growth:p2": 365
+  },
+  "seen": 370,
+  "pool_items": 5937,
+  "pool_companies": 1107,
+  "overlap_with_exp0014_releases": 0,
+  "sha256_of_ids": "251720e6cb4727ed5f1bb37927b1312da5276aeb9bdcfbca16bc653937794460"
+ },
+ "accuracy": {
+  "D3-s1": {
+   "all": 70.0,
+   "B1": 92.1,
+   "B2": 43.0,
+   "seen": 75.7,
+   "unseen": 69.2,
+   "B1:eps_diluted": 94.3,
+   "B1:gross_profit": 85.5,
+   "B1:net_income": 95.1,
+   "B1:operating_income": 92.8,
+   "B1:revenue": 89.7,
+   "B2:eps_change": 68.1,
+   "B2:gross_margin": 16.6,
+   "B2:net_margin": 33.3,
+   "B2:operating_margin": 44.7,
+   "B2:revenue_growth": 26.0
+  },
+  "D3-s2": {
+   "all": 73.2,
+   "B1": 93.6,
+   "B2": 48.3,
+   "seen": 75.9,
+   "unseen": 72.8,
+   "B1:eps_diluted": 94.6,
+   "B1:gross_profit": 90.9,
+   "B1:net_income": 95.6,
+   "B1:operating_income": 93.8,
+   "B1:revenue": 91.5,
+   "B2:eps_change": 70.9,
+   "B2:gross_margin": 33.7,
+   "B2:net_margin": 59.5,
+   "B2:operating_margin": 66.4,
+   "B2:revenue_growth": 18.8
+  },
+  "C-s1": {
+   "all": 86.3,
+   "B1": 92.3,
+   "B2": 78.9,
+   "seen": 85.1,
+   "unseen": 86.4,
+   "B1:eps_diluted": 94.3,
+   "B1:gross_profit": 85.5,
+   "B1:net_income": 95.4,
+   "B1:operating_income": 92.8,
+   "B1:revenue": 90.3,
+   "B2:eps_change": 83.4,
+   "B2:gross_margin": 68.9,
+   "B2:net_margin": 52.4,
+   "B2:operating_margin": 69.7,
+   "B2:revenue_growth": 86.8
+  },
+  "C-s2": {
+   "all": 87.2,
+   "B1": 93.7,
+   "B2": 79.3,
+   "seen": 84.9,
+   "unseen": 87.5,
+   "B1:eps_diluted": 94.6,
+   "B1:gross_profit": 90.9,
+   "B1:net_income": 95.6,
+   "B1:operating_income": 93.8,
+   "B1:revenue": 92.1,
+   "B2:eps_change": 71.9,
+   "B2:gross_margin": 86.5,
+   "B2:net_margin": 65.5,
+   "B2:operating_margin": 72.4,
+   "B2:revenue_growth": 90.1
+  },
+  "4B": {
+   "all": 91.3,
+   "B1": 91.9,
+   "B2": 90.7,
+   "seen": 86.8,
+   "unseen": 92.0,
+   "B1:eps_diluted": 93.6,
+   "B1:gross_profit": 89.5,
+   "B1:net_income": 90.5,
+   "B1:operating_income": 94.1,
+   "B1:revenue": 90.9,
+   "B2:eps_change": 83.2,
+   "B2:gross_margin": 97.4,
+   "B2:net_margin": 95.2,
+   "B2:operating_margin": 92.8,
+   "B2:revenue_growth": 95.0
+  },
+  "4C": {
+   "all": 89.4,
+   "B1": 90.6,
+   "B2": 87.9,
+   "seen": 84.9,
+   "unseen": 90.0,
+   "B1:eps_diluted": 93.6,
+   "B1:gross_profit": 89.5,
+   "B1:net_income": 87.2,
+   "B1:operating_income": 92.2,
+   "B1:revenue": 90.3,
+   "B2:eps_change": 83.0,
+   "B2:gross_margin": 97.4,
+   "B2:net_margin": 92.9,
+   "B2:operating_margin": 94.1,
+   "B2:revenue_growth": 86.1
+  },
+  "D3": {
+   "all": 71.6,
+   "B1": 92.8,
+   "B2": 45.6,
+   "seen": 75.8,
+   "unseen": 71.0,
+   "B1:eps_diluted": 94.5,
+   "B1:gross_profit": 88.2,
+   "B1:net_income": 95.4,
+   "B1:operating_income": 93.3,
+   "B1:revenue": 90.6,
+   "B2:eps_change": 69.5,
+   "B2:gross_margin": 25.1,
+   "B2:net_margin": 46.4,
+   "B2:operating_margin": 55.6,
+   "B2:revenue_growth": 22.4
+  },
+  "C": {
+   "all": 86.7,
+   "B1": 93.0,
+   "B2": 79.1,
+   "seen": 85.0,
+   "unseen": 87.0,
+   "B1:eps_diluted": 94.5,
+   "B1:gross_profit": 88.2,
+   "B1:net_income": 95.5,
+   "B1:operating_income": 93.3,
+   "B1:revenue": 91.2,
+   "B2:eps_change": 77.6,
+   "B2:gross_margin": 77.7,
+   "B2:net_margin": 58.9,
+   "B2:operating_margin": 71.1,
+   "B2:revenue_growth": 88.5
+  }
+ },
+ "HC1": {
+  "value": 33.44,
+  "ci97_5": [
+   30.78,
+   36.23
+  ],
+  "p_le_0": 0.0,
+  "supported": true,
+  "refuted": false
+ },
+ "HC2": {
+  "value": -2.63,
+  "ci97_5": [
+   -4.4,
+   -0.91
+  ],
+  "p_le_0": 0.9997,
+  "non_inferior": false,
+  "refuted": false
+ },
+ "HC3": {
+  "value": 17.1,
+  "ci97_5": [
+   15.52,
+   18.72
+  ],
+  "p_le_0": 0.0,
+  "supported": true,
+  "refuted": false
+ },
+ "also": {
+  "C-D3 B1": {
+   "value": 0.15,
+   "ci97_5": [
+    0.0,
+    0.36
+   ],
+   "p_le_0": 0.0211
+  },
+  "4C-4B B1": {
+   "value": -1.27,
+   "ci97_5": [
+    -2.35,
+    -0.18
+   ],
+   "p_le_0": 0.9964
+  },
+  "4C-4B B2": {
+   "value": -2.81,
+   "ci97_5": [
+    -3.95,
+    -1.72
+   ],
+   "p_le_0": 1.0
+  },
+  "C-4C B1": {
+   "value": 2.39,
+   "ci97_5": [
+    0.45,
+    4.29
+   ],
+   "p_le_0": 0.003
+  },
+  "C-4C B2": {
+   "value": -8.78,
+   "ci97_5": [
+    -11.53,
+    -6.07
+   ],
+   "p_le_0": 1.0
+  },
+  "C-4B (EXP-0014 H2, tool-free comparator)": {
+   "value": -4.6,
+   "ci97_5": [
+    -6.3,
+    -2.89
+   ],
+   "p_le_0": 1.0
+  }
+ },
+ "calls": {
+  "C-s1": {
+   "B1": {
+    "with_call": 37.1,
+    "calls_mean": 0.37
+   },
+   "B2": {
+    "with_call": 98.7,
+    "calls_mean": 0.99
+   }
+  },
+  "C-s2": {
+   "B1": {
+    "with_call": 37.8,
+    "calls_mean": 0.38
+   },
+   "B2": {
+    "with_call": 98.3,
+    "calls_mean": 0.98
+   }
+  },
+  "4C": {
+   "B1": {
+    "with_call": 28.4,
+    "calls_mean": 0.33
+   },
+   "B2": {
+    "with_call": 97.9,
+    "calls_mean": 1.5
+   }
+  }
+ },
+ "forced_invalid": {
+  "D3-s1": {
+   "forced": 0.1,
+   "invalid": 0.0
+  },
+  "D3-s2": {
+   "forced": 0.0,
+   "invalid": 0.0
+  },
+  "C-s1": {
+   "forced": 0.1,
+   "invalid": 0.0
+  },
+  "C-s2": {
+   "forced": 0.0,
+   "invalid": 0.0
+  },
+  "4B": {
+   "forced": 2.3,
+   "invalid": 0.1
+  },
+  "4C": {
+   "forced": 3.6,
+   "invalid": 0.1
+  }
+ },
+ "errors": {
+  "C-s1": {
+   "B1": {
+    "no call (lookup wrong)": 71,
+    "wrong setup: an operand not in the excerpt": 28,
+    "wrong setup: excerpt operands, wrong formula": 25,
+    "sign or unit of the box": 3
+   },
+   "B2": {
+    "wrong setup: excerpt operands, wrong formula": 225,
+    "sign or unit of the box": 49,
+    "no call on a B2 item": 9,
+    "copying or rounding": 2
+   }
+  },
+  "C-s2": {
+   "B1": {
+    "no call (lookup wrong)": 68,
+    "wrong setup: excerpt operands, wrong formula": 18,
+    "wrong setup: an operand not in the excerpt": 17,
+    "sign or unit of the box": 1
+   },
+   "B2": {
+    "wrong setup: excerpt operands, wrong formula": 212,
+    "sign or unit of the box": 52,
+    "no call on a B2 item": 11,
+    "copying or rounding": 4,
+    "wrong setup: an operand not in the excerpt": 1
+   }
+  },
+  "4C": {
+   "B1": {
+    "no call (lookup wrong)": 64,
+    "sign or unit of the box": 55,
+    "copying or rounding": 16,
+    "wrong setup: excerpt operands, wrong formula": 13,
+    "wrong setup: an operand not in the excerpt": 5,
+    "no number": 2
+   },
+   "B2": {
+    "wrong setup: excerpt operands, wrong formula": 78,
+    "copying or rounding": 32,
+    "sign or unit of the box": 24,
+    "no call on a B2 item": 21,
+    "wrong setup: an operand not in the excerpt": 7,
+    "no number": 2
+   }
+  }
+ },
+ "seed_spread": {
+  "D3": [
+   70.0,
+   73.2
+  ],
+  "C": [
+   86.3,
+   87.2
+  ]
+ },
+ "section_A": {
+  "C-s1": {
+   "finqa": 28.0,
+   "cfa-easy": 20.0,
+   "financeiq": 28.0
+  },
+  "C-s2": {
+   "finqa": 27.0,
+   "cfa-easy": 13.0,
+   "financeiq": 23.0
+  },
+  "4C": {
+   "finqa": 65.0,
+   "cfa-easy": 68.0,
+   "financeiq": 49.0
+  }
+ }
+}

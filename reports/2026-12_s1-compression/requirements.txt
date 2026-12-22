@@ -1,0 +1,12 @@
+# conda env py313 (Python 3.13.18) as used for every S1 model step, Apple silicon only (MLX)
+mlx==0.32.4
+mlx-metal==0.32.4
+mlx-lm==0.32.2
+transformers==5.22.1
+tokenizers==0.23.3
+safetensors==0.8.0
+numpy==2.5.4
+scikit-learn==1.9.1
+sympy==1.14.0
+# conda env nlab, for the EDGAR pulls only
+# edgartools==5.62.1
