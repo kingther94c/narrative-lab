@@ -111,3 +111,21 @@ Labelled episodes of the 500 largest companies by filing window, release on the 
   for Opus 4.6 the training data runs three months past its reliable knowledge. **[open]**
 - What the older model learns (a playbook, a prompt, which inputs help) is confirmed on Opus 5.5's clean quarters; a lesson that helps a weaker model may not help a
   stronger one. Using a second model as learner is the owner's decision. **[open]**
+
+## 5. Option D: a learning design on Opus 4.8's clean quarters (DRAFT for the owner, 2026-12-22)
+
+EXP-0139 found no sign that Opus 4.8 knows outcomes of releases filed from February 2026. On the drive: 299 such episodes of the 500 largest companies (releases of the
+March 2026 quarter, filed March to June 2026, outcome the June quarter), training and development side, one per company; 154 of the companies are outside EXP-0036's clean
+set. A further 297 (mostly February 2026 releases) are not pulled. **[fact]**
+
+Proposed as EXP-0140, nothing run:
+- **Learner:** Opus 4.8 with a new roster agent (answers only from the text), EXP-0036's A1 prompt (release and code facts) with a playbook inserted, all four labels.
+  Revenue is included: these outcomes are unknown to the learner, so the revenue leak that closed raw replay for Opus 5.5 does not arise.
+- **Curriculum:** 150 episodes of the 154 companies outside EXP-0036's clean set, in filing order. Two chains: true outcomes and a placebo (outcomes of another curriculum
+  episode). After every 15 cases the learner sees those 15 forecasts and outcomes and revises the playbook (at most 400 words, general lessons, no names or dates):
+  10 revisions per chain.
+- **Judges:** Opus 4.8 on its other 145 clean episodes, and Opus 5.5 on its 197 clean episodes (EXP-0036's A1), each with no playbook, the true one and the placebo.
+- **Primary:** Opus 5.5's pooled readout on the four labels, true playbook minus none, and true minus placebo, 90% intervals, companies resampled. Secondary: the same on
+  Opus 4.8's held-out episodes (does the lesson help the learner itself?).
+- **Cost:** about 320 learning calls and 1,030 judge calls, about 1,350 in all.
+- **Options the owner may add:** a pull of the 297 unpulled releases (a second learning quarter); the call transcripts where Alpha Vantage has them.
