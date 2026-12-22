@@ -8,7 +8,9 @@ episodes of the 500 largest companies, training and development side, one per co
 (well before the cutoff), July 2025 to January 2026 (up to it), and release filed from February 2026 (after it).
 
     P="conda run --no-capture-output -n nlab python research/experiments"
-    $P/exp0139_s2_older_model_probe.py prepare      # then emit, run, ingest (run name exp0139)
+    $P/exp0139_s2_older_model_probe.py prepare
+    $P/exp0139_s2_older_model_probe.py emit         # EXP-0023's emit with the Opus 4.8 agent allowed (EXP-0023 is frozen)
+    # then EXP-0027's run and EXP-0023's ingest and check (run name exp0139)
     $P/exp0139_s2_older_model_probe.py score
 """
 
@@ -93,6 +95,11 @@ def prepare(_: argparse.Namespace) -> None:
     print(json.dumps(rep, indent=1))
 
 
+def emit(_: argparse.Namespace) -> None:
+    e23.AGENTS.add(AGENT)
+    e23.emit(argparse.Namespace(run=RUN, items=str(OUT / "items.jsonl")))
+
+
 def score(_: argparse.Namespace) -> None:
     key = e26.load(OUT / "key.jsonl")
     got = {r["id"].split(".")[0]: r["reply"] for r in e23.records(e23.ROOT / RUN) if r["canary_ok"]}
@@ -127,7 +134,7 @@ def score(_: argparse.Namespace) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, f in (("prepare", prepare), ("score", score)):
+    for name, f in (("prepare", prepare), ("emit", emit), ("score", score)):
         sub.add_parser(name).set_defaults(func=f)
     a = ap.parse_args()
     a.func(a)
