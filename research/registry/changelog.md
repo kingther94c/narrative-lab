@@ -15,6 +15,17 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** `reports/2026-12_s1-compression/`, `reports/README.md` (first study reported);
   roadmap S1 row; experiments README.
 
+## 2026-12-22 — S3: EXP-0150's calls approved by the owner
+
+- **What:** EXP-0150's status set to the owner's approval; the entry, script and sources committed and pushed
+  before the first call. 344 calls, the script unchanged since the draft (SHA-256 69ef1fab7b5e06cf…). The push of
+  the seal's manifest is asked for separately.
+- **Why:** the owner's "好的" of 2026-12-22, in answer to whether to record the approval, commit and push it, and
+  start the 344 calls.
+- **Evidence:** the entry; `exp0150_s3p_prospective_stated.py selftest` (15 checks pass).
+- **Assets affected:** experiment registry (EXP-0150's status); `research/experiments/README.md`; S3 plan v1.11
+  (§8, §16 decision 16); roadmap (S3 row).
+
 ## 2026-12-22 — S3: a stated calibration as a sealed arm drafted (EXP-0150, not approved for calls)
 
 - **What:** EXP-0150 drafted and registered without a model call: on EXP-0089's 172 October and November releases,

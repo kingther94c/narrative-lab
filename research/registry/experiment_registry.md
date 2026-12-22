@@ -2888,9 +2888,11 @@ can be regenerated.
 - **EXP-0150** — S3 prospective v1: a stated calibration, sealed on EXP-0089's October and November 2026 releases
   (design §8, "Real releases: a stated calibration", and §16, decision 16). Owner, 2026-12-22: "好的", in answer to
   whether to draft this sealed arm without a model call and show it first.
-  - **Status:** drafted 2026-12-22; no call is made until the owner approves. The script refuses to prepare a
-    call unless this line records the owner's approval in a commit on origin/main that gives the script's SHA-256
-    and holds every source as on disk (EXP-0089's manifest among them).
+  - **Status:** approved by the owner, 2026-12-22: "好的", in answer to whether to record the approval here, commit
+    and push it, and start the 344 calls. Drafted 2026-12-22. The push of the seal's manifest is asked for
+    separately, after the reading at sealing. The script refuses to prepare a call unless this line records the
+    owner's approval in a commit on origin/main that gives the script's SHA-256 and holds every source as on disk
+    (EXP-0089's manifest among them).
   - **Why.** EXP-0119 found on S2's clean quarter that told its calibration in counts the model uses a little of it
     (+0.070 [+0.044, +0.095] in log-odds along code's recalibration, 8.5% of code's move, upward only; S less N
     -0.005 Brier [-0.010, -0.001]). There the record came from the season asked and the outcomes were known. Here
