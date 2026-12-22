@@ -15,6 +15,18 @@ Newest first. What changed, why, on what evidence, and what it affects.
 - **Assets affected:** `reports/2026-12_s1-compression/`, `reports/README.md` (first study reported);
   roadmap S1 row; experiments README.
 
+## 2026-12-22 — S3: EXP-0150 sealed; manifest pushed
+
+- **What:** EXP-0150 sealed by EXP-0089's rule: the EDGAR check found no later earnings 8-K for any of the 172
+  companies, so none is dropped; 344 forecasts written to `s3/exp0150/forecasts.jsonl` on the drive and their hashes
+  to `research/registry/seals/exp0150_manifest.json`, committed and pushed ahead of 2027-01-10. Scored once in
+  about March 2027.
+- **Why:** the owner's "好的" of 2026-12-22, in answer to whether to run the EDGAR check, write the manifest, and
+  commit and push it.
+- **Evidence:** `research/registry/seals/exp0150_manifest.json`.
+- **Assets affected:** experiment registry (EXP-0150); S3 plan v1.11 (§8, §16); roadmap (S3 row); S3 stage summary
+  (§4).
+
 ## 2026-12-22 — S3: EXP-0150 run; read at sealing, both readings met
 
 - **What:** EXP-0150's 344 calls made (registration `a6d281a`, no departure; 6,202,386 tokens, $55.84) and read at

@@ -2889,8 +2889,8 @@ can be regenerated.
   (design §8, "Real releases: a stated calibration", and §16, decision 16). Owner, 2026-12-22: "好的", in answer to
   whether to draft this sealed arm without a model call and show it first.
   - **Status:** approved by the owner, 2026-12-22: "好的", in answer to whether to record the approval here, commit
-    and push it, and start the 344 calls. Drafted 2026-12-22. The push of the seal's manifest is asked for
-    separately, after the reading at sealing. The script refuses to prepare a call unless this line records the
+    and push it, and start the 344 calls. Drafted 2026-12-22. The push of the seal's manifest was asked for
+    separately, after the reading at sealing, and given the same day ("好的"). The script refuses to prepare a call unless this line records the
     owner's approval in a commit on origin/main that gives the script's SHA-256 and holds every source as on disk
     (EXP-0089's manifest among them).
   - **Why.** EXP-0119 found on S2's clean quarter that told its calibration in counts the model uses a little of it
@@ -2959,6 +2959,15 @@ can be regenerated.
     - *Beside them.* EXP-0089's `la` of 2026-12-06 and 07 sits -0.030 [-0.057, -0.005] from N along the map: a
       small drift in two weeks, which N, asked beside S, takes out. S moves 0.040 to 0.047 from N on average;
       EXP-0089's `la` 0.032 to 0.041.
+  - **Sealed, 2026-12-22 14:23 UTC** (`seal`; the owner's "好的" of 2026-12-22, in answer to whether to run the
+    EDGAR check, write the manifest, and commit and push it): no company of the sample had filed an earnings 8-K
+    after its release, so none is dropped; 344 forecasts (172 N, 172 S) on 172 releases in `s3/exp0150/forecasts.jsonl`
+    (SHA-256 7ee69b51d6ba43fc…); the manifest `research/registry/seals/exp0150_manifest.json` holds that hash,
+    the calls file's (442f134b35f9c4fd…), the record's text (52c48453b1366357…) and counts, EXP-0089's manifest
+    (cccc3c75e0a13584…), the script (69ef1fab7b5e06cf…) and one hash per reply. Committed and pushed the same day,
+    ahead of 2027-01-10. `prospective_index.json` is EXP-0001's script's and is left as it is; the manifest's own
+    commit dates the seal. Scored once, with `score --labels`, when the releases' next quarters are out (about
+    March 2027).
 - **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second

@@ -109,7 +109,8 @@ brief; it was taken in as a question of S3 (plan §16, decision 10). The model i
 
 ## 4. What is paused, what is running, what resumes
 
-- **Running:** nothing; the last S3 model calls were EXP-0119's, on 2026-12-22. **[fact]**
+- **Running:** nothing; the last S3 model calls were EXP-0150's, on 2026-12-22, read at sealing (both readings met,
+  +0.073 along EXP-0089's map, 8.5% of it) and sealed the same day; scored about March 2027. **[fact]**
 - **Resumes about March 2027:** EXP-0089 is scored once, when the labels exist (the first filings of the December 2026 quarter, in a snapshot of about March 2027). Its seven
   predictions include the recalibration map; it is the first test of both halves on outcomes that did not exist when the forecasts were made.
 - **Waiting on the owner's word:** ForecastBench's files were pulled on 2026-12-12 (EXP-0117; 1.58 GB on the drive, no model call). A packet that shows a series' history needs a
@@ -119,4 +120,4 @@ brief; it was taken in as a question of S3 (plan §16, decision 10). The model i
 - **Later, each behind its gate:** Experiment 01 on lapses and their repairs (two repairs measured, EXP-0085, 0087); Experiment 02 at Level 2 and on text a model wrote; the RQ4 probe
   of acquiring information (Phase 4, gated on Experiment 01); Level 3; open-weight models (decision 6).
 - **Open for the owner:** the freeze of the plan as a whole and what stays held out (families F5 to F7; decisions 1 and 7); how much of the allowance S3 may take (decision 2); the
-  further ForecastBench pull; a sealed S arm on EXP-0089's releases. **[open]**
+  further ForecastBench pull. (The sealed S arm on EXP-0089's releases is done: EXP-0150.) **[open]**

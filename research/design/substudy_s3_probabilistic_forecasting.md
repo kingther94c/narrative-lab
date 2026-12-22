@@ -1160,8 +1160,9 @@ under a head that names it the previous season's, then N's prompt; 344 calls, ab
 sealing, with no outcome: EXP-0119's two readings, with EXP-0089's sealed map as code's direction. Predicted, scored
 once in about March 2027: S lowers Brier against N; EXP-0089's map applied to N does at least as well as S. Sealed
 by EXP-0089's rule, its manifest pushed before 2027-01-10 on the owner's word. Its calls were approved by the owner the same day ("好的"). Run the same day (344 calls, $56): **at sealing both readings are met, at EXP-0119's size** (along the map +0.073
-[+0.044, +0.102], 8.5% of its move, upward only; base rates 0.77 points [+0.48, +1.05] nearer the record). The seal
-and the push of its manifest wait for the owner's word.
+[+0.044, +0.102], 8.5% of its move, upward only; base rates 0.77 points [+0.48, +1.05] nearer the record). Sealed the
+same day on the owner's "好的": no company had reported again, 344 forecasts, the manifest
+(`research/registry/seals/exp0150_manifest.json`) committed and pushed ahead of 2027-01-10.
 
 ### Experiment 03, second confirmatory test: where only outcomes teach (drafted, frozen, run and scored 2026-12-11)
 
@@ -1990,7 +1991,7 @@ The brief's deliverables against these steps:
     code's move, upward only; base rates a point nearer; S less N -0.005 Brier [-0.010, -0.001]; §8). Open for
     the owner: an S arm sealed on EXP-0089's releases before 2027-01-10. **Drafted 2026-12-22 at the owner's
     "好的" as EXP-0150** (N asked again beside S, 344 calls, about 6.2 million tokens; §8); its calls approved
-    the same day ("好的"); the push of its manifest needs the owner's word.
+    the same day ("好的") and run; sealed and its manifest pushed the same day on the owner's "好的".
 
 ## 17. What would change this plan
 
