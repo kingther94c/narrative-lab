@@ -3744,6 +3744,9 @@ can be regenerated.
   as learning (the placebo keeps the period's base rates).
   *What follows:* "learns" on Opus 5.5 is the first route by which history improves the PM without a leak; it is then confirmed on EXP-0048's quarter. "no gain shown" on
   both sets closes the playbook route at this size. Script `research/experiments/exp0140_s2_older_learner.py`.
+  **Pull and material, 2026-12-22:** 297 releases fetched: 289 texts, 8 filings without a press release. 509 usable episodes; curriculum 258 episodes of 187 companies,
+  filed February to June 2026, in 18 batches; held-out 165 episodes. Share higher in the curriculum: revenue 0.55, gross margin 0.56, operating margin 0.60, net income
+  0.65. Calls: about 550 learning, 1,086 judging.
 - **EXP-0141 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
