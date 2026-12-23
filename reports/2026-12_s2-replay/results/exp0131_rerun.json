@@ -1,0 +1,503 @@
+{
+ "all_120": {
+  "revenue": {
+   "readout": {
+    "old": [
+     0.735,
+     0.816
+    ],
+    "clean": [
+     0.604,
+     0.71
+    ]
+   },
+   "later_minus_first": {
+    "old": {
+     "est": 0.0817,
+     "ci90": [
+      0.0607,
+      0.1018
+     ]
+    },
+    "clean": {
+     "est": 0.1062,
+     "ci90": [
+      0.0768,
+      0.1352
+     ]
+    }
+   },
+   "absolute_change_of_the_probability": 0.125,
+   "leak": {
+    "first": {
+     "est": 0.1302,
+     "ci90": [
+      0.0776,
+      0.1842
+     ]
+    },
+    "later": {
+     "est": 0.1057,
+     "ci90": [
+      0.0428,
+      0.1704
+     ]
+    }
+   }
+  },
+  "gross_margin": {
+   "readout": {
+    "old": [
+     0.735,
+     0.843
+    ],
+    "clean": [
+     0.716,
+     0.782
+    ]
+   },
+   "later_minus_first": {
+    "old": {
+     "est": 0.1074,
+     "ci90": [
+      0.0882,
+      0.127
+     ]
+    },
+    "clean": {
+     "est": 0.0653,
+     "ci90": [
+      0.0419,
+      0.0889
+     ]
+    }
+   },
+   "absolute_change_of_the_probability": 0.104,
+   "leak": {
+    "first": {
+     "est": 0.0192,
+     "ci90": [
+      -0.0451,
+      0.0825
+     ]
+    },
+    "later": {
+     "est": 0.0606,
+     "ci90": [
+      -0.0066,
+      0.1272
+     ]
+    }
+   }
+  },
+  "operating_margin": {
+   "readout": {
+    "old": [
+     0.701,
+     0.798
+    ],
+    "clean": [
+     0.7,
+     0.775
+    ]
+   },
+   "later_minus_first": {
+    "old": {
+     "est": 0.0973,
+     "ci90": [
+      0.0705,
+      0.1248
+     ]
+    },
+    "clean": {
+     "est": 0.0759,
+     "ci90": [
+      0.0594,
+      0.0919
+     ]
+    }
+   },
+   "absolute_change_of_the_probability": 0.099,
+   "leak": {
+    "first": {
+     "est": 0.0002,
+     "ci90": [
+      -0.0646,
+      0.0677
+     ]
+    },
+    "later": {
+     "est": 0.0228,
+     "ci90": [
+      -0.0485,
+      0.0971
+     ]
+    }
+   }
+  },
+  "net_income": {
+   "readout": {
+    "old": [
+     0.7,
+     0.789
+    ],
+    "clean": [
+     0.696,
+     0.789
+    ]
+   },
+   "later_minus_first": {
+    "old": {
+     "est": 0.089,
+     "ci90": [
+      0.0638,
+      0.1128
+     ]
+    },
+    "clean": {
+     "est": 0.0936,
+     "ci90": [
+      0.0736,
+      0.1127
+     ]
+    }
+   },
+   "absolute_change_of_the_probability": 0.108,
+   "leak": {
+    "first": {
+     "est": 0.0046,
+     "ci90": [
+      -0.0474,
+      0.0573
+     ]
+    },
+    "later": {
+     "est": -0.0001,
+     "ci90": [
+      -0.0556,
+      0.058
+     ]
+    }
+   }
+  }
+ },
+ "EXP-0129": {
+  "revenue": {
+   "readout": {
+    "old": [
+     0.743,
+     0.822
+    ],
+    "clean": [
+     0.604,
+     0.711
+    ]
+   },
+   "later_minus_first": {
+    "old": {
+     "est": 0.0789,
+     "ci90": [
+      0.0554,
+      0.1007
+     ]
+    },
+    "clean": {
+     "est": 0.1062,
+     "ci90": [
+      0.0756,
+      0.1356
+     ]
+    }
+   },
+   "absolute_change_of_the_probability": 0.125,
+   "leak": {
+    "first": {
+     "est": 0.1391,
+     "ci90": [
+      0.0813,
+      0.197
+     ]
+    },
+    "later": {
+     "est": 0.1119,
+     "ci90": [
+      0.0432,
+      0.1805
+     ]
+    }
+   },
+   "separate": {
+    "clean_readout_minus_open_text_again": {
+     "est": -0.0082,
+     "ci90": [
+      -0.018,
+      0.0018
+     ]
+    },
+    "signal_kept": true,
+    "leak_removed_against_open_text_again": {
+     "est": -0.0003,
+     "ci90": [
+      -0.0164,
+      0.0158
+     ]
+    }
+   },
+   "joint": {
+    "clean_readout_minus_open_text_again": {
+     "est": -0.043,
+     "ci90": [
+      -0.0568,
+      -0.0295
+     ]
+    },
+    "signal_kept": false,
+    "leak_removed_against_open_text_again": {
+     "est": -0.0019,
+     "ci90": [
+      -0.0225,
+      0.0188
+     ]
+    }
+   }
+  },
+  "gross_margin": {
+   "readout": {
+    "old": [
+     0.733,
+     0.838
+    ],
+    "clean": [
+     0.716,
+     0.782
+    ]
+   },
+   "later_minus_first": {
+    "old": {
+     "est": 0.1046,
+     "ci90": [
+      0.0806,
+      0.1278
+     ]
+    },
+    "clean": {
+     "est": 0.0653,
+     "ci90": [
+      0.0418,
+      0.0894
+     ]
+    }
+   },
+   "absolute_change_of_the_probability": 0.104,
+   "leak": {
+    "first": {
+     "est": 0.017,
+     "ci90": [
+      -0.0534,
+      0.087
+     ]
+    },
+    "later": {
+     "est": 0.0557,
+     "ci90": [
+      -0.0163,
+      0.1261
+     ]
+    }
+   },
+   "separate": {
+    "clean_readout_minus_open_text_again": {
+     "est": -0.0094,
+     "ci90": [
+      -0.0209,
+      0.0024
+     ]
+    },
+    "signal_kept": true,
+    "leak_removed_against_open_text_again": {
+     "est": -0.0014,
+     "ci90": [
+      -0.0163,
+      0.014
+     ]
+    }
+   },
+   "joint": {
+    "clean_readout_minus_open_text_again": {
+     "est": 0.0026,
+     "ci90": [
+      -0.0085,
+      0.0136
+     ]
+    },
+    "signal_kept": true,
+    "leak_removed_against_open_text_again": {
+     "est": 0.0184,
+     "ci90": [
+      -0.0003,
+      0.0371
+     ]
+    }
+   }
+  },
+  "operating_margin": {
+   "readout": {
+    "old": [
+     0.701,
+     0.803
+    ],
+    "clean": [
+     0.7,
+     0.775
+    ]
+   },
+   "later_minus_first": {
+    "old": {
+     "est": 0.102,
+     "ci90": [
+      0.0709,
+      0.1337
+     ]
+    },
+    "clean": {
+     "est": 0.0759,
+     "ci90": [
+      0.0596,
+      0.0917
+     ]
+    }
+   },
+   "absolute_change_of_the_probability": 0.097,
+   "leak": {
+    "first": {
+     "est": 0.0007,
+     "ci90": [
+      -0.0701,
+      0.0713
+     ]
+    },
+    "later": {
+     "est": 0.028,
+     "ci90": [
+      -0.0488,
+      0.1038
+     ]
+    }
+   },
+   "separate": {
+    "clean_readout_minus_open_text_again": {
+     "est": -0.0011,
+     "ci90": [
+      -0.0109,
+      0.0089
+     ]
+    },
+    "signal_kept": true,
+    "leak_removed_against_open_text_again": {
+     "est": -0.0082,
+     "ci90": [
+      -0.0217,
+      0.0054
+     ]
+    }
+   },
+   "joint": {
+    "clean_readout_minus_open_text_again": {
+     "est": 0.007,
+     "ci90": [
+      -0.0036,
+      0.0176
+     ]
+    },
+    "signal_kept": true,
+    "leak_removed_against_open_text_again": {
+     "est": 0.027,
+     "ci90": [
+      0.0115,
+      0.0431
+     ]
+    }
+   }
+  },
+  "net_income": {
+   "readout": {
+    "old": [
+     0.729,
+     0.81
+    ],
+    "clean": [
+     0.696,
+     0.789
+    ]
+   },
+   "later_minus_first": {
+    "old": {
+     "est": 0.0805,
+     "ci90": [
+      0.0526,
+      0.1068
+     ]
+    },
+    "clean": {
+     "est": 0.0936,
+     "ci90": [
+      0.0738,
+      0.1126
+     ]
+    }
+   },
+   "absolute_change_of_the_probability": 0.105,
+   "leak": {
+    "first": {
+     "est": 0.0332,
+     "ci90": [
+      -0.0174,
+      0.0868
+     ]
+    },
+    "later": {
+     "est": 0.02,
+     "ci90": [
+      -0.0333,
+      0.0763
+     ]
+    }
+   },
+   "separate": {
+    "clean_readout_minus_open_text_again": {
+     "est": 0.0002,
+     "ci90": [
+      -0.0072,
+      0.0077
+     ]
+    },
+    "signal_kept": true,
+    "leak_removed_against_open_text_again": {
+     "est": 0.0072,
+     "ci90": [
+      -0.0074,
+      0.0217
+     ]
+    }
+   },
+   "joint": {
+    "clean_readout_minus_open_text_again": {
+     "est": 0.0058,
+     "ci90": [
+      -0.0058,
+      0.019
+     ]
+    },
+    "signal_kept": true,
+    "leak_removed_against_open_text_again": {
+     "est": 0.0178,
+     "ci90": [
+      0.001,
+      0.036
+     ]
+    }
+   }
+  }
+ },
+ "verdict": "the two dates differ"
+}

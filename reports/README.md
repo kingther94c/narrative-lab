@@ -74,3 +74,5 @@ The registry entries, the design documents, and the changelog entries the study 
 ## Reported
 
 - [S1: teaching a 0.8B model to read earnings releases](2026-12_s1-compression/README.md), 2026-12-22.
+- [S2: replaying history to a commercial-model PM without look-ahead](2026-12_s2-replay/README.md), first version 2026-12-23;
+  EXP-0048 (the second clean quarter) is added when its labels exist, about March 2027.

@@ -2,6 +2,15 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-23 — S2: first version of the report (`reports/2026-12_s2-replay/`)
+
+- **Owner, 2026-12-23:** "好的，先写第一版吧": write S2's report now, with EXP-0048 added when its labels exist (about March 2027).
+- **What:** `reports/2026-12_s2-replay/` (README with seven tables, results copied from 21 experiments' aggregate files, manifests of the
+  main panels by accession and text hash, the model calls of every S2 dispatch run); `research/experiments/s2_report.py` (build, values,
+  check: 232 numbers checked against `results/`, none off). Reading the results again found one sentence of the stage summary too
+  strong (EXP-0036's A1 gross-margin gap is above 0); the summary carries a dated correction.
+- **Assets affected:** `reports/`, `research/experiments/s2_report.py`, `research/design/s2_stage_summary_2026-12.md`.
+
 ## 2026-12-22 — S2: EXP-0140 result: a playbook learned by Opus 4.8 hurts Opus 5.5
 
 - **What:** EXP-0140 run and scored (552 learning calls, 1,086 judge calls). Verdict "hurts" on both judge sets: true playbook minus none −0.015 on Opus 5.5's 197

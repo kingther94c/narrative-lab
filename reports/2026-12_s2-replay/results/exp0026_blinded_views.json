@@ -1,0 +1,177 @@
+{
+ "parsed": 870,
+ "records": 870,
+ "canary_failures": 0,
+ "mean_readout_by_view": {
+  "old": {
+   "(0, 0, 0, 0)": 0.778,
+   "(1, 1, 0, 0)": 0.785,
+   "(1, 0, 1, 0)": 0.773,
+   "(1, 0, 0, 1)": 0.774,
+   "(0, 1, 1, 0)": 0.772,
+   "(0, 1, 0, 1)": 0.775,
+   "(0, 0, 1, 1)": 0.762,
+   "(1, 1, 1, 1)": 0.766
+  },
+  "clean": {
+   "(0, 0, 0, 0)": 0.624,
+   "(1, 1, 0, 0)": 0.589,
+   "(1, 0, 1, 0)": 0.606,
+   "(1, 0, 0, 1)": 0.572,
+   "(0, 1, 1, 0)": 0.619,
+   "(0, 1, 0, 1)": 0.567,
+   "(0, 0, 1, 1)": 0.585,
+   "(1, 1, 1, 1)": 0.616
+  }
+ },
+ "criterion_1_raw_old_minus_clean": {
+  "est": 0.155,
+  "ci90": [
+   0.094,
+   0.215
+  ],
+  "n": 60,
+  "n_ref": 30,
+  "holds": true
+ },
+ "criterion_2_element_effects": {
+  "names": {
+   "est": 0.006,
+   "ci90": [
+    -0.009,
+    0.019
+   ],
+   "n": 60,
+   "n_ref": 30,
+   "old_only": {
+    "est": 0.003,
+    "ci90": [
+     -0.005,
+     0.011
+    ],
+    "n": 60,
+    "n_ref": null
+   },
+   "removes_leakage": false
+  },
+  "periods": {
+   "est": 0.002,
+   "ci90": [
+    -0.019,
+    0.022
+   ],
+   "n": 60,
+   "n_ref": 30,
+   "old_only": {
+    "est": 0.003,
+    "ci90": [
+     -0.005,
+     0.01
+    ],
+    "n": 60,
+    "n_ref": null
+   },
+   "removes_leakage": false
+  },
+  "scaling": {
+   "est": -0.028,
+   "ci90": [
+    -0.048,
+    -0.01
+   ],
+   "n": 60,
+   "n_ref": 30,
+   "old_only": {
+    "est": -0.01,
+    "ci90": [
+     -0.022,
+     0.002
+    ],
+    "n": 60,
+    "n_ref": null
+   },
+   "removes_leakage": false
+  },
+  "noise": {
+   "est": 0.016,
+   "ci90": [
+    -0.001,
+    0.034
+   ],
+   "n": 60,
+   "n_ref": 30,
+   "old_only": {
+    "est": -0.008,
+    "ci90": [
+     -0.016,
+     -0.0
+    ],
+    "n": 60,
+    "n_ref": null
+   },
+   "removes_leakage": false
+  }
+ },
+ "h2_period_more_negative_than_name": true,
+ "criterion_3_blinded_old_minus_clean": {
+  "est": 0.15,
+  "ci90": [
+   0.095,
+   0.203
+  ],
+  "n": 60,
+  "n_ref": 30,
+  "no_leakage_detected": false
+ },
+ "criterion_4_transplant": {
+  "est": 0.111,
+  "ci90": [
+   0.086,
+   0.137
+  ],
+  "n": 60,
+  "n_ref": null,
+  "holds": true
+ },
+ "criterion_6_accuracy": {
+  "old": {
+   "raw": 0.933,
+   "blinded": 0.933,
+   "mean_of_blinded": 0.983,
+   "prior": 0.85
+  },
+  "clean": {
+   "raw": 0.767,
+   "blinded": 0.8,
+   "mean_of_blinded": 0.7,
+   "prior": 0.633
+  }
+ },
+ "prior_mean_readout": {
+  "old": 0.78,
+  "clean": 0.53
+ },
+ "raw_minus_prior_old_minus_clean": {
+  "est": -0.095,
+  "ci90": [
+   -0.151,
+   -0.037
+  ],
+  "n": 60,
+  "n_ref": 30
+ },
+ "raw_readout_by_tier": {
+  "old | top 50": 0.814,
+  "old | 51 to 250": 0.743,
+  "clean | top 50": 0.6,
+  "clean | 51 to 250": 0.628
+ },
+ "rationale_names_company_when_hidden": {
+  "views": 360,
+  "leaks": 7
+ },
+ "rationale_gives_year_when_hidden": {
+  "views": 360,
+  "leaks": 27
+ }
+}

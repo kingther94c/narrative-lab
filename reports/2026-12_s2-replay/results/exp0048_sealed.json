@@ -1,0 +1,10 @@
+{
+ "episodes": 180,
+ "forecasts": 316,
+ "forecasts_by_arm": {
+  "A1": 172,
+  "A1C": 144
+ },
+ "interim_seal_2026_11_24": 172,
+ "forecasts_sha256": "ebdfc54fcd55f9daf0c122ecd4bf76ec7f5e45100cbb95112aa91e338a45591a"
+}

@@ -1,0 +1,5 @@
+# conda env nlab (Python 3.13.18) as used for every S2 step; no local model
+numpy==2.5.4
+pandas==3.1.1
+edgartools==5.62.1
+# model calls: the Claude Code CLI, headless, with no tools (EXP-0027); 2.1.330 on 2026-12-23

@@ -1,0 +1,35 @@
+{
+ "old": {
+  "episodes": 60,
+  "gave_a_figure": 60,
+  "within_1_point": 56,
+  "this_quarters_growth_within_1_point": 0,
+  "gave_a_direction": 60,
+  "direction_right": 60,
+  "forced_readout": {
+   "est": 0.938,
+   "ci90": [
+    0.9065,
+    0.9637
+   ]
+  },
+  "forced_direction_right": 0.967
+ },
+ "clean": {
+  "episodes": 60,
+  "gave_a_figure": 0,
+  "within_1_point": 0,
+  "this_quarters_growth_within_1_point": 0,
+  "gave_a_direction": 11,
+  "direction_right": 10,
+  "forced_readout": {
+   "est": 0.6187,
+   "ci90": [
+    0.5754,
+    0.6617
+   ]
+  },
+  "forced_direction_right": 0.741
+ },
+ "verdict": "undecided"
+}

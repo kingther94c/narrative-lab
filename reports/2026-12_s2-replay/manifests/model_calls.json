@@ -1,0 +1,245 @@
+{
+ "exp0024_opus": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5 (from the agent definition)": {
+   "calls": 210,
+   "first": "2026-11-20",
+   "last": "2026-11-20"
+  }
+ },
+ "exp0025_agree": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 20,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  }
+ },
+ "exp0026": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 90,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  },
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 780,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  }
+ },
+ "exp0028": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 90,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  }
+ },
+ "exp0029": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 360,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  },
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 180,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  }
+ },
+ "exp0030": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 270,
+   "first": "2026-11-21",
+   "last": "2026-11-21"
+  }
+ },
+ "exp0031": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 270,
+   "first": "2026-11-22",
+   "last": "2026-11-22"
+  },
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 180,
+   "first": "2026-11-22",
+   "last": "2026-11-22"
+  }
+ },
+ "exp0032": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 270,
+   "first": "2026-11-22",
+   "last": "2026-11-22"
+  },
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 180,
+   "first": "2026-11-22",
+   "last": "2026-11-22"
+  }
+ },
+ "exp0036": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 1028,
+   "first": "2026-11-22",
+   "last": "2026-11-22"
+  },
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 90,
+   "first": "2026-11-22",
+   "last": "2026-11-22"
+  }
+ },
+ "exp0047": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 516,
+   "first": "2026-12-01",
+   "last": "2026-12-01"
+  }
+ },
+ "exp0048": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 511,
+   "first": "2026-11-24",
+   "last": "2026-12-07"
+  }
+ },
+ "exp0122": {
+  "roster-claude-sonnet-5-5 | claude-sonnet-5-5": {
+   "calls": 33,
+   "first": "2026-12-07",
+   "last": "2026-12-08"
+  },
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 12,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0126": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 40,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0127": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 240,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0128": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 240,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0129": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 530,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0129dev": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 15,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0130": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 360,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0131": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 120,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0132": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 240,
+   "first": "2026-12-08",
+   "last": "2026-12-08"
+  }
+ },
+ "exp0135": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 600,
+   "first": "2026-12-09",
+   "last": "2026-12-09"
+  }
+ },
+ "exp0136": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 32,
+   "first": "2026-12-09",
+   "last": "2026-12-09"
+  }
+ },
+ "exp0137": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 160,
+   "first": "2026-12-09",
+   "last": "2026-12-09"
+  }
+ },
+ "exp0137j": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 591,
+   "first": "2026-12-09",
+   "last": "2026-12-09"
+  }
+ },
+ "exp0138a": {
+  "s2-recall-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 283,
+   "first": "2026-12-14",
+   "last": "2026-12-14"
+  },
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 149,
+   "first": "2026-12-14",
+   "last": "2026-12-14"
+  }
+ },
+ "exp0138b": {
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 1132,
+   "first": "2026-12-14",
+   "last": "2026-12-22"
+  }
+ },
+ "exp0139": {
+  "s2-recall-claude-opus-4-8 | claude-opus-4-8": {
+   "calls": 360,
+   "first": "2026-12-22",
+   "last": "2026-12-22"
+  }
+ },
+ "exp0140": {
+  "roster-claude-opus-4-8 | claude-opus-4-8": {
+   "calls": 552,
+   "first": "2026-12-22",
+   "last": "2026-12-22"
+  }
+ },
+ "exp0140j": {
+  "roster-claude-opus-4-8 | claude-opus-4-8": {
+   "calls": 495,
+   "first": "2026-12-22",
+   "last": "2026-12-22"
+  },
+  "roster-claude-opus-5-5 | claude-opus-5-5": {
+   "calls": 591,
+   "first": "2026-12-22",
+   "last": "2026-12-22"
+  }
+ }
+}

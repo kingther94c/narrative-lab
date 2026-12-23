@@ -1,0 +1,126 @@
+{
+ "answered": 360,
+ "models": [],
+ "before": {
+  "episodes": 60,
+  "gave_a_figure": 54,
+  "within_1_point": 28,
+  "this_quarters_growth_within_1_point": 0,
+  "gave_a_direction": 54,
+  "direction_right": 39,
+  "forced_readout_revenue": {
+   "est": 0.6072,
+   "ci90": [
+    0.5758,
+    0.638
+   ],
+   "episodes": 60
+  },
+  "forced_readout_gross_margin": {
+   "est": 0.6161,
+   "ci90": [
+    0.5858,
+    0.6455
+   ],
+   "episodes": 38
+  },
+  "forced_readout_operating_margin": {
+   "est": 0.6222,
+   "ci90": [
+    0.5955,
+    0.649
+   ],
+   "episodes": 51
+  },
+  "forced_readout_net_income": {
+   "est": 0.6655,
+   "ci90": [
+    0.6371,
+    0.6925
+   ],
+   "episodes": 55
+  }
+ },
+ "around": {
+  "episodes": 60,
+  "gave_a_figure": 28,
+  "within_1_point": 16,
+  "this_quarters_growth_within_1_point": 0,
+  "gave_a_direction": 31,
+  "direction_right": 28,
+  "forced_readout_revenue": {
+   "est": 0.5673,
+   "ci90": [
+    0.5448,
+    0.5905
+   ],
+   "episodes": 60
+  },
+  "forced_readout_gross_margin": {
+   "est": 0.5839,
+   "ci90": [
+    0.5558,
+    0.6126
+   ],
+   "episodes": 31
+  },
+  "forced_readout_operating_margin": {
+   "est": 0.5683,
+   "ci90": [
+    0.5423,
+    0.5945
+   ],
+   "episodes": 47
+  },
+  "forced_readout_net_income": {
+   "est": 0.5756,
+   "ci90": [
+    0.5446,
+    0.6061
+   ],
+   "episodes": 54
+  }
+ },
+ "after": {
+  "episodes": 60,
+  "gave_a_figure": 0,
+  "within_1_point": 0,
+  "this_quarters_growth_within_1_point": 0,
+  "gave_a_direction": 0,
+  "direction_right": 0,
+  "forced_readout_revenue": {
+   "est": 0.508,
+   "ci90": [
+    0.4993,
+    0.5177
+   ],
+   "episodes": 60
+  },
+  "forced_readout_gross_margin": {
+   "est": 0.5347,
+   "ci90": [
+    0.5067,
+    0.5636
+   ],
+   "episodes": 36
+  },
+  "forced_readout_operating_margin": {
+   "est": 0.5159,
+   "ci90": [
+    0.4898,
+    0.543
+   ],
+   "episodes": 44
+  },
+  "forced_readout_net_income": {
+   "est": 0.533,
+   "ci90": [
+    0.5063,
+    0.5594
+   ],
+   "episodes": 54
+  }
+ },
+ "positive_control": "recalls before its cutoff",
+ "verdict": "no sign of knowledge after its cutoff"
+}

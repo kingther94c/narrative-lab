@@ -1,0 +1,306 @@
+{
+ "answered": {
+  "EXP-0127": 240,
+  "EXP-0128": 240
+ },
+ "of": 240,
+ "revenue": {
+  "readout_told": {
+   "old": 0.774,
+   "clean": 0.595
+  },
+  "leak_free": {
+   "est": 0.326,
+   "ci90": [
+    0.291,
+    0.361
+   ],
+   "n": [
+    89,
+    89
+   ]
+  },
+  "leak_told": {
+   "est": 0.179,
+   "ci90": [
+    0.146,
+    0.213
+   ],
+   "n": [
+    89,
+    89
+   ]
+  },
+  "leak_removed": {
+   "est": 0.146,
+   "ci90": [
+    0.119,
+    0.173
+   ],
+   "n": [
+    89,
+    89
+   ]
+  },
+  "signal_told_minus_free_clean": {
+   "est": -0.05,
+   "ci90": [
+    -0.067,
+    -0.034
+   ],
+   "n": [
+    89
+   ]
+  },
+  "leak_told_beyond_code_baseline": {
+   "est": 0.119,
+   "ci90": [
+    0.089,
+    0.148
+   ],
+   "n": [
+    86,
+    89
+   ]
+  },
+  "signal_kept": false,
+  "verdict": "still leaks, less"
+ },
+ "gross_margin": {
+  "readout_told": {
+   "old": 0.724,
+   "clean": 0.673
+  },
+  "leak_free": {
+   "est": 0.181,
+   "ci90": [
+    0.129,
+    0.234
+   ],
+   "n": [
+    69,
+    59
+   ]
+  },
+  "leak_told": {
+   "est": 0.051,
+   "ci90": [
+    0.001,
+    0.102
+   ],
+   "n": [
+    69,
+    59
+   ]
+  },
+  "leak_removed": {
+   "est": 0.13,
+   "ci90": [
+    0.102,
+    0.159
+   ],
+   "n": [
+    69,
+    59
+   ]
+  },
+  "signal_told_minus_free_clean": {
+   "est": -0.044,
+   "ci90": [
+    -0.062,
+    -0.027
+   ],
+   "n": [
+    59
+   ]
+  },
+  "leak_told_beyond_code_baseline": {
+   "est": 0.072,
+   "ci90": [
+    0.04,
+    0.106
+   ],
+   "n": [
+    65,
+    56
+   ]
+  },
+  "signal_kept": false,
+  "verdict": "still leaks, less"
+ },
+ "operating_margin": {
+  "readout_told": {
+   "old": 0.695,
+   "clean": 0.663
+  },
+  "leak_free": {
+   "est": 0.177,
+   "ci90": [
+    0.123,
+    0.231
+   ],
+   "n": [
+    81,
+    76
+   ]
+  },
+  "leak_told": {
+   "est": 0.032,
+   "ci90": [
+    -0.017,
+    0.082
+   ],
+   "n": [
+    81,
+    76
+   ]
+  },
+  "leak_removed": {
+   "est": 0.145,
+   "ci90": [
+    0.11,
+    0.18
+   ],
+   "n": [
+    81,
+    76
+   ]
+  },
+  "signal_told_minus_free_clean": {
+   "est": -0.045,
+   "ci90": [
+    -0.065,
+    -0.026
+   ],
+   "n": [
+    76
+   ]
+  },
+  "leak_told_beyond_code_baseline": {
+   "est": 0.036,
+   "ci90": [
+    0.003,
+    0.068
+   ],
+   "n": [
+    74,
+    68
+   ]
+  },
+  "signal_kept": false,
+  "verdict": "undecided"
+ },
+ "net_income": {
+  "readout_told": {
+   "old": 0.72,
+   "clean": 0.691
+  },
+  "leak_free": {
+   "est": 0.2,
+   "ci90": [
+    0.159,
+    0.243
+   ],
+   "n": [
+    81,
+    81
+   ]
+  },
+  "leak_told": {
+   "est": 0.029,
+   "ci90": [
+    -0.02,
+    0.08
+   ],
+   "n": [
+    81,
+    81
+   ]
+  },
+  "leak_removed": {
+   "est": 0.171,
+   "ci90": [
+    0.132,
+    0.207
+   ],
+   "n": [
+    81,
+    81
+   ]
+  },
+  "signal_told_minus_free_clean": {
+   "est": -0.069,
+   "ci90": [
+    -0.094,
+    -0.047
+   ],
+   "n": [
+    81
+   ]
+  },
+  "leak_told_beyond_code_baseline": {
+   "est": 0.021,
+   "ci90": [
+    -0.017,
+    0.058
+   ],
+   "n": [
+    72,
+    69
+   ]
+  },
+  "signal_kept": false,
+  "verdict": "undecided"
+ },
+ "inventory": {
+  "readout_told": {
+   "old": 0.653,
+   "clean": 0.664
+  },
+  "leak_free": {
+   "est": 0.071,
+   "ci90": [
+    0.024,
+    0.119
+   ],
+   "n": [
+    67,
+    61
+   ]
+  },
+  "leak_told": {
+   "est": -0.011,
+   "ci90": [
+    -0.053,
+    0.031
+   ],
+   "n": [
+    67,
+    61
+   ]
+  },
+  "leak_removed": {
+   "est": 0.083,
+   "ci90": [
+    0.054,
+    0.112
+   ],
+   "n": [
+    67,
+    61
+   ]
+  },
+  "signal_told_minus_free_clean": {
+   "est": -0.028,
+   "ci90": [
+    -0.043,
+    -0.013
+   ],
+   "n": [
+    61
+   ]
+  },
+  "signal_kept": true,
+  "verdict": "the instruction is enough"
+ }
+}

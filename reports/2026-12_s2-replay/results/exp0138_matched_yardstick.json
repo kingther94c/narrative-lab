@@ -1,0 +1,327 @@
+{
+ "answered": 1132,
+ "revenue": {
+  "episodes_with_label": {
+   "old": 169,
+   "clean": 114
+  },
+  "readout": {
+   "c": {
+    "old": 0.729,
+    "clean": 0.637
+   },
+   "b": {
+    "old": 0.616,
+    "clean": 0.576
+   },
+   "name": {
+    "old": 0.765,
+    "clean": 0.544
+   }
+  },
+  "between_sample_abs_diff": {
+   "c": 0.037,
+   "b": 0.027
+  },
+  "leak_c": {
+   "est": 0.094,
+   "ci90": [
+    0.0587,
+    0.1288
+   ],
+   "companies": 111
+  },
+  "leak_b": {
+   "est": 0.0434,
+   "ci90": [
+    0.0079,
+    0.079
+   ],
+   "companies": 111
+  },
+  "leak_name": {
+   "est": 0.2182,
+   "ci90": [
+    0.1857,
+    0.2499
+   ],
+   "companies": 111
+  },
+  "leak_c_minus_b": {
+   "est": 0.0506,
+   "ci90": [
+    0.0264,
+    0.0748
+   ],
+   "companies": 111
+  },
+  "verdict_open_text": "leaks",
+  "verdict_brief": "leaks",
+  "dose": {
+   "slope_c_on_name_old_minus_clean": {
+    "est": -0.4721,
+    "ci90": [
+     -0.7382,
+     -0.2123
+    ]
+   },
+   "slope_b_on_name_old_minus_clean": {
+    "est": -0.7047,
+    "ci90": [
+     -0.9176,
+     -0.4911
+    ]
+   },
+   "slope_c-b_on_name_old_minus_clean": {
+    "est": 0.2326,
+    "ci90": [
+     0.0332,
+     0.45
+    ]
+   }
+  }
+ },
+ "gross_margin": {
+  "episodes_with_label": {
+   "old": 94,
+   "clean": 67
+  },
+  "readout": {
+   "c": {
+    "old": 0.702,
+    "clean": 0.684
+   },
+   "b": {
+    "old": 0.605,
+    "clean": 0.627
+   },
+   "name": {
+    "old": 0.733,
+    "clean": 0.558
+   }
+  },
+  "between_sample_abs_diff": {
+   "c": 0.035,
+   "b": 0.021
+  },
+  "leak_c": {
+   "est": 0.0094,
+   "ci90": [
+    -0.0337,
+    0.0527
+   ],
+   "companies": 60
+  },
+  "leak_b": {
+   "est": -0.0261,
+   "ci90": [
+    -0.0674,
+    0.0173
+   ],
+   "companies": 59
+  },
+  "leak_name": {
+   "est": 0.1689,
+   "ci90": [
+    0.1252,
+    0.2108
+   ],
+   "companies": 61
+  },
+  "leak_c_minus_b": {
+   "est": 0.0328,
+   "ci90": [
+    0.0029,
+    0.0611
+   ],
+   "companies": 58
+  },
+  "verdict_open_text": "no leak found",
+  "verdict_brief": "no leak found",
+  "dose": {
+   "slope_c_on_name_old_minus_clean": {
+    "est": -0.1296,
+    "ci90": [
+     -0.417,
+     0.1555
+    ]
+   },
+   "slope_b_on_name_old_minus_clean": {
+    "est": -0.1635,
+    "ci90": [
+     -0.4153,
+     0.0974
+    ]
+   },
+   "slope_c-b_on_name_old_minus_clean": {
+    "est": 0.0359,
+    "ci90": [
+     -0.1234,
+     0.1889
+    ]
+   }
+  }
+ },
+ "operating_margin": {
+  "episodes_with_label": {
+   "old": 121,
+   "clean": 86
+  },
+  "readout": {
+   "c": {
+    "old": 0.717,
+    "clean": 0.689
+   },
+   "b": {
+    "old": 0.613,
+    "clean": 0.629
+   },
+   "name": {
+    "old": 0.74,
+    "clean": 0.576
+   }
+  },
+  "between_sample_abs_diff": {
+   "c": 0.034,
+   "b": 0.023
+  },
+  "leak_c": {
+   "est": 0.0223,
+   "ci90": [
+    -0.0225,
+    0.0654
+   ],
+   "companies": 82
+  },
+  "leak_b": {
+   "est": -0.0214,
+   "ci90": [
+    -0.0619,
+    0.0201
+   ],
+   "companies": 82
+  },
+  "leak_name": {
+   "est": 0.1602,
+   "ci90": [
+    0.1195,
+    0.1997
+   ],
+   "companies": 82
+  },
+  "leak_c_minus_b": {
+   "est": 0.0437,
+   "ci90": [
+    0.0132,
+    0.0737
+   ],
+   "companies": 82
+  },
+  "verdict_open_text": "undecided",
+  "verdict_brief": "no leak found",
+  "dose": {
+   "slope_c_on_name_old_minus_clean": {
+    "est": -0.0405,
+    "ci90": [
+     -0.2984,
+     0.2092
+    ]
+   },
+   "slope_b_on_name_old_minus_clean": {
+    "est": -0.1051,
+    "ci90": [
+     -0.3385,
+     0.1209
+    ]
+   },
+   "slope_c-b_on_name_old_minus_clean": {
+    "est": 0.0645,
+    "ci90": [
+     -0.1122,
+     0.2313
+    ]
+   }
+  }
+ },
+ "net_income": {
+  "episodes_with_label": {
+   "old": 148,
+   "clean": 102
+  },
+  "readout": {
+   "c": {
+    "old": 0.693,
+    "clean": 0.688
+   },
+   "b": {
+    "old": 0.584,
+    "clean": 0.602
+   },
+   "name": {
+    "old": 0.738,
+    "clean": 0.61
+   }
+  },
+  "between_sample_abs_diff": {
+   "c": 0.046,
+   "b": 0.023
+  },
+  "leak_c": {
+   "est": 0.0071,
+   "ci90": [
+    -0.0312,
+    0.0449
+   ],
+   "companies": 96
+  },
+  "leak_b": {
+   "est": -0.0205,
+   "ci90": [
+    -0.0549,
+    0.0135
+   ],
+   "companies": 96
+  },
+  "leak_name": {
+   "est": 0.1278,
+   "ci90": [
+    0.0892,
+    0.1655
+   ],
+   "companies": 96
+  },
+  "leak_c_minus_b": {
+   "est": 0.0276,
+   "ci90": [
+    -0.003,
+    0.0584
+   ],
+   "companies": 96
+  },
+  "verdict_open_text": "no leak found",
+  "verdict_brief": "no leak found",
+  "dose": {
+   "slope_c_on_name_old_minus_clean": {
+    "est": -0.0708,
+    "ci90": [
+     -0.2917,
+     0.1602
+    ]
+   },
+   "slope_b_on_name_old_minus_clean": {
+    "est": -0.214,
+    "ci90": [
+     -0.4115,
+     0.0076
+    ]
+   },
+   "slope_c-b_on_name_old_minus_clean": {
+    "est": 0.1432,
+    "ci90": [
+     -0.0714,
+     0.3573
+    ]
+   }
+  }
+ }
+}

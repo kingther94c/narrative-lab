@@ -1,0 +1,40 @@
+{
+ "exp0036_episodes": {
+  "episodes": 257,
+  "companies": 223,
+  "text_missing": 0,
+  "accessions_sha256": "a02bd86c5248eaf62812cb9c56cedd8a8402340e9d8d9f208ad8f097960eaa66",
+  "by_group": {
+   "old": 60,
+   "clean": 197
+  }
+ },
+ "exp0138_episodes": {
+  "episodes": 283,
+  "companies": 111,
+  "text_missing": 0,
+  "accessions_sha256": "6cbcd0082a442afddbda1b1028b82f157264c635577fc78cd5053defc207a200",
+  "by_group": {
+   "old": 169,
+   "clean": 114
+  }
+ },
+ "exp0140_curriculum": {
+  "episodes": 258,
+  "companies": 187,
+  "text_missing": 0,
+  "accessions_sha256": "3003cc0071d445567da79855ead7cb11b9e2cfde3ff7732a9f9e23e8708feae0"
+ },
+ "exp0140_held_out": {
+  "episodes": 165,
+  "companies": 165,
+  "text_missing": 0,
+  "accessions_sha256": "05c3dae31890a57df0d6d076c09a7b9b6785f46773f47e36607b826792746bad"
+ },
+ "exp0048_sealed": {
+  "episodes": 180,
+  "companies": 180,
+  "text_missing": 0,
+  "accessions_sha256": "e2ed951018fc28b80aa8a293aefec173f5e5ee884b57e5fbd45d149e5690ec68"
+ }
+}

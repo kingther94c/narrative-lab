@@ -1,0 +1,116 @@
+{
+ "episodes": 197,
+ "readout": {
+  "none": 0.6561,
+  "real": 0.6565,
+  "placebo": 0.6148
+ },
+ "real_minus_none": {
+  "est": 0.0002,
+  "ci90": [
+   -0.0061,
+   0.0067
+  ]
+ },
+ "real_minus_placebo": {
+  "est": 0.0417,
+  "ci90": [
+   0.0342,
+   0.0491
+  ]
+ },
+ "placebo_minus_none": {
+  "est": -0.0413,
+  "ci90": [
+   -0.0483,
+   -0.0342
+  ]
+ },
+ "by_label": {
+  "revenue": {
+   "readout": {
+    "none": 0.6264,
+    "real": 0.6261,
+    "placebo": 0.6063
+   },
+   "real_minus_none": {
+    "est": -0.0004,
+    "ci90": [
+     -0.0082,
+     0.0074
+    ]
+   },
+   "real_minus_placebo": {
+    "est": 0.0198,
+    "ci90": [
+     0.0102,
+     0.0293
+    ]
+   }
+  },
+  "gross_margin": {
+   "readout": {
+    "none": 0.6663,
+    "real": 0.6602,
+    "placebo": 0.6215
+   },
+   "real_minus_none": {
+    "est": -0.0047,
+    "ci90": [
+     -0.0131,
+     0.0035
+    ]
+   },
+   "real_minus_placebo": {
+    "est": 0.0393,
+    "ci90": [
+     0.0287,
+     0.0497
+    ]
+   }
+  },
+  "operating_margin": {
+   "readout": {
+    "none": 0.6593,
+    "real": 0.6581,
+    "placebo": 0.6149
+   },
+   "real_minus_none": {
+    "est": -0.0013,
+    "ci90": [
+     -0.0106,
+     0.0078
+    ]
+   },
+   "real_minus_placebo": {
+    "est": 0.0432,
+    "ci90": [
+     0.0326,
+     0.054
+    ]
+   }
+  },
+  "net_income": {
+   "readout": {
+    "none": 0.6652,
+    "real": 0.668,
+    "placebo": 0.6241
+   },
+   "real_minus_none": {
+    "est": 0.0028,
+    "ci90": [
+     -0.0066,
+     0.0129
+    ]
+   },
+   "real_minus_placebo": {
+    "est": 0.0439,
+    "ci90": [
+     0.0339,
+     0.0538
+    ]
+   }
+  }
+ },
+ "verdict": "no gain shown"
+}

@@ -1,0 +1,112 @@
+{
+ "exp0024_recall_probe.json": {
+  "experiment": "EXP-0024",
+  "source": "narrative_lab/s2/exp0024/score_exp0024_opus.json",
+  "source_sha256": "b0c2503eb9a0035cc6122513573f460e81d0b45e05962e30554b46611ad48d98"
+ },
+ "exp0026_blinded_views.json": {
+  "experiment": "EXP-0026",
+  "source": "narrative_lab/s2/exp0026/score.json",
+  "source_sha256": "6ac691b263375bf658d20b8a89a933ce5d19aa99c8852175ad371a05ac461c2e"
+ },
+ "exp0028_attacker.json": {
+  "experiment": "EXP-0028",
+  "source": "narrative_lab/s2/exp0028/score.json",
+  "source_sha256": "ea51adffe66e4e5782cdcea9d15b7127e77abd11c2a3f9814579264a8f8594b7"
+ },
+ "exp0030_clue_removal.json": {
+  "experiment": "EXP-0030",
+  "source": "narrative_lab/s2/exp0030/score.json",
+  "source_sha256": "39a7be456a9b99b15fd63f625f4527954acd31a899ea98fb7acc54a4c1768476"
+ },
+ "exp0031_template_v1.json": {
+  "experiment": "EXP-0031",
+  "source": "narrative_lab/s2/exp0031/score.json",
+  "source_sha256": "6985e3c3db608e3170faf71d8cf7efbe79f4b0a8caf9aa1975ae122ef12c1f24"
+ },
+ "exp0032_template_v2.json": {
+  "experiment": "EXP-0032",
+  "source": "narrative_lab/s2/exp0032/score.json",
+  "source_sha256": "64edf35cb5b061419c7d610d428bf702e3ab5b7917d6fd14caa763dcece70e62"
+ },
+ "exp0034_code_baseline.json": {
+  "experiment": "EXP-0034",
+  "source": "narrative_lab/s2/exp0034/result.json",
+  "source_sha256": "533bef2e208eab2b8b29a5a602b373c139815fe4fc53d017af072ce582ecd915"
+ },
+ "exp0036_skill_v1.json": {
+  "experiment": "EXP-0036",
+  "source": "narrative_lab/s2/exp0036/score.json",
+  "source_sha256": "8d986a150db5d8fd18a14e17345b458deae493e4b91ade906ad06573d7620680"
+ },
+ "exp0047_call_text.json": {
+  "experiment": "EXP-0047",
+  "source": "narrative_lab/s2/exp0047/score.json",
+  "source_sha256": "94f647dde418f3d60c9090f2ddc385bb1fbff8466a1a01805a2b84c7f1e808ef"
+ },
+ "exp0127_recall_given_name.json": {
+  "experiment": "EXP-0127",
+  "source": "narrative_lab/s2/exp0127/score.json",
+  "source_sha256": "950cbab8448a5705caa7f6f96ebd0fe9ee39775322dafd86545d3e14b55cf804"
+ },
+ "exp0128_told_not_to_remember.json": {
+  "experiment": "EXP-0128",
+  "source": "narrative_lab/s2/exp0128/score.json",
+  "source_sha256": "d4cc2931b18900d992aaee7280adb38592886711147bb90e14bd6fbc669269d6"
+ },
+ "exp0129_altered_figures.json": {
+  "experiment": "EXP-0129",
+  "source": "narrative_lab/s2/exp0129/score.json",
+  "source_sha256": "df3f2121a4bc9d31223764744e51df03dd63748a3565e6d8e57d69d3102594b8"
+ },
+ "exp0130_hidden_time.json": {
+  "experiment": "EXP-0130",
+  "source": "narrative_lab/s2/exp0130/score.json",
+  "source_sha256": "ebf91fd68eab7370648183356cf34131fda4e8e2e13ad9100de078dedfb49ed3"
+ },
+ "exp0131_rerun.json": {
+  "experiment": "EXP-0131",
+  "source": "narrative_lab/s2/exp0131/score.json",
+  "source_sha256": "acf48fb52a8b8875c7a7494d04cc14176b72da9e6ac4e796c5d58f3f34166be7"
+ },
+ "exp0132_closed_book.json": {
+  "experiment": "EXP-0132",
+  "source": "narrative_lab/s2/exp0132/score.json",
+  "source_sha256": "b869ebb97c9762a607e2666089b19c7f793be3e5d68587d15acd42c5fa64374e"
+ },
+ "exp0135_brief_ladder.json": {
+  "experiment": "EXP-0135",
+  "source": "narrative_lab/s2/exp0135/score.json",
+  "source_sha256": "65c4736e717b7c308b7cc5ccf46da3f90824d220835f2417a26c13477261e8c6"
+ },
+ "exp0136_rules_by_code.json": {
+  "experiment": "EXP-0136",
+  "source": "narrative_lab/s2/exp0136/score.json",
+  "source_sha256": "5fd79c4059949bdb7dbb494dc50ef84cba64a833207da5f3f19921f563e6780e"
+ },
+ "exp0137_replay_playbook.json": {
+  "experiment": "EXP-0137",
+  "source": "narrative_lab/s2/exp0137/score.json",
+  "source_sha256": "7173865c762f2ae85efdfc719c7bc380d557664460ae6d331dbaff65bbafdf93"
+ },
+ "exp0138_matched_yardstick.json": {
+  "experiment": "EXP-0138",
+  "source": "narrative_lab/s2/exp0138/score.json",
+  "source_sha256": "b52a09e8f2ae89f12c3255c88c7f630c1b80c80d9d36411dbf560685d0c4f78a"
+ },
+ "exp0139_older_model_probe.json": {
+  "experiment": "EXP-0139",
+  "source": "narrative_lab/s2/exp0139/score.json",
+  "source_sha256": "676c5da9a3020f3dc704d282366ea16898a4f09a33d5d8b635c0f4f9f36b1c85"
+ },
+ "exp0140_older_learner.json": {
+  "experiment": "EXP-0140",
+  "source": "narrative_lab/s2/exp0140/score.json",
+  "source_sha256": "8c76f92eb50d6029f81a1de479bd17119766605e4081f2c50dc47f05f20f52c1"
+ },
+ "exp0048_sealed.json": {
+  "experiment": "EXP-0048",
+  "source": "narrative_lab/s2/exp0048/forecasts.jsonl (counted)",
+  "source_sha256": "ebdfc54fcd55f9daf0c122ecd4bf76ec7f5e45100cbb95112aa91e338a45591a"
+ }
+}

@@ -19,6 +19,8 @@ operating margin and net income beside it. Every result below is judged on post-
    does not remember (M9) offers no way round. **[finding]**
 3. **On full releases only revenue shows a leak in the PM's calls**, about 0.10 to 0.12 of readout on old episodes over clean ones. The other three labels show none that can be told
    from 0, in every run that measured them (EXP-0036, 0128, 0130, 0135). The model remembers those outcomes but does not measurably use them. **[finding]**
+   *Correction, 2026-12-23 (S2 report, Table 4):* EXP-0036's A1 arm shows a gross-margin gap above 0 (0.063, 0.014 to 0.111); its A0 and B arms
+   and the later runs do not. The sentence above holds for those.
    *Rechecked 2026-12-22 on old and clean episodes of the same 111 companies (EXP-0138):* revenue +0.09 on the open text and +0.04 on the brief; gross margin and net
    income "no leak found", operating margin "undecided" (+0.02, upper end 0.065). The open text adds +0.03 to +0.05 over the brief on old episodes on every label, so a
    small text-borne leak on the earnings-side labels is not excluded. **[finding]**

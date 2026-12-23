@@ -1,0 +1,98 @@
+{
+ "chains": {
+  "0": {
+   "versions": 8,
+   "valid": 7,
+   "chosen": 4,
+   "rule": "logistic((0.85 if tier == 1 else 1.0) * (0.0 + 7.0*clip(g4 - g3, -0.15, 0.10) - 3.4*clip(g0 - 0.5*(g1 + g2), -0.10, 0.15) - 1.0*clip(g0, -0.3, 0.5) - 0.5*clip(rel_g0, -0.3, 0.3) + 0.4*clip(cl_gap, -0.3, 0.3) + 0.4*clip(rpo_gap, -0.3, 0.3) - 0.25*clip(inv_gap, -0.3, 0.3) - 0.2*clip(ar_gap, -0.3, 0.3) + 0.4*clip(sec_g0, -0.2, 0.2) + 0.5*clip(om_chg, -0.1, 0.1) + 0.4*clip(gm_chg, -0.08, 0.08)))",
+   "history": {
+    "brier": 0.2164,
+    "baseline_brier": 0.2088,
+    "accuracy": 0.653
+   },
+   "hidden": {
+    "brier": 0.2172,
+    "baseline_brier": 0.2107,
+    "accuracy": 0.653
+   },
+   "clean": {
+    "brier": 0.2325,
+    "baseline_brier": 0.2276,
+    "accuracy": 0.611
+   }
+  },
+  "1": {
+   "versions": 12,
+   "valid": 12,
+   "chosen": 8,
+   "rule": "0.5 + 0.81*(logistic(1.15*(0.01 + 4.6*clip(g4 - g3, -0.25, 0.25) + (0.24 if g4 > g3 else -0.24) - 2.5*clip(g0 - 0.05, -0.3, 0.4) - 1.2*clip(rel_g0, -0.3, 0.3) + 0.5*clip(cl_gap, -0.4, 0.4) + 0.5*clip(rpo_gap, -0.4, 0.4) - 0.4*clip(inv_gap, -0.4, 0.4) + 0.8*clip(g1 - g2, -0.25, 0.25) + (0.06 if g1 > g2 else -0.06))) - 0.5)",
+   "history": {
+    "brier": 0.2052,
+    "baseline_brier": 0.2088,
+    "accuracy": 0.681
+   },
+   "hidden": {
+    "brier": 0.2058,
+    "baseline_brier": 0.2107,
+    "accuracy": 0.682
+   },
+   "clean": {
+    "brier": 0.2234,
+    "baseline_brier": 0.2276,
+    "accuracy": 0.628
+   }
+  },
+  "2": {
+   "versions": 12,
+   "valid": 12,
+   "chosen": 10,
+   "rule": "logistic(1.5*clip(-0.05 + 5.5*clip(log((1+max(g4,-0.9))/(1+max(g3,-0.9))),-0.6,0.6) + 2.0*clip(log((1+max(g1,-0.9))/(1+max(g0,-0.9))),-0.5,0.5) + 0.8*clip(log((1+max((g1+g2)/2,-0.9))/(1+max(g0,-0.9))),-0.5,0.5) - 1.5*clip(g0-(sec_g0 if has_sec_g0 else 0.05),-0.6,0.6) - 0.6*clip(g0-0.06,-0.5,1.0) - 0.5*has_sec_g0*clip(sec_g0-0.05,-0.3,0.3) + 0.4*clip(cl_gap,-0.5,0.5) + 0.4*clip(rpo_gap,-0.5,0.5) - 0.3*clip(inv_gap,-0.5,0.5) - 0.2*clip(ar_gap,-0.5,0.5) + 0.8*clip(gm_chg,-0.2,0.2) + 0.15*clip(sga_gap,-0.5,0.5), -4, 4) / (1 + 0.8*abs(clip(-0.05 + 5.5*clip(log((1+max(g4,-0.9))/(1+max(g3,-0.9))),-0.6,0.6) + 2.0*clip(log((1+max(g1,-0.9))/(1+max(g0,-0.9))),-0.5,0.5) + 0.8*clip(log((1+max((g1+g2)/2,-0.9))/(1+max(g0,-0.9))),-0.5,0.5) - 1.5*clip(g0-(sec_g0 if has_sec_g0 else 0.05),-0.6,0.6) - 0.6*clip(g0-0.06,-0.5,1.0) - 0.5*has_sec_g0*clip(sec_g0-0.05,-0.3,0.3) + 0.4*clip(cl_gap,-0.5,0.5) + 0.4*clip(rpo_gap,-0.5,0.5) - 0.3*clip(inv_gap,-0.5,0.5) - 0.2*clip(ar_gap,-0.5,0.5) + 0.8*clip(gm_chg,-0.2,0.2) + 0.15*clip(sga_gap,-0.5,0.5), -4, 4))))",
+   "history": {
+    "brier": 0.2148,
+    "baseline_brier": 0.2088,
+    "accuracy": 0.666
+   },
+   "hidden": {
+    "brier": 0.216,
+    "baseline_brier": 0.2107,
+    "accuracy": 0.663
+   },
+   "clean": {
+    "brier": 0.2345,
+    "baseline_brier": 0.2276,
+    "accuracy": 0.609
+   }
+  }
+ },
+ "hidden": {
+  "episodes": 5349,
+  "rate": 0.489,
+  "brier_rules_minus_baseline": {
+   "est": 0.00234,
+   "ci90": [
+    -0.00069,
+    0.00539
+   ]
+  },
+  "accuracy_rules_mean": 0.666,
+  "accuracy_baseline": 0.683,
+  "brier_constant": 0.2499,
+  "brier_averaged_rule": 0.2105
+ },
+ "clean": {
+  "episodes": 1495,
+  "rate": 0.514,
+  "brier_rules_minus_baseline": {
+   "est": 0.00249,
+   "ci90": [
+    -0.00324,
+    0.00813
+   ]
+  },
+  "accuracy_rules_mean": 0.616,
+  "accuracy_baseline": 0.645,
+  "brier_constant": 0.2503,
+  "brier_averaged_rule": 0.228
+ },
+ "verdict": "no difference shown"
+}

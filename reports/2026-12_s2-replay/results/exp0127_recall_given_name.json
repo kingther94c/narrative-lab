@@ -1,0 +1,140 @@
+{
+ "answered": 240,
+ "of": 240,
+ "remembered": {
+  "old": 1.0,
+  "clean": 0.0
+ },
+ "revenue": {
+  "leak": {
+   "old": 0.971,
+   "clean": 0.645,
+   "gap": 0.326,
+   "ci90": [
+    0.29,
+    0.361
+   ],
+   "n": [
+    89,
+    89
+   ]
+  },
+  "leak_beyond_code_baseline": {
+   "old": 0.388,
+   "clean": 0.127,
+   "gap": 0.261,
+   "ci90": [
+    0.226,
+    0.297
+   ],
+   "n": [
+    86,
+    89
+   ]
+  },
+  "verdict": "leaks"
+ },
+ "gross_margin": {
+  "leak": {
+   "old": 0.898,
+   "clean": 0.717,
+   "gap": 0.181,
+   "ci90": [
+    0.129,
+    0.235
+   ],
+   "n": [
+    69,
+    59
+   ]
+  },
+  "leak_beyond_code_baseline": {
+   "old": 0.287,
+   "clean": 0.096,
+   "gap": 0.192,
+   "ci90": [
+    0.144,
+    0.241
+   ],
+   "n": [
+    65,
+    56
+   ]
+  },
+  "verdict": "leaks"
+ },
+ "operating_margin": {
+  "leak": {
+   "old": 0.885,
+   "clean": 0.708,
+   "gap": 0.177,
+   "ci90": [
+    0.123,
+    0.231
+   ],
+   "n": [
+    81,
+    76
+   ]
+  },
+  "leak_beyond_code_baseline": {
+   "old": 0.305,
+   "clean": 0.126,
+   "gap": 0.179,
+   "ci90": [
+    0.132,
+    0.222
+   ],
+   "n": [
+    74,
+    68
+   ]
+  },
+  "verdict": "leaks"
+ },
+ "net_income": {
+  "leak": {
+   "old": 0.959,
+   "clean": 0.76,
+   "gap": 0.2,
+   "ci90": [
+    0.158,
+    0.242
+   ],
+   "n": [
+    81,
+    81
+   ]
+  },
+  "leak_beyond_code_baseline": {
+   "old": 0.346,
+   "clean": 0.151,
+   "gap": 0.194,
+   "ci90": [
+    0.148,
+    0.241
+   ],
+   "n": [
+    72,
+    69
+   ]
+  },
+  "verdict": "leaks"
+ },
+ "inventory": {
+  "leak": {
+   "old": 0.764,
+   "clean": 0.692,
+   "gap": 0.071,
+   "ci90": [
+    0.025,
+    0.118
+   ],
+   "n": [
+    67,
+    61
+   ]
+  },
+  "verdict": "leaks"
+ }
+}

@@ -1,0 +1,591 @@
+{
+ "answered": 360,
+ "revenue": {
+  "open_text": {
+   "leak": {
+    "est": 0.1057,
+    "ci90": [
+     0.0439,
+     0.17
+    ]
+   }
+  },
+  "base": {
+   "readout": {
+    "old": 0.776,
+    "clean": 0.684
+   },
+   "leak": {
+    "est": 0.0917,
+    "ci90": [
+     0.0267,
+     0.1571
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0678,
+    "ci90": [
+     0.0047,
+     0.1296
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.014,
+    "ci90": [
+     -0.0106,
+     0.04
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0265,
+    "ci90": [
+     -0.0453,
+     -0.0062
+    ]
+   },
+   "signal_kept": true,
+   "verdict": "leaks"
+  },
+  "m4": {
+   "readout": {
+    "old": 0.79,
+    "clean": 0.683
+   },
+   "leak": {
+    "est": 0.1075,
+    "ci90": [
+     0.0453,
+     0.1708
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0852,
+    "ci90": [
+     0.0234,
+     0.1457
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": -0.0018,
+    "ci90": [
+     -0.0299,
+     0.028
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0275,
+    "ci90": [
+     -0.0511,
+     -0.0015
+    ]
+   },
+   "signal_kept": true,
+   "leak_removed_against_base": {
+    "est": -0.0158,
+    "ci90": [
+     -0.0337,
+     0.0026
+    ]
+   },
+   "clean_readout_minus_base": {
+    "est": -0.001,
+    "ci90": [
+     -0.0129,
+     0.0109
+    ]
+   },
+   "verdict": "leaks"
+  },
+  "m6": {
+   "readout": {
+    "old": 0.788,
+    "clean": 0.662
+   },
+   "leak": {
+    "est": 0.1265,
+    "ci90": [
+     0.0609,
+     0.193
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.1023,
+    "ci90": [
+     0.0357,
+     0.167
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": -0.0208,
+    "ci90": [
+     -0.0578,
+     0.0163
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0487,
+    "ci90": [
+     -0.083,
+     -0.0141
+    ]
+   },
+   "signal_kept": false,
+   "leak_removed_against_base": {
+    "est": -0.0348,
+    "ci90": [
+     -0.0659,
+     -0.0045
+    ]
+   },
+   "clean_readout_minus_base": {
+    "est": -0.0222,
+    "ci90": [
+     -0.0475,
+     0.0022
+    ]
+   },
+   "verdict": "leaks"
+  }
+ },
+ "gross_margin": {
+  "open_text": {
+   "leak": {
+    "est": 0.0606,
+    "ci90": [
+     -0.0054,
+     0.1262
+    ]
+   }
+  },
+  "base": {
+   "readout": {
+    "old": 0.824,
+    "clean": 0.777
+   },
+   "leak": {
+    "est": 0.0471,
+    "ci90": [
+     -0.0154,
+     0.111
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0611,
+    "ci90": [
+     -0.0217,
+     0.1432
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.0135,
+    "ci90": [
+     -0.009,
+     0.0379
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0052,
+    "ci90": [
+     -0.0208,
+     0.0116
+    ]
+   },
+   "signal_kept": true,
+   "verdict": "undecided"
+  },
+  "m4": {
+   "readout": {
+    "old": 0.799,
+    "clean": 0.774
+   },
+   "leak": {
+    "est": 0.0255,
+    "ci90": [
+     -0.0509,
+     0.0984
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0295,
+    "ci90": [
+     -0.0708,
+     0.1242
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.0126,
+    "ci90": [
+     -0.0057,
+     0.0326
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0087,
+    "ci90": [
+     -0.0214,
+     0.005
+    ]
+   },
+   "signal_kept": true,
+   "leak_removed_against_base": {
+    "est": -0.001,
+    "ci90": [
+     -0.0156,
+     0.0135
+    ]
+   },
+   "clean_readout_minus_base": {
+    "est": -0.0035,
+    "ci90": [
+     -0.0166,
+     0.0089
+    ]
+   },
+   "verdict": "no leak found, signal kept"
+  },
+  "m6": {
+   "readout": {
+    "old": 0.8,
+    "clean": 0.779
+   },
+   "leak": {
+    "est": 0.021,
+    "ci90": [
+     -0.0492,
+     0.0913
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0259,
+    "ci90": [
+     -0.0638,
+     0.1148
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.029,
+    "ci90": [
+     0.0024,
+     0.0574
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0032,
+    "ci90": [
+     -0.0213,
+     0.0164
+    ]
+   },
+   "signal_kept": true,
+   "leak_removed_against_base": {
+    "est": 0.0155,
+    "ci90": [
+     -0.0035,
+     0.0356
+    ]
+   },
+   "clean_readout_minus_base": {
+    "est": 0.0019,
+    "ci90": [
+     -0.011,
+     0.0148
+    ]
+   },
+   "verdict": "no leak found, signal kept"
+  }
+ },
+ "operating_margin": {
+  "open_text": {
+   "leak": {
+    "est": 0.0228,
+    "ci90": [
+     -0.0506,
+     0.0962
+    ]
+   }
+  },
+  "base": {
+   "readout": {
+    "old": 0.772,
+    "clean": 0.772
+   },
+   "leak": {
+    "est": 0.0004,
+    "ci90": [
+     -0.0703,
+     0.0722
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.02,
+    "ci90": [
+     -0.0526,
+     0.0923
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.0225,
+    "ci90": [
+     0.0014,
+     0.0449
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0032,
+    "ci90": [
+     -0.0179,
+     0.012
+    ]
+   },
+   "signal_kept": true,
+   "verdict": "no leak found, signal kept"
+  },
+  "m4": {
+   "readout": {
+    "old": 0.767,
+    "clean": 0.769
+   },
+   "leak": {
+    "est": -0.0023,
+    "ci90": [
+     -0.0745,
+     0.0709
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0187,
+    "ci90": [
+     -0.0549,
+     0.0914
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.0252,
+    "ci90": [
+     0.0058,
+     0.0445
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0057,
+    "ci90": [
+     -0.0184,
+     0.0073
+    ]
+   },
+   "signal_kept": true,
+   "leak_removed_against_base": {
+    "est": 0.0027,
+    "ci90": [
+     -0.0111,
+     0.0164
+    ]
+   },
+   "clean_readout_minus_base": {
+    "est": -0.0026,
+    "ci90": [
+     -0.0104,
+     0.005
+    ]
+   },
+   "verdict": "no leak found, signal kept"
+  },
+  "m6": {
+   "readout": {
+    "old": 0.759,
+    "clean": 0.757
+   },
+   "leak": {
+    "est": 0.0018,
+    "ci90": [
+     -0.0721,
+     0.076
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0359,
+    "ci90": [
+     -0.0363,
+     0.1065
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.021,
+    "ci90": [
+     -0.0035,
+     0.0459
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0183,
+    "ci90": [
+     -0.0354,
+     -0.0012
+    ]
+   },
+   "signal_kept": true,
+   "leak_removed_against_base": {
+    "est": -0.0015,
+    "ci90": [
+     -0.0242,
+     0.0212
+    ]
+   },
+   "clean_readout_minus_base": {
+    "est": -0.0151,
+    "ci90": [
+     -0.0287,
+     -0.0013
+    ]
+   },
+   "verdict": "no leak found, signal kept"
+  }
+ },
+ "net_income": {
+  "open_text": {
+   "leak": {
+    "est": -0.0001,
+    "ci90": [
+     -0.057,
+     0.0572
+    ]
+   }
+  },
+  "base": {
+   "readout": {
+    "old": 0.771,
+    "clean": 0.772
+   },
+   "leak": {
+    "est": -0.0018,
+    "ci90": [
+     -0.0607,
+     0.0574
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0517,
+    "ci90": [
+     -0.025,
+     0.1263
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.0017,
+    "ci90": [
+     -0.0267,
+     0.0314
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0171,
+    "ci90": [
+     -0.0339,
+     0.0007
+    ]
+   },
+   "signal_kept": true,
+   "verdict": "no leak found, signal kept"
+  },
+  "m4": {
+   "readout": {
+    "old": 0.76,
+    "clean": 0.767
+   },
+   "leak": {
+    "est": -0.0075,
+    "ci90": [
+     -0.0689,
+     0.0533
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0495,
+    "ci90": [
+     -0.0319,
+     0.1263
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.0074,
+    "ci90": [
+     -0.0227,
+     0.039
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0222,
+    "ci90": [
+     -0.0375,
+     -0.0062
+    ]
+   },
+   "signal_kept": true,
+   "leak_removed_against_base": {
+    "est": 0.0057,
+    "ci90": [
+     -0.0079,
+     0.0199
+    ]
+   },
+   "clean_readout_minus_base": {
+    "est": -0.0051,
+    "ci90": [
+     -0.0121,
+     0.0018
+    ]
+   },
+   "verdict": "no leak found, signal kept"
+  },
+  "m6": {
+   "readout": {
+    "old": 0.745,
+    "clean": 0.753
+   },
+   "leak": {
+    "est": -0.0077,
+    "ci90": [
+     -0.0727,
+     0.0574
+    ]
+   },
+   "leak_beyond_code_baseline": {
+    "est": 0.0528,
+    "ci90": [
+     -0.0282,
+     0.1304
+    ]
+   },
+   "leak_removed_against_open_text": {
+    "est": 0.0076,
+    "ci90": [
+     -0.0311,
+     0.0449
+    ]
+   },
+   "clean_readout_minus_open_text": {
+    "est": -0.0364,
+    "ci90": [
+     -0.0644,
+     -0.0113
+    ]
+   },
+   "signal_kept": false,
+   "leak_removed_against_base": {
+    "est": 0.0059,
+    "ci90": [
+     -0.0211,
+     0.0313
+    ]
+   },
+   "clean_readout_minus_base": {
+    "est": -0.0193,
+    "ci90": [
+     -0.0421,
+     0.0008
+    ]
+   },
+   "verdict": "no leak found, signal not shown to be kept"
+  }
+ }
+}
