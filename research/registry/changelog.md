@@ -2,6 +2,14 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-26 — S2: the owner asks for other replay methods; EXP-0141 registered
+
+- **Owner, 2026-12-26:** "Review一下 还有没有其他好的方法 深度研究探索 直到找到不错的replay": review what else could work and explore until a good replay is found. Read
+  as leave to register and run S2 experiments on the data and models already approved; pulls, new models and the test side still need a word.
+- **What:** a literature pass in three streams started (16a code as the learner, 16b older-model vintages, 16c methods not yet tried). EXP-0141 registered, no model
+  call: a calibration map and a stack with the code baseline, fitted by code on the PM's stored forecasts for old releases, judged on its clean ones.
+- **Assets affected:** experiment registry; `research/experiments/exp0141_s2_code_lessons.py`.
+
 ## 2026-12-23 — S2: first version of the report (`reports/2026-12_s2-replay/`)
 
 - **Owner, 2026-12-23:** "好的，先写第一版吧": write S2's report now, with EXP-0048 added when its labels exist (about March 2027).

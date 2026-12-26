@@ -3845,7 +3845,30 @@ can be regenerated.
   *Deviations:* the true playbook ended at 407 words (cap 400, stated in the prompt, not enforced; at most 425 on the way); both playbooks carry one stale `ITEM` line
   from the learner's own reply (as in EXP-0137), which holds no outcome. *What follows:* the playbook route stays closed at this size; a playbook written by a model
   that cannot remember the quarters does not help Opus 5.5, so it gives no route by which history improves the PM without a leak.
-- **EXP-0141 to EXP-0149** — held for sub-study S2 (2026-12-22).
+- **EXP-0141** — S2: do lessons that code draws from raw replay carry to clean episodes? (2026-12-26, before the script was run; no model call. The owner, the same
+  day: "Review一下 还有没有其他好的方法 深度研究探索 直到找到不错的replay".) The PM does not learn from replayed history (EXP-0136, 0137, 0140), and S3 found that it barely
+  moves when shown its track record or its calibration (EXP-0118, 0119). Here code does the learning, on the PM's stored forecasts for old releases, and the lesson is
+  judged on its stored forecasts for clean ones.
+  *Data (stored replies only):* set M, EXP-0138's open-text arm (2026-12-22; two samples, their mean; 169 old and 114 clean episodes of the same 111 companies); set S,
+  EXP-0036's A1 arm (2026-11-22; one sample; 60 old and 197 clean episodes). Old episodes are contaminated (EXP-0138 bounds the leak on the three earnings-side labels;
+  revenue leaks), clean ones are clean.
+  *Lessons, per label:* (1) a map: a logistic regression of the outcome on the logit of the PM's probability (clipped to 0.02 and 0.98; EXP-0034's fit), fitted on the
+  set's old episodes; (2) a stack: the same with the logit of EXP-0036's code baseline added, on episodes that have one.
+  *Measure:* Brier on the set's clean episodes, differences paired by episode and label; 90% intervals, 10,000 draws, clean companies resampled, the fitted lesson
+  held fixed. Reference: a map fitted on the clean episodes of the other companies (leave one company out).
+  *Readings and verdicts:* (1) primary: set M, the three earnings-side labels pooled, old map minus raw: "carries" if the upper end is below 0, "hurts" if the lower end
+  is above 0, otherwise "no gain shown"; (2) revenue, set M: old map minus raw with the same verdict, and old map minus the reference; (3) the stack minus the map, set M,
+  earnings-side labels pooled: "code adds", "hurts" or "no gain shown"; (4) the same readings on set S, secondary (60 old episodes); (5) across days: set M's maps on
+  set S's clean forecasts.
+  *Predictions:* (a) the primary reads "carries"; (b) on revenue the old map is worse than the reference (interval above 0), because remembered outcomes make old
+  forecasts look sharper than clean ones are; (c) the stack: "no gain shown".
+  *Known before registration:* the aggregate scores of both sets (report, Tables 3 to 5); EXP-0036's plain average of A1 and the code baseline, which does not beat A1
+  on Brier; S3's EXP-0088, which found A1's probabilities on the clean quarter too low and too near one half (slopes 1.3 to 1.8), so some map helps there. Not known:
+  whether a map fitted on old episodes is that map. No calibration of the old forecasts has been computed.
+  *What follows:* "carries" makes raw replay of old releases a source of code-side lessons on those labels: the fitted maps are then written here before EXP-0048's
+  labels exist and scored on its sealed forecasts, and a larger old sample with a richer second stage is the next step. Otherwise the route is closed at this size.
+  Script `research/experiments/exp0141_s2_code_lessons.py`.
+- **EXP-0142 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
