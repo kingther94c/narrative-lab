@@ -4055,6 +4055,39 @@ can be regenerated.
   *Limits:* the three readings of EXP-0142's result (knowledge of the period, drift of the gap, chance) are still not told apart; one sample a call; W2's
   replies come from two days (2026-12-26 or 27 for the 132, this run for the 65).
   Script `research/experiments/exp0144_s2_matched_control.py`.
+  **Result 2026-12-27** (130 calls, all answered, every canary present, one day). The gap between the models with one build on all three windows, and its
+  difference from W2's (90% intervals):
+
+  | Label | Gap, W0 / W1 / W2 (W2 with the form, EXP-0142) | W0 minus W2 | W1 minus W2 | Both windows minus W2 |
+  |---|---|---|---|---|
+  | Revenue | +0.045 / +0.062 / +0.048 (+0.039) | -0.004 (-0.026 to +0.019), no leak found | +0.014 (-0.006 to +0.034), no leak found | +0.007 (-0.011 to +0.024), no leak found |
+  | Gross margin | +0.023 / +0.033 / +0.049 (+0.047) | -0.026 (-0.050 to -0.001), undecided | -0.015 (-0.034 to +0.003), no leak found | -0.020 (-0.037 to -0.003), undecided |
+  | Operating margin | +0.044 / +0.044 / +0.047 (+0.044) | -0.003 (-0.026 to +0.021), no leak found | -0.002 (-0.020 to +0.016), no leak found | -0.003 (-0.020 to +0.015), no leak found |
+  | Net income | +0.042 / +0.055 / +0.054 (+0.056) | -0.013 (-0.036 to +0.012), no leak found | +0.001 (-0.019 to +0.021), no leak found | -0.004 (-0.022 to +0.013), no leak found |
+
+  What the reader form adds to readout on the 65 episodes where it changes the prompt (A1 with it minus A1 without it):
+
+  | Label | Episodes | Opus 4.8 | Opus 5.5 | Opus 4.8 minus Opus 5.5 |
+  |---|---|---|---|---|
+  | Revenue | 65 | +0.024 (-0.001 to +0.049) | -0.004 (-0.019 to +0.012) | +0.028 (+0.004 to +0.052) |
+  | Gross margin | 49 | +0.001 (-0.008 to +0.011) | -0.004 (-0.014 to +0.004) | +0.006 (-0.009 to +0.021) |
+  | Operating margin | 57 | +0.012 (-0.000 to +0.025) | -0.001 (-0.010 to +0.009) | +0.013 (-0.002 to +0.029) |
+  | Net income | 63 | +0.009 (-0.003 to +0.021) | +0.014 (+0.003 to +0.025) | -0.005 (-0.021 to +0.011) |
+
+  - **No label shows a leak on either window.** Revenue: W0 -0.004, W1 +0.014 (upper end 0.034), the two together +0.007 (-0.011 to +0.024).
+  - **The build mattered on revenue.** The form adds +0.024 to Opus 4.8's readout where it has something to add and nothing to Opus 5.5's (difference +0.028, +0.004 to +0.052).
+    In EXP-0142 that raised Opus 4.8 on W2, narrowed W2's gap from 0.048 to 0.039 and put W1's reading above the line.
+  - **Gross margin reads below 0** on W0 (-0.026, -0.050 to -0.001) and on the two windows together (-0.020, -0.037 to -0.003): "undecided" by the letter of the rule, which has no
+    word for an interval below 0. It is no leak. It is a gap narrower in the earlier windows by about 0.02: the drift a difference in differences assumes away.
+    Readings of that size on the other labels are to be read with it in mind.
+  *Predictions:* (1) met on revenue, operating margin and net income; gross margin reads below 0. (2) Met. (3) Met (+0.014; "no leak found"). (4) Met (+0.007;
+  "no leak found").
+  **What follows (the rule registered above):** this reading replaces EXP-0142's Part 2. The quarter that straddles the cutoff (W1) is counted clean for the PM on
+  all four labels; on revenue one of two readings lay above 0, and the bound quoted is the larger upper end, 0.043. W0 shows no leak on any label. On these 190
+  companies the PM's episodes without a measured leak are 448 (101, 150 and 197) where they were 197. The three readings of EXP-0142's W1 result are still not told
+  apart, and the gross-margin drift says the gap between the models is steady only to about 0.02.
+  For the stand-in (EXP-0142, Part 1) the form is a fourth contrast and a caution: on revenue Opus 4.8 gains from it and Opus 5.5 does not. An aid to reading can
+  help the older model where the newer one needs none, so a gain seen on the stand-in has to be confirmed on the PM.
 - **EXP-0145 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

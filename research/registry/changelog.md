@@ -2,6 +2,21 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-27 — S2: review of replay methods written up
+
+- **What:** `research/design/s2_replay_review_2026-12-26.md`, asked for by the owner on 2026-12-26: what was reviewed (literature streams 16a to 16c, eleven candidate
+  methods), what EXP-0141 to EXP-0144 found, a replay built on four grounds (old releases for code-side calibration; Opus 4.8's clean quarters for screening inputs;
+  February to June 2026 as the PM's own ground; the clean quarter for confirmation), its limits, and five points open for the owner. The roadmap's S2 row gained a
+  sentence.
+- **Assets affected:** `research/design/`, `research/registry/01_roadmap.md`.
+
+## 2026-12-27 — S2: EXP-0144 result: with one prompt build, releases of February to June 2026 show no leak on any label
+
+- **What:** 130 calls. Revenue on April to June reads +0.014 (-0.006 to +0.034) where EXP-0142 read +0.023: the reader form helps Opus 4.8 on revenue and not
+  Opus 5.5, which had narrowed the clean quarter's gap. February and March read -0.004. Gross margin's gap is narrower in the earlier windows by about 0.02
+  (drift, not a leak). By the rule registered before the run, the PM's episodes without a measured leak on these companies go from 197 to 448.
+- **Assets affected:** experiment registry; `s2/exp0144/score.json` on the drive.
+
 ## 2026-12-27 — S2: EXP-0144 registered: the clean control with one prompt build
 
 - **What:** EXP-0142's Part 2 compared windows asked with two builds of A1 (without and with the reader form). For 132 of the clean quarter's 197 episodes the two
