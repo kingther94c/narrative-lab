@@ -294,3 +294,27 @@ unchanged.
 - "Searched for and not found" reports a targeted search, not a proof of absence.
 - Full texts were read through automated extraction; results printed only in figures are marked so
   in the syntheses.
+
+## Streams 16a to 16c, added 2026-12-26 for sub-study S2
+
+Asked for by the owner on 2026-12-26 ("Review一下 还有没有其他好的方法 深度研究探索 直到找到不错的replay"). Drafts by three reviewers:
+`streams/16a_code_second_stage.md` (12 rows, 3 notes), `16b_vintage_replay.md` (11 rows, 2 notes) and
+`16c_replay_methods_update.md` (13 rows, 3 notes); 34 rows merged into `matrix.csv` the same day (two were already there or
+doubled). Most triaged rows rest on abstracts; the deep reads cover part of each text (each stream's "Limits of this pass").
+
+**Gaps and what they changed in S2**
+
+- **No published method hides a large company and keeps the numbers a fundamentals call needs** (16c). Stream 08's gap stands;
+  nothing new to try on the blinding side.
+- **A second stage fitted by code on an LLM's forecasts gives small gains in calibration and none in direction** (16a:
+  `tiwari-2026`, `fezzi-2026`, `alur-2025`). Nobody has studied a second stage fitted on forecasts that memory inflates.
+  EXP-0141 and EXP-0143 test it on S2's forecasts.
+- **A leak can be measured against a model that cannot remember, by a difference in differences across model and window**
+  (16c: `zhang-2026-temporal-leakage-adjusted-scores`); a plain before-and-after gap shows 0.04 to 0.06 on questions no model
+  could have memorised. S2's old-minus-clean yardstick is that plain gap. EXP-0142's Part 2 is the correction.
+- **Nobody has tested whether the effect of an input or a scaffold carries from one commercial model generation to the next**
+  (16b); within one lineage prompt effects rank-correlate at 0.18 to 0.44 (Malmqvist 2026, triaged) and gains shrink with the
+  next version (`rudyk-2026`). EXP-0142's Part 1 measures it for three contrasts.
+- **Synthetic worlds and counterfactual answers:** no study shows transfer to real post-cutoff cases (16c). Not pursued.
+- **No study compares a model fitted on LLM-extracted features with the LLM's own probability** (16a, as stream 15c found).
+  Open; S2's briefs (EXP-0036's B) lost signal against the raw release, which lowers the prior.
