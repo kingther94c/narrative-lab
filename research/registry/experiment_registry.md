@@ -3923,6 +3923,63 @@ can be regenerated.
   scaffolds before a confirmation on Opus 5.5's clean episodes: a screen for large effects, not a way to choose between close ones (stream 16b). Part 2: "no leak
   found" on W1 adds the quarter that straddles the cutoff to the PM's clean episodes (150 on these companies), for S2 and as a rule for any model; W0's reading says
   how far back raw replay stays usable. Script `research/experiments/exp0142_s2_vintage_ground.py`.
+  **Result 2026-12-27** (1,404 calls, all answered, every canary present: 1,037 on 2026-12-26, when the 5-hour limit stopped the run inside company block 141, and
+  367 on 2026-12-27; a company's calls fall on one day, block 141's apart).
+  *Part 1, stand-in: "carries".* Contrasts in readout on W2, 90% intervals:
+
+  | Contrast | Label | Episodes | Opus 4.8 | Opus 5.5 | Opus 4.8 minus Opus 5.5 |
+  |---|---|---|---|---|---|
+  | Text over the name alone | Revenue | 114 | +0.081 (+0.054 to +0.107) | +0.093 (+0.070 to +0.117) | -0.012 (-0.032 to +0.006) |
+  | Text over the name alone | Gross margin | 61 | +0.112 (+0.078 to +0.146) | +0.133 (+0.100 to +0.168) | -0.021 (-0.042 to -0.000) |
+  | Text over the name alone | Operating margin | 83 | +0.106 (+0.076 to +0.137) | +0.111 (+0.076 to +0.144) | -0.004 (-0.027 to +0.019) |
+  | Text over the name alone | Net income | 102 | +0.077 (+0.054 to +0.101) | +0.078 (+0.051 to +0.105) | -0.001 (-0.020 to +0.018) |
+  | Code facts (A1 minus A0) | Revenue | 197 | +0.013 (+0.000 to +0.026) | +0.006 (-0.003 to +0.015) | +0.007 (-0.005 to +0.019) |
+  | Code facts (A1 minus A0) | Gross margin | 100 | +0.021 (+0.006 to +0.036) | +0.011 (-0.001 to +0.025) | +0.009 (-0.003 to +0.023) |
+  | Code facts (A1 minus A0) | Operating margin | 143 | +0.042 (+0.022 to +0.061) | +0.032 (+0.017 to +0.046) | +0.010 (-0.005 to +0.025) |
+  | Code facts (A1 minus A0) | Net income | 180 | +0.001 (-0.012 to +0.013) | +0.013 (+0.003 to +0.023) | -0.012 (-0.025 to +0.001) |
+  | Brief for the release (B minus A1) | Revenue | 197 | -0.024 (-0.035 to -0.012) | -0.059 (-0.072 to -0.045) | +0.035 (+0.023 to +0.047) |
+  | Brief for the release (B minus A1) | Gross margin | 101 | -0.028 (-0.043 to -0.014) | -0.044 (-0.059 to -0.029) | +0.016 (+0.002 to +0.030) |
+  | Brief for the release (B minus A1) | Operating margin | 146 | -0.037 (-0.049 to -0.024) | -0.060 (-0.077 to -0.042) | +0.023 (+0.009 to +0.037) |
+  | Brief for the release (B minus A1) | Net income | 180 | -0.057 (-0.069 to -0.046) | -0.088 (-0.102 to -0.073) | +0.030 (+0.015 to +0.045) |
+
+  Over the 12 contrast-labels the rank correlation is 0.97 (0.94 to 0.99) and the slope through the origin 0.83 (0.74 to 0.90). Ten are decided on
+  Opus 5.5 and all ten have the same sign on Opus 4.8; none is decided with opposite signs. Opus 4.8's effects are the smaller: the brief costs it 0.02 to 0.04 less
+  than it costs Opus 5.5 on every label, each decided. The three contrasts lie far apart (about +0.10, 0 to +0.04, and -0.02 to -0.09), which alone gives a high
+  rank correlation; within a contrast the labels keep their order for the text over the name, and nearly so for the brief. On A1, both models on the same days:
+
+  | Label | Episodes | Readout, 4.8 / 5.5 | Accuracy | Brier | Mean distance from one half | Correlation of the two models' probabilities | Same side of one half |
+  |---|---|---|---|---|---|---|---|
+  | Revenue | 197 | 0.593 / 0.632 | 0.696 / 0.733 | 0.195 / 0.175 | 0.157 / 0.201 | 0.89 | 0.86 |
+  | Gross margin | 105 | 0.636 / 0.683 | 0.796 / 0.864 | 0.158 / 0.132 | 0.187 / 0.228 | 0.95 | 0.92 |
+  | Operating margin | 146 | 0.644 / 0.689 | 0.803 / 0.821 | 0.154 / 0.137 | 0.190 / 0.245 | 0.93 | 0.90 |
+  | Net income | 180 | 0.617 / 0.673 | 0.759 / 0.814 | 0.172 / 0.144 | 0.167 / 0.227 | 0.86 | 0.83 |
+
+  Opus 5.5's A1 readout is within 0.004 of its reading of 2026-11-22 on every label (differences -0.003, +0.003, +0.003, -0.004; each interval holds 0).
+  *Part 2, clean control.* Readout on A1 by window, the gap (Opus 5.5 minus Opus 4.8), and the gap's difference from W2's with its verdict:
+
+  | Label | Episodes, W0 / W1 / W2 | W0: 4.8 / 5.5 | W1: 4.8 / 5.5 | W2: 4.8 / 5.5 | Gap, W0 / W1 / W2 | W0 minus W2 | W1 minus W2 | W0 minus W1 |
+  |---|---|---|---|---|---|---|---|---|
+  | Revenue | 101 / 150 / 197 | 0.591 / 0.635 | 0.568 / 0.630 | 0.593 / 0.632 | +0.045 / +0.062 / +0.039 | +0.005 (-0.019 to +0.030), no leak found | +0.023 (+0.003 to +0.043), leaks | -0.017 (-0.043 to +0.009) |
+  | Gross margin | 55 / 77 / 106 | 0.589 / 0.612 | 0.615 / 0.648 | 0.637 / 0.683 | +0.023 / +0.033 / +0.047 | -0.024 (-0.049 to +0.001), no leak found | -0.014 (-0.032 to +0.004), no leak found | -0.010 (-0.036 to +0.015) |
+  | Operating margin | 78 / 114 / 146 | 0.585 / 0.628 | 0.596 / 0.640 | 0.644 / 0.689 | +0.044 / +0.044 / +0.044 | -0.001 (-0.023 to +0.021), no leak found | +0.000 (-0.017 to +0.018), no leak found | -0.001 (-0.022 to +0.021) |
+  | Net income | 92 / 133 / 180 | 0.587 / 0.629 | 0.590 / 0.645 | 0.617 / 0.673 | +0.042 / +0.055 / +0.056 | -0.014 (-0.039 to +0.011), no leak found | -0.001 (-0.020 to +0.019), no leak found | -0.014 (-0.040 to +0.013) |
+
+  - **W0**, whose outcomes were filed before Opus 5.5's cutoff, reads "no leak found" on all four labels (revenue +0.005, upper end 0.030).
+  - **W1**, whose outcomes neither model can remember, reads "no leak found" on the three earnings-side labels and "leaks" on revenue (+0.023, lower end 0.003).
+    This cannot be memory of the outcome. Opus 4.8's revenue readout is lower on W1 than on the other two windows and Opus 5.5's is level. Three readings fit:
+    Opus 5.5 knows something of April to June 2026, the quarter being forecast, that Opus 4.8 does not; the gap drifts from quarter to quarter; or chance (eight
+    readings at 90%). The limit registered above holds: they cannot be told apart here. W0 and W1 do not differ on any label.
+  - Opus 5.5 alone, W0 and W1 minus W2 (the plain gap, unpaired): revenue +0.003 and -0.002; Opus 4.8 alone: -0.002 and -0.025.
+  *Predictions:* (1) met: "carries", and Opus 4.8 reads 0.04 to 0.06 below Opus 5.5 on every label. (2) Met on the three earnings-side labels; not on revenue.
+  (3) Not met on revenue: W0 reads "no leak found", not a leak below 0.09; met on the earnings-side labels.
+  **What follows (as registered):**
+  - Part 1: Opus 4.8's quarters of 2026 are a ground for screening inputs before a confirmation on Opus 5.5's clean episodes. Two cautions from the result: its
+    effects run at about 0.8 of Opus 5.5's, so it understates what a loss of information costs; and the three contrasts all change what the model is shown, none
+    changes how it is asked to reason, where stream 16b expects worse transfer.
+  - Part 2: W1 is added to the PM's clean episodes on gross margin, operating margin and net income, and not on revenue. W0 reads "no leak found" on every label: by
+    this yardstick, releases filed from February 2026 show no leak though their outcomes precede the cutoff. On revenue the two windows read +0.005 and +0.023,
+    beside +0.09 for releases of 2019 to 2025 on EXP-0138's plain gap on matched companies (another yardstick).
+  - Not settled, and the first limit registered: W0 and W1 used A1 without the reader form and W2 with it. EXP-0144 asks both models A1 without the form on W2.
 - **EXP-0143** — S2: a calibration lesson learnt on quarters the model cannot remember, judged on the clean quarter (2026-12-26, registered while EXP-0142's
   calls were being answered and before any of its replies was read or scored; no model call of its own). EXP-0141's maps were fitted on old releases whose
   outcomes the PM remembers, and revenue did not clearly carry. EXP-0142's run holds forecasts on episodes whose outcomes the forecaster cannot remember: Opus 5.5 on
@@ -3941,6 +3998,43 @@ can be regenerated.
   *What follows:* if the primary or its slope carries, the PM's own straddle quarter is a ground on which code can learn its calibration on revenue with no
   remembered outcome, each time a new model arrives; the fitted maps are then written here for EXP-0048's sealed forecasts, beside EXP-0141's.
   Script `research/experiments/exp0143_s2_straddle_lessons.py`.
+  **Result 2026-12-27** (no model call; EXP-0142's replies; W2 rows are Opus 5.5's or Opus 4.8's A1 forecasts of that run). The lesson `pm_W1`, Brier on W2, 90%
+  intervals; the reference is a map fitted on W2's other companies:
+
+  | Label | Rows, fit / W2 | Map (intercept, slope) | Slope alone | W2's own map | Brier on W2, raw | Map minus raw | Slope alone minus raw | Reference minus raw | Map minus reference |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Revenue | 150 / 197 | 1.39, 1.85 | 1.13 | 0.79, 1.66 | 0.1752 | -0.0076 (-0.0298 to +0.0148), no gain shown | -0.0009 (-0.0026 to +0.0009), no gain shown | -0.0122 (-0.0261 to +0.0017) | +0.0046 (-0.0055 to +0.0146) |
+  | Gross margin | 81 / 114 | -0.23, 1.88 | 1.79 | 0.24, 1.95 | 0.1382 | -0.0092 (-0.0220 to +0.0041), no gain shown | -0.0127 (-0.0231 to -0.0015), carries | -0.0089 (-0.0222 to +0.0052) | -0.0003 (-0.0099 to +0.0093) |
+  | Operating margin | 117 / 151 | 0.16, 1.25 | 1.27 | 0.49, 1.53 | 0.1377 | -0.0084 (-0.0127 to -0.0038), carries | -0.0048 (-0.0086 to -0.0009), carries | -0.0087 (-0.0193 to +0.0025) | +0.0003 (-0.0064 to +0.0065) |
+  | Net income | 133 / 180 | 0.41, 1.29 | 1.34 | 0.59, 1.50 | 0.1441 | -0.0123 (-0.0202 to -0.0040), carries | -0.0063 (-0.0103 to -0.0019), carries | -0.0089 (-0.0201 to +0.0029) | -0.0034 (-0.0072 to +0.0002) |
+
+  All five lessons (445 earnings-side rows of 188 companies for Opus 5.5's forecasts, 432 for Opus 4.8's):
+
+  | Lesson | Revenue, map minus raw | Earnings side pooled, map minus raw | Earnings side pooled, slope alone minus raw | Slopes of the maps: revenue / gross margin / operating margin / net income |
+  |---|---|---|---|---|
+  | `pm_W1` | -0.0076 (-0.0298 to +0.0148), no gain shown | -0.0102 (-0.0155 to -0.0046), carries | -0.0074 (-0.0114 to -0.0032), carries | 1.85 / 1.88 / 1.25 / 1.29 |
+  | `pm_W0W1` | -0.0082 (-0.0307 to +0.0140), no gain shown | -0.0099 (-0.0146 to -0.0050), carries | -0.0075 (-0.0114 to -0.0035), carries | 1.68 / 1.59 / 1.32 / 1.36 |
+  | `pm_W0` | -0.0069 (-0.0289 to +0.0157), no gain shown | -0.0084 (-0.0128 to -0.0037), carries | -0.0070 (-0.0112 to -0.0026), carries | 1.45 / 1.29 / 1.45 / 1.50 |
+  | `older_W0W1` | -0.0007 (-0.0189 to +0.0170), no gain shown | -0.0131 (-0.0193 to -0.0067), carries | -0.0117 (-0.0171 to -0.0061), carries | 1.34 / 1.90 / 1.39 / 1.70 |
+  | `older_on_pm` | -0.0149 (-0.0302 to +0.0007), no gain shown | -0.0098 (-0.0156 to -0.0038), carries | -0.0083 (-0.0137 to -0.0023), carries | 1.34 / 1.90 / 1.39 / 1.70 |
+
+  - **Primary (`pm_W1`, revenue, full map): "no gain shown"**, and its slope alone likewise. The slope alone is 1.13: on revenue the forecasts are off in level, not
+    in spread. Opus 5.5's mean probability of acceleration against the share that accelerated: W0 0.49 against 0.67; W1 0.41 against 0.57; W2 0.43 against 0.53.
+    No map shows a gain on revenue at this size, the reference included. EXP-0142 reads W1 as "leaks" on revenue, so by the rule registered above this lesson is not an honest one on that label either way.
+  - **Earnings-side labels pooled: every lesson "carries"**, by 0.008 to 0.013 of Brier (raw 0.14 for Opus 5.5, 0.16 for Opus 4.8). Label by label no lesson is
+    worse than the reference (each interval of map minus reference holds 0 or lies below it): a map learnt on quarters the forecaster cannot remember is as good
+    as one fitted on the clean quarter itself. The slopes (1.25 to 1.90) are near W2's own (1.5 to 2.0) and below those EXP-0141 fitted on set M's old releases
+    (1.9 to 3.2), where memory steepens them.
+  - **The older model's map carries to the PM** (`older_on_pm`): fitted on Opus 4.8's forecasts, applied to Opus 5.5's. Both models sit too near one half.
+  - `pm_W0`, whose outcomes Opus 5.5 may remember, reads like `pm_W1`, and its slopes (1.29 to 1.50) lie inside `pm_W1`'s range: no sign that memory steepens
+    them, as EXP-0142's W0 reads.
+  - Accuracy on W2, raw to mapped (`pm_W1`): revenue 0.733 to 0.741; gross margin 0.857 to 0.833; operating margin 0.820 to 0.815;
+    net income 0.814 to 0.817. A lesson about confidence, as in EXP-0141.
+  *Predictions:* (a) not met; (b) met; (c) met; (d) not met: the older model's map helps the PM as much as the PM's own.
+  **What follows (as registered):** neither the primary nor its slope carries, so no revenue map is written for EXP-0048. Registered now instead, 2026-12-27, for
+  EXP-0048's sealed A1 forecasts and beside EXP-0141's maps and S3's EXP-0089 maps: the `pm_W0W1` maps (intercept, slope on the logit of the probability clipped to
+  0.02 and 0.98): revenue 1.3115, 1.6791; gross margin -0.1735, 1.5863; operating margin 0.1031, 1.3246; net income 0.3503, 1.3557. Prediction: on the three
+  earnings-side labels pooled the mapped forecasts beat raw on Brier (upper end of the 90% interval below 0); no prediction on revenue, nor on which of the three sets of maps does best.
 - **EXP-0144 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

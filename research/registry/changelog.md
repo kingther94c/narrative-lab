@@ -2,6 +2,16 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-27 — S2: EXP-0142 and EXP-0143 results: the older model stands in, and calibration is learnt where nothing is remembered
+
+- **What:** EXP-0142 (1,404 calls). Part 1 "carries": Opus 4.8's three input contrasts on the clean quarter match Opus 5.5's (rank correlation 0.97 over 12
+  contrast-labels, all ten decided ones of the same sign, at about 0.8 of the size). Part 2, the gap between the models by window: releases of February and March
+  2026, whose outcomes precede Opus 5.5's cutoff, read "no leak found" on all four labels; releases of April to June read "no leak found" on the three earnings-side
+  labels and "leaks" on revenue by +0.023 (lower end 0.003), which cannot be memory of the outcome. EXP-0143 (no call): maps fitted on those quarters carry to the
+  clean quarter on the earnings-side labels (about 0.010 of Brier), the older model's map included; no map shows a gain on revenue. A third set of frozen maps is
+  registered for EXP-0048.
+- **Assets affected:** experiment registry; `s2/exp0142/score.json`, `s2/exp0143/score.json` on the drive.
+
 ## 2026-12-26 — S2: EXP-0143 registered: calibration learnt where the outcome cannot be remembered
 
 - **What:** registered before any reply of EXP-0142 was read: maps fitted by code on Opus 5.5's forecasts for the quarter that straddles its cutoff, and on
