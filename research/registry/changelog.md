@@ -2,6 +2,12 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-26 — S2: EXP-0143 registered: calibration learnt where the outcome cannot be remembered
+
+- **What:** registered before any reply of EXP-0142 was read: maps fitted by code on Opus 5.5's forecasts for the quarter that straddles its cutoff, and on
+  Opus 4.8's for February to June 2026, judged on the clean quarter; primary on revenue. No model call of its own.
+- **Assets affected:** experiment registry; `research/experiments/exp0143_s2_straddle_lessons.py`.
+
 ## 2026-12-26 — S2: EXP-0142 registered: the older model as stand-in and as clean control
 
 - **What:** the literature pass came back (streams 16a to 16c, drafts): no published method hides a large company and keeps its numbers; what is new is a

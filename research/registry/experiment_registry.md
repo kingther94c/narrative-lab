@@ -3923,7 +3923,25 @@ can be regenerated.
   scaffolds before a confirmation on Opus 5.5's clean episodes: a screen for large effects, not a way to choose between close ones (stream 16b). Part 2: "no leak
   found" on W1 adds the quarter that straddles the cutoff to the PM's clean episodes (150 on these companies), for S2 and as a rule for any model; W0's reading says
   how far back raw replay stays usable. Script `research/experiments/exp0142_s2_vintage_ground.py`.
-- **EXP-0143 to EXP-0149** — held for sub-study S2 (2026-12-22).
+- **EXP-0143** — S2: a calibration lesson learnt on quarters the model cannot remember, judged on the clean quarter (2026-12-26, registered while EXP-0142's
+  calls were being answered and before any of its replies was read or scored; no model call of its own). EXP-0141's maps were fitted on old releases whose
+  outcomes the PM remembers, and revenue did not clearly carry. EXP-0142's run holds forecasts on episodes whose outcomes the forecaster cannot remember: Opus 5.5 on
+  W1 (150 episodes, releases of April to June 2026, outcome filed after its cutoff) and Opus 4.8 on W0 and W1 (251). Both models' A1 forecasts on W2 come from the
+  same run.
+  *Lessons, per label (EXP-0141's map, fitted by code):* `pm_W1`, Opus 5.5's W1 forecasts, applied to its W2 forecasts; `pm_W0W1` and `pm_W0`, the same with W0, whose
+  outcomes Opus 5.5 may remember, as contrasts; `older_W0W1`, Opus 4.8's W0 and W1 forecasts, applied to its own W2 forecasts; `older_on_pm`, that map applied to
+  Opus 5.5's W2 forecasts (does a lesson learnt on the older model's ground carry to the PM?). Each as a map with intercept and slope, and as a slope alone.
+  *Measure and verdicts:* Brier on W2, mapped minus raw, paired; 90% intervals, 10,000 draws, companies resampled, the lesson held fixed; "carries", "hurts" or "no
+  gain shown" as in EXP-0141; a map fitted on W2's other companies as the reference. **Primary: `pm_W1` on revenue, the map with intercept and slope.** Secondary:
+  its slope alone; the three earnings-side labels pooled; the other lessons.
+  *Predictions:* (a) the primary's slope alone "carries" on revenue; the full map is not predicted, because its intercept carries the level of one quarter to the
+  next; (b) `pm_W1` "carries" on the earnings-side labels pooled; (c) `older_W0W1` "carries" on Opus 4.8's own forecasts, pooled; (d) `older_on_pm`: "no gain shown"
+  or "hurts", because Opus 4.8's probabilities sit nearer one half than Opus 5.5's (EXP-0140) and its map would oversharpen them.
+  *Read with EXP-0142's Part 2:* where W1 "leaks" on a label, `pm_W1` is not an honest lesson on that label, and is reported as such.
+  *What follows:* if the primary or its slope carries, the PM's own straddle quarter is a ground on which code can learn its calibration on revenue with no
+  remembered outcome, each time a new model arrives; the fitted maps are then written here for EXP-0048's sealed forecasts, beside EXP-0141's.
+  Script `research/experiments/exp0143_s2_straddle_lessons.py`.
+- **EXP-0144 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
