@@ -4109,6 +4109,32 @@ can be regenerated.
   *Limits:* one sample a call; a name-only readout mixes memory with how predictable a quarter is, which is why it is read as a gap against a model that cannot
   remember; that gap is steady only to about 0.02 between windows (EXP-0144).
   Script `research/experiments/exp0145_s2_memory_dose.py`.
+  **Result 2026-12-27** (668 calls, all answered, every canary present, one day; W2's other 114 episodes from EXP-0138 and EXP-0142). Name-only readout, and the
+  gap between the models set against W2's (90% intervals):
+
+  | Label | Episodes, W0 / W1 / W2 | Name-only readout, Opus 4.8 / Opus 5.5: W0 | W1 | W2 | Dose, W0 minus W2 | W1 minus W2 | Both windows minus W2 | W0 minus W1 |
+  |---|---|---|---|---|---|---|---|---|
+  | Revenue | 101 / 150 / 197 | 0.508 / 0.582 | 0.502 / 0.548 | 0.504 / 0.534 | +0.044 (+0.019 to +0.070), remembers | +0.017 (-0.002 to +0.035), no memory found | +0.028 (+0.010 to +0.045), remembers | +0.028 (+0.002 to +0.053) |
+  | Gross margin | 57 / 78 / 112 | 0.503 / 0.572 | 0.532 / 0.567 | 0.525 / 0.553 | +0.042 (+0.007 to +0.078), remembers | +0.008 (-0.018 to +0.033), no memory found | +0.022 (-0.003 to +0.047), no memory found | +0.034 (+0.000 to +0.069) |
+  | Operating margin | 80 / 117 / 151 | 0.529 / 0.611 | 0.530 / 0.590 | 0.527 / 0.573 | +0.035 (+0.009 to +0.061), remembers | +0.013 (-0.006 to +0.034), no memory found | +0.022 (+0.003 to +0.041), remembers | +0.022 (-0.003 to +0.047) |
+  | Net income | 92 / 133 / 180 | 0.553 / 0.626 | 0.542 / 0.606 | 0.543 / 0.600 | +0.016 (-0.011 to +0.042), no memory found | +0.007 (-0.014 to +0.028), no memory found | +0.011 (-0.009 to +0.030), no memory found | +0.009 (-0.015 to +0.033) |
+
+  - **W1: "no memory found" on all four labels** (+0.007 to +0.017; revenue's upper end 0.035). The quarter that straddles the cutoff is clean without the release
+    too. Knowledge of the period, one of the three readings of EXP-0142's W1 result, is not found at more than about 0.035.
+  - **W0: "remembers" on revenue, gross margin and operating margin** (+0.044, +0.042, +0.035); net income "no memory found" (+0.016). Opus 5.5 holds something of
+    outcomes filed in its last months, about a fifth to a quarter of what it holds of 2019 to 2025 (+0.13 to +0.22 on EXP-0138's plain gap, another yardstick).
+    W0's dose is above W1's on revenue (+0.028, 0.002 to 0.053).
+  - Opus 4.8's name-only readout is level across the windows (0.50 to 0.55): it remembers none of them, as EXP-0139 found. On W2 Opus 5.5 reads 0.03 to 0.06
+    above it with no outcome to remember: it knows the companies up to June 2026.
+  - **Beside EXP-0144:** with the release in front of it the PM shows no leak on W0 (revenue -0.004, upper end 0.019). On releases of 2019 to 2025 a name-only
+    gap of 0.22 on revenue went with a leak of 0.09 in the open text (EXP-0138). In that proportion W0's dose would give about 0.02, which sits at the upper end of
+    EXP-0144's interval and inside the 0.02 to which that yardstick is steady. So a small leak on W0 is not excluded.
+  *Predictions:* (1) met. (2) Met (+0.044, below +0.08; it reads "remembers"). (3) Not met on gross margin and operating margin; met on net income.
+  **What follows (as registered):**
+  - W0 "remembers" on three labels where EXP-0144 found no leak: the memory is held, weakly, and not measurably used with the release in front. February and
+    March 2026 stand as measured for this PM, a ground for trying things on, not for confirming them, and not a rule for another model.
+  - W1 is clean on both yardsticks, and for a reason that holds for any model: its outcomes postdate the cutoff. The quarter that straddles the cutoff is the part
+    of EXP-0144's result that carries to a new model; this probe and EXP-0142's control are its check there.
 - **EXP-0146 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,

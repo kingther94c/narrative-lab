@@ -1,8 +1,8 @@
 # Sub-study S2: review of replay methods, December 2026
 
 Status: written 2026-12-27 for the owner, who asked on 2026-12-26: "Review一下 还有没有其他好的方法 深度研究探索 直到找到不错的replay". Written by Claude Fable 5.2 from the
-registry, the score files on the drive and three literature streams commissioned for it (16a to 16c). Four experiments were registered and run for it (EXP-0141 to
-EXP-0144; 1,534 model calls, on models and data already approved). Claim types: **[finding]** from a registered experiment, **[fact]** checked for this note,
+registry, the score files on the drive and three literature streams commissioned for it (16a to 16c). Five experiments were registered and run for it (EXP-0141 to
+EXP-0145; 2,202 model calls, on models and data already approved). Claim types: **[finding]** from a registered experiment, **[fact]** checked for this note,
 **[literature]** as the streams report it, **[judgement]**, **[open]**.
 
 ## 1. Where the question stood on 2026-12-26
@@ -39,7 +39,7 @@ So the review asked a narrower question than "how to blind": **who can learn fro
 | The quarter that straddles the cutoff | A second clean quarter for any new model, from its first day | Medium | Part of EXP-0142, EXP-0144 | §3.3 |
 | Calibration learnt on that quarter | The revenue lesson EXP-0141 could not show | Medium | No call | EXP-0143, §3.4 |
 | The older model as a stand-in ground | About 450 episodes on which inputs and scaffolds can be screened | Low to medium (16b) | Part of EXP-0142 | §3.2 |
-| The older model as a clean control | A leak measured without the plain gap's offsets | Medium | Part of EXP-0142, EXP-0144 | §3.3 |
+| The older model as a clean control | A leak measured without the plain gap's offsets | Medium | Part of EXP-0142, EXP-0144, EXP-0145 | §3.3 |
 | Stacking the PM with the code baseline | Direction | Low: EXP-0036's average did not beat A1 | No call | Tried inside EXP-0141: no gain |
 | A model fitted on LLM-extracted features | Direction | Low: the brief already loses signal; next-quarter revenue guidance is in about 6% of releases | Calls | Not run |
 | Composite companies, altered figures | Old text without recognition | Low: recall is exact, and the call follows altered figures yet still leaks (EXP-0129, 0132) | Calls | Not run again |
@@ -85,7 +85,7 @@ Claude Opus 4.8 (cutoff January 2026) answered, word for word, prompts Opus 5.5 
 - **Limit [judgement]:** the three contrasts lie far apart, which alone gives a high rank correlation, and all change what the model is shown. None changes how it
   is asked to reason, where the literature expects worse transfer (16b). The stand-in is shown for input screening, not for scaffolds.
 
-### 3.3 Releases of February to June 2026 are clean, or nearly, for the PM itself (EXP-0142 Part 2, EXP-0144) **[finding]**
+### 3.3 For the PM itself, releases of April to June 2026 are clean and those of February and March nearly (EXP-0142 Part 2, EXP-0144, EXP-0145) **[finding]**
 
 The gap between the two models on the clean quarter (W2) is what the gap is with no memory on either side. The same gap on earlier windows, minus W2's, is the leak:
 
@@ -98,7 +98,7 @@ The gap between the two models on the clean quarter (W2) is what the gap is with
 
 - **No label shows a leak on either window** (EXP-0144, one prompt build on all three windows; 101, 150 and 197 episodes of the same 190 companies). Releases of
   2019 to 2025 leak 0.09 on revenue on EXP-0138's plain gap, a different yardstick.
-- **February and March were predicted to leak on revenue and do not.** Their outcomes were filed before the PM's cutoff.
+- **February and March were predicted to leak on revenue and do not.** Their outcomes were filed before the PM's cutoff. The second table below says why.
 - **The first reading was different, and why.** EXP-0142 read revenue on April to June at +0.023 (0.003 to 0.043), "leaks". It set windows asked without the reader
   form against a clean quarter asked with it. The form helps Opus 4.8 on revenue (+0.024 where it has something to add) and not Opus 5.5, which narrowed the clean
   quarter's gap. EXP-0144 asked the 65 clean episodes whose prompt the form changes again without it. By the rule registered before that run, the quarter counts as
@@ -106,6 +106,21 @@ The gap between the two models on the clean quarter (W2) is what the gap is with
 - **The yardstick is steady only to about 0.02.** On gross margin the gap between the models is narrower in the earlier windows by that much. So it rules out leaks
   of about 0.03 and more, not smaller ones.
 - **The PM's episodes without a measured leak on these companies go from 197 to 448.**
+
+The same gap without the release (EXP-0145: company, ticker and quarter only, both models) measures what is held in memory:
+
+| Label | February and March releases | April to June releases |
+|---|---|---|
+| Revenue | +0.044 (+0.019 to +0.070), remembers | +0.017 (-0.002 to +0.035), no memory found |
+| Gross margin | +0.042 (+0.007 to +0.078), remembers | +0.008 (-0.018 to +0.033), no memory found |
+| Operating margin | +0.035 (+0.009 to +0.061), remembers | +0.013 (-0.006 to +0.034), no memory found |
+| Net income | +0.016 (-0.011 to +0.042), no memory found | +0.007 (-0.014 to +0.028), no memory found |
+
+- **April to June: nothing measurable is held.** That quarter is clean with the release and without it, and for a reason that holds for any model: its outcomes
+  were filed after the cutoff. It adds 150 clean episodes to the 197.
+- **February and March: a little is held,** a fifth to a quarter of what the model holds of 2019 to 2025 (+0.13 to +0.22 on EXP-0138's plain gap). With the release
+  in front of it the PM does not measurably use it. In the proportion seen on old releases the leak would be about 0.02 on revenue, which sits at the upper end of
+  the interval above. So these 101 episodes are a ground for trying things on, not for confirming them.
 
 ### 3.4 Calibration learnt where nothing is remembered carries to the clean quarter (EXP-0143, no call) **[finding]**
 
@@ -132,22 +147,25 @@ The review's answer is not one method. It is four grounds, each clean for a diff
 |---|---|---|---|---|---|
 | A | 2019 to 2025 | thousands | nobody | Code fits calibration, earnings-side labels only; its maps come out too steep | EXP-0138, 0141 |
 | B | February to August 2026 | about 890 | Opus 4.8 | Screening inputs: sign and rough size | EXP-0139, 0142 Part 1 |
-| C | February to June 2026 | about 630 (251 used) | Opus 5.5, as far as measured | The PM's own iteration ground; code fits calibration | EXP-0142 Part 2, 0143, 0144 |
+| C1 | April to June 2026 | about 356 (150 used) | Opus 5.5: the outcome postdates its cutoff; checked with and without the release | The PM's own ground; code fits calibration | EXP-0142 to 0145 |
+| C2 | February and March 2026 | about 274 (101 used) | Nobody by construction: a little is held, no leak is measured | Extra episodes for trying things on; code fits calibration | EXP-0143 to 0145 |
 | D | From July 2026 | about 260 (197 used), plus 172 sealed | Opus 5.5 by construction | Confirmation only | EXP-0036, 0048 |
 
 Counts are releases with text on the drive, training and development side, before the filter for length and earnings words; no pull is needed for them.
 
 1. **Screen on B.** A candidate input is tried on Opus 4.8. Drop what loses readout there. Keep what gains 0.03 or more; do not rank close candidates there.
-2. **Check on C.** The survivors are tried on Opus 5.5 on February to June 2026. Revenue readings there may carry a tilt of up to about 0.04.
+2. **Check on C.** The survivors are tried on Opus 5.5 on April to June 2026, with February and March as extra episodes. Revenue readings there may carry a tilt
+   of up to about 0.04.
 3. **Confirm on D,** once, with the contrast registered in advance.
 4. **Calibrate by code.** Fit the map on C (and on A for the earnings-side labels), apply it to the PM's forecasts, keep the PM's direction.
 5. **Seal prospectively** each quarter. March 2027 scores three frozen sets of maps and the PM's clean skill on a second quarter.
 
-**What it buys.** Before this review the PM had 197 clean episodes. Grounds B and C bring about 890 and 630 more on the drive with no new pull, on which a
-candidate can be tried before any clean episode is spent. Calibration by code takes about 0.010 to 0.020 off a Brier of 0.13 to 0.14 on the earnings-side labels.
+**What it buys.** Before this review the PM had 197 clean episodes. C1 adds 150 on the same companies. Grounds B and C hold about 890 and 630 episodes on the
+drive with no new pull, on which a candidate can be tried before any clean episode is spent. Calibration by code takes about 0.010 to 0.020 off a Brier of 0.13 to 0.14 on the earnings-side labels.
 
-**The rule generalises [judgement].** Each new model brings its predecessor as stand-in and control, and its last months before the cutoff as ground C, from its
-first day. Opus 5.6 (cutoff October 2026 by the vendor's page, read 2026-12-26) would have Opus 5.5 in that role for July to October 2026.
+**What carries to the next model [judgement].** Each new model brings its predecessor as stand-in and control, and the quarter that straddles its cutoff as
+ground C1, from its first day; C2 has to be measured each time (EXP-0145 is the cheap check). Opus 5.6 (cutoff October 2026 by the vendor's page, read
+2026-12-26) would have Opus 5.5 in that role for July to October 2026.
 
 ## 5. What this does not give
 
@@ -157,27 +175,28 @@ first day. Opus 5.6 (cutoff October 2026 by the vendor's page, read 2026-12-26) 
 - **The stand-in is shown for three input contrasts,** on one pair of models and one quarter, and a fourth shows where it misleads. Reasoning scaffolds are untested. **[fact]**
 - **Ground C rests on an assumption:** that the gap between the models would be the same across windows without memory. It holds to about 0.02 (gross margin
   drifts by that much), so a leak below about 0.03 is not excluded, and revenue on April to June had one reading of two above 0. **[fact]**
-- **Why February and March 2026 show no leak is not known:** either the model holds little of its last months, or it holds it and does not use it with the release in
-  front of it. The first would generalise to new models; the second might not. A name-only probe on those episodes, both models, would tell (about 670 short
-  calls). **[open]**
+- **February and March 2026 are not clean by construction.** The PM holds a little of their outcomes and does not measurably use it with the release in front
+  of it; a leak of about 0.02 on revenue is not excluded, and another model may use what it holds. **[finding]**
 - One sample a call, 190 companies, readout as the yardstick (not a proper score). **[fact]**
 
 ## 6. Open for the owner
 
-1. **Run the name-only probe on February to June 2026** (about 670 short calls, Opus 5.5 and Opus 4.8, no pull)? It says whether ground C is clean because nothing
-   is remembered.
-2. **Use the replay for a real question.** The natural first one is the call transcript (EXP-0047, drafted, awaiting the owner): screen on B, check on C, confirm on
-   D. It needs transcripts for those quarters, which is a pull and so the owner's word.
+1. **Test the stand-in on a known gain.** Every contrast so far that carried was a loss of information or a large change. The call transcript is a gain already
+   measured on the PM: +0.037 on revenue readout (0.025 to 0.050) on 171 clean episodes (EXP-0047). Asked of Opus 4.8 with the stored prompts it costs 171 long
+   calls and no pull. If Opus 4.8 shows the gain, screening on ground B is shown for gains as well as losses.
+2. **Use the replay for a new question:** a candidate input or scaffold not yet tried on the clean quarter, screened on B, checked on C, confirmed on D. Which
+   candidate is the owner's choice; one that needs new text is a pull and so the owner's word.
 3. **Widen C and D to all 630 and 260 episodes on the drive** (no pull; up to about 900 calls for A1 on both models). It narrows the intervals of §3.3 by about a quarter.
 4. **Opus 5.6 as PM.** Not called here. If the PM moves to it, the releases of S2's clean quarter (July and August 2026) fall before its cutoff, so that quarter
    becomes its ground C to be checked, the sealed October and November releases stay clean, and Opus 5.5 becomes the control.
-5. **The S2 report** (`reports/2026-12_s2-replay/`) predates EXP-0141 to 0144. A dated addendum can carry them; the report itself is not edited.
+5. **The S2 report** (`reports/2026-12_s2-replay/`) predates EXP-0141 to 0145. A dated addendum can carry them; the report itself is not edited.
 
-My recommendation **[judgement]**: 1 first (cheap, and it decides whether ground C can be trusted for the next model), then 2. Items 3 and 4 wait on those.
+My recommendation **[judgement]**: 1, then 2. Point 1 is cheap and settles the one doubt EXP-0144 raised about the stand-in. The name-only probe this list first
+held was run (EXP-0145), being cheap and within the leave given.
 
 ## 7. Where the numbers are
 
-Every number above is in the registry entries EXP-0141 to EXP-0144 (`research/registry/experiment_registry.md`), which were written from the score files
-`s2/exp0141/` to `s2/exp0144/score.json` on the drive. Scripts: `research/experiments/exp0141_s2_code_lessons.py`, `exp0142_s2_vintage_ground.py`,
-`exp0143_s2_straddle_lessons.py`, `exp0144_s2_matched_control.py`. Literature: `research/literature/streams/16a_code_second_stage.md`, `16b_vintage_replay.md`,
+Every number above is in the registry entries EXP-0141 to EXP-0145 (`research/registry/experiment_registry.md`), which were written from the score files
+`s2/exp0141/` to `s2/exp0145/score.json` on the drive. Scripts: `research/experiments/exp0141_s2_code_lessons.py`, `exp0142_s2_vintage_ground.py`,
+`exp0143_s2_straddle_lessons.py`, `exp0144_s2_matched_control.py`, `exp0145_s2_memory_dose.py`. Literature: `research/literature/streams/16a_code_second_stage.md`, `16b_vintage_replay.md`,
 `16c_replay_methods_update.md`. Each experiment was registered and pushed before its calls were made or its replies read.

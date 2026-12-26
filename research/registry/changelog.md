@@ -2,6 +2,14 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-27 — S2: EXP-0145 result: the PM holds a little of February and March 2026, and nothing measurable of April to June
+
+- **What:** 668 name-only calls. Against Opus 4.8, Opus 5.5's name-only readout on releases of February and March 2026 (outcomes filed before its cutoff) is
+  higher by 0.035 to 0.044 on revenue, gross margin and operating margin ("remembers"), a fifth to a quarter of what it holds of 2019 to 2025; on April to June
+  (outcomes after its cutoff) "no memory found" on all four labels. So the quarter that straddles the cutoff is clean with and without the release, for a reason
+  that holds for any model; February and March show no measured leak with the release (EXP-0144) but are not clean by construction.
+- **Assets affected:** experiment registry; `s2/exp0145/score.json` on the drive; the review `research/design/s2_replay_review_2026-12-26.md` (§3.3, §4 to §6).
+
 ## 2026-12-27 — S2: EXP-0145 registered: what the PM holds of February to June 2026 without the release
 
 - **What:** the review's first open point, run under the owner's word of 2026-12-26 because it is cheap (668 name-only calls, about a seventh of a release-sized
