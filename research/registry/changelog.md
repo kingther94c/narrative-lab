@@ -2,6 +2,12 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-27 — S2: EXP-0144 registered: the clean control with one prompt build
+
+- **What:** EXP-0142's Part 2 compared windows asked with two builds of A1 (without and with the reader form). For 132 of the clean quarter's 197 episodes the two
+  builds give the same prompt; the other 65 are asked again without the form, both models, 130 calls. Registered before any call.
+- **Assets affected:** experiment registry; `research/experiments/exp0144_s2_matched_control.py`; run `s2/dispatch/exp0144/` on the drive.
+
 ## 2026-12-27 — S2: EXP-0142 and EXP-0143 results: the older model stands in, and calibration is learnt where nothing is remembered
 
 - **What:** EXP-0142 (1,404 calls). Part 1 "carries": Opus 4.8's three input contrasts on the clean quarter match Opus 5.5's (rank correlation 0.97 over 12

@@ -4035,7 +4035,27 @@ can be regenerated.
   EXP-0048's sealed A1 forecasts and beside EXP-0141's maps and S3's EXP-0089 maps: the `pm_W0W1` maps (intercept, slope on the logit of the probability clipped to
   0.02 and 0.98): revenue 1.3115, 1.6791; gross margin -0.1735, 1.5863; operating margin 0.1031, 1.3246; net income 0.3503, 1.3557. Prediction: on the three
   earnings-side labels pooled the mapped forecasts beat raw on Brier (upper end of the 90% interval below 0); no prediction on revenue, nor on which of the three sets of maps does best.
-- **EXP-0144 to EXP-0149** — held for sub-study S2 (2026-12-22).
+- **EXP-0144** — S2: the clean control with one prompt build on all three windows (2026-12-27, before any call; under the owner's word of 2026-12-26, models and
+  data as in EXP-0142, no pull). EXP-0142's Part 2 set the gap between the models on W0 and W1, asked with A1 without the reader form, against the gap on W2, asked
+  with the form: its first registered limit. Revenue on W1 read "leaks" by +0.023 with a lower end of 0.003, near enough to the line for a form that helps one
+  model more than the other to decide it.
+  *What the build changes:* for 132 of W2's 197 episodes A1 without the form is word for word the prompt EXP-0142 sent (the reader gave nothing that enters the
+  prompt), so EXP-0142's replies stand for them. For the other 65 both models answer A1 without the form: **130 calls**, shuffled within company blocks, S2's
+  transport unchanged. (A first `prepare` wrote all 394 prompts before the 132 were seen to be the same; none was sent, the outbox was cleared and the script
+  changed before this registration.) `prepare` stops unless 12 rebuilt W0 and W1 prompts equal the ones EXP-0142 sent.
+  *Measures, per label:* the gap G (Opus 5.5's readout minus Opus 4.8's) on W2 with this build; W0 minus W2, W1 minus W2, and the two windows together minus W2,
+  with EXP-0142's W0 and W1 replies; 90% intervals, 10,000 draws, companies resampled jointly; EXP-0138's verdict rule. Beside it, on the 65 episodes: what the form
+  adds to each model's readout, and the difference between the models.
+  *Known before registration:* EXP-0142's and EXP-0143's results. With EXP-0142's W2, revenue on the two windows together is about +0.016 (our arithmetic).
+  *Predictions:* (1) W0 "no leak found" on all four labels. (2) W1 "no leak found" on the three earnings-side labels. (3) Revenue on W1: an estimate between 0
+  and +0.04; the verdict is not predicted. (4) Revenue on the two windows together: between 0 and +0.035; verdict not predicted.
+  *Rule, stated now:* this reading replaces EXP-0142's Part 2 for what follows, because it removes the difference in build; both are reported. Revenue on W1: if
+  it reads "leaks" again, the quarter that straddles the cutoff is not counted clean for revenue and the estimate stands as its tilt. If it reads "no leak found",
+  the quarter is counted clean for revenue with the note that one of two readings lay above 0, and the larger of the two upper ends is quoted as the bound.
+  *Limits:* the three readings of EXP-0142's result (knowledge of the period, drift of the gap, chance) are still not told apart; one sample a call; W2's
+  replies come from two days (2026-12-26 or 27 for the 132, this run for the 65).
+  Script `research/experiments/exp0144_s2_matched_control.py`.
+- **EXP-0145 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
