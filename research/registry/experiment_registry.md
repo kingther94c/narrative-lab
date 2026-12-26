@@ -3877,7 +3877,7 @@ can be regenerated.
   +0.035). Across days (set M's maps on set S's clean forecasts): pooled −0.008 (−0.018 to +0.002), "no gain shown"; net income "carries" (−0.015, −0.024 to −0.005).
   *Predictions:* (a) met; (b) not met on set M (the interval holds 0), met on set S; (c) met.
   *Reading:* a calibration map that code fits on the PM's forecasts for old releases improves its clean forecasts on the earnings-side labels by about 15% of the
-  Brier score, on old and clean episodes of the same companies called on one day. It is a lesson about confidence, not direction: accuracy moves by −0 to +3 points.
+  Brier score, on old and clean episodes of the same companies called on one day. It is a lesson about confidence, not direction: accuracy on set M moves by 0 to +3.5 points (wording corrected the same day; it read "−0 to +3 points").
   The smaller set (31 to 50 old episodes a label, from the largest companies, a month earlier) does not show it, and a map carried to another day's forecasts shows
   it on net income only. Not registered, descriptive: the slope fitted on old episodes is above the slope fitted on clean ones in all eight label-and-set pairs
   (set M: 2.22 against 2.03, 3.15 against 2.40, 2.37 against 1.56, 1.95 against 1.92; set S: 4.02 against 1.68, 3.53 against 1.92, 2.59 against 1.51, 2.33 against
@@ -3889,7 +3889,41 @@ can be regenerated.
   the 90% interval below 0); on revenue no prediction. S3's EXP-0089 sealed maps fitted on the clean quarter for the same forecasts; the two are reported side by side.
   *What follows:* raw replay of old releases gives code a usable calibration lesson on the earnings-side labels, the first route by which history improves the PM's
   forecasts on clean episodes. It adds no direction, and the code baseline adds nothing to it. A larger old sample would tighten the map; it would not add direction.
-- **EXP-0142 to EXP-0149** — held for sub-study S2 (2026-12-22).
+- **EXP-0142** — S2: the older model as stand-in and as clean control: Claude Opus 4.8 beside Opus 5.5 on three windows (2026-12-26, before any call; under the
+  owner's word of the same day, see the changelog; models, agents and data as approved for EXP-0139 and EXP-0140, no pull). Stream 16b found no test of whether the
+  effects of what a model is shown carry from one commercial generation to the next. Stream 16c found one remedy S2 has not used: a difference in differences against
+  a model that cannot remember (`zhang-2026-temporal-leakage-adjusted-scores`). EXP-0139 gave S2 that model.
+  *Windows, all on the 190 companies of EXP-0036's clean set:* W2, its 197 clean episodes (releases filed July and August 2026; clean for both models). Releases
+  filed February to June 2026, filtered as EXP-0140 filtered them (251 episodes): W0, the 101 (97 companies) whose outcome was filed by 2026-06-30, which Opus 5.5 may
+  remember and Opus 4.8 cannot; W1, the 150 (146 companies) whose outcome was filed after it (July to October 2026), which neither model can remember, though Opus
+  5.5's training may hold the release and what was written about the company up to June.
+  *Calls (1,404 in one run, shuffled within company blocks; S2's transport unchanged, default effort):* Opus 4.8: EXP-0036's stored prompts A0, A1 and B on W2
+  (591, word for word), EXP-0138's name-only prompt on its 114 clean episodes (the recall definition), A1 on W0 and W1 (251; EXP-0140's build, facts without a
+  reader form). Opus 5.5: A1 on W2 again (197) and on W0 and W1 (251).
+  *Part 1, stand-in (W2):* three contrasts in readout, by label: the text over the name alone (A1 minus name-only, 114 episodes; Opus 5.5's side from EXP-0138's two
+  samples), code facts (A1 minus A0) and the brief in place of the release (B minus A1), both with Opus 5.5's side from EXP-0036. Opus 5.5's side is its stored
+  replies, each contrast within one day; Opus 4.8's is this run. 90% intervals, 10,000 draws, companies resampled. Over the 12 contrast-labels: Spearman's rank
+  correlation of Opus 4.8's effects with Opus 5.5's, and the slope through the origin. Verdict: "carries" if the rank correlation is at least 0.6 and every
+  contrast-label decided on Opus 5.5 (interval off 0) has the same sign on Opus 4.8; "does not carry" if any contrast-label is decided with opposite signs on the two
+  models or the rank correlation is below 0.2; otherwise "partly". Beside it, on A1: both models' readout, accuracy, Brier and distance from one half, the correlation
+  of their probabilities and the share on the same side of one half.
+  *Part 2, clean control:* per label and window, the gap G is Opus 5.5's readout minus Opus 4.8's on the same episodes and prompts, arm A1. The leak of W0 is
+  G(W0) − G(W2) and of W1, G(W1) − G(W2); 90% intervals, companies resampled; EXP-0138's verdict rule ("leaks" if the lower end is above 0, "no leak found" if the
+  interval holds 0 and ends at or below 0.06, otherwise "undecided").
+  *Predictions:* (1) Part 1 reads "carries", and Opus 4.8 reads below Opus 5.5 on every label. (2) W1: "no leak found" on all four labels: an episode whose outcome
+  falls after the cutoff is clean for the PM even when its release does not. (3) W0: revenue "leaks", by less than EXP-0138's 0.09, because closed-book recall of
+  the first half of 2026 is partial (EXP-0024); the earnings-side labels "no leak found".
+  *Known before registration:* EXP-0140: on its own held-out episodes Opus 4.8's pooled readout was 0.579 against 0.656 for Opus 5.5 on W2, and three playbook
+  contrasts had the same sign on both models; the signs and sizes of Opus 5.5's three contrasts (report, Tables 3 to 5). Not known: any Opus 4.8 reply on W2, any
+  Opus 5.5 reply on a W0 or W1 episode under this prompt.
+  *Limits, stated now:* W0 and W1 use A1 without the reader form and W2 with it, alike for both models; the gap may differ by window for reasons other than memory
+  (the assumption a difference in differences needs; W1 is its check, and a leak on W1 could not be told from such a drift); one sample a call; a five-hour limit
+  may split the run, the order being shuffled within companies.
+  *What follows:* Part 1 "carries" makes Opus 4.8's quarters of 2026 (about 630 large-company episodes it cannot remember) a ground for screening inputs and
+  scaffolds before a confirmation on Opus 5.5's clean episodes: a screen for large effects, not a way to choose between close ones (stream 16b). Part 2: "no leak
+  found" on W1 adds the quarter that straddles the cutoff to the PM's clean episodes (150 on these companies), for S2 and as a rule for any model; W0's reading says
+  how far back raw replay stays usable. Script `research/experiments/exp0142_s2_vintage_ground.py`.
+- **EXP-0143 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

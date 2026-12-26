@@ -2,6 +2,14 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-26 — S2: EXP-0142 registered: the older model as stand-in and as clean control
+
+- **What:** the literature pass came back (streams 16a to 16c, drafts): no published method hides a large company and keeps its numbers; what is new is a
+  difference in differences against a model that cannot remember, and nobody has tested whether effects carry between commercial model generations. EXP-0142
+  registered: Opus 4.8 answers Opus 5.5's stored prompts on the clean quarter (do the two respond alike to what they are shown?), and both models answer A1 on the
+  releases of February to June 2026, split by whether the outcome was filed before or after Opus 5.5's cutoff. 1,404 calls (956 to Opus 4.8, 448 to Opus 5.5).
+- **Assets affected:** experiment registry; `research/experiments/exp0142_s2_vintage_ground.py`; run `s2/dispatch/exp0142/` on the drive.
+
 ## 2026-12-26 — S2: EXP-0141 result: a calibration map that code fits on old forecasts carries to clean ones
 
 - **What:** EXP-0141 run, no model call. On old and clean episodes of the same 111 companies (EXP-0138's open-text forecasts), a map fitted on the old ones lowers
