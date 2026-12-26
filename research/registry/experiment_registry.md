@@ -4088,7 +4088,28 @@ can be regenerated.
   apart, and the gross-margin drift says the gap between the models is steady only to about 0.02.
   For the stand-in (EXP-0142, Part 1) the form is a fourth contrast and a caution: on revenue Opus 4.8 gains from it and Opus 5.5 does not. An aid to reading can
   help the older model where the newer one needs none, so a gain seen on the stand-in has to be confirmed on the PM.
-- **EXP-0145 to EXP-0149** — held for sub-study S2 (2026-12-22).
+- **EXP-0145** — S2: what the PM holds of February to June 2026 without the release (2026-12-27, before any call; under the owner's word of 2026-12-26; the two
+  recall agents and the data as approved, no pull). EXP-0144 found no leak in the PM's forecasts on W0, whose outcomes were filed before its cutoff. Two readings:
+  Opus 5.5 holds little of its last months; or it holds them and does not use them with the release in front of it, as on the earnings-side labels of 2019 to 2025
+  (EXP-0138). The first would make the last months before a cutoff a ground for any new model; the second would not.
+  *Calls (668, short):* EXP-0138's name-only question (company, ticker and quarter, EXP-0036's four questions, no document; the agents that may use what they
+  know) to Opus 5.5 and to Opus 4.8 on W0 and W1 (251 episodes, 502 calls) and on the 83 W2 episodes EXP-0138 did not cover (166). The other 114 W2 episodes have
+  both models' answers (EXP-0138 of 2026-12-14; EXP-0142). `prepare` stops unless 12 rebuilt prompts equal the ones EXP-0138 sent.
+  *Measures, per label:* name-only readout by window and model; the gap G (Opus 5.5 minus Opus 4.8); the dose of memory G(W0) minus G(W2), G(W1) minus G(W2), and
+  the two windows together; 90% intervals, 10,000 draws, companies resampled jointly. Verdict: "remembers" if the lower end is above 0; "no memory found" if the
+  interval holds 0 and ends at or below 0.06; otherwise "undecided".
+  *Known before registration:* the results of EXP-0142 to EXP-0144. On releases of 2019 to 2025 Opus 5.5's name-only readout stood +0.13 to +0.22 above its clean
+  one (EXP-0138, plain gap on matched companies). Opus 4.8's name-only replies on the 114 W2 episodes were read only as the lower arm of a contrast.
+  *Predictions:* (1) W1 "no memory found" on all four labels. (2) W0, revenue: a dose below +0.08, well under the +0.22 of 2019 to 2025; its verdict is not
+  predicted. (3) W0, the three earnings-side labels: "no memory found".
+  *What follows:* W0 "no memory found" on every label: the PM's last months before its cutoff are clean because little of them is held, and this probe, which is
+  cheap, is the first check of that ground for a new model. W0 "remembers" on a label where EXP-0144 found no leak: the memory is held and not used with the
+  release in front; the ground then stands as measured for this PM and is not a rule for another. W1 "remembers": Opus 5.5 knows something of the quarter being
+  forecast, and EXP-0142's revenue reading on W1 is read as that.
+  *Limits:* one sample a call; a name-only readout mixes memory with how predictable a quarter is, which is why it is read as a gap against a model that cannot
+  remember; that gap is steady only to about 0.02 between windows (EXP-0144).
+  Script `research/experiments/exp0145_s2_memory_dose.py`.
+- **EXP-0146 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no

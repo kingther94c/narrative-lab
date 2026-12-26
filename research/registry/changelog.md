@@ -2,6 +2,12 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-27 — S2: EXP-0145 registered: what the PM holds of February to June 2026 without the release
+
+- **What:** the review's first open point, run under the owner's word of 2026-12-26 because it is cheap (668 name-only calls, about a seventh of a release-sized
+  call each) and uses approved models and data: the name-only question to Opus 5.5 and Opus 4.8 by window, to tell "little is held" from "held and not used".
+- **Assets affected:** experiment registry; `research/experiments/exp0145_s2_memory_dose.py`; run `s2/dispatch/exp0145/` on the drive.
+
 ## 2026-12-27 — S2: review of replay methods written up
 
 - **What:** `research/design/s2_replay_review_2026-12-26.md`, asked for by the owner on 2026-12-26: what was reviewed (literature streams 16a to 16c, eleven candidate
