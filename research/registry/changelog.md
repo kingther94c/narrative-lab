@@ -2,6 +2,13 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2026-12-26 — S2: EXP-0141 result: a calibration map that code fits on old forecasts carries to clean ones
+
+- **What:** EXP-0141 run, no model call. On old and clean episodes of the same 111 companies (EXP-0138's open-text forecasts), a map fitted on the old ones lowers
+  the clean Brier on the three earnings-side labels by 0.020 (0.007 to 0.032), as much as a map fitted on clean episodes; revenue −0.013, interval holds 0; a stack
+  with the code baseline adds nothing. EXP-0036's smaller set does not show it. The maps are written into the registry for EXP-0048's sealed forecasts.
+- **Assets affected:** experiment registry; `s2/exp0141/` on the drive.
+
 ## 2026-12-26 — S2: the owner asks for other replay methods; EXP-0141 registered
 
 - **Owner, 2026-12-26:** "Review一下 还有没有其他好的方法 深度研究探索 直到找到不错的replay": review what else could work and explore until a good replay is found. Read

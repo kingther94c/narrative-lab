@@ -3868,6 +3868,27 @@ can be regenerated.
   *What follows:* "carries" makes raw replay of old releases a source of code-side lessons on those labels: the fitted maps are then written here before EXP-0048's
   labels exist and scored on its sealed forecasts, and a larger old sample with a richer second stage is the next step. Otherwise the route is closed at this size.
   Script `research/experiments/exp0141_s2_code_lessons.py`.
+  **Result, 2026-12-26 (no model call; `s2/exp0141/score.json`): the primary reads "carries".** Set M, the three earnings-side labels pooled (254 episode-labels of
+  110 companies): Brier 0.130 raw, old map minus raw −0.0197 (−0.0317 to −0.0072); the map fitted on old episodes is as good as one fitted on the clean episodes
+  themselves (old map minus the reference −0.0035, −0.0095 to +0.0026). By label, old map minus raw: gross margin −0.034 (−0.056 to −0.009), "carries"; net income
+  −0.021 (−0.033 to −0.009), "carries"; operating margin −0.007 (−0.025 to +0.013), "no gain shown". Revenue: −0.013 (−0.027 to +0.001), "no gain shown"; old map
+  minus the reference +0.006 (−0.012 to +0.024). The stack: "no gain shown" on the earnings-side labels (+0.001, −0.002 to +0.004) and "hurts" on revenue (+0.003,
+  +0.001 to +0.006). Set S (secondary): pooled −0.005 (−0.016 to +0.006), "no gain shown"; there the old map is worse than the reference on revenue (+0.020, +0.006 to
+  +0.035). Across days (set M's maps on set S's clean forecasts): pooled −0.008 (−0.018 to +0.002), "no gain shown"; net income "carries" (−0.015, −0.024 to −0.005).
+  *Predictions:* (a) met; (b) not met on set M (the interval holds 0), met on set S; (c) met.
+  *Reading:* a calibration map that code fits on the PM's forecasts for old releases improves its clean forecasts on the earnings-side labels by about 15% of the
+  Brier score, on old and clean episodes of the same companies called on one day. It is a lesson about confidence, not direction: accuracy moves by −0 to +3 points.
+  The smaller set (31 to 50 old episodes a label, from the largest companies, a month earlier) does not show it, and a map carried to another day's forecasts shows
+  it on net income only. Not registered, descriptive: the slope fitted on old episodes is above the slope fitted on clean ones in all eight label-and-set pairs
+  (set M: 2.22 against 2.03, 3.15 against 2.40, 2.37 against 1.56, 1.95 against 1.92; set S: 4.02 against 1.68, 3.53 against 1.92, 2.59 against 1.51, 2.33 against
+  1.63), which is what a leak on old episodes would do; the old map still does not lose to the reference on set M. The revenue intercepts differ (0.39 old, 1.07
+  clean): the clean quarter had more accelerations (0.54) than the PM's mean probability (0.42), a level no old episode could teach.
+  *Maps for EXP-0048, written before its labels exist (set M's old fits; intercept and slope on the logit of the probability, clipped to 0.02 and 0.98):* revenue
+  0.3892, 2.2221; gross margin 0.3814, 3.1515; operating margin 0.0899, 2.3697; net income 0.3205, 1.9479. When EXP-0048 is scored, its sealed A1 forecasts are
+  scored raw and through these maps, Brier, companies resampled. Prediction: on the three earnings-side labels pooled the mapped forecasts are better (upper end of
+  the 90% interval below 0); on revenue no prediction. S3's EXP-0089 sealed maps fitted on the clean quarter for the same forecasts; the two are reported side by side.
+  *What follows:* raw replay of old releases gives code a usable calibration lesson on the earnings-side labels, the first route by which history improves the PM's
+  forecasts on clean episodes. It adds no direction, and the code baseline adds nothing to it. A larger old sample would tighten the map; it would not add direction.
 - **EXP-0142 to EXP-0149** — held for sub-study S2 (2026-12-22).
 - **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
