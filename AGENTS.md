@@ -18,7 +18,8 @@ open, which work packages are in flight, and which decisions are waiting on the 
 | Data audit, feasibility numbers, labelling codebook, research design | `research/design/` |
 | Hash manifests of sealed forecasts | `research/ledger/` |
 | Reports of finished studies: findings and how to reproduce them | `reports/<study>/` |
-| Experiment scripts (`expNNNN_*.py`), frozen once run | `research/experiments/` |
+| Experiment scripts (`sN_eNNN_*.py`; before 2027 `expNNNN_*.py`), frozen once run | `research/experiments/` |
+| Experiment numbers: `S<sub-study>-E<three digits>`, such as `S1-E001`, with the old `EXP-NNNN` as aliases | `research/registry/experiment_ids.md` |
 | Corpus, gold labels, sealed forecast contents, run outputs, adapters | `/Volumes/Seagate Backup Plus Drive/DATA/narrative_lab/`, outside git, created on first use |
 | Model checkpoints | `/Volumes/Seagate Backup Plus Drive/DATA/huggingface`, shared with `learning_ai` |
 

@@ -1,12 +1,13 @@
 # Experiment registry
 
 Newest first. Every experiment is a script in `research/experiments/`, an entry here, and data that
-can be regenerated.
+can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-01); the older
+`EXP-NNNN` stay valid as aliases (`experiment_ids.md`).
 
 ## Entry format
 
 ```
-## EXP-NNNN — <title> (YYYY-MM-DD)
+## SN-ENNN — <title> (YYYY-MM-DD)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Committed before the run.
@@ -28,49 +29,49 @@ can be regenerated.
 
 ## Reserved
 
-- **EXP-0000** — Feasibility probes: long-prompt inference and LoRA memory on this machine. An
+- **EXP-0000** — (S0-E001) Feasibility probes: long-prompt inference and LoRA memory on this machine. An
   engineering measurement, so it has no hypothesis and no verdict; results go to
   `research/design/feasibility.md`. Run 2026-11-12/13: inference fits whole documents; LoRA on
   Qwen3.5 is limited to short sequences by its Gated DeltaNet layers.
-- **EXP-0001** — Approved 2026-12-08 with another primary target: see its entry. The original
+- **EXP-0001** — (S0-E002) Approved 2026-12-08 with another primary target: see its entry. The original
   reservation: sealed zero-shot forecasts on 2026 third-quarter earnings releases. To be
   pre-registered and sealed before 2027-01-10. Primary target: the direction of next quarter's
   guidance. Descriptive target: a hard event within six months; the pre-registration states the
   expected count (at 0.3 to 1.5% a year, 800 companies yield two to twelve bankruptcies). The
   manifest needs a push or an external time stamp.
-- **EXP-0002** — SEC EDGAR censuses for the data audit: hard events and earnings releases from
+- **EXP-0002** — (S0-E003) SEC EDGAR censuses for the data audit: hard events and earnings releases from
   the bulk submissions archive, and a rule-based guidance census of 400 releases from 50
   companies. An engineering measurement with no hypothesis and no verdict; results in
   `research/design/data_audit.md` §4 and §7. Run 2026-11-13.
-- **EXP-0003** — Full count of post-cutoff guidance pairs: every earnings 8-K filed after the
+- **EXP-0003** — (S0-E004) Full count of post-cutoff guidance pairs: every earnings 8-K filed after the
   cutoff (to 2026-11-10) and each company's last one before it, flagged by keyword rules v2 and
   corrected by a 30-item hand check of pre-cutoff releases. An engineering measurement with no
   hypothesis and no verdict; results in `research/design/data_audit.md` §8. Run 2026-11-13.
-- **EXP-0004** — Census of company split v1 (`split_v1.py`) on the EXP-0003 universe. It uses
+- **EXP-0004** — (S0-E005) Census of company split v1 (`split_v1.py`) on the EXP-0003 universe. It uses
   filing metadata and rule flags only. An engineering measurement with no hypothesis and no
   verdict; results in `research/design/data_audit.md` §8a. Run 2026-11-15.
-- **EXP-0005** — EarningsExam v0 generator for sub-study S1 (step S1-a.1): auto-graded B1 lookup and
+- **EXP-0005** — (S1-E001) EarningsExam v0 generator for sub-study S1 (step S1-a.1): auto-graded B1 lookup and
   B2 computation items from 8-K releases, with gold confirmed by XBRL company facts. An engineering
   measurement with no hypothesis and no verdict; results in `research/design/feasibility.md` §5.
   Run 2026-11-15.
-- **EXP-0006** — S1-a probes for sub-study S1 (steps S1-a.3 to S1-a.5): removing 4-layer blocks
+- **EXP-0006** — (S1-E002) S1-a probes for sub-study S1 (steps S1-a.3 to S1-a.5): removing 4-layer blocks
   from Qwen3.5-4B, slicing experts out of OLMoE-1B-7B, and LoRA and full fine-tuning memory for
   Qwen3.5-0.8B and the pruned 4B. Calibration and evaluation text is training-side exam excerpts
   only. An engineering measurement with no hypothesis and no verdict; results in
   `research/design/feasibility.md` §6. Run 2026-11-16.
-- **EXP-0008** — EarningsExam v0.1: the EXP-0005 generator with an excerpt rule that always
+- **EXP-0008** — (S1-E004) EarningsExam v0.1: the EXP-0005 generator with an excerpt rule that always
   keeps the table's column-heading line, and drops an item when no such line is found. Fixes
   forward the v0 defect found while preparing EXP-0007. An engineering measurement with no
   hypothesis and no verdict; results in `research/design/feasibility.md` §5a. Run 2026-11-17.
 
-- **EXP-0010** — EarningsExam v0.2: v0.1 items with one sentence asking for a minus sign
+- **EXP-0010** — (S1-E006) EarningsExam v0.2: v0.1 items with one sentence asking for a minus sign
   appended to every question, and a grader that reads accounting parentheses as negative. Owner's
   decisions of 2026-11-18. An engineering measurement with no hypothesis and no verdict; results
   in `research/design/feasibility.md` §5b. Run 2026-11-18.
-- **EXP-0012** — Slices of the EXP-0011 responses: the pre-registered filer-size slice its score
+- **EXP-0012** — (S1-E008) Slices of the EXP-0011 responses: the pre-registered filer-size slice its score
   step left out, and the exploratory error kinds of EXP-0009 under the v0.2 grader. Read-only, no
   model run; results in the EXP-0011 verdict. Run 2026-11-18.
-- **EXP-0013** — Terse teacher probe for S1-c: the 4B on 300 pre-cutoff v0.2 development items
+- **EXP-0013** — (S1-E009) Terse teacher probe for S1-c: the 4B on 300 pre-cutoff v0.2 development items
   (none in the S1-b draw), EXP-0011's prompt against one asking for a terse worked answer, thinking
   off, cap 512. Adoption rule fixed before the run: terse is adopted if its accuracy is no more
   than 3.0 points below standard on the same items and at least 70% of its correct answers fit a
@@ -79,12 +80,12 @@ can be regenerated.
   answers fit, because the prompt, not the answer, fills the sequence. Results in
   `research/design/feasibility.md` §7; the owner chose terse answers with 300-token training
   excerpts.
-- **EXP-0015** — Slices of the EXP-0014 responses: the pre-registered template and filer-size
+- **EXP-0015** — (S1-E011) Slices of the EXP-0014 responses: the pre-registered template and filer-size
   slices, invalid rates, training loss curves and label yields its score step left out, and an
   exploratory check of wrong B2 answers (does the student's own one-line expression evaluate to
   the gold?). Read-only, no model run, counts only; results in the EXP-0014 verdict. Run
   2026-11-20.
-- **EXP-0019** — EarningsExam section R v0 generator, step R-a of the S1 reasoning exam
+- **EXP-0019** — (S1-E015) EarningsExam section R v0 generator, step R-a of the S1 reasoning exam
   (`research/design/s1_reasoning_exam.md`; owner, 2026-11-23: decisions D1 to D5 as recommended;
   2026-11-24: "开始"). `exp0019_s1r_build.py`. An engineering measurement with no hypothesis and
   no verdict; no model run. It reuses EarningsExam's releases, sides, parser, XBRL period and
@@ -129,7 +130,7 @@ can be regenerated.
 - **EXP-0020 to EXP-0029** — held for sub-study S2 (`research/design/substudy_s2_blind_replay.md`),
   so that S1 and S2, worked on in separate sessions, do not take the same number. S1 continues
   from EXP-0016.
-- **EXP-0020** — (Added 2026-11-22: EXP-0034 finds a comparison-base rule, g(t-3) < g(t-4), right
+- **EXP-0020** — (S2-E001) (Added 2026-11-22: EXP-0034 finds a comparison-base rule, g(t-3) < g(t-4), right
   on 65% of acceleration episodes; "best simple rule 52%" below holds only for the rules tried.)
   S2-a episodes, candidate labels and rule baselines: for the training and
   development companies of split v1, a quarterly series of revenue, operating income and net
@@ -149,7 +150,7 @@ can be regenerated.
   it. Three mistagged periods and 40 quarters filed together by late filers are excluded by rule.
   `audit` recomputes 40 growth rates from the archive. Results in the S2 design, §8 and §10;
   outputs in `s2/exp0020/` on the external drive.
-- **EXP-0021** — S2-a pull of old earnings releases (S2 plan, decision 4). `draw` picks, by seed
+- **EXP-0021** — (S2-E002) S2-a pull of old earnings releases (S2 plan, decision 4). `draw` picks, by seed
   20261120 and without the network, labelled pre-cutoff releases not on the drive from EXP-0020's
   list, training and development companies only: four in four different filing years for each of
   the 250 largest companies by revenue, one from each of 500 other companies. `fetch` downloads
@@ -163,7 +164,7 @@ can be regenerated.
   release document; 82 MB, median 50,000 characters. 24 texts lack every earnings word: mostly
   the 8-K cover chosen because its description says "release" (EXP-0003's rule, kept as is),
   a few releases about other news. Later draws exclude them. Outputs in `s2/exp0021/`.
-- **EXP-0022** — S2-a sanitiser (S2 plan §5 to §7). `build` writes the eight views of each
+- **EXP-0022** — (S2-E003) S2-a sanitiser (S2 plan §5 to §7). `build` writes the eight views of each
   episode, a half-fraction (I = NPSZ) of four switches: names, periods, two-factor scaling, noise
   (each current-period leaf times 1 + e, e ~ U(-0.02, 0.02); totals, differences, growth rates and
   margins found by value re-derived; last digit of other levels redrawn), with a key per view.
@@ -182,7 +183,7 @@ can be regenerated.
   are common words stay (wave 2); orderings across segments and the position against guidance
   are not yet enforced under noise; numbers in prose without a currency sign or unit are left
   as they are.
-- **EXP-0023** — S2-a transport for subagent calls: `emit` (items carry id, agent and prompt
+- **EXP-0023** — (S2-E004) S2-a transport for subagent calls: `emit` (items carry id, agent and prompt
   only, plus a canary), `pending`, `ingest` (a call counts only if its canary returns and the
   harness reports no tool use), `check`, `usage`. Written 2026-11-20; no study call made. Four
   configuration calls the same day (two each to `s2-recall-claude-sonnet-5-5` and
@@ -192,7 +193,7 @@ can be regenerated.
   hand-back); each cost about 32,000 subagent tokens and 2 to 6 seconds. A definition cannot
   read a file, so a prompt the length of an earnings release (about 13,000 tokens) has to be
   passed through the session verbatim.
-- **EXP-0025** — S2-a headless backend (changelog 2026-11-21, rule 7): `run` answers an EXP-0023
+- **EXP-0025** — (S2-E006) S2-a headless backend (changelog 2026-11-21, rule 7): `run` answers an EXP-0023
   outbox through `claude -p --agent <definition> --tools ""`, three processes at a time, and
   writes the inbox in EXP-0023's format, so the same canary check applies. Agreement check, an
   engineering measurement with no hypothesis, run 2026-11-21: 20 of EXP-0024's 210 closed-book
@@ -207,7 +208,7 @@ can be regenerated.
   `s2/dispatch/exp0025_agree/`. **Found afterwards (2026-11-21):** run inside the repository,
   this backend gave the model the project's auto-memory index and CLAUDE.md (see EXP-0027); the
   20 answers here were made with that context. Superseded by EXP-0027.
-- **EXP-0027** — S2-a headless backend, isolated (fix forward of EXP-0025). Each call runs from
+- **EXP-0027** — (S2-E008) S2-a headless backend, isolated (fix forward of EXP-0025). Each call runs from
   an empty directory outside the repository with the definition passed inline, no settings read
   and auto-memory off. Verified 2026-11-21 by asking the model to quote its context: no memory,
   no CLAUDE.md, no tool; what the harness still attaches is one Agent SDK sentence before the
@@ -216,7 +217,7 @@ can be regenerated.
   calls of EXP-0026 made before the fix (three with EXP-0025, four with a first form of this
   script) are voided and kept in `s2/dispatch/exp0026/voided_*`. Every S2 result from this
   transport is a result for a model that is told the date and its own cutoff.
-- **EXP-0037** — S2-a census of company-written text furnished with earnings 8-Ks (owner,
+- **EXP-0037** — (S2-E018) S2-a census of company-written text furnished with earnings 8-Ks (owner,
   2026-11-23: "可以先从这边数一下八K的附件"). Reads the filing index pages already cached on the
   drive for the training and development companies' earnings 8-Ks (EXP-0020's release list); no
   network, no model. For each filing, every exhibit other than the press release EXP-0003's rule
@@ -231,7 +232,7 @@ can be regenerated.
   1,047 others), e.g. Edison International's prepared remarks every quarter; but 1,208 of the
   extra exhibits carry no description beyond "EX-99.2" and file names cut to 25 characters, so
   the count is a lower bound. Output `s2/exp0037/census.json`.
-- **EXP-0038** — S2-a census, second step (fix forward of EXP-0037's unlabelled exhibits; within
+- **EXP-0038** — (S2-E019) S2-a census, second step (fix forward of EXP-0037's unlabelled exhibits; within
   the owner's approval of 2026-11-23 to count 8-K exhibits). For the 500 largest training and
   development companies only, fetches from EDGAR each EX-99 exhibit that EXP-0037 left
   unlabelled (one request each, about 400 to 500, through edgartools with the contact string
@@ -257,7 +258,7 @@ can be regenerated.
   them. Output `s2/exp0038/census.json`. Reading (ours): 8-K exhibits carry call text for about 3%
   of large companies, too few for a call module; IR-site transcripts (about half the companies,
   `research/design/s2_ir_transcript_survey.md`) are the source.
-- **EXP-0039** — S2-a collection of earnings-call text from company IR sites for EXP-0036's clean
+- **EXP-0039** — (S2-E020) S2-a collection of earnings-call text from company IR sites for EXP-0036's clean
   episodes (owner, 2026-11-23: "开始", approving the plan put to him the same day). Scope: the 190
   companies of EXP-0036's 197 clean episodes; for each, the call that followed the clean-window
   release. Subagents (at most three at a time, batches of about 24 companies) look only on the
@@ -290,7 +291,7 @@ can be regenerated.
 - **EXP-0050 to EXP-0059** — held for sub-study S1 (owner, 2026-11-23, decision D5 of
   `research/design/s1_reasoning_exam.md`: S1 takes the next free block after S2's). S1 uses
   EXP-0019 first, then this block for the reasoning exam (section R); S2 continues from EXP-0060.
-- **EXP-0040** — S2-a collection of earnings-call transcripts from Alpha Vantage for EXP-0036's
+- **EXP-0040** — (S2-E021) S2-a collection of earnings-call transcripts from Alpha Vantage for EXP-0036's
   clean episodes (owner, 2026-11-23: "此外我会给你free tier alpha vantage api （25 use per day in
   US timzeone）"). Scope: the 197 clean episodes (190 companies); one request to
   `EARNINGS_CALL_TRANSCRIPT` per episode, for the fiscal quarter that the company's own 10-Q or
@@ -335,7 +336,7 @@ can be regenerated.
   alarm); Apple's flagged date is the quarter end ("quarter ended June 27, 2026"), not the
   call. Modine and Flex, both empty, are the two whose fiscal-year label runs ahead of the
   calendar year. Fixed forward in EXP-0041.
-- **EXP-0041** — S2-a Alpha Vantage collection, fix forward of EXP-0040 (same scope, targets,
+- **EXP-0041** — (S2-E022) S2-a Alpha Vantage collection, fix forward of EXP-0040 (same scope, targets,
   ledger and daily limit; output in `s2/exp0040/`). Changes, written after EXP-0040's 20
   requests and before any further one: (1) a request sent in this run is not sent again, and
   the run pauses after the validation stage; (2) for an episode whose fiscal-year label runs
@@ -358,7 +359,7 @@ can be regenerated.
   "name missing" because "McDonald's" carries an apostrophe the name test did not strip. The
   other three requests: McDonald's and Global Partners full, Freddie Mac empty. Fixed forward
   in EXP-0042.
-- **EXP-0042** — S2-a Alpha Vantage collection, second fix forward (same scope, targets, ledger,
+- **EXP-0042** — (S2-E023) S2-a Alpha Vantage collection, second fix forward (same scope, targets, ledger,
   limit and folder as EXP-0040; written after EXP-0041's run and before any further request).
   (1) No retry with another quarter label for any episode; EXP-0041's two retries are void.
   (2) A year test joins the quarter test: the first year printed in the first 600 characters
@@ -375,7 +376,7 @@ can be regenerated.
   Stride's 2026 IR transcript, so it is the right call; it has the IR text either way. With
   EXP-0039's IR transcripts, 53 of 197 clean episodes now have call text (33 among the 250
   largest). Of the 19 companies without IR text asked so far, 14 have a full transcript.
-- **EXP-0043** — S2-a Alpha Vantage collection, scope widened (owner, 2026-11-23: "都好的", to
+- **EXP-0043** — (S2-E024) S2-a Alpha Vantage collection, scope widened (owner, 2026-11-23: "都好的", to
   the questions on the 60 old episodes and the October and November 2026 calls, and to a daily
   scheduled run). One self-contained script replaces EXP-0042's fetch and check; same ledger,
   limit (25 a US Eastern day), folder and tests as EXP-0042 (full; company; quarter from the
@@ -398,7 +399,7 @@ can be regenerated.
   04:30 to 04:40 UTC, so its count runs by Pacific day, UTC day or a rolling 24 hours). The
   limit message quotes the key, and the script wrote it into the drive ledger; that line was
   redacted by hand the same minute. Fixed forward in EXP-0044.
-- **EXP-0044** — S2-a Alpha Vantage collection, third fix forward (EXP-0043 unchanged in
+- **EXP-0044** — (S2-E025) S2-a Alpha Vantage collection, third fix forward (EXP-0043 unchanged in
   scope, order and tests). `fetch` runs EXP-0043's fetch and then replaces any occurrence of
   the key in the ledger with "***"; before it starts it does the same, so nothing the server
   echoes stays in a log. The daily run is a scheduled task at 16:20 local time (UTC+8, 08:20
@@ -409,7 +410,7 @@ can be regenerated.
   scrub removed the key the refusal quoted. The scheduled run of 08:27 UTC the same day sent no
   request: it stopped on Claude Code's permission prompt; the two commands are now allowed in
   the project's local settings (not in git).
-- **EXP-0045** — S2-a call texts in one form (engineering; no model, no network). For every
+- **EXP-0045** — (S2-E026) S2-a call texts in one form (engineering; no model, no network). For every
   EXP-0043 target with call text (clean, next and old stages), one document: Alpha Vantage's
   text where it passed EXP-0043's tests, else EXP-0039's IR transcript (clean stage only), else
   EXP-0039's prepared remarks, CFO commentary or letter, marked partial. Alpha Vantage turns are
@@ -432,7 +433,7 @@ can be regenerated.
   for files that hold the Q&A session only (Hershey, Snap). Record build the same day: 58
   documents for clean episodes (18 Alpha Vantage, 35 IR transcripts, 5 partial); every full
   transcript has a Q&A part; no boilerplate left; median 13,300 tokens, largest 26,100.
-- **EXP-0046** — S2-a fix forward of EXP-0043's next-quarter targets. EXP-0043's code took the
+- **EXP-0046** — (S2-E027) S2-a fix forward of EXP-0043's next-quarter targets. EXP-0043's code took the
   release whose quarter ended 60 to 120 days *before* the clean quarter (the arguments of
   `exp0005.days` reversed), so its 183 "next" rows carry the April-to-June 2026 releases'
   dates, accessions and quarter ends; their Alpha Vantage labels (the following fiscal
@@ -441,7 +442,7 @@ can be regenerated.
   after; 184 of 187, missing MWH, ARXS, BAM), keeps the clean and old rows and their order, and
   saves EXP-0043's file as `targets_all_exp0043.jsonl`. EXP-0044's daily fetch reads the
   rewritten file.
-- **EXP-0049** — S2-a December company-facts snapshot and series (approved by the owner
+- **EXP-0049** — (S2-E030) S2-a December company-facts snapshot and series (approved by the owner
   2026-11-20 with decision 4 of the S2 plan, "同意1 和2"). `fetch` downloads SEC's bulk
   `companyfacts.zip` (about 1.3 GiB) to `edgar/xbrl/companyfacts-<date>.zip` with the contact
   string from `EDGAR_IDENTITY`, in early December, and records its size and SHA-256. `series`
@@ -476,7 +477,11 @@ can be regenerated.
   work (S3 plan §16, decisions 9 and 10) go ahead together with it.
 - **EXP-0150 to EXP-0159** — held for sub-study S3 (2026-12-22): its block EXP-0100 to 0119 is used
   up, and EXP-0120 to 0149 are S2's.
-- **EXP-0080** — S3-a environment v0 (step S3-a.1 of
+- **S4-E001 onward** — sub-study S4 (2027-01-01), understanding models through small controlled
+  experiments (`research/design/substudy_s4_model_understanding.md`, draft; the owner's brief in
+  `docs/proposal/s4_v0.1.md`), numbered by sub-study with three digits at the owner's word of
+  2027-01-01 ("S1-E001").
+- **EXP-0080** — (S3-E001) S3-a environment v0 (step S3-a.1 of
   `research/design/substudy_s3_probabilistic_forecasting.md`, §5): Level 1 worlds of the four
   development families (independent sources, copies, common cause, uninformative sources) as
   structured records, each with its exact posterior, the terms of the response-function
@@ -506,7 +511,7 @@ can be regenerated.
   F1 and F4; of the vote counter 0.072 to 0.144; of the strongest statement alone 0.015 to
   0.067; the irreducible Brier score is 0.128 to 0.135. This replaces the ad hoc prototype of
   2026-11-27. Not in it yet: Level 2 worlds.
-- **EXP-0081** — S3-a renderer v0 (step S3-a.2; design §5.2, §6): rendering R1 of an EXP-0080
+- **EXP-0081** — (S3-E002) S3-a renderer v0 (step S3-a.2; design §5.2, §6): rendering R1 of an EXP-0080
   world, a structured list in plain language, in three forms that say how a dependence is
   conveyed (formal, plain words, provenance cue), and the parser that turns the text back into
   the world. Six cover stories with invented names: four for development (sensors, screening,
@@ -525,7 +530,7 @@ can be regenerated.
   differ only in a summary sentence and an aside, a weaker contrast than for copies; renderings
   R0 and R2, the perturbations of Experiment 02 and Schuster's three-way contrast are not built
   yet.
-- **EXP-0082** — S3-a scoring v0 (step S3-a.3; design §7): the functions every S3 experiment
+- **EXP-0082** — (S3-E003) S3-a scoring v0 (step S3-a.3; design §7): the functions every S3 experiment
   scores with (the reply parser; excess Brier and log loss against the posterior with a clip of
   0.001; noise, miscalibration and lost information by an isotonic map; the response-function
   regression with a bootstrap over items; calibration slope and intercept; belief movement
@@ -544,7 +549,7 @@ can be regenerated.
   (3,171); sampling noise halved 827 (6,257); near the ceiling 192 (17,842). It replaces the ad
   hoc simulation of 2026-11-27, whose baseline was more distorted (0.035) because its worlds
   held more redundant evidence.
-- **EXP-0083** — S3-a transport check and headroom probe (steps S3-a.4 to S3-a.6; design §8,
+- **EXP-0083** — (S3-E004) S3-a transport check and headroom probe (steps S3-a.4 to S3-a.6; design §8,
   §12, §13). The first S3 step that calls a model: Claude Opus 5.5 only, through the
   subscription, headless on EXP-0027's isolated transport, one fresh process per item, no tool
   (owner, 2026-11-29: "不使用api key 使用claude进行", then "使用opus模型"; AGENTS.md rule 7 and
@@ -627,7 +632,7 @@ can be regenerated.
       included. There is no noise to average and nothing for an intervention to repair, so
       the case foreseen in design §17 applies. Not asked here: the provenance form, partial
       copies, renderings other than R1, the perturbations of Experiment 02, and Level 2.
-- **EXP-0084** — S3-a environment and rendering, Level 2 (step S3-a.1, second half; design §5.3,
+- **EXP-0084** — (S3-E005) S3-a environment and rendering, Level 2 (step S3-a.1, second half; design §5.3,
   §5.5). No number of the process is stated: the reader gets a record of 10, 40 or 160 past
   cases of the same world (the outcome and every source's report) and the sources' reports on a
   new case. Two families: F1, every source has two rates of its own; F4, a source is a dud with
@@ -679,7 +684,7 @@ can be regenerated.
   fifth of the F4 items built for it and by 0.002 to 0.007 in Brier loss, so skepticism
   towards duds has a small signature here; no dependence between sources at Level 2 yet (that
   is Level 3).
-- **EXP-0085** — S3-a headroom probe, second part (steps S3-a.5 and S3-a.6, continued; design
+- **EXP-0085** — (S3-E006) S3-a headroom probe, second part (steps S3-a.5 and S3-a.6, continued; design
   §5.2, §5.3, §8, §17). The transport, model and definitions of EXP-0083; an engineering
   measurement with no hypothesis and no verdict, run before the freeze on the owner's two
   instructions of 2026-11-29. It is more than the owner was told of when EXP-0083 started
@@ -790,7 +795,7 @@ can be regenerated.
       distortion of the kind Experiment 01 was drafted to measure. Not asked: renderings other
       than R1, the perturbations of Experiment 02, records with dependent sources, a universe
       whose rates are not uniform, effort above the default at Level 2.
-- **EXP-0086** — S3-a evidence form for Level 2 and its solver (step S3-a.3, continued; design
+- **EXP-0086** — (S3-E007) S3-a evidence form for Level 2 and its solver (step S3-a.3, continued; design
   §8, arm F). The two-step protocol that separates reading from computing: the model fills a
   form (how many past cases ended each way; each source's yes reports in the two kinds of case;
   each source's report on the new case; its own probability). One reply gives two forecasts:
@@ -804,7 +809,7 @@ can be regenerated.
   The form's text has SHA-256 21eb964b8da7825d…; the longest prompt is 11,038 characters. Not
   in it: a form for Level 1 (structure and rates), which is not needed while that level is at
   the ceiling. No reply of a model has been read with it yet.
-- **EXP-0087** — S3-a explanation probe: can the model account for its probability? (design
+- **EXP-0087** — (S3-E008) S3-a explanation probe: can the model account for its probability? (design
   §8, arm F, and "What S3-a found".) Asked for by the owner on 2026-12-01, by voice note as
   transcribed, "我们这不是在 S 瑞吗？我们想去看它能不能够很好的预测系，呃，并且给出 P 的解释。", and to the
   proposal of this probe, "好的我同意开始做吧". The transport, model and definitions of EXP-0085
@@ -995,7 +1000,7 @@ can be regenerated.
       anything about items whose likelihoods are neither stated nor countable, which is every
       real forecast. One model, one transport, development items, one sample.
     - **Usage.** All of S3 to this point: 1,406 calls, 4,582,583 tokens, $60.80 at list price.
-- **EXP-0088** — S3 prospective track, development probe: a forecast with its ledger on real
+- **EXP-0088** — (S3-E009) S3 prospective track, development probe: a forecast with its ledger on real
   releases (design §8, "The explanation probe", and §10). On the owner's word of 2026-12-03
   (the note under the S3 block above). Before forecasts with a ledger are sealed on quarters
   whose outcome does not exist (EXP-0089), the form is tried where outcomes exist and the model
@@ -1112,7 +1117,7 @@ can be regenerated.
       is to take the forecast apart: the weak part is the base rate and the level, the
       informative part is the evidence. One quarter, 172 releases, labels known to the
       experimenter; development evidence for the form of EXP-0089.
-- **EXP-0089** — S3 prospective v0: forecasts with their ledgers, sealed on S2's October and
+- **EXP-0089** — (S3-E010) S3 prospective v0: forecasts with their ledgers, sealed on S2's October and
   November 2026 releases (design §10, v0, and §16, decisions 5 and 10). Approved by the owner
   on 2026-12-03 ("…前瞻封存，呃，可以先做啊…可以同时做", the note under the S3 block above), and on
   2026-12-06, after the usage limit had stopped the work of 12-03: "继续跑吧". The first S3
@@ -1226,7 +1231,7 @@ can be regenerated.
     any outcome of the December quarter exists. The procedure is EXP-0048's, so the joint seal
     the owner asked for on 2026-12-06 (EXP-0001 with S2's and S3's prospective arms, one
     procedure) can list this manifest as it stands.
-- **EXP-0100** — S3-a probe for Experiment 02: the same facts in twelve views (design §6, §7.4;
+- **EXP-0100** — (S3-E011) S3-a probe for Experiment 02: the same facts in twelve views (design §6, §7.4;
   §8, Experiment 02 and "Experiment 02 waits on a probe"). It goes ahead on the owner's word of
   2026-12-03, quoted under the block's entry above. The transport, model and definition of
   EXP-0087 (Claude Opus 5.5 through the subscription, headless, one fresh process per item, no
@@ -1326,7 +1331,7 @@ can be regenerated.
       repetition, an outsider's guess or the tone. Not asked: a cue with no declaration, where
       ignoring it is a judgement; Level 2; text written by a model; padding and off-topic
       sentences.
-- **EXP-0101** — S3 environment for Experiment 03: a Level 2 universe with two kinds of source
+- **EXP-0101** — (S3-E012) S3 environment for Experiment 03: a Level 2 universe with two kinds of source
   (design §5.3, §5.4, §8 "What S3-a found, and what it changes"). An engineering step with no
   hypothesis and no verdict: no model, no network, nothing pulled. EXP-0084's universe is one of
   indifference, which is also what Claude Opus 5.5 assumes when an item does not say (EXP-0085,
@@ -1402,7 +1407,7 @@ can be regenerated.
   - **Not in it:** descriptors with a meaning of their own (§5.4's semantic prior with the
     link absent, weak or strong); the table layout; a holdout (the reversed family is only
     defined); the model's forecast inside an experience text. No model has seen an item.
-- **EXP-0102** — S3 headroom probe on EXP-0101's universe (design §8, towards Experiment 03).
+- **EXP-0102** — (S3-E013) S3 headroom probe on EXP-0101's universe (design §8, towards Experiment 03).
   The transport, model and call of EXP-0087 (Claude Opus 5.5 through the subscription,
   headless, one fresh process per item, no tool, `--effort medium`, the roster definition).
   An engineering measurement with no hypothesis and no verdict. EXP-0101 shows by code that
@@ -1490,7 +1495,7 @@ can be regenerated.
       Brier, nothing in the item can tell it so, two sentences remove the whole of it, and
       code shows a handful of past worlds would remove most of it. EXP-0105 puts those past
       worlds before the model.
-- **EXP-0103** — S3-a environment and rendering, Level 1 with rates in words (design §8, "The
+- **EXP-0103** — (S3-E014) S3-a environment and rendering, Level 1 with rates in words (design §8, "The
   explanation probe", the judged test; decision 10). No model, no network; an engineering step
   with no hypothesis and no verdict. In EXP-0080 every rate of a source is a stated number, so a
   ledger line (EXP-0087) can be wrong in arithmetic only. Here a rate is said in a word of
@@ -1560,7 +1565,7 @@ can be regenerated.
   - Script SHA-256 0ba4118b7c12e676…; fixed texts 887236f10e59cfe5…. Not in it: partial
     copies, common causes and uninformative sources in words; a prior in words; a second key
     whose ranges differ from ours; Level 2 records.
-- **EXP-0104** — S3-a, the judged test of the explanation probe: the ledger on items whose
+- **EXP-0104** — (S3-E015) S3-a, the judged test of the explanation probe: the ledger on items whose
   rates are words (design §8, "The explanation probe"; decision 10; the owner, 2026-12-03, as
   quoted under the block of numbers above). The transport, model and definition of EXP-0087
   (Claude Opus 5.5 through the subscription, headless, one fresh process per item, no tool,
@@ -1676,7 +1681,7 @@ can be regenerated.
       in what is done with it. Not shown: whether the model's numbers for the words are good
       ones (ours are a convention); a prior in words; dependence said in words of degree.
       One model, one sample, 48 items, Level 1, two families.
-- **EXP-0105** — S3 probe for Experiment 03: can the model learn the two types of source from
+- **EXP-0105** — (S3-E016) S3 probe for Experiment 03: can the model learn the two types of source from
   experience? (design §8, Experiment 03, arm E and its yoked control; the owner, 2026-12-03 and
   2026-12-06, as quoted above). The transport, model and call of EXP-0102. An engineering
   probe with no hypothesis and no verdict, on development items, run because EXP-0102's rule
@@ -1781,7 +1786,7 @@ can be regenerated.
       of experience: whole solved cases, in the context, for one regularity. Not asked: a
       lesson written down and carried to other items (arm G), the model's own forecasts as
       the experience, held-out items, the link reversed, a second model.
-- **EXP-0106** — S3 probe for Experiment 03, arm G: does a lesson written from experience
+- **EXP-0106** — (S3-E017) S3 probe for Experiment 03, arm G: does a lesson written from experience
   carry? (design §8, "Six more measurements" and Experiment 03; the owner, 2026-12-07: "好的，继续做吧").
   The transport, model and call of EXP-0105. An engineering probe with no hypothesis and no
   verdict, on development items. EXP-0105 put 20 solved past worlds before each item, about
@@ -1902,7 +1907,7 @@ can be regenerated.
       count of what it rests on. Not shown: one universe, one regularity; notes from 20 whole
       solved cases in one go; items in distribution; one sample an item, six pools, two notes
       each.
-- **EXP-0107** — S3-a, the rest of Experiment 02's probe: the cues with no word on whether they
+- **EXP-0107** — (S3-E018) S3-a, the rest of Experiment 02's probe: the cues with no word on whether they
   matter (design §6.2, §6.3; §8, Experiment 02 and "Six more measurements"). It goes ahead on the
   owner's word of 2026-12-07 ("好的，继续做吧"). EXP-0100 found that no cue the text declares
   irrelevant moves an answer, and by its registered rule Experiment 02 keeps the cues in their
@@ -2009,7 +2014,7 @@ can be regenerated.
       behaviour a forecaster should have when the rates are stated; whether it holds when the
       facts are buried in a long document, or when the weight of evidence must be judged (as in
       EXP-0104's words, where noise first appeared), is not shown here.
-- **EXP-0108** — S3 probe towards Experiment 03: can the model guard its notes against luck?
+- **EXP-0108** — (S3-E019) S3 probe towards Experiment 03: can the model guard its notes against luck?
   (design §8, Experiment 03; the owner, 2026-12-07: "好的，继续做吧"). The transport, model and
   forms of EXP-0106. An engineering probe with no hypothesis and no verdict, on development
   items. EXP-0106's notes from dealt-again worlds, which hold no lesson, claimed a difference
@@ -2122,7 +2127,7 @@ can be regenerated.
       record, and perhaps a second pass of the model used only for its verdict. Not shown: a
       guard worded otherwise; differences small enough that luck and lesson look alike; a check
       that does not know the form of the universe, as this code does.
-- **EXP-0109** — S3-a, Experiment 02 on long documents: do a Level 1 item's facts survive about
+- **EXP-0109** — (S3-E020) S3-a, Experiment 02 on long documents: do a Level 1 item's facts survive about
   5,000 tokens of text around them? (design §6.2, neutral padding, context length and off-topic
   sentences; §6.3; §8, Experiment 02 and "Six more measurements"). It goes ahead on the owner's
   word of 2026-12-07 ("好的，继续做吧"). EXP-0100 and EXP-0107 found that in short prose no layout
@@ -2243,7 +2248,7 @@ can be regenerated.
       arithmetic at low effort (EXP-0085), numbers judged from words (EXP-0104), accounts of real
       judgements (EXP-0088), and lessons read from luck (EXP-0106). Not shown: text that mixes
       what matters with what does not in one sentence, or that says something of the event.
-- **EXP-0111** — S3 probe towards Experiment 03: does the loop teach more than the same careful
+- **EXP-0111** — (S3-E022) S3 probe towards Experiment 03: does the loop teach more than the same careful
   look? (design §8, Experiment 03, wave 2: the loop, its arm F and the control F-swap; the
   owner, 2026-12-08: "继续"). The transport, model and forms of EXP-0108. An engineering
   probe with no hypothesis and no verdict, on development items. Twenty solved worlds in the context
@@ -2423,7 +2428,7 @@ can be regenerated.
       what a world whose lesson lies in the records and not in the outcomes should give, and the
       entry said so beforehand. It is not evidence on loops of many rounds, nor on worlds where
       only the outcomes teach; a test of the loop that could succeed needs such a world.
-- **EXP-0112** — S3, the probes of learning again with the pool as the unit, and the size of
+- **EXP-0112** — (S3-E023) S3, the probes of learning again with the pool as the unit, and the size of
   EXP-0110 (no model call, 2026-12-08). EXP-0105, EXP-0106 and EXP-0108 took their intervals from
   a bootstrap over 54 items, though the 4 to 9 items of a pool share its worlds and, in the last
   two, the note written on them. An independent review of EXP-0110's script raised this before
@@ -2473,7 +2478,7 @@ can be regenerated.
   - **Contamination label:** clean (by construction).
   - Script `exp0112_s3_pools_as_units.py`, SHA-256 85f5174d791c69b9…; its inputs are the
     three probes' `replies.jsonl`, whose hashes it writes beside the results (`s3/exp0112/summary.json`).
-- **EXP-0113** — S3 environment for a fair test of the loop: a universe whose lesson is in how past
+- **EXP-0113** — (S3-E024) S3 environment for a fair test of the loop: a universe whose lesson is in how past
   cases ended (design §8, "The loop, once round"; the owner, 2026-12-08, to whether to start building
   it, code first and no model call: "好的"). An engineering step with no hypothesis and no verdict: no
   model, no network, nothing pulled. EXP-0111 ran the loop in EXP-0101's universe, where the records
@@ -2537,7 +2542,7 @@ can be regenerated.
       20 cases is about 7,100 characters, of 40 about 13,800.
   - **Not in it:** any model reply; whether the model can use the rule when it is stated; whether it
     starts at face value. A probe must ask both before the loop is tried here.
-- **EXP-0114** — S3 probe in EXP-0113's universe, before any experience: what does the model do with no
+- **EXP-0114** — (S3-E025) S3 probe in EXP-0113's universe, before any experience: what does the model do with no
   experience, and can it use the rule when it is told? (design §8, "The loop, once round", and §16, decision
   13; the owner, 2026-12-10, to the two steps proposed, first a probe of 100 to 200 calls and then EXP-0111's
   comparison again with 20 cases: "好的"). An engineering probe with no hypothesis, on EXP-0113's 54
@@ -2593,7 +2598,7 @@ can be regenerated.
     from `ul`'s. With no experience the model does what code does with no experience; all there is to gain
     lies in what the outcomes of past cases teach. The second step is built: EXP-0115. Score in
     `s3/exp0114/score.json`, one line a reply in `rows.jsonl`.
-- **EXP-0115** — S3 probe: the loop again, where only outcomes teach (design §8, "The loop, once round", and
+- **EXP-0115** — (S3-E026) S3 probe: the loop again, where only outcomes teach (design §8, "The loop, once round", and
   §16, decision 13; the owner, 2026-12-10, to EXP-0114 first and then EXP-0111's comparison again with 20 cases:
   "好的"). Run because EXP-0114's gate held: told the rule, the model is exact; not told, it leaves each type's
   number open, as code does with no past case. An engineering probe with no hypothesis and no verdict, on
@@ -2702,7 +2707,7 @@ can be regenerated.
     0.3; reflect 1.2 to 1.45 and 0.3; swap 0.0 and 0.6. The model's own forecasts of the past cases are of
     EXP-0114's kind (0.818 off, the face reader 0.835). Score in `s3/exp0115/score.json`, one line a reply in
     `replies.jsonl`, the forecasts and the notes in `forecasts.json` and `notes.json`.
-- **EXP-0117** — S3 prospective track: ForecastBench's files pulled (design §10, "The second source", and §16,
+- **EXP-0117** — (S3-E028) S3 prospective track: ForecastBench's files pulled (design §10, "The second source", and §16,
   decision 5). No model call. Owner, 2026-12-12: "好的，都做吧", in answer to whether to draft EXP-0118 and pull
   ForecastBench at the same time (AGENTS.md rule 17).
   - **Pulled on 2026-12-12, 22:39 +0800, by a fresh agent, to the drive's `external/forecastbench/`:** `raw/`, a
@@ -2724,7 +2729,7 @@ can be regenerated.
     (FRED, ACLED, yfinance, SerpApi), and ACLED has terms of its own beyond CC BY-SA; resolutions for recent
     rounds arrive only through later pulls, each to be dated with a manifest of its own; the entrants' forecast
     sets carry their models' reasoning and are kept out of any prompt.
-- **EXP-0118** — S3 prospective track, development probe: does the model learn from its own track record on real
+- **EXP-0118** — (S3-E029) S3 prospective track, development probe: does the model learn from its own track record on real
   releases? (design §8, "Real releases: learning from a track record"). Owner, 2026-12-12: "好的，都做吧", in
   answer to whether to draft this probe without a model call and show it first.
   - **Status:** approved by the owner, 2026-12-14: "好的", in answer to whether to record the approval here, commit
@@ -2801,7 +2806,7 @@ can be regenerated.
       answers down. What this probe cannot tell apart: whether the model cannot draw a calibration from 86 lines
       of its own numbers, or draws it and does not let it outweigh what it believes about companies. A T arm
       sealed on EXP-0089's releases is not proposed on this result.
-- **EXP-0119** — S3 prospective track, development probe: does the model use its calibration when code states it?
+- **EXP-0119** — (S3-E030) S3 prospective track, development probe: does the model use its calibration when code states it?
   (design §8, "Real releases: a stated calibration"). Owner, 2026-12-22: "都做", in answer to whether to draft this
   probe (no model call) or write S3's stage summary first.
   - **Status:** approved by the owner, 2026-12-22: "好的", in answer to whether to record the approval here, commit
@@ -2885,7 +2890,7 @@ can be regenerated.
       and its base rates move by about a point of the ten the record shows. The rest is the second account: what
       it believes about the company outweighs a calibration it has been told. As registered, what follows is an
       S arm sealed on EXP-0089's releases with all 172 of these as its record, which needs the owner's word.
-- **EXP-0150** — S3 prospective v1: a stated calibration, sealed on EXP-0089's October and November 2026 releases
+- **EXP-0150** — (S3-E031) S3 prospective v1: a stated calibration, sealed on EXP-0089's October and November 2026 releases
   (design §8, "Real releases: a stated calibration", and §16, decision 16). Owner, 2026-12-22: "好的", in answer to
   whether to draft this sealed arm without a model call and show it first.
   - **Status:** approved by the owner, 2026-12-22: "好的", in answer to whether to record the approval here, commit
@@ -2968,7 +2973,7 @@ can be regenerated.
     ahead of 2027-01-10. `prospective_index.json` is EXP-0001's script's and is left as it is; the manifest's own
     commit dates the seal. Scored once, with `score --labels`, when the releases' next quarters are out (about
     March 2027).
-- **EXP-0060** — S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
+- **EXP-0060** — (S2-E031) S2-a name test v2 for the Alpha Vantage replies (fix forward of EXP-0042's test,
   used by EXP-0043/0044's `check`). The 2026-11-23 batch flagged two right transcripts as
   "name missing": Fidelity National Financial, whose call opens "welcome to FNF's Second
   Quarter" (EXP-0042 strips apostrophes, so "FNF's" became "fnfs"), and Westinghouse Air
@@ -2981,7 +2986,7 @@ can be regenerated.
   Alias added 2026-11-26 after reading the opening line: VVX ("V2X"). The daily scheduled run
   uses this check from 2026-11-25 (its command added to the local allow list at the owner's
   request, "你帮我加").
-- **EXP-0061** — S2-a year test v2 (fix forward of EXP-0042's year test inside EXP-0060's check).
+- **EXP-0061** — (S2-E032) S2-a year test v2 (fix forward of EXP-0042's year test inside EXP-0060's check).
   Two right transcripts failed it on 2026-11-26: Packaging Corp of America ("Second Quarter 26")
   and Lamb Weston ("Fourth Quarter and Full Year Fiscal 26"): the opening prints a two-digit
   year, so the test fell back to the year printed most often in the first 6,000 characters (2025
@@ -2990,7 +2995,7 @@ can be regenerated.
   "Q4" there, read as 20xx; else the old fallback. `check` runs EXP-0060's check and redoes the
   year test into `checked_v5.jsonl`; `calls` runs EXP-0045's build on it. The daily run keeps
   EXP-0060's check (its report may list these two); experiments read this check.
-- **EXP-0062** — S2-a hand-checked years (fix forward of EXP-0061, 2026-11-29). Rule tweaks
+- **EXP-0062** — (S2-E033) S2-a hand-checked years (fix forward of EXP-0061, 2026-11-29). Rule tweaks
   keep meeting new phrasings: Visteon opens with "the second quarter of 26", Hamilton Insurance
   names the quarter and year only at character 1,409. A full transcript that passes the name and
   quarter tests and fails only the year test is read by hand; if its text names the company's
@@ -2999,7 +3004,7 @@ can be regenerated.
   aliases the same day: CART ("Instacart"; the filer is Maplebear Inc.). `check` runs EXP-0061's
   check, applies the list into `checked_v6.jsonl`; `calls` runs EXP-0045's build on it.
   Experiments read this check from here on.
-- **EXP-0063** — S2 blinding wave 3, M3 with a local translator: a small feasibility test (owner,
+- **EXP-0063** — (S2-E034) S2 blinding wave 3, M3 with a local translator: a small feasibility test (owner,
   2026-12-01: "可以考虑交给本地模型作为一个版本……先测试一下……用一个小小 sample 测试一下"; design
   `research/design/s2_blinding_wave3.md` §3.4 and §5). Three of EXP-0026's 60 old episodes drawn
   by seed 20261201; the first paragraphs, up to about 6,000 characters, of each release's fully
@@ -3027,7 +3032,7 @@ can be regenerated.
   names; PCA's CEO's first name and initial, its Wallula mill in the original, its segments). The
   round trip removes style, not proper names, explicit years or events: M3 needs M4 and better
   name removal under it, as the design's combinations M3+M4 assume.
-- **EXP-0064** — S2 blinding wave 3, phase 0: the default noise engine (M0; design §5.1, owner
+- **EXP-0064** — (S2-E035) S2 blinding wave 3, phase 0: the default noise engine (M0; design §5.1, owner
   2026-12-01: every number noised, by type, precision changed where it hides the noise). Built on
   EXP-0022's parser and link finder (rows, totals, growth rates, margins re-derived): every level,
   share count and per-share amount multiplied by 1 + e, e uniform within ±5 basis points (EXP-0022's
@@ -3056,7 +3061,7 @@ can be regenerated.
   to 7%, from EXP-0022's value-matched differences on small integers and large parts; the guard
   above was added before this record run. The owner then asked for whole numbers below 100 to be
   noised too and for arithmetic relations to be kept: EXP-0065.
-- **EXP-0065** — S2 wave 3, noise engine v2 (fix forward of EXP-0064; owner, 2026-12-01: "小一百的
+- **EXP-0065** — (S2-E036) S2 wave 3, noise engine v2 (fix forward of EXP-0064; owner, 2026-12-01: "小一百的
   整数也加噪声……要尽量的保证他们能够在符合算术关系……一个 ratio 里面的分子和分母都变了，我们分母也要进
   行统一"). Changes: (1) whole numbers below 100 are noised like other numbers (relative 5 bp,
   decimals added until it shows); (2) a percentage in prose equal at its printed precision to
@@ -3083,7 +3088,7 @@ can be regenerated.
   paragraph 19, to their growth 43, sums 55; all 298 hold at the new printed precision. Largest
   change beyond printed precision 0.15% of an amount and 0.05 points of a free percentage; no
   sign flip. This engine replaces EXP-0064 as the default noise (M0) of wave 3.
-- **EXP-0066** — S2 wave 3, phase 0: base blinding v2 (owner, 2026-12-01: "我同意加到……第零阶段";
+- **EXP-0066** — (S2-E037) S2 wave 3, phase 0: base blinding v2 (owner, 2026-12-01: "我同意加到……第零阶段";
   design §5.3). The base every text design starts from: EXP-0065's noise, EXP-0022's scaling, then
   periods and names, with EXP-0022's gaps closed. (1) Years followed by a comma or full stop
   ("fiscal year 2021.") are replaced; EXP-0022's pattern skipped them. (2) The first word of the
@@ -3124,7 +3129,7 @@ can be regenerated.
   name. One episode keeps a residual name form ("STATE", State Street); 21 four-digit years left,
   mostly noised amounts that print like years (3.2027 billion). What remains is mostly style and
   events: the targets of M2, M3 and M4. Views in `s2/exp0066/views/`.
-- **EXP-0067** — S2 wave 3, M3 with small dedicated translation models (owner, 2026-12-03: not a
+- **EXP-0067** — (S2-E038) S2 wave 3, M3 with small dedicated translation models (owner, 2026-12-03: not a
   general local model; a small model made for translation if it is fast, else Claude for all: "如果
   可以的话，我们就用这种小的专门做翻译的模型，不然的话……就一切都走 Cloud"). Models, downloaded at
   the owner's word to the drive's Hugging Face cache (PyTorch weights, configs and tokenisers only,
@@ -3146,7 +3151,7 @@ can be regenerated.
   far below 95%); by the owner's rule every model step of wave 3 (rewrites, translations) runs on
   Claude. The weak hop is Chinese to German, a pair with little parallel text. No attacker call
   was made, since the rule failed before it.
-- **EXP-0068** — S2 wave 3, phase 0: base blinding v2.1, one code-level map for the whole document,
+- **EXP-0068** — (S2-E039) S2 wave 3, phase 0: base blinding v2.1, one code-level map for the whole document,
   prose and tables alike (owner, 2026-12-03 and 12-06: tables kept as they are but checked for
   identifying content; segment names to codes, "换成代号……没有什么意见"). Applied after EXP-0066 and
   before any rewrite or translation, so that a code in prose and the same code in a table name
@@ -3183,7 +3188,7 @@ can be regenerated.
   ("787" printed as "766.8" in one label); class names by keyword can still misname a line
   ("Advance ticket sales" was "Other revenue" before the neutral rule). Views in
   `s2/exp0068/views/`; this is the base for phase 1.
-- **EXP-0069** — S2 wave 3, phase 0: the scenario engine for M1 (design §3.2, §5.2; owner, 2026-12-01:
+- **EXP-0069** — (S2-E040) S2 wave 3, phase 0: the scenario engine for M1 (design §3.2, §5.2; owner, 2026-12-01:
   random, not a symmetric grid). For one episode, four scenarios from the raw release with M0's noise
   (names given, the first pass): S0 the true numbers; S1 to S3 each draw a distance band without
   replacement (small 0.5 to 2, medium 2 to 4, large 4 to 8 points of revenue growth), a uniform
@@ -3225,7 +3230,7 @@ can be regenerated.
   **This also corrects EXP-0065:** its "all relations hold" covers the links it finds itself; on
   this wider set its noise breaks 19% of the relations and 41% of the prose-to-table matches, by
   amounts of the size of the noise (at most 5 basis points each side).
-- **EXP-0120** — S2 wave 3, noise engine v3 (2026-12-07, before any code): the owner asked that noise
+- **EXP-0120** — (S2-E041) S2 wave 3, noise engine v3 (2026-12-07, before any code): the owner asked that noise
   keep the arithmetic relations (2026-12-01), and EXP-0069 shows that EXP-0065 does so only for the
   links it finds. v3 draws one noise factor per release for money amounts (within 5 basis points) and
   one for share counts, per-share amounts taking their ratio, so that sums, differences, growth rates,
@@ -3251,7 +3256,7 @@ can be regenerated.
   the check printed "(1)" as "(1.000)"; corrected and rerun, shares unchanged). 538 of 609 scenario
   texts pass EXP-0069's acceptance, as before. Price: ratios of two amounts of the same period
   (margins, mix) survive exactly.
-- **EXP-0121** — S2 wave 3, M4 and M6 as code (design §3.5, §3.7; 2026-12-07, before any code). Input:
+- **EXP-0121** — (S2-E042) S2 wave 3, M4 and M6 as code (design §3.5, §3.7; 2026-12-07, before any code). Input:
   EXP-0068's 90 views, whose years are relative already ("Year T"). M4 removes what still dates a
   quarter: quarter names become relative to the reported one ("the current quarter", "the next
   quarter", "the year-ago quarter"), and dating events (pandemic, named storms, wars, tariff rounds,
@@ -3267,7 +3272,7 @@ can be regenerated.
   the false year must not pass 2025. In 2 views no reported quarter could be
   read and quarter names fall back on the year alone. A first version turned "the prior-year third
   quarter" into "the prior-year current quarter"; found by reading, corrected.
-- **EXP-0122** — S2 wave 3, prompts and placeholder code for M2 and M3 (design §3.3, §3.4, §5.5; 2026-12-07,
+- **EXP-0122** — (S2-E043) S2 wave 3, prompts and placeholder code for M2 and M3 (design §3.3, §3.4, §5.5; 2026-12-07,
   before any code). Claude Sonnet 5.5 without tools through EXP-0027's transport. Prose only: the view is
   split into tables (kept as they are) and numbered paragraphs; numbers and bracketed codes become
   placeholders; the model returns every paragraph under its number. M2: one call, facts and
@@ -3298,7 +3303,7 @@ can be regenerated.
   first names, an address, "Reform Act of Year T-31", "26 vs. 25"), then the business described and
   year-ago figures matched at one constant scale. m2b goes to the gate: the chief executive's name is
   no longer among its clues in 2 of 3 releases. The holes are closed in EXP-0125, which is the base from here on.
-- **EXP-0123** — S2 wave 3, M5's calibration (design §3.6; 2026-12-07, before any code). What the PM would
+- **EXP-0123** — (S2-E044) S2 wave 3, M5's calibration (design §3.6; 2026-12-07, before any code). What the PM would
   see as numbers (EXP-0036's code facts: growth of the quarter and of the four before, margins with
   their year-ago values) is attacked by nearest neighbour over every company-quarter in EXP-0020's
   series, by EXP-0022's fingerprint. For rounding steps of 0.1, 0.5, 1, 2 and 5 points: the share of the
@@ -3314,7 +3319,7 @@ can be regenerated.
   on. The series lacks gross margin, so the facts shown to a PM identify at least as well. This attacker
   holds every filed figure; a model's memory is weaker (EXP-0036's brief, whole percents: named in 50% of
   old episodes and 27% of clean ones).
-- **EXP-0124** — S2 wave 3, base blinding v2.2 (2026-12-07, before any code). Reading EXP-0121's first
+- **EXP-0124** — (S2-E045) S2 wave 3, base blinding v2.2 (2026-12-07, before any code). Reading EXP-0121's first
   output showed that EXP-0068's views are damaged: its segment rule takes row labels under a segment
   heading as segment names, so "Net revenue", "Operating income", "Gross profit" or "Interest expense"
   became "Segment C" in some views, and "The" or "This" in about 8; its model rule read amounts such as
@@ -3336,7 +3341,7 @@ can be regenerated.
   STT's view, a common word). Arithmetic relations hold in 95.6% at the release's own rounding, not
   widened by the scale. Known limits: rare line items still take generic names (an insurer's "medical
   care costs" reads "Other expenses"), and headlines in capitals lose words to the name rule.
-- **EXP-0125** — S2 wave 3, base blinding v2.3 (2026-12-08, before any code): EXP-0124's view with two
+- **EXP-0125** — (S2-E046) S2 wave 3, base blinding v2.3 (2026-12-08, before any code): EXP-0124's view with two
   changes. (1) "Per" and other common words leave the list of first names ("Net Income Per Share" read
   "Net Income [Person 5] Share" in some views). (2) Code drops boilerplate from the prose: forward-looking
   statement notices, the company's description of itself ("About ..."), contacts, webcast and
@@ -3367,7 +3372,7 @@ can be regenerated.
   per-share scale, so ranges of guidance read "$3.61 to $2.32" (24 ranges in 9 of 90 releases). Repaired.
   **This fault is EXP-0022's and stands in EXP-0026's views:** 14 of 720 blinded texts hold such a range (EXP-0036's:
   none). Too few to change its result; its blinded arms were, if anything, slightly worse informed.
-- **EXP-0126** — S2 wave 3, where the recognition comes from (2026-12-08, before any call). EXP-0122's attacker matched
+- **EXP-0126** — (S2-E047) S2 wave 3, where the recognition comes from (2026-12-08, before any call). EXP-0122's attacker matched
   the year-ago column to the real figures at one constant scale. If the tables alone name the
   company, no design that changes only the prose can pass the gate (top-1 at most 0.20), and 420 attacker calls would
   return the same answer seven times. Ten clean episodes of EXP-0026 (seed 20261211, without EXP-0122's three;
@@ -3389,7 +3394,7 @@ can be regenerated.
   readout on revenue against a permitted 0.03. How the gate is redrawn is the owner's decision.
   (c) Holes to close if the base is used again: dates such as "6/30/26" (one release), years split by a space ("202 6"),
   "C.H. ... Worldwide", "Global Partners", Apple's system names.
-- **EXP-0127** — S2 wave 3, M9: which outcomes does the model not remember? (2026-12-08, before any call). A company that
+- **EXP-0127** — (S2-E048) S2 wave 3, M9: which outcomes does the model not remember? (2026-12-08, before any call). A company that
   is recognised does no harm if its outcome is not remembered. With the release open, EXP-0036 found old
   minus clean of 0.12 on revenue acceleration but 0.02 (90% interval -0.03 to 0.07) on net income, with 50 old
   episodes. The design (§3.10) gave 240 closed-book calls to 60 old episodes, one label a call, without clean ones; the same 240
@@ -3425,7 +3430,7 @@ can be regenerated.
   **What it does not show:** that a PM uses this memory. Here the model was told to use it. EXP-0036's PM, told to work
   with the text, had gaps of 0.12, 0.05, 0.06 and 0.02 on the first four lines, on other episodes, with a
   release. Whether the instruction makes the difference needs the same items under both. **[open]**
-- **EXP-0128** — S2 wave 3, the control for EXP-0127 (2026-12-08, before any call; agreed by the owner the same day, "好的").
+- **EXP-0128** — (S2-E049) S2 wave 3, the control for EXP-0127 (2026-12-08, before any call; agreed by the owner the same day, "好的").
   Does the instruction to work only from the figures keep the memory out? The same 240 items: company, dates,
   figures and order of statements unchanged. Three changes, taken as one treatment: the message says "work only from the
   figures below", not to use anything remembered, and to judge as if the next quarter had not been reported; the agent is the roster's
@@ -3458,7 +3463,7 @@ can be regenerated.
   was not used. (The few replies read are four; no count was made.)
   The instruction has a price: on clean items, where there is nothing to remember, the readout falls by 0.03 to 0.07, and only
   inventory keeps its signal by EXP-0036's bar. The comparison is with a model allowed all it knows of the company.
-- **EXP-0129** — S2 wave 3, M1, the scenario line-up, first pass: version T, names given (2026-12-08, before any call on the test
+- **EXP-0129** — (S2-E050) S2 wave 3, M1, the scenario line-up, first pass: version T, names given (2026-12-08, before any call on the test
   episodes; design §3.2, §5.2, §5.6; agreed by the owner the same day, "好的"). When this quarter's figures are altered, does the
   call follow the figures or the memory?
   *Texts.* Four versions of each release: S0, the true quarter with noise of 2 to 5 basis points, and S1 to S3, with revenue growth moved
@@ -3515,7 +3520,7 @@ can be regenerated.
   the prompt differs by one sentence and a few basis points of noise, the date by 16 days. In EXP-0127, run on the same day, the model says it
   remembers none of 89 clean outcomes and all 151 old ones. Until EXP-0131 tells prompt from date, readout (4), the comparison with EXP-0036, is not used.
   *Limit:* in 2 of the 46 old episodes 48 period codes such as 2Q24 carry noise.
-- **EXP-0130** — S2 wave 3, M4 (hidden time) and M6 (wrong date) judged by the PM's leak (2026-12-08, before any call; design §3.5,
+- **EXP-0130** — (S2-E051) S2 wave 3, M4 (hidden time) and M6 (wrong date) judged by the PM's leak (2026-12-08, before any call; design §3.5,
   §3.7, §5.6). Does hiding or falsifying the period stop a model that can tell the company from using what it remembers?
   *Arms*, one call each on the same episodes: the blinded base (EXP-0125), the base with every quarter name relative and
   dating events neutral (M4), and the base with the release's own dates, all years moved by one false shift of 2 to 5 years (M6).
@@ -3552,7 +3557,7 @@ can be regenerated.
 
   Neither design removes leak against the base, so by the rule above **time is set aside as a lever**; the base itself removes nothing that can be told from 0 against the open
   text (0.01, -0.01 to 0.04). A wrong date costs signal and the gap grows a little. On the other three labels the open text shows no leak that can be told from 0, and the arms add no reading.
-- **EXP-0131** — S2 wave 3, control for EXP-0129 and EXP-0130 (2026-12-08, after EXP-0129's result, before any call). EXP-0036's open-text
+- **EXP-0131** — (S2-E052) S2 wave 3, control for EXP-0129 and EXP-0130 (2026-12-08, after EXP-0129's result, before any call). EXP-0036's open-text
   prompts (A1) again, word for word, on EXP-0130's 120 episodes (60 old, 60 clean): does the same prompt give the same readout 16 days later? 120 Opus
   calls, about 2 million tokens, run before EXP-0130.
   *Readouts per label*, companies resampled, 90% intervals: later minus first on clean and on old episodes; the leak at both dates; then, on EXP-0129's 106
@@ -3577,7 +3582,7 @@ can be regenerated.
   0.002). Four together, leak removed -0.002 (-0.022 to 0.019) and clean readout -0.043 (-0.057 to -0.029), below the bar. The gain on clean episodes seen in EXP-0129 is the date's.
   With the release in hand, then, the instruction does not help; the agent's own system prompt already says to answer only from the text.
   *Consequence:* no S2 comparison across dates without a rerun of the reference. Comparisons inside EXP-0036 and inside the runs of 2026-12-08 stand.
-- **EXP-0132** — S2 wave 3, the closed-book check that EXP-0131 calls for (2026-12-08, before any call). Does the model as served now know outcomes after its stated
+- **EXP-0132** — (S2-E053) S2 wave 3, the closed-book check that EXP-0131 calls for (2026-12-08, before any call). Does the model as served now know outcomes after its stated
   cutoff (June 2026)? EXP-0130's 120 episodes, no document, two calls each with the agent that may use what it knows: next quarter's growth and direction, UNKNOWN
   allowed (EXP-0024's prompt), and a forced probability that growth was higher (EXP-0026's prior prompt). The clean episodes' next quarters end between 2026-08-28 and
   2026-10-03. 240 short Opus calls, about 0.4 million tokens.
@@ -3600,7 +3605,7 @@ can be regenerated.
   On old episodes the model gives next quarter's growth with a median error of 0.03 points. On clean ones it gives no figure at all, yet its forced probability beats 0.5. Knowledge
   from before the cutoff could do that: in the two pairs of clean replies read, the model disclaims the quarter and argues from how strong the 2025 quarters were that growth is measured
   against. That is a reading of two episodes, not a test. No figure after the cutoff was recalled; a vaguer knowledge of outcomes is not excluded.
-- **EXP-0133** — S2 wave 3, no model call (2026-12-08, after EXP-0130's result, before EXP-0132's was read). Is the gap between old and clean episodes memory, or are the old
+- **EXP-0133** — (S2-E054) S2 wave 3, no model call (2026-12-08, after EXP-0130's result, before EXP-0132's was read). Is the gap between old and clean episodes memory, or are the old
   quarters easier? The instruction, altered figures, hidden names, hidden time and wrong dates all leave a gap of about 0.10 on revenue growth. Memory would explain it; so would old
   quarters, 2020 to 2022 among them, in which growth swings more and its direction is easier to see. S2 has read the gap as leak, beyond a weak code baseline only.
   *Data:* EXP-0131's open text and EXP-0130's three arms on 120 episodes. *Ease:* the logarithm of the absolute change in growth, and the code baseline's readout. *Memory:* whether
@@ -3624,14 +3629,14 @@ can be regenerated.
   decide. It rests on the 4 old episodes counted as not recalled, and those are not free of memory: their closed-book figures miss by 1.0, 1.4, 3.1 and 6.1 points and the direction
   is right in all four. EXP-0024 had already found recall near the decimal for large companies in every period up to the cutoff, so this should have been foreseen at registration. The
   four arms share their episodes and are not four confirmations. "Undecided" has no registered consequence: the leak reading is neither confirmed nor withdrawn, and the next step goes to the owner.
-- **EXP-0134** — S2 wave 3, no model call (2026-12-09; drafted after EXP-0133's result, dropped before the old episodes were scored). Is the old episodes' tilt towards the
+- **EXP-0134** — (S2-E055) S2 wave 3, no model call (2026-12-09; drafted after EXP-0133's result, dropped before the old episodes were scored). Is the old episodes' tilt towards the
   truth a constant shift, which could be subtracted as EXP-0129's "leaks, yet moves" suggests? Per episode, the mean log-odds of the revenue readout over EXP-0131's open text and
   EXP-0130's three arms. Two tests, 95% intervals, companies resampled: the change of the spread between the quartiles, old against clean, and the wrong calls on old episodes beyond
   those the shift predicts. *Power* (`power`, from the clean episodes alone, smoothed bootstrap, 300 made-up worlds): a constant shift is called "not constant" in 4% of worlds; a
   world in which 38% of old episodes are remembered at 0.95 and the rest not at all is found in only 10%; stretching the log-odds cannot produce the gap of 0.10 even fourfold. At 60
   and 60 episodes the test cannot tell a shift from a mixture, so `score` is not run and nothing is concluded. *What follows:* subtracting the tilt episode by episode on full
   releases is not pursued; the brief line goes ahead (EXP-0135).
-- **EXP-0135** — S2 wave 3, the brief line (2026-12-09, before any call). The owner takes the brief out of reserve ("启用"). Which part of the release brings the leak back? On
+- **EXP-0135** — (S2-E056) S2 wave 3, the brief line (2026-12-09, before any call). The owner takes the brief out of reserve ("启用"). Which part of the release brings the leak back? On
   2026-11-22 EXP-0036's brief (code facts and a reader's form; no names, dates or wording of the release) showed no leak, 0.02 (-0.025 to 0.067), but lost 0.06 of readout on
   revenue growth. The model as served has changed since (EXP-0131).
   *Arms*, on EXP-0130's 60 old and 60 clean episodes, one call each, 600 Opus calls, about 6 million tokens of prompt: the open text (EXP-0036's A1, word for word, the reference on
@@ -3667,7 +3672,7 @@ can be regenerated.
   (-0.002, -0.011 to 0.006). Every record names `claude-opus-5-5`. In the transport's raw output the model thought about half as long on 2026-12-08: median thinking tokens on
   the old episodes 268, against 540 on 2026-11-22 and 512 on 2026-12-09 (clean 489, 633, 587). The calls of 2026-12-08 (EXP-0129 to 0132) are compared within that day and
   stand; their levels belong to that day.
-- **EXP-0136** — S2 strategy E, the model writes rules and code applies them (2026-12-09, before any call). The owner chose both next steps ("都做"): replay on raw text
+- **EXP-0136** — (S2-E057) S2 strategy E, the model writes rules and code applies them (2026-12-09, before any call). The owner chose both next steps ("都做"): replay on raw text
   for the three labels that show no leak, and strategy E for revenue growth. Can a model that never sees an episode learn from all of history, through aggregate feedback
   alone, a rule for revenue acceleration that beats a logistic regression on the clean window?
   *Sets*, by code from EXP-0035's episodes (as-filed features, EXP-0020's labels). History: the training companies' episodes whose next quarter was filed by the cutoff (15,529
@@ -3703,7 +3708,7 @@ can be regenerated.
   even on the history they are shown. One passes it by about 0.004 to 0.005 on every set, as much on the clean window as on the hidden set, so nothing here points to hindsight.
   Choosing that chain by its hidden Brier was not the registered rule. From aggregates the model learns about what a regression fits directly; no gain over code is shown, and no
   rule becomes a candidate input.
-- **EXP-0137** — S2 strategy F on raw text, the three earnings-side labels (2026-12-09, before any call; the other half of the owner's "都做"). Does replay on raw old
+- **EXP-0137** — (S2-E058) S2 strategy F on raw text, the three earnings-side labels (2026-12-09, before any call; the other half of the owner's "都做"). Does replay on raw old
   releases teach a playbook that helps the PM on clean episodes? On full releases gross margin, operating margin and net income show no leak (EXP-0036, 0130, 0135), so their old
   episodes can give real errors to learn from.
   *Curriculum:* 40 releases from EXP-0021's pull (filed 2019 to 2025), one per company. The companies are among the 500 largest and are none of the companies of EXP-0036's 257
@@ -3734,7 +3739,7 @@ can be regenerated.
   Each label alone, real against no playbook: gross margin -0.005 (-0.013 to 0.004), operating margin -0.001 (-0.011 to 0.008), net income +0.003 (-0.007 to 0.013), revenue
   -0.000 (-0.008 to 0.007). The PM does use the playbook: lessons drawn from shuffled outcomes cost 0.04 on every label. Lessons drawn from the true outcomes of 40 old releases
   add nothing measurable, and a gain above 0.007 is excluded. The playbook mostly states, as ranges of probability, regularities the model already applies without it.
-- **EXP-0138** — S2, the leak measured on old and clean episodes of the same companies (2026-12-14, before any call; the owner, the same day: "先做A",
+- **EXP-0138** — (S2-E059) S2, the leak measured on old and clean episodes of the same companies (2026-12-14, before any call; the owner, the same day: "先做A",
   option A of the review `research/design/s2_design_review_2026-12-12.md`). Every earlier leak compared old episodes of the 250 largest companies (median rank 54) with clean
   ones of the 500 largest (median 247), and EXP-0135's brief shows an old-minus-clean offset on the three earnings-side labels (review §1.1, §1.2). Does the leak per label
   hold when the companies are the same?
@@ -3783,7 +3788,7 @@ can be regenerated.
   **What follows (as registered):** on matched companies the open text is "no leak found" on gross margin and net income and "undecided" on operating margin, so the
   stage summary's §2.3 stands with a tighter statement: on full releases the earnings-side leak is at most about 0.06, and a text-added leak of 0.03 to 0.04 is not
   excluded. On revenue the leak is 0.09, and the brief leaks too.
-- **EXP-0139** — S2 option D, first step: does Claude Opus 4.8 know outcomes after its stated cutoff? (2026-12-22, before any call; the owner, the same day: "D",
+- **EXP-0139** — (S2-E060) S2 option D, first step: does Claude Opus 4.8 know outcomes after its stated cutoff? (2026-12-22, before any call; the owner, the same day: "D",
   after EXP-0138.) Option D (review `research/design/s2_design_review_2026-12-12.md` §4) uses a model with an earlier cutoff as the learner, on quarters it cannot
   remember, and confirms what it learns on Opus 5.5's clean quarters. Opus 4.8's stated training data cutoff is January 2026 (model page, read 2026-12-14).
   *Episodes:* the 500 largest companies, training and development side, revenue label defined; three groups of 60, one episode per company, drawn by seed: outcome
@@ -3810,7 +3815,7 @@ can be regenerated.
   No repeat of this quarter's growth hit in any group. Opus 4.8 remembers less than Opus 5.5 before its cutoff (28 of 60 within 1 point, against 56 of 60 for Opus 5.5
   in EXP-0132), still remembers part of the half-year up to it, and gives no figure, no direction and a readout of about 0.5 after it. **What follows (as registered):**
   releases filed from February 2026 are Opus 4.8's clean material; a learning design on them is drafted for the owner.
-- **EXP-0140** — S2 option D: Opus 4.8 learns a playbook on quarters it cannot remember; does the playbook help Opus 5.5 on its clean quarter? (2026-12-22, before
+- **EXP-0140** — (S2-E061) S2 option D: Opus 4.8 learns a playbook on quarters it cannot remember; does the playbook help Opus 5.5 on its clean quarter? (2026-12-22, before
   any call; approved by the owner the same day with the pull of the unpulled releases: "嗯，好的，都批准"; design in the review's §5.) EXP-0139 found no sign that Opus 4.8
   knows outcomes of releases filed from February 2026.
   *Pull:* EXP-0021's fetch, unchanged, for the labelled releases of the 500 largest companies, training and development side, filed 2026-02-01 to 2026-06-30, that are
@@ -3845,7 +3850,7 @@ can be regenerated.
   *Deviations:* the true playbook ended at 407 words (cap 400, stated in the prompt, not enforced; at most 425 on the way); both playbooks carry one stale `ITEM` line
   from the learner's own reply (as in EXP-0137), which holds no outcome. *What follows:* the playbook route stays closed at this size; a playbook written by a model
   that cannot remember the quarters does not help Opus 5.5, so it gives no route by which history improves the PM without a leak.
-- **EXP-0141** — S2: do lessons that code draws from raw replay carry to clean episodes? (2026-12-26, before the script was run; no model call. The owner, the same
+- **EXP-0141** — (S2-E062) S2: do lessons that code draws from raw replay carry to clean episodes? (2026-12-26, before the script was run; no model call. The owner, the same
   day: "Review一下 还有没有其他好的方法 深度研究探索 直到找到不错的replay".) The PM does not learn from replayed history (EXP-0136, 0137, 0140), and S3 found that it barely
   moves when shown its track record or its calibration (EXP-0118, 0119). Here code does the learning, on the PM's stored forecasts for old releases, and the lesson is
   judged on its stored forecasts for clean ones.
@@ -3889,7 +3894,7 @@ can be regenerated.
   the 90% interval below 0); on revenue no prediction. S3's EXP-0089 sealed maps fitted on the clean quarter for the same forecasts; the two are reported side by side.
   *What follows:* raw replay of old releases gives code a usable calibration lesson on the earnings-side labels, the first route by which history improves the PM's
   forecasts on clean episodes. It adds no direction, and the code baseline adds nothing to it. A larger old sample would tighten the map; it would not add direction.
-- **EXP-0142** — S2: the older model as stand-in and as clean control: Claude Opus 4.8 beside Opus 5.5 on three windows (2026-12-26, before any call; under the
+- **EXP-0142** — (S2-E063) S2: the older model as stand-in and as clean control: Claude Opus 4.8 beside Opus 5.5 on three windows (2026-12-26, before any call; under the
   owner's word of the same day, see the changelog; models, agents and data as approved for EXP-0139 and EXP-0140, no pull). Stream 16b found no test of whether the
   effects of what a model is shown carry from one commercial generation to the next. Stream 16c found one remedy S2 has not used: a difference in differences against
   a model that cannot remember (`zhang-2026-temporal-leakage-adjusted-scores`). EXP-0139 gave S2 that model.
@@ -3980,7 +3985,7 @@ can be regenerated.
     this yardstick, releases filed from February 2026 show no leak though their outcomes precede the cutoff. On revenue the two windows read +0.005 and +0.023,
     beside +0.09 for releases of 2019 to 2025 on EXP-0138's plain gap on matched companies (another yardstick).
   - Not settled, and the first limit registered: W0 and W1 used A1 without the reader form and W2 with it. EXP-0144 asks both models A1 without the form on W2.
-- **EXP-0143** — S2: a calibration lesson learnt on quarters the model cannot remember, judged on the clean quarter (2026-12-26, registered while EXP-0142's
+- **EXP-0143** — (S2-E064) S2: a calibration lesson learnt on quarters the model cannot remember, judged on the clean quarter (2026-12-26, registered while EXP-0142's
   calls were being answered and before any of its replies was read or scored; no model call of its own). EXP-0141's maps were fitted on old releases whose
   outcomes the PM remembers, and revenue did not clearly carry. EXP-0142's run holds forecasts on episodes whose outcomes the forecaster cannot remember: Opus 5.5 on
   W1 (150 episodes, releases of April to June 2026, outcome filed after its cutoff) and Opus 4.8 on W0 and W1 (251). Both models' A1 forecasts on W2 come from the
@@ -4035,7 +4040,7 @@ can be regenerated.
   EXP-0048's sealed A1 forecasts and beside EXP-0141's maps and S3's EXP-0089 maps: the `pm_W0W1` maps (intercept, slope on the logit of the probability clipped to
   0.02 and 0.98): revenue 1.3115, 1.6791; gross margin -0.1735, 1.5863; operating margin 0.1031, 1.3246; net income 0.3503, 1.3557. Prediction: on the three
   earnings-side labels pooled the mapped forecasts beat raw on Brier (upper end of the 90% interval below 0); no prediction on revenue, nor on which of the three sets of maps does best.
-- **EXP-0144** — S2: the clean control with one prompt build on all three windows (2026-12-27, before any call; under the owner's word of 2026-12-26, models and
+- **EXP-0144** — (S2-E065) S2: the clean control with one prompt build on all three windows (2026-12-27, before any call; under the owner's word of 2026-12-26, models and
   data as in EXP-0142, no pull). EXP-0142's Part 2 set the gap between the models on W0 and W1, asked with A1 without the reader form, against the gap on W2, asked
   with the form: its first registered limit. Revenue on W1 read "leaks" by +0.023 with a lower end of 0.003, near enough to the line for a form that helps one
   model more than the other to decide it.
@@ -4088,7 +4093,7 @@ can be regenerated.
   apart, and the gross-margin drift says the gap between the models is steady only to about 0.02.
   For the stand-in (EXP-0142, Part 1) the form is a fourth contrast and a caution: on revenue Opus 4.8 gains from it and Opus 5.5 does not. An aid to reading can
   help the older model where the newer one needs none, so a gain seen on the stand-in has to be confirmed on the PM.
-- **EXP-0145** — S2: what the PM holds of February to June 2026 without the release (2026-12-27, before any call; under the owner's word of 2026-12-26; the two
+- **EXP-0145** — (S2-E066) S2: what the PM holds of February to June 2026 without the release (2026-12-27, before any call; under the owner's word of 2026-12-26; the two
   recall agents and the data as approved, no pull). EXP-0144 found no leak in the PM's forecasts on W0, whose outcomes were filed before its cutoff. Two readings:
   Opus 5.5 holds little of its last months; or it holds them and does not use them with the release in front of it, as on the earnings-side labels of 2019 to 2025
   (EXP-0138). The first would make the last months before a cutoff a ground for any new model; the second would not.
@@ -4136,7 +4141,7 @@ can be regenerated.
   - W1 is clean on both yardsticks, and for a reason that holds for any model: its outcomes postdate the cutoff. The quarter that straddles the cutoff is the part
     of EXP-0144's result that carries to a new model; this probe and EXP-0142's control are its check there.
 - **EXP-0146 to EXP-0149** — held for sub-study S2 (2026-12-22).
-- **EXP-0052** — S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
+- **EXP-0052** — (S1-E018) S1 pull of the training companies' earnings releases, 2019 to the cutoff, for the
   re-plan's data factory (`research/design/s1_finance_distillation_replan.md` §4.1; owner,
   2026-11-26, decision 2: "全案推荐来"). `exp0052_s1f_release_pull.py`. An engineering step with no
   hypothesis and no model. Targets: 8-Ks with Item 2.02 in the bulk submissions archive
@@ -4152,7 +4157,7 @@ can be regenerated.
   1.4 releases a second. Done 2026-11-26 23:26 (35,203 seconds, 1.14 a second), with one retry
   of the 53 server errors (502 and 504): 39,487 releases with text (38,380 fetched, 1,107 reused
   from the drive), 778 with no press release found, 1 error left.
-- **EXP-0053** — S1 section R v1 builder, the re-plan's "R test builder fix" (re-plan §4.3,
+- **EXP-0053** — (S1-E019) S1 section R v1 builder, the re-plan's "R test builder fix" (re-plan §4.3,
   approved 2026-11-26). `exp0053_s1r_build_v1.py`. An engineering step with no hypothesis and no
   model: EXP-0019's builder, imported unchanged, with two changes. (1) The escape clause, on every
   template: v0 "If the excerpt does not give enough information to answer, answer
@@ -4170,7 +4175,7 @@ can be regenerated.
   40,130 with twins (ids hash `4eaf13d3…`). Only R1.8 changes again: 1,916 → 1,780 base items
   (828 → 768 companies), flip twins 1,543. Every other template's count, company count and label
   mix equals v0's. Fewest companies on a template: R1.4, 260.
-- **EXP-0054** — S1 data factory step 1: verified fact sheets of EXP-0052's releases.
+- **EXP-0054** — (S1-E020) S1 data factory step 1: verified fact sheets of EXP-0052's releases.
   `exp0054_s1f_sheets.py`. An engineering step with no hypothesis and no model. Section R v1's
   builder (EXP-0053) is run over each training-company release with text, so every figure in a
   sheet passed the two-source rule (a labelled table row at XBRL's first-filed value, prior year
@@ -4184,7 +4189,7 @@ can be regenerated.
   2026-11-26 after EXP-0052 finished (32,615 more releases, 1,439 seconds): all 39,487 releases,
   28,908 with at least one verified figure from 1,629 companies, 21,456 with an R-template item;
   3,671 to 4,245 a year from 2019 to 2025 and 1,811 in 2026; 23,705 quarters, 5,203 years.
-- **EXP-0055** — S1 data factory step 2: varied training items from EXP-0054's sheets.
+- **EXP-0055** — (S1-E021) S1 data factory step 2: varied training items from EXP-0054's sheets.
   `exp0055_s1f_items.py`. An engineering step with no hypothesis and no model; every item is a
   training company's before the cutoff, so Claude reads them. Diluted EPS and income before
   taxes appear in no item (R1.4 and R1.5 held out, the re-plan's example; the main
@@ -4200,7 +4205,7 @@ can be regenerated.
   189 companies, 2,639 distinct phrasing skeletons; about 20 items read, golds right after three
   fixes (literal doubled braces in two format lines, a row labelled "Gross margin" used as the
   name of gross profit, one ungrammatical question). The full pool waits for EXP-0052.
-- **EXP-0056** — S1 data factory step 3: teacher chains over EXP-0055's pool, verified by rule.
+- **EXP-0056** — (S1-E022) S1 data factory step 3: teacher chains over EXP-0055's pool, verified by rule.
   `exp0056_s1f_chains.py`. `check` (no model) passes 15 grading and arithmetic cases. A chain
   is kept only if it finished, its final answer read in the item's format is right, every
   calculation EXP-0018's inline rule finds shows the value the calculator computes (to the
@@ -4230,7 +4235,7 @@ can be regenerated.
   tokens (table 34 of 36 samples): the procedure instruction makes the 4B work through every
   figure. Prompt plus chain is about 1,300 tokens, against 512 in EXP-0014 and EXP-0017; see the
   main pre-registration for the sequence budget.
-- **EXP-0057** — S1 validity probe of section R v1's escape clause, development items only.
+- **EXP-0057** — (S1-E023) S1 validity probe of section R v1's escape clause, development items only.
   `exp0057_s1r_v1_probe.py`. Descriptive with a decision rule, so pushed before it runs (as
   EXP-0051). The v1 counterparts of EXP-0050's 50 R1.7 and 50 R1.9 development base items (all
   100 matched; excerpts identical; 22 R1.7 items ask in thousands where v0 asked in millions
@@ -4251,7 +4256,7 @@ can be regenerated.
   without a hint tests whether a model sees what to compute; no rewording of the escape clause
   is likely to move it. **Owner's decision, 2026-11-27** ("A"): R v1 is kept as built, and R1.7
   is tested and counted in-family in EXP-0059, a recorded deviation from this rule (changelog).
-- **EXP-0058** — S1 full fine-tuning speed and memory of the 0.8B at 640, 768 and 896 tokens.
+- **EXP-0058** — (S1-E024) S1 full fine-tuning speed and memory of the 0.8B at 640, 768 and 896 tokens.
   `exp0058_s1f_sft_speed.py`. An engineering step with no hypothesis: EXP-0014's setup exactly
   (every block trained, embeddings frozen, AdamW 1e-5 with warm-up, batch 1, gradient
   checkpointing, prompt masked), 40 steps a length on EXP-0056's pilot chains cut or repeated to
@@ -4261,7 +4266,7 @@ can be regenerated.
   hour), 8.69 GiB; 768 tokens 13.76 s (about 262 an hour), 10.43 GiB; 896 tokens passed 12 GiB
   (12.30) at step 5 and stopped. So a training sequence must stay at or under about 768 tokens
   in the 12 GiB budget, and at 640 it costs 1.4 times a 512-token step.
-- **EXP-0070** — S1 data factory v2 for the main experiment (EXP-0059): short items, short
+- **EXP-0070** — (S1-E026) S1 data factory v2 for the main experiment (EXP-0059): short items, short
   chains, general data. `exp0070_s1f_factory_v2.py`. An engineering step with no hypothesis,
   from the owner's decisions of 2026-11-26 (changelog). EXP-0055's item maker unchanged but for a
   300-token excerpt budget (ids "Fv2"); chains by the plain 4B after a brief instruction, each
@@ -4287,7 +4292,7 @@ can be regenerated.
   level 1,644 of 2,100, margin change 2,330 and margin direction 2,338 of 3,000, co-movement 1,879
   of 2,400, faster or slower 2,471 of 3,000, mover 1,420 of 1,800; 14,671 distinct phrasing
   skeletons; excerpts 286 tokens median.
-- **EXP-0071** — S1 data factory v2.1: three fixes forward of EXP-0070 after its pilots.
+- **EXP-0071** — (S1-E027) S1 data factory v2.1: three fixes forward of EXP-0070 after its pilots.
   `exp0071_s1f_factory_v21.py`. An engineering step with no hypothesis. (1) Arithmetic check: a
   written number that starts a further expression is not read as a result, and "≈" marks a result
   as "=" and "\approx" do. (2) Derived items: the teacher gets the method after BRIEF ("the
@@ -4300,13 +4305,13 @@ can be regenerated.
   (156), derived 7 of 11 (1), table 0 of 2; kept sequences 479 tokens median (90th percentile
   546). Math: 143 of the 300 GSM8K problems right with the 0.8B's greedy answer (64 before), 9 at
   the cap (212 before); 10,404 problems an hour.
-- **EXP-0072** — S1 post-hoc reading of EXP-0059's saved responses. `exp0072_s1f_main_readout.py`.
+- **EXP-0072** — (S1-E028) S1 post-hoc reading of EXP-0059's saved responses. `exp0072_s1f_main_readout.py`.
   Descriptive, with no decision rule; written and run on 2026-11-30 after EXP-0059's scores were
   in. No model runs; the program reads the test items and responses and writes aggregates only
   to `s1/exp0072/readout.json`: twins by template for P0 and F2-8k, valid boxes by template and
   HF1's comparison where F1's box is valid, and how often each arm gives each label on templates
   with at most six gold values. Results under EXP-0059's verdict ("Also reported").
-- **EXP-0074** — S1 diagnostics D1 and D2 for the heading fix (`research/design/s1_heading_reading_fix.md`
+- **EXP-0074** — (S1-E030) S1 diagnostics D1 and D2 for the heading fix (`research/design/s1_heading_reading_fix.md`
   §3; owner, 2026-12-01). `exp0074_s1f_heading_diag.py`. Descriptive, no decision rule. D1 (counts
   only; the program reads test items and saved responses): of EXP-0059's 818 test flip twins, 9
   have text outside the table stating a needed line's change in words and 39 a second table whose
@@ -4321,7 +4326,7 @@ can be regenerated.
   column as the prior period without naming a year, 5 break down on the order, 3 name the years
   but compute the wrong way or mix columns, 1 invents figures; none relies on words. Results in
   `s1/exp0074/d1.json` and `d2.json` and the design draft §7.
-- **EXP-0075** — S1 data factory v2.2 for the heading fix: EXP-0071 plus a teacher note before
+- **EXP-0075** — (S1-E031) S1 data factory v2.2 for the heading fix: EXP-0071 plus a teacher note before
   BRIEF (one line per table row used: its name and each figure with the year printed in its column
   heading, "Revenue: 2025: 78,388; 2024: 59,202"; derived items keep EXP-0071's text), check 5 (every quoted needed
   figure has its own column's year as the last year before it on its line, and never the other
@@ -4339,7 +4344,161 @@ can be regenerated.
 
 ## Entries
 
-## EXP-0116 — S3 Experiment 03, second confirmatory test: learning where only outcomes teach, a note that carries it, and an account that names it (2026-12-11)
+## S4-E001 — S4 first experiment: does a small Transformer trained only to forecast hold the hidden regime, linearly, and use it? (2027-01-01)
+
+### PRE-REGISTRATION
+- **Status:** not yet run. Written before the run. Rule 14 leaves the commit to the owner, so the
+  SHA-256 of this entry's text as first saved is recorded in the run record before any model is
+  trained.
+- **Claim under test:** a causal Transformer trained only to predict the next observation of a
+  hidden-regime series, never shown a regime label, comes to hold the current regime in its
+  activations. That representation is (i) linearly readable, (ii) better than raw-feature and PCA
+  baselines and an untrained network of the same shape, and (iii) used: moving activations along
+  the regime directions moves the forecast toward what that regime implies.
+- **Why the answer is not obvious:** a forecaster can be good without a discrete regime variable,
+  for example by tracking recent variance and autocorrelation. Probes find information in random
+  features too. A direction that decodes a variable need not be the one the network reads.
+- **Sample and scope, fixed here before looking:**
+  - **Process.** Three regimes with a sticky Markov chain: stay 0.97, switch to each other regime
+    0.015, uniform start. Within regime k, x_t = mu_k + phi_k (x_{t-1} - mu_k) + sigma_k e_t,
+    e_t ~ N(0, 1), with x carried across switches. Regime parameters (mu, phi, sigma):
+    - R0: (0, 0.9, 0.3), calm and persistent.
+    - R1: (0, -0.6, 0.6), choppy and mean-reverting.
+    - R2: (0.8, 0.2, 1.2), volatile with drift.
+    x_1 is drawn from regime z_1's stationary law. R0 and R1 share a mean and have similar spread,
+    so telling them apart needs the sign of the autocorrelation, which no linear function of the
+    raw window computes.
+  - **Sequences** of length 128, generated with separate seeds:
+    - train: 16,384 sequences (seed 1);
+    - validation, for checkpoint choice: 1,024 (seed 2);
+    - probe-train: 1,024 (seed 3);
+    - test: 2,048 (seed 4).
+    No sequence is in two sets.
+  - **Probe rows:** positions t = 32 to 127, so every row has a 32-step window. Probe-train uses 40
+    positions drawn at random per sequence; test uses every position. The label is z_t, the regime
+    under which x_t was drawn.
+- **Method:**
+  - **Model.** Input Linear(1, 64) plus a learned position embedding; 4 pre-LayerNorm blocks, each
+    with 4 heads and an MLP of 256 with GELU; a final LayerNorm; a head giving the mean and log
+    standard deviation of x_{t+1}.
+    - Loss: Gaussian negative log-likelihood (NLL) of x_{t+1} given x_{1..t}.
+    - Optimiser: AdamW, learning rate 1e-3 with cosine decay, weight decay 0.01, batch 128,
+      20 epochs. The checkpoint with the best validation NLL is kept.
+    - PyTorch on the CPU, not MLX (rule 16).
+    - Model seeds: 0 is primary; 1 and 2 are replication.
+    The model is then frozen.
+  - **Activations:** L0 (embedding plus position), L1 to L4 (after each block) and Lf (after the
+    final norm), at every position.
+  - **Probes.** Multinomial logistic regression on standardised features. L2 strength is chosen
+    from {0.01, 0.1, 1, 10} on a split of the probe-train sequences (80/20 by sequence), then the
+    probe is refit on all of probe-train. It is scored once on test. Measures: accuracy,
+    balanced accuracy and cross-entropy.
+  - **References**, each fit on the same probe-train rows and scored on the same test rows:
+    1. Raw current value x_t.
+    2. Raw window x_{t-31..t}.
+    3. Raw window plus squares and lag-1 products, a strong hand-made baseline that can compute
+       local variance and autocovariance.
+    4. PCA of (2) to 8 components; PCA of (3) to 8 components.
+    5. PCA of each layer's activations to 8 components.
+    6. The same architecture untrained (same seed's initialisation), every layer.
+    7. The oracle: the exact forward filter P(z_t | x_{1..t}), whose MAP accuracy and
+       cross-entropy are the ceiling for any causal representation.
+  - **Forecast references on test:**
+    - pooled AR(1) with Gaussian noise, fit on train;
+    - the oracle predictive mixture;
+    - the oracle moment-matched Gaussian, the ceiling for a Gaussian-output model.
+  - **Layer for interventions:** L* is the layer among L1 to L4 with the lowest probe
+    cross-entropy on the probe-train 20% split. It is chosen before test is scored.
+  - **Regime subspace U** at L*: the orthonormal basis of the span of the class means minus the
+    overall mean, from probe-train (2 dimensions).
+  - **Swap to regime b** at every position of a test sequence: h' = h + U U^T (mu_b - h). The rest
+    of the network runs as is.
+    - Eligible positions: t = 32 to 126, where the true regime a differs from b and the oracle gives
+      a at least 0.9.
+    - Measured there: the shift in predicted log sd and mean, as the share of the gap closed toward
+      regime b's counterfactual forecast (mean mu_b + phi_b (x_t - mu_b), log sd log sigma_b). The
+      mean's share is counted only where that gap exceeds 0.2.
+  - **Controls:**
+    - (a) a random direction added with the same norm as the swap's displacement, position by
+      position;
+    - (b) a swap in a random 2-dimensional subspace;
+    - (c) for necessity, mean-ablation of U (h' = h + U U^T (m - h)) against 10 random
+      2-dimensional subspaces ablated the same way.
+    - Random draws use seed 0.
+- **Criteria** (model seed 0; data and random seeds as above):
+  1. **Learned the task.** On test, the model's NLL closes at least 80% of the gap from pooled
+     AR(1) to the oracle moment-matched Gaussian. Refuted below 50%.
+  2. **Linearly decodable.** The best layer's probe accuracy (L1 to Lf) on test is within 5
+     points of the oracle MAP accuracy. Refuted if more than 15 points below it.
+  3. **More than the input gives.** The best layer's probe accuracy beats the raw-window probe (2)
+     by at least 10 points and the untrained network's best layer by at least 5 points. Refuted if
+     it beats either by less than 2 points. The gap to the hand-made baseline (3) is reported
+     without a threshold.
+  4. **In the dominant directions.** The 8-component PCA probe at L* keeps at least 80% of the
+     full probe's accuracy above the majority-class rate. Refuted below 50%.
+  5. **Used, sufficiency.** The regime swap at L* closes a median of at least 50% of the log-sd
+     gap, pooled over the six (a, b) pairs, while control (a) closes a median absolute share of at
+     most 10%. Refuted if the swap's median is below 20%.
+  6. **Used, necessity.** Mean-ablating U at L* raises test NLL by at least 5 times the mean rise
+     from the 10 random subspaces. Refuted below 2 times.
+
+  **Verdict rule:**
+  - ACCEPT if all six pass on seed 0, and criteria 2, 3 and 5 also pass on at least one of seeds 1
+    and 2.
+  - ACCEPT WITH SCOPE LIMIT if criteria 1 to 3 pass and 5 or 6 does not.
+  - REJECT if criterion 2 or 3 is refuted.
+- **Contamination label of the result:** clean (synthetic data, no text, no pretrained model).
+- **Not in scope:**
+  - regimes out of distribution (other stay probabilities or parameters);
+  - more or fewer regimes than 3;
+  - nonlinear probes;
+  - pretrained language models.
+  Each is a candidate follow-up.
+
+### VERDICT
+- **Pre-registration commit:** none before the run: rule 14 leaves commits to the owner. The entry's SHA-256
+  (`f79715d7...e8927`) was written to the run record at the start, 2027-01-01T00:28:02Z. That record is this
+  machine's own and no outside time stamp.
+- **Result:** run 2027-01-01, `s4_e001_regime_probe.py` (SHA-256 `81fe21cb...c134`), three model seeds, about
+  three minutes of training each on the CPU. Five of six criteria pass on every seed; criterion 5 fails on every seed.
+
+  | Criterion | Threshold | Seed 0 | Seed 1 | Seed 2 | |
+  |---|---|---|---|---|---|
+  | 1 Gap from AR(1) to the oracle Gaussian closed | at least 80% | 97.0% | 97.2% | 97.3% | pass |
+  | 2 Best probe minus oracle accuracy, points | at least -5 | -1.4 | -1.2 | -1.1 | pass |
+  | 3 Best probe minus raw window, points | at least 10 | 40.8 | 40.9 | 41.0 | pass |
+  | 3 Best probe minus untrained network, points | at least 5 | 31.8 | 31.5 | 32.8 | pass |
+  | 4 Share kept by 8 principal components | at least 80% | 99.2% | 99.7% | 99.8% | pass |
+  | 5 Swap: log-sd gap closed, median | at least 50% | 86.0% | 86.9% | 86.0% | pass |
+  | 5 Random direction of the same norm, median absolute | at most 10% | 42.5% | 33.7% | 28.0% | **fail** |
+  | 6 Ablation of U over random subspaces, NLL rise | at least 5 times | 48.5 | 31.6 | 62.1 | pass |
+
+  Regime accuracy on the 2,048 test sequences (chance 34.1%): x_t 45.2%; raw window 49.1%; its PCA-8 48.8%;
+  window with squares and lag-1 products 86.5%, its PCA-8 61.0%; untrained network's best layer 57.3 to 58.6%; trained network,
+  mean of three seeds, L0 45.1%, L1 65.7%, L2 81.1%, L3 86.8%, L4 90.0%, Lf 90.1%; oracle 91.3%. The lead over the
+  hand-made features is 3.5 to 3.7 points (seed 0: 95% interval 3.3 to 3.7, resampling sequences). NLL: AR(1) 1.386,
+  model 1.094 to 1.095, oracle Gaussian 1.086, oracle mixture 1.025. L* was L4 on every seed.
+- **Failure analysis / slices** (post hoc and exploratory, `s4_e001_posthoc.py`, read after the result):
+  - *The swap moves the spread, not the dynamics.* After a swap at L4 the predicted mean's slope on x_t is 0.03 to
+    0.09 for R0 (the regime implies 0.9) and 0.29 to 0.38 for R1 (implies -0.6, the wrong sign). Without a swap the model's own slopes
+    are right: 0.84 to 0.85 in R0 and -0.53 in R1. Only R2, whose mean is mostly a level, is followed (slope 0.13 to 0.20, implied 0.2; level 0.74 to
+    0.77, implied 0.64). At L3 the slopes do not follow either. A likely reading, not tested: by then the product of regime and x_t is
+    already computed, so a constant shift cannot redo it.
+  - *Random directions are not inert at L4.* One block from the output, single random directions of the swap's norm close
+    between -0.33 and 0.99 of the gap, also when kept orthogonal to U, and the spread between directions is wide. At L3 they
+    close less (median absolute 11 to 18% in the registered run) while the swap closes 67 to 72%; that contrast is clearer, but L3 was not the registered layer.
+  - *Necessity is weaker against a harder control.* Random subspaces hold little variance. Ablating the two
+    directions of largest variance outside U costs 0.03, 0.23 and 0.20 nats against 0.38, 0.48 and 0.40 for U: 14, 2.1 and 2.0 times.
+    Ablating U also costs more than having no regime information at all (the whole gap from AR(1) to the model is 0.29), so part of the
+    rise is damage from unusual activations. At L3, U also carries x_t itself (R^2 0.61 to 0.66).
+- **Leakage sign-off:** clean. Synthetic data; the four sets use separate seeds; regimes never enter the forecaster's loss; L*, the
+  probes' C and the class means come from probe-train only. "Best layer" is picked on test accuracy, as registered, but L4 and Lf differ by at most 0.05 points.
+- **Verdict:** ACCEPT WITH SCOPE LIMIT. A small Transformer trained only to forecast holds the hidden regime
+  in its late layers, linearly and close to the oracle's ceiling. That these directions are what the forecast specifically uses is **not
+  established**: the class-mean swap steers the predicted spread, fails to steer the autoregressive dynamics, and failed its specificity control.
+  One process, one architecture and three regimes; nothing here is about pretrained language models.
+
+## S3-E027 (EXP-0116) — S3 Experiment 03, second confirmatory test: learning where only outcomes teach, a note that carries it, and an account that names it (2026-12-11)
 
 ### PRE-REGISTRATION
 - **Status:** frozen by the owner, 2026-12-11: "好的", in answer to whether to freeze EXP-0116 and start
@@ -4625,7 +4784,7 @@ can be regenerated.
 - **Spent:** the reversed universe `O2r`, and the finance stories in this universe. Families F5 to F7 stay
   held out.
 
-## EXP-0110 — S3 Experiment 03, confirmatory: learning from experience, a lesson the model writes itself, and a verdict that keeps luck out (2026-12-08)
+## S3-E021 (EXP-0110) — S3 Experiment 03, confirmatory: learning from experience, a lesson the model writes itself, and a verdict that keeps luck out (2026-12-08)
 
 ### PRE-REGISTRATION
 - **Status:** frozen by the owner, 2026-12-08: "冻结", in answer to whether to freeze this test, which
@@ -4838,7 +4997,7 @@ can be regenerated.
   probe's +0.14.
 - **Spent:** the two finance stories and the reversed link. Families F5 to F7 stay held out.
 
-## EXP-0001 — WP5 sealed ledger: where will revenue land against the company's own range? (2026-12-07)
+## S0-E002 (EXP-0001) — WP5 sealed ledger: where will revenue land against the company's own range? (2026-12-07)
 
 ### PRE-REGISTRATION
 - **Status:** approved by the owner 2026-12-08 ("a"), as drafted on 2026-12-07; no forecast made.
@@ -5017,7 +5176,7 @@ can be regenerated.
   (releases have a median of 51,000 characters), to be measured in development; a few
   hundred EDGAR requests at sealing.
 
-## EXP-0077 — S1 F3: on-policy distillation from the 4B, and a majority of 8 samples at test (2026-12-01)
+## S1-E033 (EXP-0077) — S1 F3: on-policy distillation from the 4B, and a majority of 8 samples at test (2026-12-01)
 
 ### PRE-REGISTRATION
 - **Status:** approved by the owner 2026-12-03 ("Approve and push"), with EXP-0076; drafted
@@ -5131,7 +5290,7 @@ can be regenerated.
 - **Consequences:** F3 is dropped. S1's student is H, greedy or with a majority of 8. No further
   S1 training is approved; S1's report (G7) is next.
 
-## EXP-0076 — S1 heading fix: a student trained on chains that name each figure's period (2026-12-01)
+## S1-E032 (EXP-0076) — S1 heading fix: a student trained on chains that name each figure's period (2026-12-01)
 
 ### PRE-REGISTRATION
 - **Status:** approved by the owner 2026-12-03 ("Approve and push"), with EXP-0077; drafted
@@ -5270,7 +5429,7 @@ can be regenerated.
   R 79.3 against 76.1), which started on 2026-12-06. The R1.6 and R1.9 losses go to S1's report
   as an open item.
 
-## EXP-0073 — S1 room for on-policy distillation in the F2-8k student (2026-12-01)
+## S1-E029 (EXP-0073) — S1 room for on-policy distillation in the F2-8k student (2026-12-01)
 
 ### PRE-REGISTRATION
 - **Status:** asked for by the owner on 2026-12-01 (choice A after EXP-0059: check F3's room on
@@ -5336,7 +5495,7 @@ can be regenerated.
 - **Consequences:** F3 stays in S1's window, starting from the student chosen on development.
   A majority-of-8 arm is a candidate for the next pre-registration.
 
-## EXP-0059 — S1 main experiment: distilling financial analysis into the 0.8B (2026-11-27)
+## S1-E025 (EXP-0059) — S1 main experiment: distilling financial analysis into the 0.8B (2026-11-27)
 
 ### PRE-REGISTRATION
 - **Status:** approved by the owner 2026-11-27 ("a": approve as written, commit, push, run).
@@ -5559,7 +5718,7 @@ can be regenerated.
   rather than the headings, which the factory's real excerpts never contradict. The next step
   (F3 on-policy, a factory that varies column order, or both) is the owner's choice.
 
-## EXP-0051 — S1 re-plan diagnostics: weight averaging and the 0.8B's sampling ceiling (2026-11-26)
+## S1-E017 (EXP-0051) — S1 re-plan diagnostics: weight averaging and the 0.8B's sampling ceiling (2026-11-26)
 
 ### PRE-REGISTRATION
 - **Status:** draft, 2026-11-26. Asked for by the owner on 2026-11-26 ("全案推荐来": decision 4 of
@@ -5687,7 +5846,7 @@ can be regenerated.
   F3 (subject to F2's own check) and reports "+avg" on development only. No general instruction
   data is on disk; its source is a choice for that pre-registration.
 
-## EXP-0050 — S1 reasoning exam, step R-b: headroom on development section R items (2026-11-24)
+## S1-E016 (EXP-0050) — S1 reasoning exam, step R-b: headroom on development section R items (2026-11-24)
 
 ### PRE-REGISTRATION
 - **Status:** draft, 2026-11-24. The owner asked for R-b's pre-registration after EXP-0019 was
@@ -5893,7 +6052,7 @@ can be regenerated.
   (d) whether R-d is proposed, and if so with a control that separates learning the answer
   format from learning to reason.
 
-## EXP-0048 — S2 prospective arm: sealed calls on the October and November 2026 releases (2026-11-23)
+## S2-E029 (EXP-0048) — S2 prospective arm: sealed calls on the October and November 2026 releases (2026-11-23)
 
 ### PRE-REGISTRATION
 - **Status:** approved by the owner 2026-11-24 ("呃，批准"); **forecasts made and sealed 2026-12-07,
@@ -5952,7 +6111,7 @@ can be regenerated.
 - **Not in scope:** test companies (Claude does not read post-cutoff test items; a scripted path
   would be needed); price reactions.
 
-## EXP-0047 — S2-b: does the earnings call add to the release? Clean-quarter pilot (2026-11-23)
+## S2-E028 (EXP-0047) — S2-b: does the earnings call add to the release? Clean-quarter pilot (2026-11-23)
 
 ### PRE-REGISTRATION
 - **Status:** approved by the owner 2026-11-24 ("呃，批准"); run 2026-12-01 (results below). Script
@@ -6048,7 +6207,7 @@ can be regenerated.
   would); the PM's revenue probabilities lean low (mean 0.41 against a base rate of 0.50) in both
   arms.
 
-## EXP-0036 — S2-b: code-stated facts, the analyst skill, and a blinded brief, on clean episodes (2026-11-22)
+## S2-E017 (EXP-0036) — S2-b: code-stated facts, the analyst skill, and a blinded brief, on clean episodes (2026-11-22)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Owner, 2026-11-22: approved at the proposed scale; asked that the
@@ -6165,7 +6324,7 @@ can be regenerated.
   drag by acceleration in 9 of 11), on few tags and without an interval; a pre-registered test
   needs more clean episodes or a feature built from the tags.
 
-## EXP-0035 — S2-a: do as-filed accounting items add to the comparison base? (2026-11-22)
+## S2-E016 (EXP-0035) — S2-a: do as-filed accounting items add to the comparison base? (2026-11-22)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Follows the owner's request of 2026-11-22 for an analysis skill that
@@ -6245,7 +6404,7 @@ can be regenerated.
   episodes, not assumed. One-off items matter for earnings, as the owner expected, but in this
   code-only form they barely move direction calls.
 
-## EXP-0034 — S2-a: does the comparison base alone predict acceleration? (2026-11-22)
+## S2-E015 (EXP-0034) — S2-a: does the comparison base alone predict acceleration? (2026-11-22)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Follows from EXP-0033 (right post-cutoff calls lean on the comparison
@@ -6284,7 +6443,7 @@ can be regenerated.
   four earlier quarters and its clean readout did not move (+0.005): the PM did not do this
   arithmetic from a table; it has to be done by code and stated.
 
-## EXP-0033 — S2-b: what makes a post-cutoff call right? (2026-11-22)
+## S2-E014 (EXP-0033) — S2-b: what makes a post-cutoff call right? (2026-11-22)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Asked for by the owner on 2026-11-22 (dictated): "去看一看 cut off 之后的
@@ -6362,7 +6521,7 @@ can be regenerated.
   templates lacked most of this arithmetic: no comparison base, no implied rest-of-year growth,
   no flag for effects that change between this quarter and the next.
 
-## EXP-0032 — S2-b: the rewrite template, version 2 (2026-11-22)
+## S2-E013 (EXP-0032) — S2-b: the rewrite template, version 2 (2026-11-22)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Owner's go-ahead 2026-11-22 ("同意，开始做吧"). Script
@@ -6442,7 +6601,7 @@ can be regenerated.
   PM knowing more than the single-sample attacker shows. 30 clean episodes are too few to
   measure retention: 82 clean large-company episodes exist on the training and development side.
 
-## EXP-0031 — S2-b: extract, then rewrite into a fixed template (2026-11-22)
+## S2-E012 (EXP-0031) — S2-b: extract, then rewrite into a fixed template (2026-11-22)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Asked for by the owner on 2026-11-22 (dictated, in part): "先有一层去读，
@@ -6544,7 +6703,7 @@ can be regenerated.
   and margins from code where the series has them. Measure the same four quantities on the
   same episodes.
 
-## EXP-0030 — S2-b: does redaction guided by the attacker's own clues stop it? (2026-11-21)
+## S2-E011 (EXP-0030) — S2-b: does redaction guided by the attacker's own clues stop it? (2026-11-21)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Owner's go-ahead given 2026-11-21 ("第二点的话，我也同意你的建议"); the
@@ -6615,7 +6774,7 @@ can be regenerated.
   (c) for small companies, where recall is weaker (EXP-0024 covers only the 250 largest), the
   same loop may end differently and is untested.
 
-## EXP-0029 — S2-b: can the model's own stated reasons show where its call comes from? (2026-11-21)
+## S2-E010 (EXP-0029) — S2-b: can the model's own stated reasons show where its call comes from? (2026-11-21)
 
 ### PRE-REGISTRATION
 - **Status:** owner's go-ahead given 2026-11-21 ("我同意第一点"), after this entry was written;
@@ -6722,7 +6881,7 @@ can be regenerated.
   the top-weighted DOCUMENT evidence and see whether the call follows) is the next step of the
   audit line, since the flip item is identified in 96% of answers.
 
-## EXP-0028 — S2-b: does the model recognise the company behind a fully blinded release? (2026-11-21)
+## S2-E009 (EXP-0028) — S2-b: does the model recognise the company behind a fully blinded release? (2026-11-21)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Owner's go-ahead for this step given 2026-11-21.
@@ -6768,7 +6927,7 @@ can be regenerated.
   The attacker should have run before the PM calls, as the owner's original pipeline has it; from
   here it is a gate: no view goes to a PM arm until the attacker's hit rate on it is known.
 
-## EXP-0026 — S2-b step 3: which element of blinding removes outcome leakage from the PM's call? (2026-11-21)
+## S2-E007 (EXP-0026) — S2-b step 3: which element of blinding removes outcome leakage from the PM's call? (2026-11-21)
 
 ### PRE-REGISTRATION
 - **Status:** running since 2026-11-21 (owner: "同意"). The script `exp0026_s2b_views.py`,
@@ -6878,7 +7037,7 @@ can be regenerated.
   view, from brand, subsidiary and executive names the sanitiser left in. Reading 1 holds, and
   the REJECT above is a verdict on EXP-0022's sanitiser, not on name-blinding as such.
 
-## EXP-0024 — S2-b step 2: where does the model's recall of outcomes end? (2026-11-20)
+## S2-E005 (EXP-0024) — S2-b step 2: where does the model's recall of outcomes end? (2026-11-20)
 
 ### PRE-REGISTRATION
 - **Status:** not yet run. Waits on the owner's choice of transport and usage budget (each
@@ -6954,7 +7113,7 @@ can be regenerated.
   and their history depends on blinding (A, B) or on other strategies. The condition "no
   measurable leakage on raw text for this call" is not met.
 
-## EXP-0018 — S1-c calculator, inline rule only: a fair 4B-with-calculator comparator (2026-11-23)
+## S1-E014 (EXP-0018) — S1-c calculator, inline rule only: a fair 4B-with-calculator comparator (2026-11-23)
 
 ### PRE-REGISTRATION
 - **Status:** draft, 2026-11-23. The owner asked why the calculator costs the 4B points
@@ -7090,7 +7249,7 @@ can be regenerated.
   overall and 8.6 to 11.7 behind on calculations; the earlier gaps of 2.0 to 2.6 were flattered
   by the bug.
 
-## EXP-0017 — S1-c calculator distillation: the 4B's answers with the calculator, and more margins and losses (2026-11-22)
+## S1-E013 (EXP-0017) — S1-c calculator distillation: the 4B's answers with the calculator, and more margins and losses (2026-11-22)
 
 ### PRE-REGISTRATION
 - **Status:** draft, 2026-11-22, from the owner's decisions of that day after EXP-0016: distil
@@ -7290,7 +7449,7 @@ can be regenerated.
   earlier, not the sequential quarter or the year to date), which no change of labels has
   touched, and the off-target exams fall further. Next steps go to the owner.
 
-## EXP-0016 — S1-c calculator: the distilled 0.8B and the 4B, both with a calculator (2026-11-21)
+## S1-E012 (EXP-0016) — S1-c calculator: the distilled 0.8B and the 4B, both with a calculator (2026-11-21)
 
 ### PRE-REGISTRATION
 - **Status:** draft, 2026-11-21, from the owner's decisions of 2026-11-20 and 2026-11-21: a
@@ -7495,7 +7654,7 @@ can be regenerated.
   sign of a loss), not arithmetic. Bolted onto the 4B, the calculator costs it 1 to 3 points,
   because it evaluates what the 4B writes rather than what it means. Next steps go to the owner.
 
-## EXP-0014 — S1-c: distilling Qwen3.5-4B into Qwen3.5-0.8B on EarningsExam v0.2 (2026-11-18)
+## S1-E010 (EXP-0014) — S1-c: distilling Qwen3.5-4B into Qwen3.5-0.8B on EarningsExam v0.2 (2026-11-18)
 
 ### PRE-REGISTRATION
 - **Status:** approved by the owner 2026-11-18 ("批准并全部开跑"), with the amendment on training
@@ -7659,7 +7818,7 @@ can be regenerated.
   registered; H4 shows general finance ability lost. D4 (logit distillation of the same terse
   text) would not address the arithmetic. What to try for B2 goes to the owner.
 
-## EXP-0011 — S1-b rerun: the S1 ladder thinking off on EarningsExam v0.2, 512-token cap (2026-11-18)
+## S1-E007 (EXP-0011) — S1-b rerun: the S1 ladder thinking off on EarningsExam v0.2, 512-token cap (2026-11-18)
 
 ### PRE-REGISTRATION
 - **Status:** drafted 2026-11-18 from the owner's decisions of that day (sign instruction on every
@@ -7751,7 +7910,7 @@ can be regenerated.
   30 points. The 9B is at the ceiling on B1 and OLMoE at the floor on both sections. The S1 test
   size of 4,794, and the training excerpt cap given answers of about 250 tokens, go to the owner.
 
-## EXP-0007 — S1-b headroom: the S1 ladder zero-shot on EarningsExam v0 development items (2026-11-17)
+## S1-E003 (EXP-0007) — S1-b headroom: the S1 ladder zero-shot on EarningsExam v0 development items (2026-11-17)
 
 ### PRE-REGISTRATION
 - **Status:** approved by the owner 2026-11-17 ("Approve, commit, run"). Committed and pushed

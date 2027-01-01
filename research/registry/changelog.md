@@ -2,6 +2,16 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2027-01-01 — S4 opened; experiments numbered by sub-study; S4-E001 run
+
+- **What:** the owner opened sub-study S4, a standing line of small experiments to understand models (bias, hidden space, sensitivity); its scope is a draft
+  awaiting approval. Experiments are now numbered `S1-E001` and on by sub-study, at the owner's word. All 135 older experiments have a new number, with
+  `EXP-NNNN` kept as an alias in script names, drive folders, seals and older prose (`research/registry/experiment_ids.md`).
+- **Evidence:** S4-E001: a small Transformer trained only to forecast holds the hidden regime linearly (90% against the oracle's 91% and a raw window's 49%). Its
+  specificity control failed, so use of those directions is not established. ACCEPT WITH SCOPE LIMIT.
+- **Assets affected:** `docs/proposal/s4_v0.1.md`, `research/design/substudy_s4_model_understanding.md`, `s4_e001_regime_probe.py`, `s4_e001_posthoc.py`, experiment
+  registry (titles and S4's entry), `experiment_ids.md`, roadmap, `AGENTS.md`, the registry's and the experiments' READMEs; outputs in `s4/e001/` on the drive.
+
 ## 2026-12-27 — S2: EXP-0145 result: the PM holds a little of February and March 2026, and nothing measurable of April to June
 
 - **What:** 668 name-only calls. Against Opus 4.8, Opus 5.5's name-only readout on releases of February and March 2026 (outcomes filed before its cutoff) is
