@@ -4408,6 +4408,9 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 - **Verdict:** REJECT, by the registered rule. A better teacher helps clearly, by 4 points, and does not make a network under 1 MB reliable at 90%; such a network is also no better than n-gram statistics on the same labels. **What stands:** when
   the 118 KB model is sure, it is right about nine times in ten when it says "no" and nineteen in twenty when it says "yes", on texts with this mix of answers. That could support a hint the player may ignore. It does not support a judge, and no
   entry by a real person has been tested.
+- **Use (owner, 2027-01-02):** the score rests here and the model is used only for a hint the player may ignore. `s4_e007_export.py` writes the GRU 48, seed 0 (best on validation), as one 183 KB JSON file (127 KB compressed) with a JavaScript reader,
+  `s4_e007_judge.mjs`. On 882 texts its answers differ from the original's by at most 0.000005. On the spent exam, where that one model is at least 95% sure of a "no", it is right 89% (obj), 94% (dir), 96% (settle) and 97% (change) of the time; at
+  90%, 85, 89, 93 and 93%. The threshold for the hint, 95%, was chosen after reading these.
 
 ## S4-E006 — S4: how small can the judge of S4-E005 be, and can the recipe be made reliable? (2027-01-01)
 

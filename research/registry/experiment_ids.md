@@ -183,4 +183,4 @@ of those scripts, scripts import one another by file name, and three read their 
 | S4-E004 | none | `s4_e004_confirm_swaps.py` |
 | S4-E005 | none | `s4_e005_screen.py`, `s4_e005_answer_judge.py`, `s4_e005_judge.py`, `s4_e005_posthoc.py` |
 | S4-E006 | none | `s4_e006_judge_sizes.py`, `s4_e006_posthoc.py` |
-| S4-E007 | none | `s4_e007_labels.py`, `s4_e007_judge.py`, `s4_e007_posthoc.py` |
+| S4-E007 | none | `s4_e007_labels.py`, `s4_e007_judge.py`, `s4_e007_posthoc.py`, `s4_e007_export.py`, `s4_e007_judge.mjs` |
