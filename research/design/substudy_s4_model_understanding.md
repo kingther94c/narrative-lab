@@ -82,6 +82,10 @@ S4-E006 (S4-T): the same task, more practice, five sizes from 29 KB to 774 KB. R
 the teacher scored 88.9% against a limit of 90%. All sizes scored 86 to 88%, so what the students
 learn from limits them, not their size.
 
+S4-E007 (S4-T): the same task with Opus 5.6 as the teacher and a harder exam. Run 2027-01-01, REJECT:
+4 points better than S4-E006's students, but 86.9% at 118 KB where 90% was needed, and level with
+n-gram statistics.
+
 ## 6. Candidates after it, for the owner to choose from
 
 0. **S4-R a fair test of use, on S4-E001's models:** run as S4-E003 and confirmed in

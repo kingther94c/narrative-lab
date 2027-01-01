@@ -12,6 +12,9 @@ old and new numbers side by side.
 
 | Script | Experiment | What it established |
 |---|---|---|
+| `s4_e007_judge.py` | S4-E007, run 2027-01-01, PyTorch on the CPU, MLX for Gemma's reference answers, Opus 5.5, Sonnet 5.5 and Opus 5.6 through the subscription for the exam | The small judge taught by Opus 5.6: 4 points better than before, 86.9% at 118 KB, 90% needed: REJECT |
+| `s4_e007_labels.py` | S4-E007, the practice labels, run 2027-01-01, Opus 5.6 through the subscription (401 calls) | 6,000 practice sentences picked and labelled |
+| `s4_e007_posthoc.py` | S4-E007, post hoc, run 2027-01-02 | More labels would add little; the misses look like missing knowledge of names; GRU and n-grams averaged score 88.1% |
 | `s4_e006_judge_sizes.py` | S4-E006, run 2027-01-01, MLX for the teacher, PyTorch on the CPU, Opus 5.5 and 5.6 through the subscription for the exam | How small can S4-E005's judge be: 29 KB to 774 KB all score 86 to 88% balanced. VOID, because the teacher scored 88.9% against a limit of 90% |
 | `s4_e006_posthoc.py` | S4-E006, post hoc, run 2027-01-01 | The teacher's shortfall is one rule; size buys agreement with the teacher, not with the exam; a confident "no" is wrong about one time in ten |
 | `s4_e005_answer_judge.py` | S4-E005, run 2027-01-01, MLX for the teacher, PyTorch on the CPU | A 2 MB network distilled from Gemma 4 12B checks four yes/no rules on one-line market views: 86.1% for the judged model, 82.7% for the average of 12 |

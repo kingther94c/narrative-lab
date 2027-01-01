@@ -2,6 +2,13 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2027-01-02 — S4: S4-E007, a better teacher helps the very small judge but not enough
+
+- **What:** the owner chose Opus 5.6 as the teacher. It labelled 6,000 practice sentences; a new exam of 780 texts by two writer models has many more negatives.
+- **Evidence:** REJECT. A 118 KB network scores 86.9% (90% needed), 4.0 points above S4-E006's, level with n-gram statistics (87.1%) and close to Gemma 4 12B asked directly (88.2%). When it is at least 90% sure, its "no" is right 90% of the time.
+- **Consequence:** more labels of this kind would add little. The evidence could support a hint a player may ignore, not a judge. The exam is spent.
+- **Assets affected:** `s4_e007_*.py`, experiment registry, `experiment_ids.md`, roadmap, the S4 design, the experiments' README; outputs in `s4/e007/` on the drive.
+
 ## 2027-01-01 — S4: S4-E005 and S4-E006, a very small model that checks one-line market views
 
 - **What:** the owner asked whether a small distilled model could check a player's one-line judgement in a game, and how small it can be. Four yes/no rules; Gemma 4 12B as teacher; exams labelled by Opus 5.6, at the owner's word, and not by a person.

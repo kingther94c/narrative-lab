@@ -4344,6 +4344,71 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 
 ## Entries
 
+## S4-E007 — S4: does a better teacher make the very small judge reliable? (2027-01-01)
+
+### PRE-REGISTRATION
+- **Status:** not yet run. Chosen by the owner on 2027-01-01 (option "1a" after S4-E006: Opus 5.6 as the teacher, about 500 short calls). The SHA-256 of this pre-registration is written to the run record when training starts; the commit waits
+  for the owner (rule 14).
+- **Claim under test:** S4-E006's students were held back by their teacher's labels. Taught by Claude Opus 5.6, a network under 1 MB applies the four rules reliably.
+- **Why it is not settled:** S4-E006 was VOID; its students scored 86 to 88% and their teacher 88.9%. It points at the labels, post hoc, and does not test them.
+- **What changes:**
+  - *Teacher:* Opus 5.6 labelled 6,000 practice sentences once (401 calls of up to 15 texts, `s4_e007_labels.py`): 5,000 picked from S4-E006's practice, spread evenly over the patterns of Gemma's answers, and 1,000 new ones of the kinds Gemma
+    got wrong (plans, present states, remarks). Gemma 4 12B wrote all of them. The rules are S4-E006's, word for word.
+  - *Students:* GRUs of width 6, 12, 24, 48 and 96, five seeds, one byte a weight. First trained on Gemma's labels (25,244 sentences) together with Opus's (5,394), then on Opus's alone; yes and no weigh the same within a rule.
+  - *Exam:* 780 new texts (600 say, 180 change; SHA-256 `9c7b1d5e...0665`) by ten new imagined writers in three manners (plain, careless, and musing, where two thirds are not predictions), half by Opus 5.5 and half by Sonnet 5.5. Labelled by Opus 5.6
+    in two passes, which agreed on 1,952 of 1,980 judgements. Every rule has at least 48 "no": obj 158, dir 186, settle 331, change 48.
+- **What was seen before this was written:** two rounds of trying recipes on S4-E006's exam, which is spent, and on the 606 validation sentences. There the chosen recipe gave 91.7% at width 48 and the best n-gram regression 90.8%; S4-E006's GRU 48 had
+  86.6%. The limits below were set with those numbers in view. No model has read the new exam.
+- **Measure:** balanced accuracy as in S4-E006; always giving one answer scores 50%.
+- **Choice of size:** the smallest width within 1 point of the best on validation (Opus's labels). The exam plays no part.
+- **Criteria**, on the exam, for the chosen size:
+  1. Reliable: the five seeds average at least 90%, each at least 88%, and no rule averages below 82%. Refuted below 87%.
+  2. The better teacher helps: at least 2 points above S4-E006's GRU of the same width (width 12 if 6 is chosen), 95% interval above 0. Refuted at 0 or less.
+  3. Better than simple: at least 1 point above the best of the keyword rules and three n-gram regressions on the same labels (Opus's; both; both with Opus's counted three times), 95% interval above 0. Refuted at 0 or less.
+  4. A confident "no" can be shown to a player: where the model is at least 90% sure it covers at least 60% of judgements, and its "no" is right at least 90% of the time. This share depends on how many "no" the texts hold (37% here).
+  5. Small: at most 1,000,000 bytes.
+
+  **Verdict rule:** ACCEPT if all pass; REJECT if 1 or 2 is refuted; otherwise MONITOR. If only 3 fails, the simpler model is the one to use.
+- **Known limits:** Opus 5.6 is both teacher and labeller of the exam, so the score is agreement with Opus 5.6 and not with a person; it shares the rules' wording and its own blind spots. The exam's writers are models. Practice sentences are
+  Gemma's. Size is the weights'.
+- **Contamination label of the result:** clean (texts written for this experiment; exact matches with practice and earlier exams removed).
+- **Not in scope:** entries from the game, whether a view is right, putting anything in the game.
+
+### VERDICT
+- **Pre-registration commit:** none before the run: rule 14 leaves commits to the owner. The entry's SHA-256 (`a299234a...4812`) was written to the run record when training started, 2027-01-01T15:50:18Z, and still matches. That record is this
+  machine's own and no outside time stamp.
+- **Result:** run 2027-01-01, `s4_e007_judge.py` (SHA-256 `1beb9f22...372c`), 25 students, on this Mac. Balanced accuracy against Opus 5.6, mean of the seeds for networks:
+
+  | | Size | Validation | obj | dir | settle | change | Exam mean (95% interval) |
+  |---|---|---|---|---|---|---|---|
+  | Keyword rules | | 67.1% | 83.2% | 77.3% | 77.2% | 79.6% | 79.3% (77.2 to 81.3) |
+  | N-grams, Opus's labels | | 85.0% | 84.0% | 85.5% | 76.0% | 87.4% | 83.2% (81.0 to 85.3) |
+  | N-grams, both | | 83.3% | 81.8% | 88.5% | 85.2% | 92.8% | 87.1% (85.3 to 88.8) |
+  | N-grams, both, Opus's three times | | 84.6% | 81.2% | 87.2% | 84.9% | 92.4% | 86.4% (84.6 to 88.2) |
+  | S4-E006's GRU 48 | 115 KB | 81.6% | 77.2% | 79.6% | 82.7% | 92.1% | 82.9% (81.2 to 84.6) |
+  | GRU 6 | 18 KB | 84.2% | 82.5% | 81.6% | 82.0% | 88.8% | 83.7% (81.8 to 85.6) |
+  | GRU 12 | 29 KB | 85.9% | 84.4% | 83.2% | 82.4% | 90.8% | 85.2% (83.5 to 86.9) |
+  | GRU 24 | 55 KB | 87.9% | 85.5% | 84.2% | 83.6% | 91.8% | 86.3% (84.7 to 87.9) |
+  | **GRU 48, chosen by rule** | 118 KB | 89.2% | 85.4% | 84.6% | 84.2% | 93.4% | **86.9%** (85.3 to 88.5) |
+  | GRU 96 | 284 KB | 89.9% | 87.0% | 84.8% | 83.9% | 92.7% | 87.1% (85.6 to 88.6) |
+  | Gemma 4 12B, asked directly | 6.3 GB | | 84.8% | 87.5% | 86.8% | 93.5% | 88.2% (86.5 to 89.7) |
+
+  Criteria: (1) **refuted**, by a hair: 86.88% against a refutation line of 87%, and at least 90% was needed; seeds 85.8 to 87.6%. (2) passes: 4.0 points above S4-E006's GRU 48 (interval 2.7 to 5.2). (3) is refuted: 0.2 points below the best n-gram
+  regression (-1.8 to 1.4). (4) passes, barely: at 90% confidence it answers 74.0% of judgements, its "no" is right 90.1% and its "yes" 95.2% of the time. (5) passes: 117,792 bytes.
+- **Failure analysis / slices** (post hoc, `s4_e007_posthoc.py`; exploratory):
+  - *This exam is harder than S4-E006's.* S4-E006's own GRU 48 falls from 86.6 to 82.9% on it, and the recipe that had 91.7% on the spent exam has 86.9%. Remarks, plans and present states written as notes are the hard part.
+  - *Tuning on the spent exam flattered the recipe.* Two rounds were chosen with that exam in view, and the limits were set from it.
+  - *More labels of this kind would not help much:* three seeds of the GRU 48 average 83.6% with none of Opus's labels, 85.6% with 1,350, 86.4% with 2,700 and 86.5% with all 5,394.
+  - *Size now matters a little:* 3.2 points from 18 KB to 118 KB (interval 1.9 to 4.4), then almost nothing. S4-E006 saw no gain from size under Gemma's labels.
+  - *What is missed looks like missing knowledge:* most seeds do not recognise 万科, 碧桂园, 长江电力, 恩智浦 or QQQ as names, and read "还能再挤一挤" or "还有一波" as no prediction. A network trained from nothing on 31,000 short sentences
+    has nowhere to learn these. This is a reading of the list of errors, not a test.
+  - *The rules are hard for large models too.* Gemma 4 12B, asked directly, is 1.3 points above the 118 KB network (interval -0.6 to 3.1).
+  - *Two cheap models together* (GRU 48 and n-grams, averaged) score 88.1%, 1.3 points above the GRU alone (0.6 to 1.9); at 90% confidence they answer 63% and their "no" is right 94.5% of the time. Chosen after the fact: it needs new texts.
+- **Leakage sign-off:** clean. The exam was fixed by hash before training, exact matches with practice removed, scored once, and played no part in the choice of size. It has now been read and is spent.
+- **Verdict:** REJECT, by the registered rule. A better teacher helps clearly, by 4 points, and does not make a network under 1 MB reliable at 90%; such a network is also no better than n-gram statistics on the same labels. **What stands:** when
+  the 118 KB model is sure, it is right about nine times in ten when it says "no" and nineteen in twenty when it says "yes", on texts with this mix of answers. That could support a hint the player may ignore. It does not support a judge, and no
+  entry by a real person has been tested.
+
 ## S4-E006 — S4: how small can the judge of S4-E005 be, and can the recipe be made reliable? (2027-01-01)
 
 ### PRE-REGISTRATION
