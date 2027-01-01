@@ -12,6 +12,12 @@ old and new numbers side by side.
 
 | Script | Experiment | What it established |
 |---|---|---|
+| `s4_e006_judge_sizes.py` | S4-E006, run 2027-01-01, MLX for the teacher, PyTorch on the CPU, Opus 5.5 and 5.6 through the subscription for the exam | How small can S4-E005's judge be: 29 KB to 774 KB all score 86 to 88% balanced. VOID, because the teacher scored 88.9% against a limit of 90% |
+| `s4_e006_posthoc.py` | S4-E006, post hoc, run 2027-01-01 | The teacher's shortfall is one rule; size buys agreement with the teacher, not with the exam; a confident "no" is wrong about one time in ten |
+| `s4_e005_answer_judge.py` | S4-E005, run 2027-01-01, MLX for the teacher, PyTorch on the CPU | A 2 MB network distilled from Gemma 4 12B checks four yes/no rules on one-line market views: 86.1% for the judged model, 82.7% for the average of 12 |
+| `s4_e005_screen.py` | S4-E005, the rules and the teacher's screen, run 2027-01-01 | The four rules as prompts, and the texts on which two local models were tried as teacher |
+| `s4_e005_judge.py` | S4-E005, the exam's labels, run 2027-01-01 | Opus 5.6 labels the exam in two passes through the subscription |
+| `s4_e005_posthoc.py` | S4-E005, post hoc, run 2027-01-01 | The pass is partly luck: one of 12 students reached 85% |
 | `s4_e004_confirm_swaps.py` | S4-E004, run 2027-01-01, PyTorch on the CPU, synthetic data | S4-E003 confirmed on five new models: four late directions carry the forecast (96 to 98%) and its dynamics, and random directions clear of them do nothing at their natural size |
 | `s4_e003_interchange.py` | S4-E003, run 2027-01-01, PyTorch on the CPU, synthetic data | Swapping four late directions between matched pairs gives the source's forecast (95 to 97%) and its dynamics; everything else gives none. The random-direction control missed its limit on two of three models: MONITOR |
 | `s4_e003_posthoc.py` | S4-E003, post hoc, run 2027-01-01 | Why that control missed: random directions act only through their overlap with the four; kept clear of them they do nothing |

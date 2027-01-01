@@ -4344,6 +4344,133 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 
 ## Entries
 
+## S4-E006 — S4: how small can the judge of S4-E005 be, and can the recipe be made reliable? (2027-01-01)
+
+### PRE-REGISTRATION
+- **Status:** not yet run. Asked for by the owner on 2027-01-01 ("how small can this model be", under 1 GB with a good score; then "go by this plan, this small is fine"). The SHA-256 of this pre-registration is written to the
+  run record when training starts; the commit waits for the owner (rule 14).
+- **Claim under test:** with more and better aimed practice sentences, a network of well under 1 MB applies the four rules of S4-E005 reliably, not on one lucky seed.
+- **Why it is not settled:** S4-E005 passed on one student of 12; the average was 82.7%, and logistic regression on character n-grams was 1.5 points behind it.
+- **What changes:**
+  - *Practice:* S4-E005's sentences plus about 15,000 to 20,000 new ones from Gemma 4 12B, now with bare fragments, conditions without "if", headline-style events and about 200 named things.
+  - *Teacher's rule `dir`* is reworded: a statement without "will" still counts as a prediction. On S4-E005's exam it agrees with Opus 5.6 on 64 of 69 judgements, before 59; those labels were given under the old wording.
+  - *Students:* GRUs of width 12, 24, 48, 96 and 192 (roughly 25 KB to 1 MB), three seeds, weights rounded to one byte each before they are judged. Transformers of width 48 and 96 are reported.
+  - *Exam:* 600 new texts (420 say, 180 change; SHA-256 `03ee20c2...e84b`), written by Claude Opus 5.5 as 10 imagined writers, half told to write carelessly, without seeing the rules; labelled by Opus 5.6 as in S4-E005 (two passes, 15 texts a call). Both
+    through the subscription. Carelessness was added, and the measure changed, before any model was run on the exam: the first 300 texts had almost no negatives on two rules.
+  - *Measure:* balanced accuracy, the mean of the share right among "yes" and among "no", averaged over the rules. Always giving one answer scores 50%.
+- **Choice of size:** the smallest GRU whose mean agreement with the teacher on validation is within 1 point of the best GRU's. The exam plays no part in it.
+- **Criteria**, on the exam:
+  1. The teacher is fit: at least 90%. Otherwise VOID.
+  2. Reliable: the three seeds of the chosen size average at least 85%, each at least 82%, and no rule averages below 75%. Refuted below 80%.
+  3. Better than simple: at least 3 points above the better of the keyword rules and the n-gram regression (trained on the same data), 95% interval above 0. Refuted at 0 or less.
+  4. The recipe helps: at least 2 points above the three seeds of S4-E005's larger GRU, 95% interval above 0. Refuted at 0 or less.
+  5. Small: at most 1,000,000 bytes.
+
+  **Verdict rule:** VOID if 1 fails; ACCEPT if all pass; REJECT if 2 or 3 is refuted; otherwise MONITOR.
+- **Known limits:** no person has checked the labels; writer and labeller are sister models; teacher and labeller share the rules and examples. `dir` has only 26 "no" cases, so its balanced accuracy is coarse. Size is the weights', not memory measured in a browser.
+- **Contamination label of the result:** clean (texts written for this experiment).
+- **Not in scope:** entries from the game, whether a view is right, putting anything in the game.
+
+### VERDICT
+- **Pre-registration commit:** none before the run: rule 14 leaves commits to the owner. The entry's SHA-256 (`ca18e953...78be`) was written to the run record when training started, 2027-01-01T12:56:42Z, and still
+  matches. That record is this machine's own and no outside time stamp.
+- **Result:** run 2027-01-01, `s4_e006_judge_sizes.py` (SHA-256 `94d26458...9860`): 27,128 practice sentences for training and 3,116 for validation, 21 students, all on this Mac. **The teacher misses criterion 1: 88.9% against at least 90%, so the
+  run is VOID.** Balanced accuracy against Opus 5.6, mean of three seeds for students:
+
+  | | Size | Validation (teacher's labels) | obj | dir | settle | change | Exam mean (95% interval) |
+  |---|---|---|---|---|---|---|---|
+  | Always one answer | | | 50% | 50% | 50% | 50% | 50% |
+  | Keyword rules | | | 85.2% | 72.1% | 73.8% | 80.7% | 77.9% (74.9 to 80.8) |
+  | Character n-grams with logistic regression | 183,000 weights | | 83.3% | 80.6% | 86.7% | 93.9% | 86.1% (83.2 to 88.9) |
+  | GRU 12 | 29 KB | 88.0% | 85.2% | 86.4% | 85.2% | 94.6% | 87.8% (85.5 to 90.1) |
+  | GRU 24 | 54 KB | 89.0% | 84.6% | 83.1% | 86.3% | 94.9% | 87.2% (84.7 to 89.6) |
+  | **GRU 48, chosen by rule** | 115 KB | 89.9% | 86.3% | 79.5% | 86.3% | 94.2% | **86.6%** (83.9 to 89.2) |
+  | GRU 96 | 280 KB | 90.1% | 84.7% | 82.1% | 86.3% | 94.4% | 86.9% (84.5 to 89.1) |
+  | GRU 192 | 774 KB | 90.2% | 85.2% | 79.7% | 85.9% | 93.2% | 86.0% (83.3 to 88.6) |
+  | Transformer 48 | 129 KB | 88.8% | 85.3% | 83.0% | 85.8% | 94.9% | 87.2% (84.8 to 89.6) |
+  | Transformer 96 | 324 KB | 88.9% | 85.9% | 83.1% | 85.4% | 92.2% | 86.6% (84.1 to 89.0) |
+  | S4-E005's larger GRU | about 2 MB | 82.9% | 86.8% | 86.8% | 82.5% | 92.0% | 87.0% (85.1 to 88.9) |
+  | Teacher, Gemma 4 12B | 6.3 GB | | 88.8% | 78.8% | 90.6% | 97.4% | 88.9% (86.2 to 91.5) |
+
+  Criteria: (1) fails. (2) would pass: seeds 87.3, 85.8 and 86.6%, weakest rule 79.5%. (3) fails: 0.5 points above the n-gram regression (at least 3; interval -1.9 to 2.9). (4) is refuted: 0.4 points *below* S4-E005's GRU (interval -2.6 to
+  1.7). (5) passes: 115,400 bytes.
+- **Failure analysis / slices** (post hoc, `s4_e006_posthoc.py`; exploratory):
+  - *The shortfall is one rule.* On `dir` the teacher calls 10 of the 26 "no" cases a "yes" (right among no 61.5%, among yes 96.2%). Without `dir` it scores 92.3%. Rewording that rule mended events stated without "will" but made the
+    teacher too generous to remarks such as "这波是假突破" and "今天情绪太差，加仓". Twenty-six cases are also few: one answer moves the rule by 1.9 points and the mean by 0.5.
+  - *Size buys nothing on the exam.* From 29 KB to 774 KB validation agreement with the teacher rises by 2.2 points and the exam score does not rise (GRU 12 minus GRU 192: 1.8 points, interval -0.0 to 3.8). Larger students copy the teacher more
+    closely, its errors included. No size was shown to be too small, so the smallest useful size was not found.
+  - *The students are near their teacher:* 1.1 points behind for the 29 KB one (interval -1.6 to 3.6), 2.3 for the chosen one (-0.5 to 5.1). A larger student has little left to gain from these labels.
+  - *The new practice moved the balance, not the score.* S4-E005's GRU says "no" more readily. The new ones are right more often on the plain count (89.8 against 85.8%), because "yes" is commoner in this exam, and no better on the balanced one.
+  - *A confident "no" is still wrong about one time in ten.* At 90% confidence the 29 KB model answers 61% of judgements; its "yes" is right 98.5% of the time and its "no" 89.5%. At 80%: 76%, 98.1% and 86.1%.
+- **Leakage sign-off:** clean. The exam was fixed by hash before training, labelled before any model read it, scored once, and played no part in the choice of size. The post hoc slices read the exam, so **it cannot serve as the exam of a
+  follow-up.**
+- **Verdict:** VOID, by the registered rule: the teacher was not fit by the limit set for it, so the run neither supports nor refutes the claim. **Would also not have been an ACCEPT with a fit teacher and these scores:** criteria 3 and 4 failed. What can be
+  said as description only: every size scored 86 to 88%, steadily across seeds, and the n-gram regression came within about a point of most of them. The limit to attack next is the labels the students learn from and the wording of `dir`, not
+  the size. Nothing here should go into the game as a judge that overrules the player.
+
+## S4-E005 — S4: can a model small enough for a web page judge whether a written market judgement is complete? (2027-01-01)
+
+### PRE-REGISTRATION
+- **Status:** not yet run. Asked for by the owner on 2027-01-01: whether a distilled small model could assess the player's own words in the owner's learning game, and "a" to the "true ledger" form as the
+  first place to try. The SHA-256 of this pre-registration is written to the run record when training starts; the commit waits for the owner (rule 14).
+- **Claim under test:** a character-level network of under 2 million parameters, trained only on sentences written and labelled by a local 12B model, judges short Chinese texts about as a much larger model does, and better than
+  keyword rules. It judges whether a text is complete, never whether the view is right.
+- **Why the answer is not obvious:** S4-E002 found that distillation helps when data is short, but on synthetic number series. Language from scratch is harder for a model this small, and keyword rules are already strong: they agree
+  with the assistant on 93% of 140 judgements in the first screen set and 86% of 102 in the second.
+- **The form:** a judgement ("say") and, optionally, what would change the player's mind ("change"). Probability and due date are separate fields, so the texts need not hold them. Four yes/no rules, worded in
+  `s4_e005_screen.py`: `obj`, a nameable thing with a value or outcome one can look up; `dir`, what will happen to it; `settle`, two strangers would settle it the same way; `change`, a concrete, observable condition.
+- **Teacher:** Gemma 4 12B (4-bit, local). Chosen over Qwen3.5 9B after a screen on 60 texts labelled by the assistant; the rules were reworded once after that screen, and on 42 further texts Gemma agreed with the assistant on 101 of
+  102 judgements, Qwen on 90.
+- **Practice data:** about 7,000 to 9,000 unique sentences written by the teacher (temperature 1, varied topic, kind and style), labelled by it with probabilities. 10% by text hash is validation. Exam and screen texts are removed from it.
+- **Exam, fixed before training:** 100 new texts (70 say, 30 change; SHA-256 `bb2eaf03...71a0`), written by the assistant before any model or rule was run on them. **Claude Opus 5.6 labels them**
+  (`s4_e005_judge.py`): fresh processes without tools, high effort, ten texts a call, the same rules and examples the teacher gets, no other model's answer. Two passes in different orders; where they differ or say "cannot
+  say", the judgement is left out. Accuracy is the mean over the four rules. *Changed before training and before any exam label was used:* the plan was for the owner to label them; the owner asked for the latest
+  Opus instead (2027-01-01), after one answer, which is not used.
+- **Students:** bidirectional GRU (1 layer) and Transformer (2 layers), each at two widths (64, 160), three seeds, trained on the teacher's probabilities. The architecture and size with the lowest mean validation loss are chosen, and its best seed by validation is judged.
+- **Baselines:** keyword rules (in the script, fixed now) and logistic regression on character 1- to 3-grams trained on the same labels (reported, not judged).
+- **Criteria**, on the exam against Opus 5.6's labels:
+  1. The teacher is fit: at least 90%. Otherwise VOID: the teacher does not apply the rules as the reference does.
+  2. The student is good enough to try: at least 85%, and no rule below 75%. Refuted below 75%.
+  3. It earns its place: at least 3 points above the keyword rules, with the 95% interval (bootstrap over texts) above 0. Refuted at 0 or less.
+  4. Little is lost: at most 5 points below the teacher. Refuted beyond 15.
+  5. It is small: at most 2,000,000 parameters.
+
+  **Verdict rule:** VOID if 1 fails; ACCEPT if all pass; REJECT if 2 or 3 is refuted; otherwise MONITOR.
+- **Known limits:** no person has checked the labels. The exam's author and its labeller are the same model (Opus 5.6), and teacher and labeller share rules and examples, so agreement says that the
+  rules are applied alike, not that the owner would judge so. The exam's texts are the assistant's imitation of the owner's writing, not entries from the game, which were not read; 100 texts tell a 3-point difference from 0 only if the two rarely disagree. If the keyword
+  rules win or tie, the game should use them.
+- **Contamination label of the result:** clean (texts written for this experiment).
+- **Not in scope:** whether a view is right, free-form feedback, judging knowledge answers, putting anything in the game.
+
+### VERDICT
+- **Pre-registration commit:** none before the run: rule 14 leaves commits to the owner. The entry's SHA-256 (`623049e0...f258`) was written to the run record when training started,
+  2027-01-01T10:31:47Z. That record is this machine's own and no outside time stamp.
+- **Result:** run 2027-01-01, `s4_e005_answer_judge.py` (SHA-256 `cd25748e...d760`), 7,956 practice sentences for training and 915 for validation, 12 students, all on this Mac. Opus 5.6's two passes agreed on 234 of 240
+  judgements (20 short calls). All five criteria pass for the judged student, the larger GRU, seed 2: 506,884 parameters, about 2 MB, 0.5 MB at one byte each (not tested in that form).
+
+  | Accuracy against Opus 5.6 | obj | dir | settle | change | Mean |
+  |---|---|---|---|---|---|
+  | Always the commoner answer | 79.7% | 87.0% | 61.2% | 62.1% | 72.5% |
+  | Keyword rules | 84.1% | 65.2% | 65.7% | 79.3% | 73.6% |
+  | Character n-grams with logistic regression | 91.3% | 85.5% | 68.7% | 79.3% | 81.2% |
+  | **Judged student** | 91.3% | 91.3% | 79.1% | 82.8% | **86.1%** |
+  | Mean of all 12 students | | | | | 82.7% |
+  | Teacher, Gemma 4 12B | 95.7% | 85.5% | 86.6% | 96.6% | 91.1% |
+
+  Criteria: teacher 91.1% (at least 90); student 86.1% (at least 85) with its weakest rule at 79.1% (at least 75); 12.6 points above the keyword rules (at least 3; 95% interval 5.0 to 20.0); 4.95 points below the teacher (at
+  most 5; interval -0.1 to 10.1); under 2,000,000 parameters.
+- **Failure analysis / slices** (post hoc, `s4_e005_posthoc.py`):
+  - *The pass is partly luck.* The judged student is the only one of 12 at 85% or more; the range is 78.5 to 86.1%. Its two sisters, which differ in the random seed only and had nearly the same validation loss (0.2722 and 0.2744
+    against 0.2717), score 78.5 and 82.8%. A new model trained this way should be expected near 83%.
+  - *The keyword bar was low here.* The rules agreed with the assistant on 86 to 93% of the screen's judgements but score 73.6% on the exam, about what always giving the commoner answer scores. The n-gram baseline is the fairer bar, 4.9 points below
+    the judged student and 1.5 below the average one.
+  - *What students miss:* bare fragments about events ("鲍威尔提前卸任"), and names they have not met. The teacher's practice conditions mostly read "if X, I will Y", which the exam's do not.
+  - *What the teacher misses:* events stated without "will" ("马士基上调全年盈利预期"), which it often does not count as a prediction: 10 of its 23 misses.
+  - *Saying "not sure" helps:* where the judged student is at least 80% confident (81% of judgements) it is right 91.5% of the time.
+- **Leakage sign-off:** clean. Exam and screen texts were removed from the practice data by exact match; model choice used validation only; the exam was scored once.
+- **Verdict:** ACCEPT, by the registered rule, for that one model. A 2 MB network that has read fewer than 8,000 sentences applies these four rules clearly better than keywords and somewhat worse than its 12B teacher. **Not shown:** that the recipe gives 85%
+  reliably (it mostly did not), that the model agrees with a person, or that it works on entries from the game. It should not go into the game yet.
+
 ## S4-E004 — S4: does the small forecaster use the regime it holds? Confirmation of S4-E003 on new models (2027-01-01)
 
 ### PRE-REGISTRATION

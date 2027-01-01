@@ -2,6 +2,14 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2027-01-01 — S4: S4-E005 and S4-E006, a very small model that checks one-line market views
+
+- **What:** the owner asked whether a small distilled model could check a player's one-line judgement in a game, and how small it can be. Four yes/no rules; Gemma 4 12B as teacher; exams labelled by Opus 5.6, at the owner's word, and not by a person.
+- **Evidence:** S4-E005, ACCEPT for one 2 MB model (86.1%; the average of 12 is 82.7%, so partly luck). S4-E006, VOID: the teacher scored 88.9% against a limit of 90%. Networks of 29 KB to 774 KB all score 86 to 88% balanced, no better than
+  S4-E005's and within about 2 points of n-gram statistics.
+- **Consequence:** size is not what limits this task; the labels and one rule's wording are. Nothing goes into the game on this evidence. S4-E006's exam has been read and is spent.
+- **Assets affected:** `s4_e005_*.py`, `s4_e006_*.py`, experiment registry, `experiment_ids.md`, roadmap, the S4 design, the experiments' README; outputs in `s4/e005/` and `s4/e006/` on the drive.
+
 ## 2027-01-01 — S4: S4-E004 confirms that the small forecaster uses the regime it holds
 
 - **What:** the confirmatory run S4-E003 asked for, chosen by the owner: five newly trained models, new data, and a random control that avoids the regime directions, with limits set beforehand on the old models.

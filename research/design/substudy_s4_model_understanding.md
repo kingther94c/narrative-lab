@@ -73,6 +73,15 @@ its limit on two of three models.
 S4-E004 (S4-R): S4-E003 repeated on five new models with that control set properly. Run 2027-01-01,
 ACCEPT: the forecaster uses the regime it holds.
 
+S4-E005 (S4-T): can a network of a few MB, distilled from a local 12B model, check whether a one-line
+market view names its object, says what will happen and can be settled, and whether a stated
+condition would change it? Asked by the owner for a game. Run 2027-01-01, ACCEPT for the one judged
+model (86.1% against Opus 5.6); the average of 12 was 82.7%.
+
+S4-E006 (S4-T): the same task, more practice, five sizes from 29 KB to 774 KB. Run 2027-01-01, VOID:
+the teacher scored 88.9% against a limit of 90%. All sizes scored 86 to 88%, so what the students
+learn from limits them, not their size.
+
 ## 6. Candidates after it, for the owner to choose from
 
 0. **S4-R a fair test of use, on S4-E001's models:** run as S4-E003 and confirmed in
