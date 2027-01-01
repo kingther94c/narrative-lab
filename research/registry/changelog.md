@@ -2,6 +2,16 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2027-01-01 — S4: S4-E002 (distilling across architectures) and S4-E003 (activation swaps) run
+
+- **What:** two experiments the owner asked for on 2027-01-01, on synthetic data. S4-E002 trains small Transformers, GRUs and Mamba-style models alone and from a Transformer teacher. S4-E003
+  tests what S4-E001 left open: whether the forecaster uses the regime it holds.
+- **Evidence:** S4-E002, ACCEPT: recurrent students of 3,000 parameters beat a Transformer of that size on state tracking by 3.4 points, and distillation lifts them by 2 to 8 points on
+  short data. It adds nothing on plentiful data and does not carry recall; the recall ordering leans on the largest size. S4-E003, MONITOR: a swap of four late directions closes 95 to 97% of the forecast gap
+  and the dynamics follow, but the random-direction control missed its 10% limit on two of three models (13.0 and 18.7%). Post hoc, the limit was set at about what random directions give.
+- **Assets affected:** `s4_e002_cross_arch_distill.py`, `s4_e003_interchange.py`, `s4_e003_posthoc.py`, experiment registry, `experiment_ids.md`, roadmap, the S4 design, the experiments' README;
+  outputs in `s4/e002/` and `s4/e003/` on the drive.
+
 ## 2027-01-01 — S4 opened; experiments numbered by sub-study; S4-E001 run
 
 - **What:** the owner opened sub-study S4, a standing line of small experiments to understand models (bias, hidden space, sensitivity); its scope is a draft

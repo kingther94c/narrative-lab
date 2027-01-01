@@ -12,6 +12,9 @@ old and new numbers side by side.
 
 | Script | Experiment | What it established |
 |---|---|---|
+| `s4_e003_interchange.py` | S4-E003, run 2027-01-01, PyTorch on the CPU, synthetic data | Swapping four late directions between matched pairs gives the source's forecast (95 to 97%) and its dynamics; everything else gives none. The random-direction control missed its limit on two of three models: MONITOR |
+| `s4_e003_posthoc.py` | S4-E003, post hoc, run 2027-01-01 | Why that control missed: random directions act only through their overlap with the four; kept clear of them they do nothing |
+| `s4_e002_cross_arch_distill.py` | S4-E002, run 2027-01-01, PyTorch on the CPU, synthetic data | 216 small students: recurrent ones track a hidden state at least as well as a Transformer of their size with far less memory; distillation helps on short data (2 to 8 points for recurrent students), not on plentiful data and not on recall |
 | `s4_e001_regime_probe.py` | S4-E001, run 2027-01-01, PyTorch on the CPU, synthetic data | A small Transformer trained only to forecast holds the hidden regime linearly: 90% against the oracle's 91%, hand-made features' 86% and a raw window's 49%. Swapping the regime directions moves the predicted spread, but random directions move it too |
 | `s4_e001_posthoc.py` | S4-E001, post hoc, run 2027-01-01 | Why the swap's control failed: the swap does not change the slope on the last value, and random directions near the output are not inert |
 | `exp0000_feasibility_probes.py` | S0-E001 (EXP-0000), run 2026-11-12/13 | Whole documents fit for inference (32k tokens at 4.75 GiB on Qwen3.5-4B, 6.99 GiB on the 9B). LoRA on Qwen3.5 fits only up to 512 tokens (4B) or 256 (9B) within 12 GiB; models with ordinary attention fine-tune at 2k to 4k. Details in `../design/feasibility.md`. Known defect: the training callback recorded no per-step speed; it was read from the logs. |

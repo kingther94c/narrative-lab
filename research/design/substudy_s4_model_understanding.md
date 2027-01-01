@@ -54,7 +54,7 @@ to look for in the hidden space.
 - **Experiment numbers:** S4-E001, S4-E002 and on, three digits within the sub-study (owner,
   2027-01-01).
 
-## 5. First experiment
+## 5. Experiments run
 
 S4-E001 (S4-T with S4-R): a small Transformer trained to predict a hidden-regime time series, never
 shown the regimes; linear probes for the regime on each layer against raw-feature, PCA,
@@ -62,11 +62,18 @@ untrained-network and oracle references on unseen sequences; and interventions a
 directions. Run 2027-01-01, ACCEPT WITH SCOPE LIMIT: the regime is read almost as well as the oracle
 allows, but the intervention failed its specificity control (registry entry).
 
+S4-E002 (S4-T): small students of three architectures, alone and distilled from a
+Transformer. Run 2027-01-01, ACCEPT: structure and task decide what a small model holds, and
+distillation helps across structures only when data is short.
+
+S4-E003 (S4-R): candidate 0 below, activation swaps between matched pairs on S4-E001's models. Run
+2027-01-01, MONITOR: the swap works and the dynamics follow, but the random-direction control missed
+its limit on two of three models.
+
 ## 6. Candidates after it, for the owner to choose from
 
-0. **S4-R a fair test of use, on S4-E001's models:** patch activations between matched sequences that
-   differ only in regime, at every layer, with variance-matched controls. It answers what S4-E001
-   left open.
+0. **S4-R a fair test of use, on S4-E001's models:** run as S4-E003. What remains is a confirmatory
+   run on newly trained models, with the control registered as random subspaces outside V.
 1. **S4-B order and anchor bias in forecasts:** the S3 or EXP-0001 question asked with evidence
    reordered or an irrelevant number shown first; local models and Opus 5.5.
 2. **S4-R period in the 0.8B:** is "which fiscal period a figure belongs to" linearly readable in

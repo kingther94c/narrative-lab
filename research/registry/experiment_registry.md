@@ -4344,6 +4344,162 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 
 ## Entries
 
+## S4-E003 — S4: does the small forecaster use the regime it holds? Activation swaps between matched pairs (2027-01-01)
+
+### PRE-REGISTRATION
+- **Status:** not yet run. Asked for by the owner on 2027-01-01 ("A 做完了，你再去把 B 也做"). The SHA-256 of this pre-registration is
+  written to the run record when the run starts; the commit waits for the owner (rule 14).
+- **Claim under test:** S4-E001's forecaster makes its forecast from a small set of late-layer directions that carry the regime, so giving a base
+  sequence the source's values in those directions alone gives it the source's forecast.
+- **Why the answer is not obvious:** in S4-E001 a class-mean swap moved the predicted spread but not the slope on the last value, and random directions
+  were not inert. Either the model does not use the regime it holds, or the swap was a poor tool: it put every position at one average point and
+  used directions that average over x_t, which cannot hold a product of regime and x_t.
+- **What was already known:** S4-E001's results and its post hoc reading, which suggested the second account. The script was smoke-tested on
+  throwaway two-epoch models and throwaway sequences; S4-E001's real models were not run with it.
+- **Sample and scope, fixed here before looking:** S4-E001's three trained models, unchanged. 8,192 new sequences (seed 24). 1,000 pairs for each ordered (a, b),
+  a = b included: same position (1-based 32 to 127), last values within 0.02, the oracle at least 0.95 sure of each sequence's regime. 6,000 cross-regime pairs and 3,000 same-regime pairs.
+- **Method:** at one layer and the read position only, h' = h_base + P (h_source - h_base). The parts P, all estimated on S4-E001's probe-train set:
+  - U: the span of the class means (2 dimensions), S4-E001's subspace;
+  - V: the span of class-mean differences within 12 bins of x_t (top 4 directions, cells weighted by the root of their size), the main subspace;
+  - everything outside V; the 4 directions of largest variance outside V; 10 random 4-dimensional subspaces; the whole activation.
+
+  Measure: share closed = 1 - mean KL(source forecast || patched) / mean KL(source forecast || base forecast) on cross pairs. Size on same-regime pairs: mean KL(base || patched)
+  over the same quantity on cross pairs. Layers L1 to L4; L4 and L3 are judged.
+- **Criteria** (each judged on each of the three models):
+  1. Sufficient: V at L4 closes at least 70%. Refuted below 30%.
+  2. Specific: at L4 random subspaces close at most 10% on average and the large-variance control at most 25%. Refuted if either closes as much as V.
+  3. The rest is not enough: everything outside V closes at most 30% at L4. Refuted if as much as V.
+  4. Same regime, little change: V's effect on same-regime pairs is at most 10% of that on cross pairs. Refuted above 50%.
+  5. The dynamics follow: after a V swap at L4 the slope of the predicted mean on x_t is at least 0.6 toward R0 (implied 0.9) and at most -0.3
+     toward R1 (implied -0.6). Refuted if R0's is below 0.3 and R1's above 0.
+  6. One block earlier: V at L3 closes at least 50%. Refuted below 20%.
+
+  **Verdict rule:** ACCEPT if all six pass on all three models; ACCEPT WITH SCOPE LIMIT if 1 to 4 do; REJECT if 1 or 2 is refuted on two models; otherwise MONITOR.
+- **Known limit of the design:** the forecast is a linear readout of two numbers after L4, so a good result there says which directions are read,
+  not how they are computed. Criteria 4 to 6 carry the more demanding part.
+- **Contamination label of the result:** clean (synthetic data).
+- **Not in scope:** paths between layers and heads; pretrained language models.
+
+### VERDICT
+- **Pre-registration commit:** none before the run: rule 14 leaves commits to the owner. The entry's SHA-256 (`9517964e...e09d`) was written
+  to the run record at the start, 2027-01-01T05:35:15Z. That record is this machine's own and no outside time stamp.
+- **Result:** run 2027-01-01, `s4_e003_interchange.py` (SHA-256 `decf8267...3dd8`), ten minutes on the CPU. Five of six criteria pass on all
+  three models; criterion 2 passes on one model and misses its limit on two. No criterion is refuted on any model.
+
+  | Criterion | Threshold | Model 0 | Model 1 | Model 2 | |
+  |---|---|---|---|---|---|
+  | 1 V at L4, share of the forecast gap closed | at least 70% | 95.1% | 97.0% | 97.4% | pass |
+  | 2 Random subspaces, mean of 10 | at most 10% | 13.0% | 9.2% | 18.7% | **fail on two** |
+  | 2 Large-variance directions outside V | at most 25% | -0.2% | -1.9% | -1.6% | pass |
+  | 3 Everything outside V | at most 30% | -3.6% | -5.9% | -5.3% | pass |
+  | 4 Effect on same-regime pairs over cross pairs | at most 10% | 2.0% | 2.0% | 1.5% | pass |
+  | 5 Slope on x_t after the swap toward R0 (source forecasts: 0.85) | at least 0.6 | 0.69 | 0.76 | 0.76 | pass |
+  | 5 Slope on x_t after the swap toward R1 (source forecasts: -0.53) | at most -0.3 | -0.49 | -0.50 | -0.54 | pass |
+  | 6 V at L3, share closed | at least 50% | 83.8% | 88.3% | 87.6% | pass |
+
+  By layer, three models: V closes 17 to 22% at L1, 44 to 61% at L2, 84 to 88% at L3 and 95 to 97% at L4; the whole activation closes 16 to 21%, 45 to 56%, 85 to 89% and 100%.
+  S4-E001's subspace U, moved pair by pair, closes 54 to 66% at L4, and leaves the slopes wrong (0.11 to 0.18 toward R0, 0.11 to 0.31 toward R1).
+- **Failure analysis / slices:**
+  - *Why the random control missed* (post hoc and exploratory, `s4_e003_posthoc.py`, decided after the result). With 100 random subspaces in place of 10 the mean is 11.4, 10.7 and 7.4%, and single draws range widely
+    (5th to 95th percentile about -25 to 47%). So the limit sat at about what random directions give, and a mean of ten could fall on either side of it: a badly set limit. Random subspaces made to avoid V
+    close -0.2 to -0.5% on average and never more than 1.9%. What random directions move, they move through their overlap with V.
+  - *S4-E001's failed slopes.* With four directions that keep the product of regime and x_t, moved between matched pairs, the slopes follow at L4. Two things changed at once (the directions and the pairwise swap),
+    but U moved pair by pair still fails, so the choice of directions matters.
+  - *One block earlier the dynamics follow only in part.* After a V swap at L3 the slope toward R0 is 0.65 to 0.68, but toward R1 it is 0.02 to 0.11 where the source has -0.53. Most of
+    the forecast gap closes at L3, not all of the dynamics.
+  - *The large-variance control is a mild one at L4,* where V itself holds 80 to 86% of the variance.
+- **Leakage sign-off:** clean. Synthetic data; the pairs come from new sequences; the subspaces were estimated on S4-E001's probe-train set only. Regime labels define V and the pairs, as registered.
+- **Verdict:** MONITOR, by the registered rule: criterion 2 had to pass on all three models for either form of ACCEPT. The evidence points to the forecaster using the
+  regime it holds: four late-layer directions carry nearly all of the forecast, the other sixty carry none of it, and the dynamics follow. The specificity control as registered was not met, and the post hoc
+  explanation does not replace it; a confirmatory run would register random subspaces outside V on newly trained models. At L4 the forecast is a readout of two numbers, so this says which directions
+  are read, not how they are computed.
+
+## S4-E002 — S4: can a small Transformer be distilled into smaller models of another architecture? (2027-01-01)
+
+### PRE-REGISTRATION
+- **Status:** not yet run. The owner asked on 2027-01-01 whether a good Transformer can be distilled into a small model of another structure, with few parameters and little
+  memory, and chose this experiment ("嗯，追", read as yes; confirmed by "A 做完了，你再去把 B 也做"). The SHA-256 of this pre-registration is written to
+  the run record when the run starts; the commit waits for the owner (rule 14).
+- **Claim under test:** what a small student can hold depends on its architecture and the task, and distillation from a Transformer helps students of other
+  architectures too. In particular: (i) recurrent students track a hidden state at least as well as a Transformer of the same size; (ii) they look things up in
+  context worse; (iii) the teacher's soft forecasts help them when data is short.
+- **Why the answer is not obvious:** published conversions of language models mostly keep the teacher's size, and the work read for this experiment had no case that changed the
+  architecture, shrank the model a lot and compared it with a Transformer of the same small size. One study found that distilling Transformers into LSTMs lowered accuracy (arXiv 2006.00555).
+- **Sample and scope, fixed here before looking:**
+  - **Regime task:** S4-E001's process, sequences of 128. Score: share of the NLL gap closed from pooled AR(1) to the oracle Gaussian.
+  - **Recall task:** 16 distinct keys of 32, each followed by one of 16 values, then each key asked once in a new order. Score: accuracy of the value (chance 6.25%).
+  - **Data:** new sets for students: train 16,384 (seed 11), validation 1,024 (12), test 2,048 (14); recall uses these seeds plus 100. "Small" is the first 512 training sequences.
+  - **Teachers:** for regime, S4-E001's three models (208,514 parameters, trained on other sequences). For recall, a Transformer of 4 layers and width 64 (204,176 parameters), three seeds,
+    trained on the full recall set. So on small data a teacher has seen more than its student.
+  - **Students:** 2 layers each, width set to come closest to 50,000, 12,500 or 3,000 parameters (1/4, 1/16, 1/67 of the teacher): a Transformer with fixed sinusoidal positions; a GRU;
+    and a Mamba-style selective linear recurrence written here (gate, convolution of 4, diagonal state of 4 per channel with an input-set decay). It is not the published Mamba.
+- **Method:** 2,560 steps of AdamW, batch 128, checkpoint by validation loss. The learning rate for each task, architecture and size is chosen from 0.001, 0.003 and 0.01 on validation (seed 99, full data, alone) and
+  used for all its runs. Alone: the true targets. Distilled: half true targets, half KL to the teacher's forecast on the same sequences (temperature 2 in recall). Three seeds; student seed s learns from teacher s. 216 students.
+  Also reported: numbers carried from step to step, the memory that attention's cache or a recurrent state needs.
+- **What the pilot showed** (separate data, seeds 911 to 914, learning rate 0.003, one seed, full data, alone; run to check that the tasks can be learnt and how long they take): the recall teacher reached 100%. At 50,000 and 3,000 parameters, regime: Transformer 97.0%
+    and 84.5%, GRU 99.4% and 98.1%, Mamba-style 98.7% and 97.4%. Recall: Transformer 100% and 19.9%, GRU 31.6% and 10.4%, Mamba-style 62.3% and 16.0%. So criteria 2 and 3 are close to
+    forecasts of a repeat on new data with tuned learning rates; criteria 4 and 5 (no student was distilled) were not seen. After the pilot only the width rule changed (odd widths allowed for the recurrent students).
+- **Criteria** (means over three seeds):
+  1. Teachers are good: every regime teacher closes at least 95% of the gap and every recall teacher has at least 95% accuracy. Otherwise the result is void.
+  2. State tracking: at 3,000 parameters, full data, alone, the better recurrent student beats the Transformer by at least 2 points. Refuted at -2 or lower.
+  3. Recall: on full data, alone, averaged over the three sizes, the Transformer beats the better recurrent student by at least 10 points. Refuted below 2.
+  4. Distillation crosses architectures: on the regime task with small data, averaged over sizes, it raises both the GRU and the Mamba-style student by at least 2 points, and on every
+     seed. Refuted if neither rises on average.
+  5. Small and close: at 12,500 parameters, regime, full data, the better distilled recurrent student is within 3 points of the teachers. Refuted beyond 10.
+
+  **Verdict rule:** ACCEPT if 1 to 5 pass; ACCEPT WITH SCOPE LIMIT if 1 and three others pass; REJECT if two or more of 2 to 5 are refuted; otherwise MONITOR.
+- **Contamination label of the result:** clean (synthetic data).
+- **Not in scope:** language, pretrained models, matching of hidden states, hybrid students, real memory or speed on a device.
+
+### VERDICT
+- **Pre-registration commit:** none before the run: rule 14 leaves commits to the owner. The entry's SHA-256 (`32f10817...1e65`) was written
+  to the run record at the start, 2027-01-01T02:09:16Z. That record is this machine's own and no outside time stamp.
+- **Result:** run 2027-01-01, `s4_e002_cross_arch_distill.py` (SHA-256 `9e43ca4b...5e5f`), 3 recall teachers, 54 tuning runs and 216 students, all
+  completed, about three and a half hours on the CPU. All five criteria pass.
+
+  | Criterion | Threshold | Value | |
+  |---|---|---|---|
+  | 1 Teachers: regime gap closed; recall accuracy | at least 95% each | 97.0, 97.1, 97.4%; 100% three times | pass |
+  | 2 Regime, 3,000 parameters, full data, alone: better recurrent minus Transformer, points | at least 2 | 3.4 | pass |
+  | 3 Recall, full data, alone, mean of sizes: Transformer minus better recurrent, points | at least 10 | 14.4 (by seed 24.1, 12.2, 7.0) | pass |
+  | 4 Regime, small data: gain from distillation by seed, points | at least 2, each seed above 0 | GRU 2.8, 3.8, 2.4; Mamba-style 5.4, 5.3, 7.6 | pass |
+  | 5 Regime, 12,500 parameters, full data: teachers minus better distilled recurrent, points | at most 3 | -1.9 (student ahead) | pass |
+
+  Scores in percent, alone / distilled, mean of three seeds. Regime: share of the gap closed. Recall: accuracy, chance 6.25%.
+
+  | Task, data | Parameters | Transformer | GRU | Mamba-style |
+  |---|---|---|---|---|
+  | Regime, full | 50,000 | 97.9 / 98.0 | 99.3 / 99.1 | 98.8 / 98.9 |
+  | Regime, full | 12,500 | 97.3 / 97.4 | 99.3 / 99.1 | 98.9 / 98.8 |
+  | Regime, full | 3,000 | 95.3 / 95.8 | 98.7 / 98.6 | 98.2 / 98.2 |
+  | Regime, small | 50,000 | 76.5 / 88.2 | 94.2 / 97.2 | 86.7 / 94.8 |
+  | Regime, small | 12,500 | 77.8 / 91.2 | 93.7 / 97.0 | 88.7 / 95.3 |
+  | Regime, small | 3,000 | 83.4 / 93.8 | 95.0 / 97.6 | 92.5 / 96.1 |
+  | Recall, full | 50,000 | 100.0 / 100.0 | 31.5 / 31.5 | 71.6 / 66.8 |
+  | Recall, full | 12,500 | 53.2 / 52.6 | 26.2 / 28.0 | 38.9 / 35.4 |
+  | Recall, full | 3,000 | 22.8 / 22.7 | 13.7 / 15.4 | 22.1 / 19.1 |
+  | Recall, small | 50,000 | 99.9 / 100.0 | 6.3 / 6.6 | 7.5 / 7.4 |
+  | Recall, small | 12,500 | 13.5 / 13.7 | 6.7 / 6.9 | 6.9 / 7.1 |
+  | Recall, small | 3,000 | 10.3 / 9.5 | 6.3 / 6.8 | 6.9 / 6.9 |
+
+  Numbers held from step to step at about 12,500 parameters on the regime task (by count, not measured on a device): GRU 64, Mamba-style 756, Transformer 11,264 for 128 positions.
+- **Failure analysis / slices** (read after the result):
+  - *With enough data the teacher added nothing.* On full data distillation moved each regime setting by 0.5 points or less on average, and the GRU slightly down. Criterion 5 would
+    pass without a teacher: the GRU trained alone reaches 99.3% at 12,500 parameters, above its teachers' 97.2%. It shows that a small recurrent model suffices, not that distillation made it so.
+  - *Distillation did not carry recall.* No recurrent student gained reliably on recall, with either amount of data; the Mamba-style student was lower with it at all three sizes on full data.
+  - *On small data the gain was largest for the Transformer student* (11.9 points on average, Mamba-style 6.1, GRU 3.0), so it is not special to crossing architectures. The teachers had seen 32 times as much
+    data, and no control separates what they know from the smoothing that soft targets give.
+  - *Criterion 3 leans on the largest size.* The Transformer's lead over the Mamba-style student is 28.4 points at 50,000 parameters, 14.3 at 12,500 and 0.7 at 3,000. At 12,500 one Transformer seed
+    solved the task (100%) and two did not (28.8 and 30.8%), below the Mamba-style student's 37.9 to 39.5%. One of the three seed margins is under 10 points.
+  - *The recall scores are not ceilings.* The chosen learning rate was the grid's largest (0.01) for 17 of the 18 settings, and on full data most recall students had their best checkpoint at or next to the last step. They say what 2,560 steps
+    give, not what each architecture can hold.
+- **Leakage sign-off:** clean. Synthetic data; students' training, validation and test sets use separate seeds, apart from the teachers' sets in regime; learning rates and checkpoints were chosen
+  on validation only. In recall the teacher and its students share the training set, as registered.
+- **Verdict:** ACCEPT, by the registered rule. On these toy tasks, what a small model holds depends on its structure and the task: recurrent models track a
+  hidden state at least as well as a Transformer of the same size, and with a far smaller memory; at 50,000 parameters the Transformer looks things up much better. A Transformer's forecasts help students of
+  other structures when data is short. **Not shown:** that distillation helps when data is plentiful, that it can give a recurrent model recall, or that the recall ordering holds
+  at small sizes or under longer training. Two synthetic tasks and a home-made Mamba-style block; nothing here is about language models.
+
 ## S4-E001 — S4 first experiment: does a small Transformer trained only to forecast hold the hidden regime, linearly, and use it? (2027-01-01)
 
 ### PRE-REGISTRATION
