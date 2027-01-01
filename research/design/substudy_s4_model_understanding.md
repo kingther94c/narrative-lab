@@ -70,10 +70,13 @@ S4-E003 (S4-R): candidate 0 below, activation swaps between matched pairs on S4-
 2027-01-01, MONITOR: the swap works and the dynamics follow, but the random-direction control missed
 its limit on two of three models.
 
+S4-E004 (S4-R): S4-E003 repeated on five new models with that control set properly. Run 2027-01-01,
+ACCEPT: the forecaster uses the regime it holds.
+
 ## 6. Candidates after it, for the owner to choose from
 
-0. **S4-R a fair test of use, on S4-E001's models:** run as S4-E003. What remains is a confirmatory
-   run on newly trained models, with the control registered as random subspaces outside V.
+0. **S4-R a fair test of use, on S4-E001's models:** run as S4-E003 and confirmed in
+   S4-E004. What remains open is how the regime is computed (paths between layers and heads).
 1. **S4-B order and anchor bias in forecasts:** the S3 or EXP-0001 question asked with evidence
    reordered or an irrelevant number shown first; local models and Opus 5.5.
 2. **S4-R period in the 0.8B:** is "which fiscal period a figure belongs to" linearly readable in

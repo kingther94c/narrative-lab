@@ -12,6 +12,7 @@ old and new numbers side by side.
 
 | Script | Experiment | What it established |
 |---|---|---|
+| `s4_e004_confirm_swaps.py` | S4-E004, run 2027-01-01, PyTorch on the CPU, synthetic data | S4-E003 confirmed on five new models: four late directions carry the forecast (96 to 98%) and its dynamics, and random directions clear of them do nothing at their natural size |
 | `s4_e003_interchange.py` | S4-E003, run 2027-01-01, PyTorch on the CPU, synthetic data | Swapping four late directions between matched pairs gives the source's forecast (95 to 97%) and its dynamics; everything else gives none. The random-direction control missed its limit on two of three models: MONITOR |
 | `s4_e003_posthoc.py` | S4-E003, post hoc, run 2027-01-01 | Why that control missed: random directions act only through their overlap with the four; kept clear of them they do nothing |
 | `s4_e002_cross_arch_distill.py` | S4-E002, run 2027-01-01, PyTorch on the CPU, synthetic data | 216 small students: recurrent ones track a hidden state at least as well as a Transformer of their size with far less memory; distillation helps on short data (2 to 8 points for recurrent students), not on plentiful data and not on recall |

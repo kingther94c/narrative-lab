@@ -4344,6 +4344,71 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 
 ## Entries
 
+## S4-E004 — S4: does the small forecaster use the regime it holds? Confirmation of S4-E003 on new models (2027-01-01)
+
+### PRE-REGISTRATION
+- **Status:** not yet run. Chosen by the owner on 2027-01-01 ("a": do the confirmatory run). The SHA-256 of this pre-registration is written to the run record
+  when the run starts; the commit waits for the owner (rule 14).
+- **Claim under test:** a small Transformer trained only to forecast a regime-switching series makes its forecast from a few late-layer directions that carry the regime. Giving a base
+  sequence the source's values in those directions alone gives it the source's forecast, and moving other directions does not.
+- **Why it is run again:** S4-E003 ended in MONITOR because its random control missed a 10% limit on two of three models. A post hoc reading found the limit was about what random directions give through
+  their overlap with V, and that random directions clear of V did nothing. That reading was made after the result, on the same models, so it needs new ones.
+- **Sample and scope, fixed here before looking:** five new models of S4-E001's architecture and training settings (seeds 10 to 14), trained on new data: train 16,384 sequences (seed 31), validation 1,024 (32), probe
+  set 1,024 (33), test 2,048 (34), pairs from 8,192 more (35). Pairs as in S4-E003: 1,000 for each ordered (a, b), same position, last values within 0.02, the oracle at least 0.95 sure.
+- **Method:** as S4-E003 (U, V, the large-variance control and the share of the forecast gap closed are its functions, unchanged). Random controls, at L4 with 100 draws and at L3 with 10:
+  - random 4-dimensional subspaces that avoid V;
+  - the same, with each pair's movement scaled to the length of V's movement for that pair, so that it pushes as hard;
+  - random 4-dimensional subspaces of the whole space, S4-E003's control, reported and not judged.
+- **What was already known:** the limits for the new controls were set after running this script's measures on S4-E001's three models (`calibration.json`), which S4-E003 had already read. There the random subspaces clear
+  of V closed -0.2 to -0.4% (95th percentile at most 1.0%); pushed as hard as V's swap they closed 26 to 36%, with 17 to 18% of V's effect. So criterion 3 asks for half of V, not for nothing: V does not hold everything
+  the forecast reads, and scaling magnifies what is left. The five new models have not been trained. A smoke test on two throwaway two-epoch models, which close 15 to 18% of the gap and so hardly hold the
+  regime, passed criteria 1, 2, 3, 4 and 7 and was refuted on 5 and 6. So **5 and 6 carry the claim about the regime**; the others say that the forecast runs through V.
+- **Criteria** (each judged on each of the five models, at L4 unless said):
+  1. Sufficient: V closes at least 70%. Refuted below 30%.
+  2. Other directions, as they are: random subspaces clear of V close at most 5% on average and at most 10% at the 95th percentile. Refuted if the average is as much as V.
+  3. Other directions, pushed as hard: they close at most half of what V closes, and their effect, mean KL(base || patched), is at most half of V's. Refuted if either is as much as V's.
+  4. The rest is not enough: everything outside V, and its four directions of largest variance, each close at most 25%. Refuted if as much as V.
+  5. Same regime, little change: V's effect on same-regime pairs is at most 10% of that on cross pairs. Refuted above 50%.
+  6. The dynamics follow: the slope of the predicted mean on x_t is at least 0.6 toward R0 and at most -0.3 toward R1. Refuted if R0's is below 0.3 and R1's above 0.
+  7. One block earlier: V at L3 closes at least 50%. Refuted below 20%.
+
+  **Verdict rule:** VOID if any model closes less than 80% of the gap from AR(1) to the oracle Gaussian; ACCEPT if all seven pass on all five models; ACCEPT WITH SCOPE LIMIT if 1 to 6 do; REJECT if any of 1 to 6
+  is refuted on three or more models; otherwise MONITOR.
+- **Known limits of the design:** the process, architecture and training settings are S4-E001's, so this confirms across seeds and data, not across kinds of model. After L4 the forecast is a readout of two numbers: this says
+  which directions are read, not how they are computed.
+- **Contamination label of the result:** clean (synthetic data).
+- **Not in scope:** paths between layers and heads; pretrained language models.
+
+### VERDICT
+- **Pre-registration commit:** none before the run: rule 14 leaves commits to the owner. The entry's SHA-256 (`49019924...5d09`) was written
+  to the run record at the start, 2027-01-01T07:00:15Z. That record is this machine's own and no outside time stamp.
+- **Result:** run 2027-01-01, `s4_e004_confirm_swaps.py` (SHA-256 `94fca70e...43a0`), five new models, about 26 minutes on the CPU. All seven criteria pass on all five models.
+
+  | Criterion | Threshold | Seed 10 | 11 | 12 | 13 | 14 |
+  |---|---|---|---|---|---|---|
+  | Gap from AR(1) to the oracle Gaussian closed | at least 80% | 97.0% | 97.0% | 96.6% | 96.8% | 97.1% |
+  | 1 V at L4, share of the forecast gap closed | at least 70% | 96.2% | 96.9% | 97.1% | 97.9% | 97.7% |
+  | 2 Random subspaces clear of V, mean of 100 | at most 5% | -0.1% | -0.2% | -0.2% | -0.1% | -0.1% |
+  | 2 The same, 95th percentile | at most 10% | 1.6% | 0.9% | 0.8% | 1.1% | 1.4% |
+  | 3 The same pushed as hard as V: share closed | at most half of V's | 21.9% | 30.6% | 37.9% | 33.6% | 36.6% |
+  | 3 The same pushed as hard: effect over V's | at most 50% | 18.7% | 21.5% | 16.5% | 18.7% | 17.1% |
+  | 4 Everything outside V, or its largest directions: the larger | at most 25% | 0.2% | -0.9% | -0.1% | 1.5% | 1.8% |
+  | 5 V's effect on same-regime pairs over cross pairs | at most 10% | 2.5% | 2.2% | 2.2% | 2.1% | 1.3% |
+  | 6 Slope on x_t after the swap toward R0 (source: 0.84 to 0.85) | at least 0.6 | 0.73 | 0.76 | 0.79 | 0.81 | 0.75 |
+  | 6 Slope on x_t after the swap toward R1 (source: -0.53 to -0.54) | at most -0.3 | -0.53 | -0.53 | -0.54 | -0.54 | -0.52 |
+  | 7 V at L3, share closed | at least 50% | 92.1% | 87.7% | 82.6% | 82.4% | 80.8% |
+
+- **Failure analysis / slices** (read after the result):
+  - *S4-E003's control would have missed again.* Random subspaces of the whole space closed 11.1, 9.4, 9.5, 13.0 and 15.5% here, over the old 10% limit on three of five models.
+  - *V is not the whole story.* Pushed as hard as V's swap, other directions close 22 to 38% of the gap on average, and up to 58% in the worst single draw. The differences left outside V hold a weak trace of what the
+    forecast reads; at its natural size it does next to nothing.
+  - *One block earlier the dynamics follow only in part,* as in S4-E003: after a V swap at L3 the slope toward R0 is 0.59 to 0.69, toward R1 -0.11 to 0.15 where the source has -0.53.
+  - *S4-E001's two directions (U) again fall short:* 45 to 63% closed at L4, slopes toward R1 of the wrong sign (0.18 to 0.25).
+- **Leakage sign-off:** clean. Synthetic data; training, validation, probe, test and pair sets use separate seeds, none used before; V comes from the probe set only. Regime labels define V and the pairs and never enter training.
+- **Verdict:** ACCEPT. A small Transformer trained only to forecast not only holds the hidden regime but forecasts through it: four directions after its last block carry nearly all of the difference between regimes, the
+  predicted dynamics follow them, and other directions at their natural size do nothing. This settles what S4-E001 and S4-E003 left open, for this process, architecture and training recipe. It does not show how the
+  regime is computed, nor anything about pretrained language models.
+
 ## S4-E003 — S4: does the small forecaster use the regime it holds? Activation swaps between matched pairs (2027-01-01)
 
 ### PRE-REGISTRATION

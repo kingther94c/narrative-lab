@@ -16,7 +16,7 @@ of those scripts, scripts import one another by file name, and three read their 
 | S1 Compressing small models for an earnings exam | 33 | `S1-E034` |
 | S2 Replaying history without look-ahead | 66 | `S2-E067` |
 | S3 The LLM as a probabilistic information processor | 31 | `S3-E032` |
-| S4 Understanding models through small controlled experiments | 3 | `S4-E004` |
+| S4 Understanding models through small controlled experiments | 4 | `S4-E005` |
 
 ## S0: Programme foundations and the sealed ledger (WP2, WP3, WP5), shared by all sub-studies
 
@@ -180,3 +180,4 @@ of those scripts, scripts import one another by file name, and three read their 
 | S4-E001 | none | `s4_e001_regime_probe.py`, `s4_e001_posthoc.py` |
 | S4-E002 | none | `s4_e002_cross_arch_distill.py` |
 | S4-E003 | none | `s4_e003_interchange.py`, `s4_e003_posthoc.py` |
+| S4-E004 | none | `s4_e004_confirm_swaps.py` |

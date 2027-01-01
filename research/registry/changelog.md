@@ -2,6 +2,13 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2027-01-01 — S4: S4-E004 confirms that the small forecaster uses the regime it holds
+
+- **What:** the confirmatory run S4-E003 asked for, chosen by the owner: five newly trained models, new data, and a random control that avoids the regime directions, with limits set beforehand on the old models.
+- **Evidence:** ACCEPT, all seven criteria on all five models. Swapping four late directions closes 96 to 98% of the forecast gap and the dynamics follow; random directions clear of them close about 0%, and 22 to 38% when
+  pushed as hard as the swap. S4-E003 keeps its MONITOR verdict.
+- **Assets affected:** `s4_e004_confirm_swaps.py`, experiment registry, `experiment_ids.md`, roadmap, the S4 design, the experiments' README; outputs in `s4/e004/` on the drive.
+
 ## 2027-01-01 — S4: S4-E002 (distilling across architectures) and S4-E003 (activation swaps) run
 
 - **What:** two experiments the owner asked for on 2027-01-01, on synthetic data. S4-E002 trains small Transformers, GRUs and Mamba-style models alone and from a Transformer teacher. S4-E003
