@@ -2,6 +2,14 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2027-01-02 — The programme turns back to its main question: S0-E006 and S0-E007 registered
+
+- **What:** after a review of the whole repository the owner chose to test first what the words of an earnings release add to its numbers, ahead of the comparison of methods on section R (the order of 2026-12-06 is changed, not its content). S0-E006:
+  185 clean releases cut by code into eight versions, 1,472 calls to Opus 5.5. S0-E007: three of the versions on 166 releases whose outcomes do not exist yet, 498 calls, sealed.
+- **Why:** goal A asks it, EXP-0033 left it out of scope, and the answer decides whether the guidance-revision benchmark is worth the owner's labelling time.
+- **Owner, 2027-01-02:** "好的，都选 A" (run both; commit and push the registrations first).
+- **Assets affected:** `s0_e006_numbers_or_words.py`, `s0_e007_prospective.py`, experiment registry, `experiment_ids.md`, the experiments' README.
+
 ## 2027-01-02 — S4: S4-E008, a very small network that picks which changes are worth testing
 
 - **What:** the owner asked whether the game's "where can I improve" lists could use a small model. Trained on simulated fights between made-up characters, a 100 KB network picks a few set-ups and real fights settle them.

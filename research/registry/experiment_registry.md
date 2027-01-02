@@ -4344,6 +4344,79 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 
 ## Entries
 
+## S0-E007 — S0-E006's two main comparisons on releases whose outcomes do not exist yet (2027-01-02)
+
+### PRE-REGISTRATION
+- **Status:** approved by the owner on 2027-01-02 ("好的，都选 A"), not yet run. Registered before any call of S0-E006 or of this experiment.
+- **Why:** S0-E006's episodes have been used since EXP-0036 and rest on the vendor's stated cutoff. Here nobody knows the outcomes: they are filed from mid-January 2027. The answers are sealed first and scored once.
+- **Episodes:** the 172 releases of October and November 2026 that EXP-0048 sealed (training and development side). The 166 that pass S0-E006's size rule are asked; a company that has filed an earnings 8-K since is dropped at sealing and listed.
+- **Arms:** S0-E006's *tables*, *figures* and *full*, with its cutting, prompts, model and transport; 498 calls.
+- **Registered comparisons**, Holm-corrected over the two, S0-E006's measure and readings: *sentences with figures* (tables against figures) and *wording without figures* (figures against full). Beside them, not decided on: tables against full, and
+  each comparison by outcome.
+- **Read with S0-E006:** a reading holds if both say "adds", or both say "adds little". If one decides and the other does not, the estimates and intervals stand side by side and nothing is claimed beyond S0-E006's own scope. If they decide opposite ways,
+  the sealed one counts.
+- **Seal:** answers stay on the drive; the manifest of hashes is committed and pushed before 2027-01-10 and before these companies report again. Scored about March 2027, with the labels S2 builds for EXP-0048.
+- **Known limits:** S0-E006's. The same companies may be in both experiments, one quarter apart.
+- **Contamination label of the result:** prospective.
+
+### VERDICT
+- **Pending** (labels about March 2027).
+
+## S0-E006 — What do the words of an earnings release add to its numbers, for a forecaster? (2027-01-02)
+
+### PRE-REGISTRATION
+- **Status:** approved by the owner on 2027-01-02 ("好的，都选 A"), not yet run. Chosen by the owner the same day (option "a" after a review of the whole repository: test whether the text of a release is of use beyond its numbers, before the comparison of methods on section R). It
+  is committed and pushed before the first call (rule 4), and `prepare` writes the hash of this entry, of the script and of the prompts to the run record.
+- **Question:** proposal v0.1, goal A: does the narrative of a disclosure carry information its figures do not? S2 showed that the whole release lifts Claude Opus 5.5 over the company's name (EXP-0138, 0142) and that the earnings call adds to the
+  release (EXP-0047). EXP-0033 named the causal test, taking text out and asking again, and left it out of scope. Nothing since has run it. **[fact]**
+- **Claim under test:** the running text of a release lowers the forecaster's Brier score beyond its tables, and not only through the figures it repeats.
+- **Why the answer is not obvious:** most figures in the text are also in the tables; guidance often stands in the text alone; management's wording may inform or mislead; about half of the running text is legal and non-GAAP boilerplate.
+- **Episodes:** EXP-0036's 197 clean episodes: releases of July and August 2026 of the 500 largest companies on the training and development side. Kept: the 185 (181 companies) with at least 1,000 characters of tables and 150 words of running text
+  other than legal text. Outcomes: next quarter's revenue growth against this quarter's, and gross margin, operating margin and net income against a year earlier (EXP-0036's labels, as first filed).
+- **Forecaster:** Claude Opus 5.5, `roster-claude-opus-5-5`, S2's headless transport, default effort, no tool, one call an item, one sample.
+- **Arms.** Code cuts each release into tables (with the heading over them) and sentences; no character is lost. Every arm has the same instructions, the same warning that the material may be only part of the release, and the same line naming company,
+  quarter and date:
+
+  | Arm | What is shown | Calls |
+  |---|---|---|
+  | name | The naming line alone | 185 |
+  | tables | Tables | 185 |
+  | figures | Tables, and sentences that hold a figure | 185 |
+  | full | The whole release | 185 |
+  | prose | The release without its tables | 185 |
+  | nolook | The release without outlook sentences and guidance tables | 185 |
+  | placebo | The release without as much other text and other tables, drawn at random from what is neither outlook nor legal text | 185 |
+  | previous | The whole release, and the running text of the release one quarter earlier | 177 |
+
+  1,472 calls, about 17 million input tokens; 185 of them are very short.
+- **How well the cutting works** (read by Claude Opus 5.6, in this session, on random draws from these episodes; not blind): of 50 sentences marked as outlook about 40 are; of about 330 sentences left in that hold an outlook word about one in eight is
+  outlook, so about 4% of all outlook sentences are missed. Two earlier versions of the rule were worse and were changed on such draws, before any call.
+- **Measure:** the Brier score of each of the four answers, averaged over the answers both arms gave, then over a company's episodes. Gain = score without the material minus score with it; above 0 the material helps. 95% intervals resample companies
+  (10,000); p-values flip the sign of companies' differences.
+- **Registered comparisons**, Holm-corrected over the four:
+  1. *sentences with figures:* tables against figures.
+  2. *wording without figures:* figures against full. **The primary one.**
+  3. *outlook, beyond other text:* nolook against placebo.
+  4. *the release before:* full against previous.
+
+  Each reads "adds" (corrected p below 0.05, gain above 0), "hurts" (the same, below 0), "adds little" (not decided, and the upper end of the 90% interval below 0.010), or "undecided".
+- **What can be seen:** the same prompt asked twice differs by 0.0007 with a 90% half-width of 0.003; replacing the release by EXP-0036's brief cost 0.034, half-width 0.009; for Opus 4.8 the release was worth 0.057 over the name. A gain of about 0.010 is
+  thus within reach, and "little" means under about a sixth of what the release is worth.
+- **What follows from each reading:**
+  - 1 or 2 adds: the guidance-revision benchmark is worth the owner's labelling time, and the comparison says which text it should be about.
+  - 1 adds and 2 adds little: text matters as a carrier of figures. Reading them out by rule or a small model (S1) is the task; tone and wording are not.
+  - both add little: for this forecaster and these outcomes the narrative is not where the value is. Phase I is then re-scoped with the owner before anything is labelled.
+  - 3 adds: outlook is the part to extract. 4 adds: a company's own past text is worth retrieving, the first evidence on retrieval in this programme.
+- **Reported beside them, not decided on:** everything over the name; tables alone and running text alone over the name; each comparison by outcome; accuracy and readout by arm.
+- **What was seen before this was written:** these episodes and their labels have been used since EXP-0036, and Opus's answers on the full release with other instructions are known (accuracy 0.73 to 0.86). No answer on any cut version exists.
+- **Known limits:** one model, one quarter, large companies, one sample a call. A cut release is an odd document and the model is told so in every arm. Tables hold words too (row names, some guidance), and sentences with figures hold wording, so the cut
+  is by form and not by meaning. The placebo's text is not chosen to be as informative as outlook. Nothing here says whether the market already knows.
+- **Contamination label of the result:** clean (vendor-stated cutoff).
+- **Not in scope:** returns, calls, small companies, other forecasters, which method extracts the text best.
+
+### VERDICT
+- **Pending.**
+
 ## S4-E008 — S4: can a very small network choose which changes to a game character are worth testing? (2027-01-02)
 
 ### PRE-REGISTRATION

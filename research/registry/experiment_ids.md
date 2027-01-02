@@ -12,11 +12,11 @@ of those scripts, scripts import one another by file name, and three read their 
 
 | Sub-study | Experiments so far | Next number |
 |---|---|---|
-| S0 Programme foundations and the sealed ledger (WP2, WP3, WP5), shared by all sub-studies | 5 | `S0-E006` |
+| S0 Programme foundations and the sealed ledger (WP2, WP3, WP5), shared by all sub-studies | 7 | `S0-E008` |
 | S1 Compressing small models for an earnings exam | 33 | `S1-E034` |
 | S2 Replaying history without look-ahead | 66 | `S2-E067` |
 | S3 The LLM as a probabilistic information processor | 31 | `S3-E032` |
-| S4 Understanding models through small controlled experiments | 7 | `S4-E008` |
+| S4 Understanding models through small controlled experiments | 8 | `S4-E009` |
 
 ## S0: Programme foundations and the sealed ledger (WP2, WP3, WP5), shared by all sub-studies
 
@@ -27,6 +27,8 @@ of those scripts, scripts import one another by file name, and three read their 
 | S0-E003 | EXP-0002 | `exp0002_edgar_census.py` |
 | S0-E004 | EXP-0003 | `exp0003_guidance_pairs.py` |
 | S0-E005 | EXP-0004 | `exp0004_company_split.py` |
+| S0-E006 | none | `s0_e006_numbers_or_words.py` |
+| S0-E007 | none | `s0_e007_prospective.py` |
 
 ## S1: Compressing small models for an earnings exam
 
