@@ -86,6 +86,10 @@ S4-E007 (S4-T): the same task with Opus 5.6 as the teacher and a harder exam. Ru
 4 points better than S4-E006's students, but 86.9% at 118 KB where 90% was needed, and level with
 n-gram statistics.
 
+S4-E008 (S4-T): can a very small network choose which changes to a game character are worth testing,
+with simulated fights as its only labels? Asked by the owner for a game. Run 2027-01-02, ACCEPT: as
+good as the game's own search with about a seventh of the fights.
+
 ## 6. Candidates after it, for the owner to choose from
 
 0. **S4-R a fair test of use, on S4-E001's models:** run as S4-E003 and confirmed in

@@ -12,6 +12,9 @@ old and new numbers side by side.
 
 | Script | Experiment | What it established |
 |---|---|---|
+| `s4_e008_game.mjs`, `s4_e008_advice.py` | S4-E008, run 2027-01-02, Node and PyTorch, no language model; needs a copy of the owner's game at 514dc2ce | A 100 KB network picks which changes to a game character to test: advice as good as the game's own search with about a seventh of the fights: ACCEPT |
+| `s4_e008_posthoc.py` | S4-E008, post hoc, run 2027-01-02 | Part of the gain is the game's stopping rule; the network still works after one balance patch |
+| `s4_e008_export.mjs` | S4-E008, export, run 2027-01-02 | Network 0 and worked examples, to check a port into the game |
 | `s4_e007_judge.py` | S4-E007, run 2027-01-01, PyTorch on the CPU, MLX for Gemma's reference answers, Opus 5.5, Sonnet 5.5 and Opus 5.6 through the subscription for the exam | The small judge taught by Opus 5.6: 4 points better than before, 86.9% at 118 KB, 90% needed: REJECT |
 | `s4_e007_labels.py` | S4-E007, the practice labels, run 2027-01-01, Opus 5.6 through the subscription (401 calls) | 6,000 practice sentences picked and labelled |
 | `s4_e007_export.py`, `s4_e007_judge.mjs` | S4-E007, export, run 2027-01-02 | The 118 KB judge as one JSON file and a JavaScript reader for a browser, equal to the original to five decimals |

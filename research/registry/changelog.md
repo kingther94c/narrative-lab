@@ -2,6 +2,13 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2027-01-02 — S4: S4-E008, a very small network that picks which changes are worth testing
+
+- **What:** the owner asked whether the game's "where can I improve" lists could use a small model. Trained on simulated fights between made-up characters, a 100 KB network picks a few set-ups and real fights settle them.
+- **Evidence:** ACCEPT. On unseen characters its picks win 61% and 71%, the game's own search 58% and 66%, with 15% and 13% of the fights and 12% and 16% of the time on this Mac. With random picks: 31% and 29%.
+- **Consequence:** fit for a trial in the game, where cost and effects on other opponents must still be handled. Not measured on a phone. New skills or swords need new training. Nothing has been put in the game.
+- **Assets affected:** `s4_e008_*`, experiment registry, `experiment_ids.md`, roadmap, the S4 design, the experiments' README; outputs in `s4/e008/` on the drive.
+
 ## 2027-01-02 — S4: S4-E007, a better teacher helps the very small judge but not enough
 
 - **What:** the owner chose Opus 5.6 as the teacher. It labelled 6,000 practice sentences; a new exam of 780 texts by two writer models has many more negatives.

@@ -4344,6 +4344,70 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 
 ## Entries
 
+## S4-E008 — S4: can a very small network choose which changes to a game character are worth testing? (2027-01-02)
+
+### PRE-REGISTRATION
+- **Status:** not yet run. Chosen by the owner on 2027-01-02 (option "1a": try the "main gap" list of 江湖悠悠 first). The SHA-256 of this pre-registration is written to the run record when the networks and the exam are fixed; the commit waits for the
+  owner (rule 14).
+- **Background:** after a lost fight the game lists changes that would help (another skill, another sword, an upgrade) with the win rate before and after. It finds them by fighting each change many times in the background, often more than 1,000
+  fights. The fights themselves are the labels here; no language model and no person labels anything.
+- **Claim under test:** a network under 1 MB, trained on such fights between made-up characters and the game's opponents, can pick the few changes worth fighting for, so that a fifth of the fights gives win rates as good, for characters it has
+  not seen.
+- **Design:**
+  - *Game:* the released version 514dc2ce, bundled into one file (SHA-256 `08cf5b1f...5034`), read-only. Nothing is written to the game.
+  - *Practice:* 100,000 situations (a made-up character against one opponent, up to 12 set-ups, 4 fights each). Round 1: random changes. Round 2: about two thirds of the set-ups are ones a first network liked. No saved character is used.
+  - *Network:* 1,438 yes/no and number features of both fighters, hidden layers of 64 and 32, one byte a weight, 100,632 bytes; it predicts the blood left at the end of a fight. Three seeds; all three are judged.
+  - *Search with the network:* it reads about 1,000 set-ups within four changes; 24 are fought twice, 10 six times, 4 fourteen times; the best and the present set-up are fought 24 to 48 times; changes that add nothing are taken out again.
+  - *References:* **game**, its own search with no time limit; **cut**, that search stopped after 300 fights; **blind**, the new search with random numbers in place of the network; **linear**, the same with a linear model (7 KB) on the same fights.
+  - *Exam:* two sets of lost fights, where the character wins fewer than half of 24 and takes at least a tenth of the opponent's blood. *saves:* 7 characters from the game's saved playtests, up to 14 opponents each. *made:* 60 new made-up
+    characters, 2 opponents each. Every set-up found is then fought 200 times with seeds no search used; that is its true win rate.
+- **What was seen before this was written:** four other playtest characters (40 cases) and 30 made-up ones (60 cases), on which the search and the sizes were chosen. There the network's picks won 79% and 67%, the game's own 69% and 63%, blind 40% and
+  30%, linear 62% and 59%, with 224 and 219 fights against 1,376 and 1,683. The limits below were set with those numbers in view. Of the 7 exam characters only level, number of skills and of swords, and money have been seen.
+- **Criteria**, each on both sets, averaging the three networks; intervals resample characters:
+  1. As good: true win rate at most 2 points below the game's own, 95% interval above -5 points. Refuted at 5 points below or worse.
+  2. Fewer fights: at most a fifth of the game's. Refuted above a half.
+  3. The network is what helps: at least 10 points above both cut and blind, interval above 0. Refuted at 0 or less.
+  4. Faster: at most a third of the game's time in the same program on this Mac, one at a time.
+  5. Honest numbers: the win rate it would show is on average within 5 points of the true one.
+  6. Small: at most 1,000,000 bytes.
+
+  **Verdict rule:** ACCEPT if all pass; REJECT if 1, 2 or 3 is refuted on either set; otherwise MONITOR. If the linear model is within 2 points of the network on both sets, the linear model is the one to use.
+- **Known limits:** the game's own search stops once the win rate is good enough, so a higher win rate is partly a matter of aim; it also orders its list by cost and checks other opponents, which is not compared. The playtest characters were
+  played by language models, not people. Seven characters are few. Times are this Mac's, not a phone's. The network knows the game's numbers of one version only.
+- **Contamination label of the result:** clean (simulated fights; exam characters are in no practice data).
+- **Not in scope:** putting anything in the game, the other worlds.
+
+### VERDICT
+- **Pre-registration commit:** none before the run: rule 14 leaves commits to the owner. The entry's SHA-256 (`c3c44210...c419`) was written to the run record when the networks and the exam were fixed, 2027-01-02T00:00:23Z, and still matches. That
+  record is this machine's own and no outside time stamp.
+- **Result:** run 2027-01-02, `s4_e008_game.mjs` (SHA-256 `fcf4ba95...8054`) and `s4_e008_advice.py` (`23dfd519...` for training and exam), on this Mac. Exam: 98 cases of 7 characters (`5a67fdab...1605`), 120 cases of 60 characters
+  (`a30c46ca...99b6fd`). Win rates over 200 new fights; the network's row is the mean of three.
+
+  | | saves: true win rate | shown | fights | ms | changes | made: true win rate | shown | fights | ms | changes |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | No change | 13.9% | | | | | 9.7% | | | | |
+  | Game's own search | 58.0% | 59.2% | 1,515 | 792 | 2.6 | 65.8% | 67.7% | 1,669 | 768 | 3.1 |
+  | Cut at 300 fights | 23.4% | 23.1% | 264 | 164 | 0.7 | 20.5% | 20.0% | 263 | 218 | 0.7 |
+  | Blind | 31.1% | 32.1% | 217 | 72 | 1.3 | 28.5% | 29.7% | 209 | 82 | 1.5 |
+  | Linear, 7 KB | 56.6% | 58.0% | 229 | 94 | 3.2 | 64.4% | 65.2% | 222 | 122 | 3.5 |
+  | **Network, 100,632 bytes** | **61.3%** | 61.9% | 228 | 96 | 3.2 | **70.7%** | 72.2% | 220 | 123 | 3.6 |
+
+  Criteria, saves then made: (1) passes: 3.3 points above the game (interval 0.6 to 6.0) and 5.0 above (1.7 to 8.3); each network is above it on both sets. (2) passes: 15.1% and 13.2% of the fights. (3) passes: 37.9 and 50.3 points above cut, 30.2
+  and 42.2 above blind, all intervals well above 0. (4) passes: 12.1% and 16.0% of the time. (5) passes: shown minus true is 0.6 and 1.5 points. (6) passes. The linear model is 4.6 and 6.3 points below the network, so the network is the one to use.
+- **Deviation:** the first call of `score` stopped on a programming error before printing anything. One line of `table` was corrected (`n` used in the assignment that defines it; script now `203e6793...8b8a`); searches and true fights had finished
+  and were not run again.
+- **Failure analysis / slices** (`s4_e008_posthoc.py` and the report; exploratory):
+  - *Not better everywhere.* The network's picks are at least 10 points worse than the game's in 6% of the saves cases and 11 to 16% of the made ones, and at least 10 points better in 16 to 19% and 31 to 32%. On made characters the game reaches
+    a win rate of one half slightly more often (73.3% against 70.8%).
+  - *The gain over the game is partly its stopping rule.* Where the game searched to the end and stayed under a half, the network is 4.1 (-0.1 to 12.5) and 0.5 points (-5.2 to 6.1) above: as good, not shown to be better.
+  - *Its picks ask for more:* about half a change more, and more money on average (2,361 against 1,789 coins; 865 against 362). The game puts free changes first; this search does not look at cost.
+  - *Part of the speed is plain engineering:* the new search copies less of a save and keeps intermediate states. In a first version, without that, it took about 1.3 s with the same number of fights. The game's own search could be tidied the same way.
+  - *A balance patch:* with two of six schools' skills made a third stronger and a quarter weaker, and the networks left as they were, one network is still 3.7 (1.1 to 6.7) and 3.5 points (0.4 to 6.6) above the game's search, because real fights
+    have the last word. Only this one kind of patch was tried; new skills or swords would need new training.
+- **Leakage sign-off:** clean. The exam characters and cases are in no practice data, the cases were fixed by hash before any search, and true win rates use seeds no search used. The exam has now been read and is spent.
+- **Verdict:** ACCEPT, by the registered rule. A 100 KB network that chooses what to fight, with real fights to settle it, gives advice at least as good as the game's own search with about a seventh of the fights and a sixth to an eighth of the time
+  on this Mac. **Scope:** one version of one world, opponents lost to but not hopeless, no measurement on a phone, characters made up or played by language models, and no account of cost or of other opponents.
+
 ## S4-E007 — S4: does a better teacher make the very small judge reliable? (2027-01-01)
 
 ### PRE-REGISTRATION
