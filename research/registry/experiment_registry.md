@@ -4360,7 +4360,9 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 - **Contamination label of the result:** prospective.
 
 ### VERDICT
-- **Pending** (labels about March 2027).
+- **Sealed 2027-01-02** (09:15 UTC; 498 calls, all answered, no tool used, 6.3 million tokens): 498 forecasts on 166 releases, none dropped. Manifest `research/registry/seals/s0_e007_manifest.json`, pushed in `3e4eab5`; forecasts file SHA-256
+  `3dfe15cc...8c4e`. Entry `a05a8e6a...b73d`, script `34293550...4c30`, both pushed in `ef4adc8` before the first call. No comparison between the arms has been looked at.
+- **Pending:** scored once, when the labels exist (about March 2027).
 
 ## S0-E006 — What do the words of an earnings release add to its numbers, for a forecaster? (2027-01-02)
 
@@ -4415,7 +4417,37 @@ can be regenerated. Numbers run by sub-study, `S1-E001` and on (owner, 2027-01-0
 - **Not in scope:** returns, calls, small companies, other forecasters, which method extracts the text best.
 
 ### VERDICT
-- **Pending.**
+- **Pre-registration commit:** `ef4adc8`, pushed before the first call. The entry's SHA-256 in the run record is `40270f7e...26ad`, the script's `d064c94f...71cd`, the prompts' `e5d1ac62...2065`.
+- **Result:** run 2027-01-02, 1,472 calls to Claude Opus 5.5, all answered, every canary back, no tool used, 18.1 million tokens. Gains in Brier score, above 0 the material helps, 181 companies (173 for the last):
+
+  | Registered comparison | Gain | 95% interval | 90% interval | p, corrected | Reading |
+  |---|---|---|---|---|---|
+  | 1. Sentences with figures (over tables) | +0.0096 | +0.0019 to +0.0176 | +0.0032 to +0.0162 | 0.069 | undecided |
+  | **2. Wording without figures (primary)** | +0.0037 | -0.0018 to +0.0092 | -0.0009 to +0.0084 | 0.375 | **adds little** |
+  | 3. Outlook, beyond other text | +0.0066 | +0.0007 to +0.0125 | +0.0017 to +0.0115 | 0.079 | undecided |
+  | 4. The release before | +0.0013 | -0.0034 to +0.0061 | -0.0026 to +0.0053 | 0.587 | adds little |
+
+  Reported beside them, not corrected for their number: the whole release over the name +0.0547 (0.0425 to 0.0673); tables over the name +0.0412; running text over the name +0.0468; all running text over tables +0.0133 (0.0053 to 0.0212, p 0.0007);
+  tables over running text +0.0080 (0.0018 to 0.0141); other text of the same size as the outlook +0.0009 (-0.0038 to 0.0057).
+
+  | Arm | Brier: revenue | gross margin | operating margin | net income |
+  |---|---|---|---|---|
+  | name | 0.235 | 0.223 | 0.208 | 0.184 |
+  | tables | 0.201 | 0.149 | 0.169 | 0.150 |
+  | figures | 0.186 | 0.155 | 0.150 | 0.142 |
+  | full | 0.174 | 0.148 | 0.152 | 0.145 |
+  | prose | 0.185 | 0.175 | 0.161 | 0.136 |
+- **Failure analysis / slices** (`s0_e006_posthoc.py`; exploratory, not corrected):
+  - *Tables and text mostly say the same.* Tables alone carry 75% of what the release is worth over the name, running text alone 86%, tables with the sentences that hold a figure 93%.
+  - *The text's own share sits where there is outlook.* In the half of the releases with more outlook, all running text adds 0.0216 over tables (0.0097 to 0.0335) and outlook 0.0134 beyond other text (0.0044 to 0.0226). In the other half, 0.0054 and
+    0.0000, both intervals across 0.
+  - *By outcome:* all running text over tables adds 0.025 on revenue and 0.018 on operating margin, and nothing seen on gross margin and net income. Wording without figures reads +0.0105 on revenue (0.0006 to 0.0207), one of four outcomes, and about 0 on
+    the three earnings-side ones together (+0.0001, -0.0057 to 0.0054).
+  - *Checks:* separate code gives the same gains; log loss gives the same picture. Forecasts are too low in every arm (mean 0.51 to 0.53 against 0.61 that came true), so the cut does not change the known bias in level.
+- **Leakage sign-off:** clean (vendor-stated cutoff); outcomes filed after 2026-06-30. These episodes had been used before, the cut versions had not.
+- **Verdict:** the claim is **not supported as registered**: wording without figures adds little. Of the consequences written down beforehand none applies as it stands, because 1 and 3 are undecided: each points to a gain and misses the corrected level.
+  **What can be said:** the running text as a whole helps, by about a quarter of what the release is worth; that is a comparison named beforehand but not among the four, with p 0.0007. What there is seems to come from sentences with figures and from
+  outlook, not from tone. S0-E007 puts 1 and 2 to releases whose outcomes do not exist yet.
 
 ## S4-E008 — S4: can a very small network choose which changes to a game character are worth testing? (2027-01-02)
 

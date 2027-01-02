@@ -27,7 +27,7 @@ of those scripts, scripts import one another by file name, and three read their 
 | S0-E003 | EXP-0002 | `exp0002_edgar_census.py` |
 | S0-E004 | EXP-0003 | `exp0003_guidance_pairs.py` |
 | S0-E005 | EXP-0004 | `exp0004_company_split.py` |
-| S0-E006 | none | `s0_e006_numbers_or_words.py` |
+| S0-E006 | none | `s0_e006_numbers_or_words.py`, `s0_e006_posthoc.py` |
 | S0-E007 | none | `s0_e007_prospective.py` |
 
 ## S1: Compressing small models for an earnings exam

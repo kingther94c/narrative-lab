@@ -2,6 +2,14 @@
 
 Newest first. What changed, why, on what evidence, and what it affects.
 
+## 2027-01-02 — S0-E006: in an earnings release, wording without figures adds little to a forecast; S0-E007 sealed
+
+- **Evidence:** 181 companies, Opus 5.5, Brier score. Wording without figures +0.0037 (adds little, the primary comparison); sentences with figures +0.0096 and outlook +0.0066, both undecided after correction; last quarter's text +0.0013 (adds little).
+  All running text over tables +0.0133, about a quarter of what the release is worth, mostly in releases with more outlook (exploratory).
+- **Consequence:** tone is not where to look. Guidance and outlook with figures stay the candidate for a benchmark; whether it is worth the owner's labelling time waits for S0-E007 (498 forecasts on 166 releases, sealed and pushed in `3e4eab5`, scored
+  about March 2027).
+- **Assets affected:** `s0_e006_*.py`, `s0_e007_prospective.py`, `seals/s0_e007_manifest.json`, experiment registry, `experiment_ids.md`, roadmap, the experiments' README; outputs in `s0/e006/` and `s0/e007/` on the drive.
+
 ## 2027-01-02 — The programme turns back to its main question: S0-E006 and S0-E007 registered
 
 - **What:** after a review of the whole repository the owner chose to test first what the words of an earnings release add to its numbers, ahead of the comparison of methods on section R (the order of 2026-12-06 is changed, not its content). S0-E006:
